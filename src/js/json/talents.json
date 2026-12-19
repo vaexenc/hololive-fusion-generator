@@ -72,6 +72,78 @@
 		}
 	},
 
+	"suisei": {
+		"id": "suisei",
+		"enabled": true,
+		"name": {
+			"last": "hoshimachi",
+			"first": "suisei",
+			"lastBefore": "hoshi",
+			"lastAfter": "machi",
+			"firstBefore": "sui",
+			"firstAfter": "sei"
+		},
+		"draw": {
+			"first": {
+				"hair": {
+					"colors": ["#88b6ec"]
+				},
+				"body": {
+					"colors": ["#72737a", "#2a2971", "#ffffff"]
+				},
+				"etc": {
+					"colors": ["#e5b197", "#3d4284", "#5a5e71"]
+				},
+				"mouth": {
+					"x": 0.5,
+					"y": 0.5,
+					"width": 0.868421052631579,
+					"hasSub": true
+				},
+				"nose": {
+					"x": 0.8225806451612904,
+					"y": 0.7972972972972973,
+					"hasSub": true,
+					"hasAdd": true
+				},
+				"eyes": {
+					"areDifferent": false,
+					"xLeft": 0.06276150627615062,
+					"xRight": 0.9539748953974896,
+					"y": 0.5114942528735632
+				}
+			},
+			"second": {
+				"hair": {
+					"count": 1
+				},
+				"body": {
+					"count": 2
+				},
+				"etc": {
+					"count": 3
+				},
+				"mouth": {
+					"y": 0.500375939849624,
+					"width": 0.04962406015037594
+				},
+				"nose": {
+					"y": 0.4680451127819549
+				},
+				"eyes": {
+					"sides": "both",
+					"faceCenterXToEyeDistance": 0.03195488721804511,
+					"width": 0.08007518796992481,
+					"y": 0.39924812030075185
+				},
+				"faceCenterX": 0.5,
+				"unitinu": {
+					"faceChinY": 0.5545112781954887
+				}
+			}
+		}
+	},
+
 	"fubuki": {
 		"id": "fubuki",
 		"enabled": true,
