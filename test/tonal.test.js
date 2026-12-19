@@ -1,10 +1,11 @@
 const {createRamp, applyMask} = require("../src/js/lib/tonal");
 const talents = require("../src/js/json/talents.json");
 
-const tonalIds = Object.keys(talents).filter((id) => talents[id].draw.tonal);
+const enabledIds = Object.keys(talents).filter((id) => talents[id].enabled);
 
-test.each(tonalIds)("%s has a full tonal palette and lightness levels for each mask", (id) => {
+test.each(enabledIds)("%s has a full tonal palette and lightness levels for each mask", (id) => {
 	const {first, second, tonal} = talents[id].draw;
+	expect(tonal).toBeDefined();
 	for (const type of ["hair", "body", "etc"]) {
 		if (first[type]) {
 			expect(tonal[type].length).toBeGreaterThan(0);
