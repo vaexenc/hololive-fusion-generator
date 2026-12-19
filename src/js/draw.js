@@ -28,7 +28,7 @@ async function createImageManifest(id1, id2, tonal) {
 	const manifest = {};
 	const imageLoadPromises = [];
 
-	const baseImage = createImage(getTalentImageUrl(id2, tonal ? "tonal-base" : "base"));
+	const baseImage = createImage(getTalentImageUrl(id2, tonal && !tonal.reuseBase ? "tonal-base" : "base"));
 	manifest.baseImage = baseImage;
 	addImageToImageLoadPromises(baseImage, imageLoadPromises);
 
@@ -628,9 +628,8 @@ async function drawResult(id1, id2, tonal) {
 	canvas.height = baseImage.height;
 
 	ctx.drawImage(baseImage, 0, 0);
-	if (tonal) {
-		ctx.imageSmoothingQuality = "high";
-	} else {
+	if (tonal) ctx.imageSmoothingQuality = "high";
+	if (!tonal || tonal.reuseBase) {
 		const gray = createCanvasSameSize(canvas).getContext("2d");
 		gray.drawImage(baseImage, 0, 0);
 		gray.globalCompositeOperation = "saturation";

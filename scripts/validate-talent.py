@@ -52,7 +52,11 @@ def check(tid):
 
     base = img("base", "rgb")
     if "tonal" in t["draw"]:
-        img("tonal-base", "rgba", (1000, 1000))
+        if t["draw"]["tonal"].get("reuseBase"):
+            if base and base.size != (1000, 1000):
+                errs.append("tonal rendering needs a 1000x1000 base")
+        else:
+            img("tonal-base", "rgba", (1000, 1000))
         for mask in t["draw"]["tonal"].get("masks", []):
             img("tonal-" + mask, "rgba", (1000, 1000))
     img("original", "rgb", base.size if base else None)
