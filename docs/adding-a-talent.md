@@ -11,7 +11,7 @@ Picking talents A (first) and B (second) gives "A + B". B supplies the body, and
 1. Start with B's `base`, B's portrait with the eyes, mouth and nose painted out.
 2. Desaturate the parts of `base` covered by B's recolor masks.
 3. Draw A's mouth and nose onto B's face, scaled to B's mouth width.
-4. Draw A's left eye, then a mirrored copy for the right eye, scaled to B's eye width.
+4. Draw A's eyes scaled to B's eye width. If A has no separate right eye, mirror the left eye.
 5. Draw each of B's recolor masks (`hair-N`, `body-N`, `etc-N`) tinted with A's colors. Masks are drawn over the eyes, so hair can cover them. Set `areEyesOnTop` to reverse that.
 6. If mirror mode ("unitinu") is on, cut the image down the face's center line and mirror one half.
 
@@ -58,7 +58,7 @@ Each talent's images go in its own folder, `static/images/talents/<id>/`, named 
 | `small.webp` | 100×100 | RGB | Dropdown thumbnail. Usually a resize of `original`; Ame's is a tighter crop. |
 | `hair-N.webp`, `body-N`, `etc-N` | same as base | RGBA | Grayscale recolor masks (see below). N counts from 0. |
 | `eye-left.webp` | any | RGBA | The viewer's-left eye, cropped, transparent outside. Keep lashes and eye decorations. Exclude eyebrows and separate eyelid crease lines. |
-| `eye-right.webp` | same as eye-left | RGBA | Only when the eyes differ (Ollie and Polka). Save it already mirrored, so it looks like a left eye. Check both cutouts against a skin-colored background for stray lines above the lashes. |
+| `eye-right.webp` | same as eye-left | RGBA | Use when the eyes differ, including the direction of the highlights (Suisei). Save it already mirrored, so it looks like a left eye. Check both cutouts against a skin-colored background for stray lines above the lashes. |
 | `mouth-blend-sub.webp` | any | RGB | Dark parts of the mouth, on black. Drawn with "difference" blending. |
 | `mouth-blend-add.webp` | same as sub | RGB | Light parts of the mouth, on black. Drawn with additive blending. |
 | `mouth-cutout.webp` | same as sub | RGBA | An opaque open mouth, drawn normally (Ame, Okayu, Ollie, Pekora). |
