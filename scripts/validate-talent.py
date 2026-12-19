@@ -86,6 +86,24 @@ def check(tid):
             if not 90 <= med <= 170:
                 warns.append(f"{kind}-{i} median gray {med}, existing masks sit near 128")
 
+    def check_blend_layers(kind, layers):
+        if not layers or any(im is None for im in layers):
+            return
+        if len({im.size for im in layers}) > 1:
+            errs.append(f"{kind} images differ in size (draw.js asserts they match)")
+            return
+        # All layers share a crop. Ignore near-black blend noise and near-zero alpha.
+        w, h = layers[0].size
+        margins = (w, h, w, h)
+        for im in layers:
+            signal = im.getchannel("A") if im.mode == "RGBA" else im.convert("RGB")
+            box = signal.point(lambda v: 255 if v > 3 else 0).getbbox()
+            if box:
+                x, y, right, bottom = box
+                margins = tuple(map(min, margins, (x, y, w - right, h - bottom)))
+        if any(margins):
+            warns.append(f"{kind} empty margins in pixels (left, top, right, bottom): {margins}")
+
     m = first.get("mouth")
     if m:
         ims = []
@@ -96,15 +114,13 @@ def check(tid):
                 ims.append(img(suffix, mode))
         if not ims:
             errs.append("first.mouth has none of hasSub/hasAdd/hasCutout")
-        if len({i.size for i in ims if i}) > 1:
-            errs.append("mouth images differ in size (draw.js asserts they match)")
+        check_blend_layers("mouth", ims)
     n = first.get("nose")
     if n:
         ims = [img(s, "rgb") for f, s in [("hasSub", "nose-sub"), ("hasAdd", "nose-add")] if n.get(f)]
         if not ims:
             errs.append("first.nose has neither hasSub nor hasAdd")
-        if len({i.size for i in ims if i}) > 1:
-            errs.append("nose images differ in size")
+        check_blend_layers("nose", ims)
         if not m:
             warns.append("nose is only drawn when a mouth exists")
     e = first.get("eyes")

@@ -87,7 +87,9 @@ magick original.webp base.webp -compose difference -composite -crop WxH+X+Y +rep
 
 This is close to, but not exactly, what the existing files contain (tested on Gura and Fubuki: average error 8–19 out of 255), so the author probably touched them up by hand.
 
-Nose files are scaled by the mouth's scale, and the nose is only drawn when a mouth exists.
+Crop the mouth and nose separately. Within each feature, apply the same crop to all layers. Keep the smallest rectangle enclosing every pixel where any blend RGB channel or cutout alpha exceeds 3 out of 255. The validator warns about leftover margins.
+
+After cropping, subtract the left and top offsets from the original anchor in pixels, then divide by the new width and height to get `first` coordinates. Preserve the mouth's measured width in pixels by setting `first.mouth.width` to `oldValue * oldWidth / newWidth`. This also preserves the nose scale because the renderer scales both features from the mouth width.
 
 ## JSON entry
 
@@ -117,7 +119,7 @@ Coordinates here are fractions (0–1) of the feature image's own width or heigh
 |---|---|
 | `hair.colors`, `body.colors`, `etc.colors` | Hex colors (`#rrggbb`) applied to the other talent's masks, most important first. Pick them from this talent's own art. |
 | `mouth.x`, `mouth.y` | The point in the mouth image that lands on the face's center line, at the other talent's `mouth.y`. Usually the mouth's center. |
-| `mouth.width` | How much of the mouth image's width counts as the mouth. It gets scaled to match the other talent's `mouth.width`. Roughly the width of the non-black area (Gura: 1.0, Haato: 0.859). |
+| `mouth.width` | How much of the mouth image's width counts as the mouth. It gets scaled to match the other talent's `mouth.width`. Roughly the width of the non-black area (Gura: 1.0, Haato: 0.977). |
 | `mouth.hasSub`, `hasAdd`, `hasCutout` | Which mouth files exist. |
 | `nose.x`, `nose.y` | The point in the nose image (usually the tip) that lands on the center line, at the other talent's `nose.y`. |
 | `nose.hasSub`, `hasAdd` | Which nose files exist. |
