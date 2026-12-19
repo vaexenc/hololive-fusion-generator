@@ -1063,6 +1063,116 @@
 			}
 		}
 	},
+	"nene": {
+		"id": "nene",
+		"enabled": true,
+		"name": {
+			"last": "momosuzu",
+			"first": "nene",
+			"lastBefore": "momo",
+			"lastAfter": "suzu",
+			"firstBefore": "ne",
+			"firstAfter": "ne"
+		},
+		"draw": {
+			"tonal": {
+				"maskShading": true,
+				"highlightLimit": {
+					"hair": [0.68, 0.7],
+					"body": [0.8, 0.46, 0.66],
+					"etc": [0.78, 0.53]
+				},
+				"levels": {
+					"hair": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					],
+					"body": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					],
+					"etc": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					]
+				},
+				"hair": [
+					["#401921", "#96553c", "#d69a6f", "#ffe3a1", "#fff1bd", "#fffade", "#ffffff"],
+					["#401326", "#9a374c", "#d4617d", "#ff97b1", "#ffb2be", "#ffd6da", "#ffffff"]
+				],
+				"body": [
+					["#38110d", "#843116", "#d95c16", "#ff9326", "#ffaf40", "#ffd789", "#ffffff"],
+					["#401f1c", "#8f675e", "#ddbeb5", "#f8eeeb", "#fff8f5", "#fffefd", "#ffffff"],
+					["#13080a", "#311c18", "#4d3025", "#674939", "#916047", "#be8c61", "#ffeac3"]
+				],
+				"etc": [
+					["#471815", "#955025", "#d79830", "#ffda58", "#ffeb8c", "#fff9c6", "#ffffff"],
+					["#5b1735", "#c94867", "#f7889a", "#ffc4cb", "#ffdfeb", "#fff4fa", "#ffffff"]
+				]
+			},
+			"first": {
+				"hair": {
+					"colors": ["#ffe3a1", "#ff97b1"]
+				},
+				"body": {
+					"colors": ["#ff9326", "#f8eeeb", "#674939"]
+				},
+				"etc": {
+					"colors": ["#ffda58", "#ffc4cb"]
+				},
+				"mouth": {
+					"x": 0.5,
+					"y": 0.5,
+					"width": 0.71875,
+					"hasSub": true,
+					"hasAdd": true
+				},
+				"nose": {
+					"x": 0.5,
+					"y": 0.525,
+					"hasSub": true,
+					"hasAdd": true
+				},
+				"eyes": {
+					"areDifferent": false,
+					"xLeft": 0.12,
+					"xRight": 0.91,
+					"y": 0.65
+				}
+			},
+			"second": {
+				"hair": {
+					"count": 2
+				},
+				"body": {
+					"count": 3
+				},
+				"etc": {
+					"count": 2
+				},
+				"mouth": {
+					"y": 0.386,
+					"width": 0.046
+				},
+				"nose": {
+					"y": 0.353
+				},
+				"eyes": {
+					"sides": "both",
+					"faceCenterXToEyeDistance": 0.036,
+					"width": 0.079,
+					"y": 0.298
+				},
+				"faceCenterX": 0.502,
+				"unitinu": {
+					"faceChinY": 0.442,
+					"upAngle": 7,
+					"downPadding": 0.045
+				}
+			}
+		}
+	},
 	"ollie": {
 		"id": "ollie",
 		"enabled": true,
