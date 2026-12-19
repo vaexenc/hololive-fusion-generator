@@ -4,6 +4,7 @@ const {execFileSync} = require("child_process");
 const {resolve} = require("path");
 
 const patches = {
+	botan: ["rectangle 398,260 620,362", "rectangle 483,366 528,405", "rectangle 484,413 540,440"],
 	suisei: ["rectangle 365,342 635,456", "rectangle 474,440 515,482", "rectangle 462,485 538,517"],
 	towa: ["rectangle 356,305 640,403", "rectangle 480,401 507,432", "rectangle 474,452 532,477"],
 	gura: ["rectangle 333,403 667,482", "rectangle 487,491 512,520", "rectangle 454,550 545,578"],
@@ -33,6 +34,12 @@ function refineStreaks(dir, pixels) {
 }
 
 function portraitSource(id) {
+	if (id === "botan") {
+		return [
+			resolve(__dirname, "../_ignore/botan.png"), "-resize", "986x986",
+			"-background", "none", "-gravity", "South", "-extent", "1000x1000", "+gravity"
+		];
+	}
 	if (id === "suisei") return [resolve(__dirname, "../_ignore/7188.png")];
 	if (id === "towa") {
 		return [resolve(__dirname, "../_ignore/towa.png"), "-crop", "2720x2720+778+374", "+repage"];

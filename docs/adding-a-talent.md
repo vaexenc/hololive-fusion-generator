@@ -27,7 +27,7 @@ Run `npm run dev` and open [Gura on Ollie](http://localhost:8080/?f=gura&s=ollie
 
 The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven lightness levels per mask in `draw.tonal.levels`. For an existing 1000 ? 1000 clean portrait, set `draw.tonal.reuseBase` to true to sample `base.webp` directly. This uses the classic mask pass to neutralize the existing colors before applying the ramps. The first talent supplies seven matching colors per palette, from ink through highlights. The renderer measures HSL lightness on the clean portrait and interpolates between those colors. Mask alpha controls coverage. For near-white materials, `highlightLimit` sets the fraction of contrast retained above the midtone per mask (default 1). Optional `masks` entries select a replacement such as `tonal-hair-1.webp`. Optional `eyes` and `mouthWidth` adjust feature placement for this mode.
 
-The generated WebPs are included. To rebuild them with ImageMagick 7, put the original `gura-base-new.png`, `ollie-base-new.png`, `towa.png` and `7188.png` (Suisei) in `_ignore/` and run `node scripts/prepare-tonal.js`. To rebuild only Towa, run `node scripts/prepare-tonal.js towa`. The script uses the existing clean bases for the facial patches.
+The generated WebPs are included. To rebuild them with ImageMagick 7, put the original `gura-base-new.png`, `ollie-base-new.png`, `towa.png`, `botan.png` and `7188.png` (Suisei) in `_ignore/` and run `node scripts/prepare-tonal.js`. To rebuild only Towa, run `node scripts/prepare-tonal.js towa`. The script uses the existing clean bases for the facial patches.
 
 ## Checklist
 
@@ -89,7 +89,7 @@ Nose files are scaled by the mouth's scale, and the nose is only drawn when a mo
 
 ## JSON entry
 
-Where the entry sits in `talents.json` sets its place in the dropdown and in up/down cycling. The current order is roughly by branch and generation: sora, suisei, fubuki, haato, okayu, korone, pekora, coco, towa, ollie, anya, calli, kiara, ina, gura, ame.
+Where the entry sits in `talents.json` sets its place in the dropdown and in up/down cycling. The current order is roughly by branch and generation: sora, suisei, fubuki, haato, okayu, korone, pekora, coco, towa, botan, ollie, anya, calli, kiara, ina, gura, ame.
 
 `"enabled": false` keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator still checks disabled talents, so it reports their missing images.
 
@@ -138,6 +138,7 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 | `eyes.sides` | `"both"`, `"left"` or `"right"`: which eyes get drawn, for faces with one eye hidden. All current talents use `"both"`. |
 | `hair.count`, `body.count`, `etc.count` | How many mask files of each kind exist. Leave out kinds with none. |
 | `unitinu.faceChinY` | Y of the chin tip. The mirror cut goes through (`faceCenterX`, `faceChinY`). |
+| `unitinu.upAngle` | Optional upward mirror angle in degrees. Defaults to 6. Botan uses 8 so the cut clears the strand above her head. |
 | `unitinu.downPadding` | Optional extra space above the head in downward mirror views, as a fraction of image height. Defaults to 0. Towa uses 0.04 to keep her cap visible. |
 | `rotation` | Optional head tilt in degrees. Negative values tilt counter-clockwise, as with Sora (−10.71), Haato (−1.6) and Towa (−2.25). **Read [Tilted heads](#tilted-heads) before using this.** |
 | `areEyesOnTop` | Optional. Draws the eyes after the masks instead of before (Coco). Doesn't combine with `rotation`, because eyes drawn on top skip the rotation. |

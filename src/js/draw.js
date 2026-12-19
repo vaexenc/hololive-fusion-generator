@@ -548,7 +548,7 @@ function drawUnitinu(canvas, unitinuType, drawSecond) {
 	let topPadding = 0;
 	let cutoutAngle;
 	if (unitinuType.angled === "up") {
-		cutoutAngle = unitinuAngle * -1;
+		cutoutAngle = drawSecond.unitinu.upAngle ? -degToRad(drawSecond.unitinu.upAngle) : -unitinuAngle;
 	} else if (unitinuType.angled === "down") {
 		cutoutAngle = unitinuAngle;
 		topPadding = canvas.height * (drawSecond.unitinu.downPadding || 0);
