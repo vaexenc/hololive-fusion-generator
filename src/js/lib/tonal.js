@@ -29,8 +29,7 @@ function applyMask(pixels, source, mask, ramp) {
 		if (!mask[i + 3] || !pixels[i + 3]) continue;
 		// At the silhouette the base already carries the edge transparency.
 		const coverage = Math.min(1, mask[i + 3] / pixels[i + 3]);
-		// Read lightness from the lossless plate, even where an earlier layer
-		// painted eyes or a different material underneath this one.
+		// The source is the clean plate or the layer's own grayscale shading.
 		const r = source[i];
 		const g = source[i + 1];
 		const b = source[i + 2];

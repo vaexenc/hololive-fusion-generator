@@ -579,8 +579,11 @@ function drawTonalLayers(ctx, manifest, palette, tonal) {
 	const output = ctx.getImageData(0, 0, width, height);
 	const scratch = createCanvasSameSize(ctx.canvas).getContext("2d", {willReadFrequently: true});
 	scratch.globalCompositeOperation = "copy";
-	scratch.drawImage(manifest.baseImage, 0, 0);
-	const source = scratch.getImageData(0, 0, width, height).data;
+	let source;
+	if (!tonal.maskShading) {
+		scratch.drawImage(manifest.baseImage, 0, 0);
+		source = scratch.getImageData(0, 0, width, height).data;
+	}
 	for (const type of paletteTypes) {
 		if (!manifest[type]) continue;
 		const colors = palette[type];
@@ -588,7 +591,8 @@ function drawTonalLayers(ctx, manifest, palette, tonal) {
 			scratch.drawImage(mask, 0, 0);
 			const limits = tonal.highlightLimit && tonal.highlightLimit[type];
 			const ramp = createRamp(tonal.levels[type][i], colors[i % colors.length], limits && limits[i]);
-			applyMask(output.data, source, scratch.getImageData(0, 0, width, height).data, ramp);
+			const layer = scratch.getImageData(0, 0, width, height).data;
+			applyMask(output.data, source || layer, layer, ramp);
 		}
 	}
 	ctx.putImageData(output, 0, 0);
