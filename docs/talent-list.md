@@ -5,11 +5,11 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
 | hololive Japan | 35 | 8 | 12 |
-| hololive Indonesia | 9 | 0 | 2 |
+| hololive Indonesia | 9 | 0 | 3 |
 | hololive English | 16 | 4 | 5 |
 | hololive DEV_IS | 9 | 1 | 0 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **19** |
+| **Total** | **69** | **19** | **20** |
 
 ## hololive Japan
 
@@ -119,7 +119,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 | --- | --- | --- | --- |
 | Kureiji Ollie | 2020-12-04 | Active | ✅ |
 | Anya Melfissa | 2020-12-05 | Active | ✅ |
-| Pavolia Reine | 2020-12-06 | Active |  |
+| Pavolia Reine | 2020-12-06 | Active | ✅ |
 
 ### Gen 3 (holoh3ro)
 
