@@ -54,7 +54,8 @@ for (const id of selected.length ? selected : Object.keys(patches)) {
 	const dir = resolve(__dirname, "../static/images/talents", id);
 	const pixels = execFileSync("magick", [
 		...portraitSource(id),
-		"-filter", "Lanczos", "-resize", "1000x1000",
+		// Avoid bright ringing beside the dark seams on Towa's white jacket.
+		"-filter", id === "towa" ? "Triangle" : "Lanczos", "-resize", "1000x1000",
 		"(", resolve(dir, "base.webp"), "(", "-size", "1000x1000", "xc:black",
 		"-fill", "white", "-draw", regions.join(" "), "-blur", "0x2", ")",
 		"-alpha", "off", "-compose", "CopyOpacity", "-composite", ")",
