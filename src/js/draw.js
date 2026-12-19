@@ -419,7 +419,7 @@ function getRotatedPoint(point, origin, angle) {
 	);
 }
 
-function createHalfFromLeftSide(canvas, chinX, chinY, cutoutAngle) {
+function createHalfFromLeftSide(canvas, chinX, chinY, cutoutAngle, topPadding) {
 	const cutoutWidth = canvas.width / 2;
 	const cutoutHeight = canvas.height;
 
@@ -497,7 +497,7 @@ function createHalfFromLeftSide(canvas, chinX, chinY, cutoutAngle) {
 	canvasFinalCtx.drawImage(
 		canvasPaddedRotated,
 		rectTopLeftFinal.x,
-		rectTopLeftFinal.y,
+		rectTopLeftFinal.y - topPadding,
 		getDistance(
 			rectCutout.topLeft.x,
 			rectCutout.topLeft.y,
@@ -519,12 +519,13 @@ function createHalfFromLeftSide(canvas, chinX, chinY, cutoutAngle) {
 	return canvasFinal;
 }
 
-function createHalfFromRightSide(canvas, chinX, chinY, cutoutAngle) {
+function createHalfFromRightSide(canvas, chinX, chinY, cutoutAngle, topPadding) {
 	return createHalfFromLeftSide(
 		createHorizontalFlip(canvas),
 		canvas.width - chinX,
 		chinY,
-		cutoutAngle
+		cutoutAngle,
+		topPadding
 	);
 }
 
@@ -540,23 +541,26 @@ function createCanvasMirrorToRight(canvas) {
 	return newCanvas;
 }
 
-function drawUnitinu(canvas, unitinuType, chinX, chinY, talentRotation) {
+function drawUnitinu(canvas, unitinuType, drawSecond) {
 	if (unitinuType.side === "none") return;
 
+	const chinX = canvas.width * drawSecond.faceCenterX;
+	const chinY = canvas.height * drawSecond.unitinu.faceChinY;
+	let topPadding = 0;
 	let cutoutAngle;
 	if (unitinuType.angled === "up") {
 		cutoutAngle = unitinuAngle * -1;
 	} else if (unitinuType.angled === "down") {
 		cutoutAngle = unitinuAngle;
+		topPadding = canvas.height * (drawSecond.unitinu.downPadding || 0);
 	} else {
 		cutoutAngle = 0;
 	}
 
-	if (!talentRotation) talentRotation = 0;
 	const {x: chinXRotated, y: chinYRotated} = getRotatedPoint(
 		{x: chinX, y: chinY},
 		{x: 0, y: 0},
-		degToRad(talentRotation)
+		degToRad(drawSecond.rotation || 0)
 	);
 
 	let createHalfFunction;
@@ -567,7 +571,7 @@ function drawUnitinu(canvas, unitinuType, chinX, chinY, talentRotation) {
 	}
 
 	return createCanvasMirrorToRight(
-		createHalfFunction(canvas, chinXRotated, chinYRotated, cutoutAngle)
+		createHalfFunction(canvas, chinXRotated, chinYRotated, cutoutAngle, topPadding)
 	);
 }
 
@@ -579,13 +583,7 @@ async function drawResult(id1, id2, unitinuType) {
 
 		if (unitinuType.side !== "none") {
 			const drawSecond = getTalentById(id1).draw.second;
-			return drawUnitinu(
-				originalTalentResult,
-				unitinuType,
-				originalTalentResult.width * drawSecond.faceCenterX,
-				originalTalentResult.height * drawSecond.unitinu.faceChinY,
-				drawSecond.rotation
-			);
+			return drawUnitinu(originalTalentResult, unitinuType, drawSecond);
 		}
 
 		return originalTalentResult;
@@ -762,13 +760,7 @@ async function drawResult(id1, id2, unitinuType) {
 	}
 
 	if (unitinuType.side !== "none") {
-		return drawUnitinu(
-			canvas,
-			unitinuType,
-			faceCenterX,
-			baseImage.height * talent2Draw.unitinu.faceChinY,
-			rotation
-		);
+		return drawUnitinu(canvas, unitinuType, talent2Draw);
 	}
 
 	return canvas;

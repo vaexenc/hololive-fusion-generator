@@ -627,22 +627,23 @@
 					"count": 2
 				},
 				"mouth": {
-					"y": 0.52337,
+					"y": 0.48333,
 					"width": 0.03934
 				},
 				"nose": {
-					"y": 0.477
+					"y": 0.43696
 				},
 				"eyes": {
 					"sides": "both",
 					"faceCenterXToEyeDistance": 0.0454,
 					"width": 0.08173,
-					"y": 0.41535
+					"y": 0.37531
 				},
-				"faceCenterX": 0.48238,
+				"faceCenterX": 0.48395,
 				"rotation": -2.25,
 				"unitinu": {
-					"faceChinY": 0.57891
+					"faceChinY": 0.53887,
+					"downPadding": 0.04
 				}
 			}
 		}

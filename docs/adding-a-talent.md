@@ -130,6 +130,7 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 | `eyes.sides` | `"both"`, `"left"` or `"right"`: which eyes get drawn, for faces with one eye hidden. All current talents use `"both"`. |
 | `hair.count`, `body.count`, `etc.count` | How many mask files of each kind exist. Leave out kinds with none. |
 | `unitinu.faceChinY` | Y of the chin tip. The mirror cut goes through (`faceCenterX`, `faceChinY`). |
+| `unitinu.downPadding` | Optional extra space above the head in downward mirror views, as a fraction of image height. Defaults to 0. Towa uses 0.04 to keep her cap visible. |
 | `rotation` | Optional head tilt in degrees. Negative values tilt counter-clockwise, as with Sora (−10.71), Haato (−1.6) and Towa (−2.25). **Read [Tilted heads](#tilted-heads) before using this.** |
 | `areEyesOnTop` | Optional. Draws the eyes after the masks instead of before (Coco). Doesn't combine with `rotation`, because eyes drawn on top skip the rotation. |
 
