@@ -4,6 +4,7 @@ const {execFileSync} = require("child_process");
 const {resolve} = require("path");
 
 const patches = {
+	towa: ["rectangle 356,305 640,403", "rectangle 480,401 507,432", "rectangle 474,452 532,477"],
 	gura: ["rectangle 333,403 667,482", "rectangle 487,491 512,520", "rectangle 454,550 545,578"],
 	ollie: ["rectangle 348,420 647,510", "rectangle 473,490 524,550", "rectangle 443,545 557,623"]
 };
@@ -30,10 +31,16 @@ function refineStreaks(dir, pixels) {
 	], {input: streaks});
 }
 
-for (const [id, regions] of Object.entries(patches)) {
+const selected = process.argv.slice(2);
+for (const id of selected.length ? selected : Object.keys(patches)) {
+	const regions = patches[id];
+	if (!regions) throw new Error("Unknown tonal portrait: " + id);
+	const source = id === "towa"
+		? [resolve(__dirname, "../_ignore/towa.png"), "-crop", "2720x2720+778+374", "+repage"]
+		: [resolve(__dirname, "../_ignore", id + "-base-new.png")];
 	const dir = resolve(__dirname, "../static/images/talents", id);
 	const pixels = execFileSync("magick", [
-		resolve(__dirname, "../_ignore", id + "-base-new.png"),
+		...source,
 		"-filter", "Lanczos", "-resize", "1000x1000",
 		"(", resolve(dir, "base.webp"), "(", "-size", "1000x1000", "xc:black",
 		"-fill", "white", "-draw", regions.join(" "), "-blur", "0x2", ")",
@@ -44,12 +51,12 @@ for (const [id, regions] of Object.entries(patches)) {
 	if (id === "gura") refineStreaks(dir, pixels);
 
 	// Neutralize the old dye at antialiased edges, retaining HSL lightness.
-	// Ollie's red and Gura's blue run through the hair and clothing.
+	// Towa's purple and pink both have more blue than green.
 	for (let i = 0; i < pixels.length; i += 4) {
 		const r = pixels[i];
 		const g = pixels[i + 1];
 		const b = pixels[i + 2];
-		const dye = id === "ollie" ? r - g : b - r;
+		const dye = id === "towa" ? b - g : id === "ollie" ? r - g : b - r;
 		const amount = Math.max(0, Math.min(1, (dye - 12) / 28));
 		const light = (Math.max(r, g, b) + Math.min(r, g, b)) / 2;
 		for (let c = i; c < i + 3; c++) {

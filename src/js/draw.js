@@ -781,10 +781,10 @@ function drawOverlayLayers(ctx, imageManifest, talent1Draw) {
 let currentDrawId = 0;
 let lastFusion;
 
-async function drawFusion(canvasDOM, id1, id2, unitinuType, method = "classic") {
+async function drawFusion(canvasDOM, id1, id2, unitinuType, method = "tonal") {
 	const drawId = ++currentDrawId;
 	const ctx = canvasDOM.getContext("2d");
-	const tonal = method === "tonal" && id1 !== id2 && getTalentById(id1).draw.tonal
+	const tonal = method !== "classic" && id1 !== id2 && getTalentById(id1).draw.tonal
 		? getTalentById(id2).draw.tonal
 		: null;
 	const key = [id1, id2, Boolean(tonal)].join("/");
