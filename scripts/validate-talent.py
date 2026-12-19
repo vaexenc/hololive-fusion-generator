@@ -51,6 +51,10 @@ def check(tid):
             warns.append(f"name.{k} {v!r} not lowercase (existing entries are)")
 
     base = img("base", "rgb")
+    if "tonal" in t["draw"]:
+        img("tonal-base", "rgba", (1000, 1000))
+        for mask in t["draw"]["tonal"].get("masks", []):
+            img("tonal-" + mask, "rgba", (1000, 1000))
     img("original", "rgb", base.size if base else None)
     img("medium", "rgb", (500, 500))
     img("small", "rgb", (100, 100))

@@ -43,6 +43,7 @@ const unitinuTypes = [
 	}
 ];
 const talentIds = getTalentIdsEnabled();
+const renderMethod = new URLSearchParams(window.location.search).get("render");
 const talentSelectContainers = [];
 
 let unitinuTypesIndex = 0;
@@ -247,8 +248,9 @@ function updateResultImage() {
 	drawFusion(
 		resultCanvas,
 		...getTalentSelectContainerTalentIds(),
-		unitinuTypes[unitinuTypesIndex]
-	);
+		unitinuTypes[unitinuTypesIndex],
+		renderMethod
+	).catch((error) => console.error("Could not render fusion", error));
 }
 
 function updateResultName() {

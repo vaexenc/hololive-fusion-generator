@@ -21,6 +21,14 @@ So every talent needs two halves of data: `draw.first` (its features and colors,
 
 The code is in [src/js/draw.js](../src/js/draw.js) (`createImageManifest`, `drawResult`, `drawEyes`) and the data in [src/js/json/talents.json](../src/js/json/talents.json).
 
+### Optional tonal renderer
+
+Run `npm run dev` and open [Gura on Ollie](http://localhost:8080/?f=gura&s=ollie&render=tonal) or [Ollie on Gura](http://localhost:8080/?f=ollie&s=gura&render=tonal). Remove `&render=tonal` for the classic version. The tonal renderer runs only for two different talents that both have `draw.tonal`.
+
+The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven lightness levels per mask in `draw.tonal.levels`. The first talent supplies seven matching colors per palette, from ink through highlights. The renderer measures HSL lightness on the clean portrait and interpolates between those colors. Mask alpha controls coverage. Optional `masks` entries select a replacement such as `tonal-hair-1.webp`. Optional `eyes` and `mouthWidth` adjust feature placement for this mode.
+
+The generated WebPs are included. To rebuild them with ImageMagick 7, put the original `gura-base-new.png` and `ollie-base-new.png` in `_ignore/` and run `node scripts/prepare-tonal.js`. The script uses the existing clean bases for the facial patches.
+
 ## Checklist
 
 A typical commit (see `git show 1b160bc`, "create fubuki") contains:

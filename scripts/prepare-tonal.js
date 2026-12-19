@@ -1,0 +1,63 @@
+// Run with Node and ImageMagick 7. Only the old clean skin patches are needed
+// from base.webp. The rest of the plate comes from the full-size RGBA portrait.
+const {execFileSync} = require("child_process");
+const {resolve} = require("path");
+
+const patches = {
+	gura: ["rectangle 333,403 667,482", "rectangle 487,491 512,520", "rectangle 454,550 545,578"],
+	ollie: ["rectangle 348,420 647,510", "rectangle 473,490 524,550", "rectangle 443,545 557,623"]
+};
+
+function refineStreaks(dir, pixels) {
+	// Inside Gura's silver bangs the old accent mask has horizontal bands.
+	// Isolate the blue streaks by chroma where the two masks overlap.
+	function readAlpha(name) {
+		return execFileSync("magick", [
+			resolve(dir, name), "-alpha", "extract", "-depth", "8", "gray:-"
+		]);
+	}
+	const hair = readAlpha("hair-0.webp");
+	const streaks = readAlpha("hair-1.webp");
+	for (let i = 0; i < hair.length; i++) {
+		const blue = pixels[i * 4 + 2] - pixels[i * 4];
+		const tint = Math.min(1, Math.max(0, (blue - 12) / 28));
+		streaks[i] = Math.round(streaks[i] * (1 - (1 - tint) * hair[i] / 255));
+	}
+	execFileSync("magick", [
+		"-size", "1000x1000", "xc:black", "-depth", "8", "gray:-",
+		"-compose", "CopyOpacity", "-composite", "-define", "webp:lossless=true",
+		resolve(dir, "tonal-hair-1.webp")
+	], {input: streaks});
+}
+
+for (const [id, regions] of Object.entries(patches)) {
+	const dir = resolve(__dirname, "../static/images/talents", id);
+	const pixels = execFileSync("magick", [
+		resolve(__dirname, "../_ignore", id + "-base-new.png"),
+		"-filter", "Lanczos", "-resize", "1000x1000",
+		"(", resolve(dir, "base.webp"), "(", "-size", "1000x1000", "xc:black",
+		"-fill", "white", "-draw", regions.join(" "), "-blur", "0x2", ")",
+		"-alpha", "off", "-compose", "CopyOpacity", "-composite", ")",
+		"-compose", "Over", "-composite", "-depth", "8", "rgba:-"
+	], {maxBuffer: 4000000});
+
+	if (id === "gura") refineStreaks(dir, pixels);
+
+	// Neutralize the old dye at antialiased edges, retaining HSL lightness.
+	// Ollie's red and Gura's blue run through the hair and clothing.
+	for (let i = 0; i < pixels.length; i += 4) {
+		const r = pixels[i];
+		const g = pixels[i + 1];
+		const b = pixels[i + 2];
+		const dye = id === "ollie" ? r - g : b - r;
+		const amount = Math.max(0, Math.min(1, (dye - 12) / 28));
+		const light = (Math.max(r, g, b) + Math.min(r, g, b)) / 2;
+		for (let c = i; c < i + 3; c++) {
+			pixels[c] = Math.round(pixels[c] + (light - pixels[c]) * amount);
+		}
+	}
+	execFileSync("magick", [
+		"-size", "1000x1000", "-depth", "8", "rgba:-", "-define", "webp:lossless=true",
+		resolve(dir, "tonal-base.webp")
+	], {input: pixels});
+}
