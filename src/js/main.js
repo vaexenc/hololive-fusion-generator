@@ -2,7 +2,7 @@ import "../style.css";
 import {$, cloneTemplateContent, resetCSSAnimation} from "./browser-util.js";
 import {getRandomInt, getRandomIntUnique, mod} from "./lib/util.js";
 import {getFullNameStringById, getFusionStringByIds} from "./lib/name.js";
-import {getTalentIdsEnabled} from "./lib/talent.js";
+import {getTalentIdsEnabled, getTalentImageUrl} from "./lib/talent.js";
 import {drawFusion} from "./draw.js";
 import {decideBackground} from "./background.js";
 import {initInfo} from "./info.js";
@@ -219,7 +219,7 @@ function updateTalentSelectImage(talentSelectContainer) {
 	const talentId = talentIds[getTalentSelectContainerTalentIndex(talentSelectContainer)];
 	talentSelectContainer
 		.querySelector(".talent-select-image")
-		.style.setProperty("--image-url", `url(images/talents/${talentId}-medium.webp)`);
+		.style.setProperty("--image-url", `url(${getTalentImageUrl(talentId, "medium")})`);
 }
 
 function updateTalentSelectName(talentSelectContainer) {
@@ -394,7 +394,7 @@ function addDropdownEntry(dropdownElement, talentIndex, id) {
 	const entry = cloneTemplateContent($(".template-talent-dropdown-entry"));
 	entry
 		.querySelector(".talent-dropdown-entries__entry__image")
-		.style.setProperty("--image-url", `url(images/talents/${id}-small.webp)`);
+		.style.setProperty("--image-url", `url(${getTalentImageUrl(id, "small")})`);
 	const fullName = getFullNameStringById(id);
 	entry.querySelector(".talent-dropdown-entries__entry__name").innerHTML = fullName;
 	dropdownElement.querySelector(".talent-dropdown-entries").appendChild(entry);

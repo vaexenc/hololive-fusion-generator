@@ -1,7 +1,5 @@
-import {getTalentById} from "./lib/talent.js";
+import {getTalentById, getTalentImageUrl} from "./lib/talent.js";
 
-const path = "images/talents/";
-const ext = ".webp";
 const paletteTypes = ["hair", "body", "etc"];
 const rectPointTypes = ["topLeft", "topRight", "bottomLeft", "bottomRight"];
 const unitinuAngle = degToRad(6);
@@ -28,7 +26,7 @@ async function createImageManifest(id1, id2) {
 	const manifest = {};
 	const imageLoadPromises = [];
 
-	const baseImage = createImage(path + id2 + "-base" + ext);
+	const baseImage = createImage(getTalentImageUrl(id2, "base"));
 	manifest.baseImage = baseImage;
 	addImageToImageLoadPromises(baseImage, imageLoadPromises);
 
@@ -36,19 +34,19 @@ async function createImageManifest(id1, id2) {
 		manifest.mouth = {};
 
 		if (talent1Draw.mouth.hasSub) {
-			const mouthBlendSubImage = createImage(path + id1 + "-mouth-blend-sub" + ext);
+			const mouthBlendSubImage = createImage(getTalentImageUrl(id1, "mouth-blend-sub"));
 			manifest.mouth.sub = mouthBlendSubImage;
 			addImageToImageLoadPromises(mouthBlendSubImage, imageLoadPromises);
 		}
 
 		if (talent1Draw.mouth.hasAdd) {
-			const mouthBlendAddImage = createImage(path + id1 + "-mouth-blend-add" + ext);
+			const mouthBlendAddImage = createImage(getTalentImageUrl(id1, "mouth-blend-add"));
 			manifest.mouth.add = mouthBlendAddImage;
 			addImageToImageLoadPromises(mouthBlendAddImage, imageLoadPromises);
 		}
 
 		if (talent1Draw.mouth.hasCutout) {
-			const mouthCutoutImage = createImage(path + id1 + "-mouth-cutout" + ext);
+			const mouthCutoutImage = createImage(getTalentImageUrl(id1, "mouth-cutout"));
 			manifest.mouth.cutout = mouthCutoutImage;
 			addImageToImageLoadPromises(mouthCutoutImage, imageLoadPromises);
 		}
@@ -58,13 +56,13 @@ async function createImageManifest(id1, id2) {
 		manifest.nose = {};
 
 		if (talent1Draw.nose.hasSub) {
-			const noseSubImage = createImage(path + id1 + "-nose-sub" + ext);
+			const noseSubImage = createImage(getTalentImageUrl(id1, "nose-sub"));
 			manifest.nose.sub = noseSubImage;
 			addImageToImageLoadPromises(noseSubImage, imageLoadPromises);
 		}
 
 		if (talent1Draw.nose.hasAdd) {
-			const noseAddImage = createImage(path + id1 + "-nose-add" + ext);
+			const noseAddImage = createImage(getTalentImageUrl(id1, "nose-add"));
 			manifest.nose.add = noseAddImage;
 			addImageToImageLoadPromises(noseAddImage, imageLoadPromises);
 		}
@@ -75,13 +73,13 @@ async function createImageManifest(id1, id2) {
 		manifest.eyes = {};
 
 		if (!(talent1Draw.eyes.areDifferent && sides === "right")) {
-			const eyeImageLeft = createImage(path + id1 + "-eye-left" + ext);
+			const eyeImageLeft = createImage(getTalentImageUrl(id1, "eye-left"));
 			manifest.eyes.left = eyeImageLeft;
 			addImageToImageLoadPromises(eyeImageLeft, imageLoadPromises);
 		}
 
 		if (talent1Draw.eyes.areDifferent && (sides === "both" || sides === "right")) {
-			const eyeImageRight = createImage(path + id1 + "-eye-right" + ext);
+			const eyeImageRight = createImage(getTalentImageUrl(id1, "eye-right"));
 			manifest.eyes.right = eyeImageRight;
 			addImageToImageLoadPromises(eyeImageRight, imageLoadPromises);
 		}
@@ -92,7 +90,7 @@ async function createImageManifest(id1, id2) {
 
 		manifest[paletteType] = [];
 		for (let i = 0; i < talent2Draw[paletteType].count; i++) {
-			const image = createImage(path + id2 + "-" + paletteType + "-" + i + ext);
+			const image = createImage(getTalentImageUrl(id2, paletteType + "-" + i));
 			manifest[paletteType].push(image);
 			addImageToImageLoadPromises(image, imageLoadPromises);
 		}
@@ -185,7 +183,7 @@ function createCanvasSameSize(canvas) {
 }
 
 async function drawOriginalTalent(canvas, id) {
-	const originalImage = createImage(path + id + "-original" + ext);
+	const originalImage = createImage(getTalentImageUrl(id, "original"));
 	await createImageLoadPromise(originalImage);
 	canvas.width = originalImage.width;
 	canvas.height = originalImage.height;

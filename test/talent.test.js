@@ -99,3 +99,11 @@ describe("getTalentIdsAll()", () => {
 		expect(talentIds.length).toBe(talent.getTalentCountAll());
 	});
 });
+
+describe("getTalentImageUrl()", () => {
+	it("points into the talent's own folder", () => {
+		expect(talent.getTalentImageUrl("suisei", "eye-left")).toBe(
+			"images/talents/suisei/eye-left.webp"
+		);
+	});
+});

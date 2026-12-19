@@ -26,9 +26,9 @@ def check(tid):
     expected = set()
 
     def img(suffix, mode=None, size=None):
-        name = f"{tid}-{suffix}.webp"
-        expected.add(name)
-        path = os.path.join(IMG, name)
+        name = f"{tid}/{suffix}.webp"
+        expected.add(f"{suffix}.webp")
+        path = os.path.join(IMG, tid, f"{suffix}.webp")
         if not os.path.exists(path):
             errs.append(f"missing {name} (a missing image makes the fusion hang silently)")
             return None
@@ -120,9 +120,10 @@ def check(tid):
     if second.get("eyes", {}).get("sides") not in ("both", "left", "right"):
         errs.append("second.eyes.sides must be both/left/right")
 
-    on_disk = {f for f in os.listdir(IMG) if f.startswith(tid + "-")}
+    folder = os.path.join(IMG, tid)
+    on_disk = set(os.listdir(folder)) if os.path.isdir(folder) else set()
     for extra in sorted(on_disk - expected):
-        warns.append(f"unreferenced file {extra} (count or has* flag too low?)")
+        warns.append(f"unreferenced file {tid}/{extra} (count or has* flag too low?)")
     return errs, warns
 
 

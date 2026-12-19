@@ -33,6 +33,10 @@ function getTalentIdsAll() {
 	return Object.keys(talents);
 }
 
+function getTalentImageUrl(id, layer) {
+	return `images/talents/${id}/${layer}.webp`;
+}
+
 module.exports = {
 	calculateTalentVariationsAll,
 	calculateTalentVariationsEnabled,
@@ -40,5 +44,6 @@ module.exports = {
 	getTalentCountAll,
 	getTalentCountEnabled,
 	getTalentIdsAll,
-	getTalentIdsEnabled
+	getTalentIdsEnabled,
+	getTalentImageUrl
 };
