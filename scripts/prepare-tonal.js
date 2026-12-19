@@ -4,7 +4,7 @@ const {execFileSync} = require("child_process");
 const {resolve} = require("path");
 
 const patches = {
-	suisei: ["rectangle 365,342 635,456", "rectangle 484,450 515,482", "rectangle 462,485 538,517"],
+	suisei: ["rectangle 365,342 635,456", "rectangle 474,440 515,482", "rectangle 462,485 538,517"],
 	towa: ["rectangle 356,305 640,403", "rectangle 480,401 507,432", "rectangle 474,452 532,477"],
 	gura: ["rectangle 333,403 667,482", "rectangle 487,491 512,520", "rectangle 454,550 545,578"],
 	ollie: ["rectangle 348,420 647,510", "rectangle 473,490 524,550", "rectangle 443,545 557,623"]
