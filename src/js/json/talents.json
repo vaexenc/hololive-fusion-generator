@@ -577,6 +577,31 @@
 			"firstAfter": "kora"
 		},
 		"draw": {
+			"tonal": {
+				"reuseBase": true,
+				"highlightLimit": {"hair": [1, 0.35], "body": [0.4]},
+				"levels": {
+					"hair": [[0, 98, 164, 209, 233, 249, 255], [0, 115, 205, 245, 250, 254, 255]],
+					"body": [[0, 110, 194, 242, 249, 253, 255], [0, 102, 166, 203, 223, 239, 255], [0, 69, 118, 151, 176, 215, 255]]
+				},
+				"hair": [
+					["#141329", "#354576", "#718ac4", "#acc0f2", "#cddaff", "#eff5ff", "#ffffff"],
+					["#1b182c", "#757696", "#bbc1d6", "#f6f8ff", "#ffffff", "#ffffff", "#ffffff"],
+					["#0d0e25", "#272957", "#434575", "#5f6aaf", "#8a9dd7", "#bdd2ff", "#f7ffff"],
+					["#181729", "#484760", "#8686a5", "#bdbdd7", "#d7dbf4", "#f3f4ff", "#ffffff"]
+				],
+				"body": [
+					["#1b182c", "#757696", "#bbc1d6", "#f6f8ff", "#ffffff", "#ffffff", "#ffffff"],
+					["#080e32", "#162679", "#2445bc", "#4375f5", "#76abff", "#b4dcff", "#f1fcff"],
+					["#10142a", "#2d5079", "#678fcf", "#a0cdfb", "#bce6ff", "#eaf8ff", "#ffffff"],
+					["#151529", "#494f6c", "#98a1bb", "#dce5f1", "#f0f6ff", "#ffffff", "#ffffff"]
+				],
+				"etc": [
+					["#2d0c20", "#751633", "#d74323", "#ff8437", "#ffb664", "#ffe1b4", "#fffff2"],
+					["#080e32", "#162679", "#2445bc", "#4375f5", "#76abff", "#b4dcff", "#f1fcff"],
+					["#10142a", "#2d5079", "#678fcf", "#a0cdfb", "#bce6ff", "#eaf8ff", "#ffffff"]
+				]
+			},
 			"first": {
 				"hair": {
 					"colors": ["#acc0f2", "#ffffff", "#5f6aaf", "#bdbdd7"]
