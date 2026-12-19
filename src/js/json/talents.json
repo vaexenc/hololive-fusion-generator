@@ -199,6 +199,28 @@
 			"firstAfter": "buki"
 		},
 		"draw": {
+			"tonal": {
+				"reuseBase": true,
+				"highlightLimit": {"hair": [0.2, 0.35], "body": [0.2]},
+				"levels": {
+					"hair": [[0, 86, 172, 245, 253, 254, 255], [0, 98, 177, 235, 249, 254, 255]],
+					"body": [[0, 52, 171, 245, 253, 254, 255], [0, 89, 153, 202, 211, 229, 255]],
+					"etc": [[0, 79, 133, 182, 197, 224, 255]]
+				},
+				"hair": [
+					["#211e2c", "#82797d", "#d1cbc9", "#fbf9f5", "#fffffa", "#ffffff", "#ffffff"],
+					["#221e2a", "#6e6468", "#bcb1ae", "#ede8e6", "#fbf8f6", "#fffffd", "#ffffff"],
+					["#090711", "#17151c", "#2a252b", "#3b373b", "#5e5661", "#9d939a", "#fffbfa"]
+				],
+				"body": [
+					["#211e2c", "#82797d", "#d1cbc9", "#fbf9f5", "#fffffa", "#ffffff", "#ffffff"],
+					["#091632", "#22466c", "#5a9dc5", "#a2e1ff", "#c4f0ff", "#ecfcff", "#ffffff"],
+					["#0b0913", "#17151c", "#2a252b", "#3c383c", "#5d5560", "#9d939a", "#fffbfa"]
+				],
+				"etc": [
+					["#1d1720", "#57494c", "#94827b", "#c2b4aa", "#e1d2c3", "#f8eee3", "#ffffff"]
+				]
+			},
 			"first": {
 				"hair": {
 					"colors": ["#fffffa", "#ede8e6", "#3b373b"]

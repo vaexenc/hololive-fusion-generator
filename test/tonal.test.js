@@ -38,3 +38,12 @@ test("hair uses the original lightness above eyes and preserves silhouette alpha
 	applyMask(pixels, source, mask, createRamp([0, 255], ["#000000", "#ffffff"]));
 	expect([...pixels]).toEqual([100, 100, 100, 255, 255, 255, 255, 128, 22, 33, 44, 255]);
 });
+
+test("limits near-white highlight contrast without changing the shadows", () => {
+	const levels = [0, 86, 172, 245, 253, 254, 255];
+	const colors = ["#000000", "#202020", "#404040", "#646464", "#969696", "#cccccc", "#fafafa"];
+	const full = createRamp(levels, colors);
+	const soft = createRamp(levels, colors, 0.2);
+	expect(soft.slice(0, 246 * 3)).toEqual(full.slice(0, 246 * 3));
+	expect([...soft.slice(-3)]).toEqual([130, 130, 130]);
+});

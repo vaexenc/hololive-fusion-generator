@@ -574,7 +574,7 @@ function drawUnitinu(canvas, unitinuType, drawSecond) {
 	);
 }
 
-function drawTonalLayers(ctx, manifest, palette, levels) {
+function drawTonalLayers(ctx, manifest, palette, tonal) {
 	const {width, height} = ctx.canvas;
 	const output = ctx.getImageData(0, 0, width, height);
 	const scratch = createCanvasSameSize(ctx.canvas).getContext("2d", {willReadFrequently: true});
@@ -586,7 +586,8 @@ function drawTonalLayers(ctx, manifest, palette, levels) {
 		const colors = palette[type];
 		for (const [i, mask] of manifest[type].entries()) {
 			scratch.drawImage(mask, 0, 0);
-			const ramp = createRamp(levels[type][i], colors[i % colors.length]);
+			const limits = tonal.highlightLimit && tonal.highlightLimit[type];
+			const ramp = createRamp(tonal.levels[type][i], colors[i % colors.length], limits && limits[i]);
 			applyMask(output.data, source, scratch.getImageData(0, 0, width, height).data, ramp);
 		}
 	}
@@ -745,7 +746,7 @@ async function drawResult(id1, id2, tonal) {
 	unsetRotation(ctx, rotation);
 
 	if (tonal) {
-		drawTonalLayers(ctx, imageManifest, getTalentById(id1).draw.tonal, tonal.levels);
+		drawTonalLayers(ctx, imageManifest, getTalentById(id1).draw.tonal, tonal);
 	} else {
 		drawOverlayLayers(ctx, imageManifest, talent1Draw);
 	}
