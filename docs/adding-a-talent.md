@@ -27,7 +27,7 @@ A typical commit (see `git show 1b160bc`, "create fubuki") contains:
 
 - [ ] Images in `static/images/talents/<id>/` (see [Images](#images))
 - [ ] An entry in `src/js/json/talents.json` (see [JSON entry](#json-entry))
-- [ ] The count in `README.md` ("Currently features 15 out of 50+ talents")
+- [ ] The count in `README.md` and the counts and checkmark in `docs/talent-list.md`
 - [ ] Optional: name overrides in `src/js/json/customNames.json` (see [Names](#names))
 - [ ] Optional: a credit in `src/index.html` if the art needs one (Okayu's sprite has one)
 - [ ] Optional: a name test in `test/name.test.js`
@@ -81,7 +81,7 @@ Nose files are scaled by the mouth's scale, and the nose is only drawn when a mo
 
 ## JSON entry
 
-Where the entry sits in `talents.json` sets its place in the dropdown and in up/down cycling. The current order is roughly by branch and generation: sora, suisei, fubuki, haato, okayu, korone, pekora, coco, ollie, anya, calli, kiara, ina, gura, ame.
+Where the entry sits in `talents.json` sets its place in the dropdown and in up/down cycling. The current order is roughly by branch and generation: sora, suisei, fubuki, haato, okayu, korone, pekora, coco, towa, ollie, anya, calli, kiara, ina, gura, ame.
 
 `"enabled": false` keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator still checks disabled talents, so it reports their missing images.
 
@@ -130,7 +130,7 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 | `eyes.sides` | `"both"`, `"left"` or `"right"`: which eyes get drawn, for faces with one eye hidden. All current talents use `"both"`. |
 | `hair.count`, `body.count`, `etc.count` | How many mask files of each kind exist. Leave out kinds with none. |
 | `unitinu.faceChinY` | Y of the chin tip. The mirror cut goes through (`faceCenterX`, `faceChinY`). |
-| `rotation` | Optional head tilt in degrees; negative tilts counter-clockwise. Only Sora (−10.71) and Haato (−1.6) use it. **Read [Tilted heads](#tilted-heads) before using this.** |
+| `rotation` | Optional head tilt in degrees. Negative values tilt counter-clockwise, as with Sora (−10.71), Haato (−1.6) and Towa (−2.25). **Read [Tilted heads](#tilted-heads) before using this.** |
 | `areEyesOnTop` | Optional. Draws the eyes after the masks instead of before (Coco). Doesn't combine with `rotation`, because eyes drawn on top skip the rotation. |
 
 ### Measuring
@@ -171,7 +171,7 @@ Don't use `printAllNameVariationsForTalent()` for this: it prints "Undefined Und
 
 ## Verifying
 
-1. `python scripts/validate-talent.py <id>` checks the JSON against the files: missing or extra files, sizes, channels, matching sizes within a feature, grayscale masks, required fields. It needs Pillow. Errors are real problems; warnings are judgment calls. All 15 current talents pass with no errors; Coco, Calli, Ina and Suisei get gray-level warnings on purpose.
+1. `python scripts/validate-talent.py <id>` checks the JSON against the files: missing or extra files, sizes, channels, matching sizes within a feature, grayscale masks, required fields. It needs Pillow. Errors are real problems; warnings are judgment calls. Coco, Calli, Ina and Suisei get gray-level warnings on purpose.
 2. `npm test`.
 3. `npm run dev` (webpack dev server, port 8080 by default) and look at:
    - `?f=<id>&s=<id>`: the original portrait

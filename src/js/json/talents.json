@@ -576,6 +576,78 @@
 		}
 	},
 
+	"towa": {
+		"id": "towa",
+		"enabled": true,
+		"name": {
+			"last": "tokoyami",
+			"first": "towa",
+			"lastBefore": "toko",
+			"lastAfter": "yami",
+			"firstBefore": "to",
+			"firstAfter": "wa"
+		},
+		"draw": {
+			"first": {
+				"hair": {
+					"colors": ["#a482bd", "#f898ca"]
+				},
+				"body": {
+					"colors": ["#f1efef", "#393541", "#e54c8c"]
+				},
+				"etc": {
+					"colors": ["#e54c8c", "#dbf03f"]
+				},
+				"mouth": {
+					"x": 0.5,
+					"y": 0.5,
+					"width": 0.8359375,
+					"hasSub": true
+				},
+				"nose": {
+					"x": 0.609375,
+					"y": 0.5,
+					"hasSub": true
+				},
+				"eyes": {
+					"areDifferent": false,
+					"xLeft": 0.1875,
+					"xRight": 0.88125,
+					"y": 0.5080645161290323
+				}
+			},
+			"second": {
+				"hair": {
+					"count": 2
+				},
+				"body": {
+					"count": 2
+				},
+				"etc": {
+					"count": 2
+				},
+				"mouth": {
+					"y": 0.52337,
+					"width": 0.03934
+				},
+				"nose": {
+					"y": 0.477
+				},
+				"eyes": {
+					"sides": "both",
+					"faceCenterXToEyeDistance": 0.0454,
+					"width": 0.08173,
+					"y": 0.41535
+				},
+				"faceCenterX": 0.48238,
+				"rotation": -2.25,
+				"unitinu": {
+					"faceChinY": 0.57891
+				}
+			}
+		}
+	},
+
 	"ollie": {
 		"id": "ollie",
 		"enabled": true,
