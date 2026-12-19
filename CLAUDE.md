@@ -41,6 +41,6 @@ The existing talents' layer art (painting out the face, cutting out features, gr
 
 - `printAllNameVariations()` and `printAllNameVariationsForTalent()` in `src/js/lib/name.js` print "Undefined Undefined" on every line. `getFullNameStringDebug` reads `.lastName`/`.firstName`, but talents store `.name.last`/`.name.first` and fusions `.last`/`.first`. The tests only count `console.log` calls, so they pass. The guide has a working name-preview command.
 
-## Status (2026-12-19)
+## Status (2026-12-20)
 
-21 talents, all enabled. Hoshimachi Suisei (`suisei`), Tokoyami Towa (`towa`), Shishiro Botan (`botan`), Omaru Polka (`polka`), Momosuzu Nene (`nene`), Pavolia Reine (`reine`), and Yukihana Lamy (`lamy`) were added on 2026-12-19. The README says development is on hold.
+22 talents, all enabled. Hoshimachi Suisei (`suisei`), Tokoyami Towa (`towa`), Shishiro Botan (`botan`), Omaru Polka (`polka`), Momosuzu Nene (`nene`), Pavolia Reine (`reine`), and Yukihana Lamy (`lamy`) were added on 2026-12-19. Minato Aqua (`aqua`) was added on 2026-12-20. The README says development is on hold.

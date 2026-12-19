@@ -375,6 +375,114 @@
 		}
 	},
 
+	"aqua": {
+		"id": "aqua",
+		"enabled": true,
+		"name": {
+			"last": "minato",
+			"first": "aqua",
+			"lastBefore": "mina",
+			"lastAfter": "to",
+			"firstBefore": "a",
+			"firstAfter": "qua"
+		},
+		"draw": {
+			"tonal": {
+				"maskShading": true,
+				"highlightLimit": {
+					"hair": [0.76, 0.7],
+					"body": [0.85, 0.45],
+					"etc": [0.8, 0.82]
+				},
+				"levels": {
+					"hair": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					],
+					"body": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					],
+					"etc": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					]
+				},
+				"hair": [
+					["#270e27", "#69305b", "#a85186", "#da91c3", "#f2b6e2", "#ffdcf4", "#ffffff"],
+					["#101438", "#275889", "#6a9fce", "#a4e8ff", "#cdf6ff", "#eafaff", "#ffffff"]
+				],
+				"body": [
+					["#07061c", "#121440", "#242663", "#383b7a", "#575996", "#7379ac", "#edf1ff"],
+					["#302235", "#736287", "#b5a4c7", "#e7dff0", "#f6f2fa", "#fdfbff", "#ffffff"]
+				],
+				"etc": [
+					["#05071b", "#0b0e32", "#121643", "#191e55", "#383b80", "#6267ab", "#d8dbfd"],
+					["#110d26", "#1f1f48", "#373862", "#4e5196", "#7e80b4", "#b5b8d5", "#ffffff"]
+				]
+			},
+			"first": {
+				"hair": {
+					"colors": ["#da91c3", "#a4e8ff"]
+				},
+				"body": {
+					"colors": ["#383b7a", "#e7dff0"]
+				},
+				"etc": {
+					"colors": ["#191e55", "#4e5196"]
+				},
+				"mouth": {
+					"x": 0.5,
+					"y": 0.30158730158730157,
+					"width": 0.9545454545454546,
+					"hasSub": true,
+					"hasAdd": true
+				},
+				"nose": {
+					"x": 0.5454545454545454,
+					"y": 0.5531914893617021,
+					"hasSub": true,
+					"hasAdd": false
+				},
+				"eyes": {
+					"areDifferent": true,
+					"xLeft": 0.15335463258785942,
+					"xRight": 0.939297124600639,
+					"y": 0.5402843601895735
+				}
+			},
+			"second": {
+				"hair": {
+					"count": 2
+				},
+				"body": {
+					"count": 2
+				},
+				"etc": {
+					"count": 2
+				},
+				"mouth": {
+					"y": 0.532,
+					"width": 0.049
+				},
+				"nose": {
+					"y": 0.499
+				},
+				"eyes": {
+					"sides": "both",
+					"faceCenterXToEyeDistance": 0.046,
+					"width": 0.082,
+					"y": 0.439
+				},
+				"faceCenterX": 0.496,
+				"unitinu": {
+					"faceChinY": 0.588,
+					"upAngle": 9,
+					"downPadding": 0.045
+				}
+			}
+		}
+	},
 	"okayu": {
 		"id": "okayu",
 		"enabled": true,

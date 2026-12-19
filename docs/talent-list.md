@@ -4,12 +4,12 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
-| hololive Japan | 35 | 8 | 13 |
+| hololive Japan | 35 | 8 | 14 |
 | hololive Indonesia | 9 | 0 | 3 |
 | hololive English | 16 | 4 | 5 |
 | hololive DEV_IS | 9 | 1 | 0 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **21** |
+| **Total** | **69** | **19** | **22** |
 
 ## hololive Japan
 
@@ -38,7 +38,7 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
-| Minato Aqua | 2018-08-08 | Graduated 2024-08-28 |  |
+| Minato Aqua | 2018-08-08 | Graduated 2024-08-28 | ✅ |
 | Murasaki Shion | 2018-08-17 | Graduated 2025-04-26 |  |
 | Nakiri Ayame | 2018-09-03 | Active |  |
 | Yuzuki Choco | 2018-09-04 | Active |  |
