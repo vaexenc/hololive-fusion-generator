@@ -57,8 +57,8 @@ Each talent's images go in its own folder, `static/images/talents/<id>/`, named 
 | `medium.webp` | 500×500 | RGB | Picker thumbnail. A resize of `original`. |
 | `small.webp` | 100×100 | RGB | Dropdown thumbnail. Usually a resize of `original`; Ame's is a tighter crop. |
 | `hair-N.webp`, `body-N`, `etc-N` | same as base | RGBA | Grayscale recolor masks (see below). N counts from 0. |
-| `eye-left.webp` | any | RGBA | The viewer's-left eye, cropped, transparent outside. |
-| `eye-right.webp` | same as eye-left | RGBA | Only when the eyes differ (Ollie and Polka). Save it already mirrored, so it looks like a left eye. |
+| `eye-left.webp` | any | RGBA | The viewer's-left eye, cropped, transparent outside. Keep lashes and eye decorations. Exclude eyebrows and separate eyelid crease lines. |
+| `eye-right.webp` | same as eye-left | RGBA | Only when the eyes differ (Ollie and Polka). Save it already mirrored, so it looks like a left eye. Check both cutouts against a skin-colored background for stray lines above the lashes. |
 | `mouth-blend-sub.webp` | any | RGB | Dark parts of the mouth, on black. Drawn with "difference" blending. |
 | `mouth-blend-add.webp` | same as sub | RGB | Light parts of the mouth, on black. Drawn with additive blending. |
 | `mouth-cutout.webp` | same as sub | RGBA | An opaque open mouth, drawn normally (Ame, Okayu, Ollie, Pekora). |
