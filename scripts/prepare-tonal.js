@@ -4,6 +4,7 @@ const {execFileSync} = require("child_process");
 const {resolve} = require("path");
 
 const patches = {
+	suisei: ["rectangle 365,342 635,456", "rectangle 484,450 515,482", "rectangle 462,485 538,517"],
 	towa: ["rectangle 356,305 640,403", "rectangle 480,401 507,432", "rectangle 474,452 532,477"],
 	gura: ["rectangle 333,403 667,482", "rectangle 487,491 512,520", "rectangle 454,550 545,578"],
 	ollie: ["rectangle 348,420 647,510", "rectangle 473,490 524,550", "rectangle 443,545 557,623"]
@@ -31,16 +32,21 @@ function refineStreaks(dir, pixels) {
 	], {input: streaks});
 }
 
+function portraitSource(id) {
+	if (id === "suisei") return [resolve(__dirname, "../_ignore/7188.png")];
+	if (id === "towa") {
+		return [resolve(__dirname, "../_ignore/towa.png"), "-crop", "2720x2720+778+374", "+repage"];
+	}
+	return [resolve(__dirname, "../_ignore", id + "-base-new.png")];
+}
+
 const selected = process.argv.slice(2);
 for (const id of selected.length ? selected : Object.keys(patches)) {
 	const regions = patches[id];
 	if (!regions) throw new Error("Unknown tonal portrait: " + id);
-	const source = id === "towa"
-		? [resolve(__dirname, "../_ignore/towa.png"), "-crop", "2720x2720+778+374", "+repage"]
-		: [resolve(__dirname, "../_ignore", id + "-base-new.png")];
 	const dir = resolve(__dirname, "../static/images/talents", id);
 	const pixels = execFileSync("magick", [
-		...source,
+		...portraitSource(id),
 		"-filter", "Lanczos", "-resize", "1000x1000",
 		"(", resolve(dir, "base.webp"), "(", "-size", "1000x1000", "xc:black",
 		"-fill", "white", "-draw", regions.join(" "), "-blur", "0x2", ")",
