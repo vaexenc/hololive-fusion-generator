@@ -148,7 +148,7 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 ### Measuring
 
 - **`second` values:** open `original` at 1000×1000 in an image editor. Read the pixel positions of the face's center line, the original mouth and nose, the eye corners and the chin, then divide by 1000.
-- **`first` values:** read positions inside each cropped feature image and divide by that image's width or height.
+- **`first` values:** trim transparent margins before measuring. For two different eyes, use one crop that encloses all visible pixels from both files. Read positions inside each cropped feature image and divide by that image's width or height.
 - Only the fractions matter, not the size you measured at. Some existing values are clean fractions of other sizes (Ollie's `faceCenterX` 0.49953… = 541/1083).
 - Expect to adjust the values by eye afterwards. Many existing ones are round numbers (eye `xLeft` 0.12, 0.2) or have been tuned (commit `7d5c760`, "slightly decrease haato eye socket width").
 
