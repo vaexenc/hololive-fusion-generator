@@ -1,0 +1,192 @@
+# Adding a talent
+
+How fusions are drawn, what files and data a new talent needs, and how to check the result.
+
+The project calls characters "talents". A talent's id is a short lowercase name (`gura`, `calli`) used as the JSON key, as the image filename prefix and in URL parameters (`?f=gura&s=calli`).
+
+## How a fusion is drawn
+
+Picking talents A (first) and B (second) gives "A + B". B supplies the body, and A supplies the face features and colors:
+
+1. Start with B's `base`, B's portrait with the eyes, mouth and nose painted out.
+2. Desaturate the parts of `base` covered by B's recolor masks.
+3. Draw A's mouth and nose onto B's face, scaled to B's mouth width.
+4. Draw A's left eye, then a mirrored copy for the right eye, scaled to B's eye width.
+5. Draw each of B's recolor masks (`hair-N`, `body-N`, `etc-N`) tinted with A's colors. Masks are drawn over the eyes, so hair can cover them. Set `areEyesOnTop` to reverse that.
+6. If mirror mode ("unitinu") is on, cut the image down the face's center line and mirror one half.
+
+If A and B are the same talent, the app shows `original` unchanged.
+
+So every talent needs two halves of data: `draw.first` (its features and colors, used when it's A) and `draw.second` (where things go on its face, used when it's B).
+
+The code is in [src/js/draw.js](../src/js/draw.js) (`createImageManifest`, `drawResult`, `drawEyes`) and the data in [src/js/json/talents.json](../src/js/json/talents.json).
+
+## Checklist
+
+A typical commit (see `git show 1b160bc`, "create fubuki") contains:
+
+- [ ] Images in `static/images/talents/` (see [Images](#images))
+- [ ] An entry in `src/js/json/talents.json` (see [JSON entry](#json-entry))
+- [ ] The count in `README.md` ("Currently features 14 out of 50+ talents")
+- [ ] Optional: name overrides in `src/js/json/customNames.json` (see [Names](#names))
+- [ ] Optional: a credit in `src/index.html` if the art needs one (Okayu's sprite has one)
+- [ ] Optional: a name test in `test/name.test.js`
+
+The info panel's talent count and combination count update by themselves.
+
+Then [verify](#verifying).
+
+## Images
+
+All images are `.webp`. Use lossy compression; existing `base` files are 60–110 KB.
+
+| File | Size | Channels | Contents |
+|---|---|---|---|
+| `<id>-original.webp` | same as base | RGB | The untouched portrait. |
+| `<id>-base.webp` | 1000×1000 | RGB | The portrait with eyes, mouth and nose painted out. Keep the blush. |
+| `<id>-medium.webp` | 500×500 | RGB | Picker thumbnail. A resize of `original`. |
+| `<id>-small.webp` | 100×100 | RGB | Dropdown thumbnail. Usually a resize of `original`; Ame's is a tighter crop. |
+| `<id>-hair-N.webp`, `-body-N`, `-etc-N` | same as base | RGBA | Grayscale recolor masks (see below). N counts from 0. |
+| `<id>-eye-left.webp` | any | RGBA | The viewer's-left eye, cropped, transparent outside. |
+| `<id>-eye-right.webp` | same as eye-left | RGBA | Only when the eyes differ (Ollie). Save it already mirrored, so it looks like a left eye. |
+| `<id>-mouth-blend-sub.webp` | any | RGB | Dark parts of the mouth, on black. Drawn with "difference" blending. |
+| `<id>-mouth-blend-add.webp` | same as sub | RGB | Light parts of the mouth, on black. Drawn with additive blending. |
+| `<id>-mouth-cutout.webp` | same as sub | RGBA | An opaque open mouth, drawn normally (Ame, Okayu, Ollie, Pekora). |
+| `<id>-nose-sub.webp` | any | RGB | Dark parts of the nose, on black. |
+| `<id>-nose-add.webp` | same as nose-sub | RGB | Light parts of the nose, on black. |
+
+Every current talent has at least one mouth file and one nose file. Which files exist must match the `hasSub`/`hasAdd`/`hasCutout` flags in its JSON.
+
+### Recolor masks
+
+- A mask covers one region (main hair, a hair streak, a jacket, a ribbon). Opaque pixels replace `base` there.
+- Masks are pure grayscale, and the gray value shades the color: mid-gray (128) gives the donor's color exactly, darker gray gives a darker shade, lighter gray a lighter one. Most masks have a median gray around 128. Calli's black clothes (`body-0`, median 52) are kept dark on purpose, so any color stays dark there.
+- When B is the body, B's mask *i* of a kind gets A's color *i* of that kind, wrapping around if A has fewer colors. Order masks and colors from most to least important: `hair-0` is the main hair, `hair-1` a secondary color, and so on.
+- Masks are drawn in the order hair, body, etc, each from 0 up, so later masks cover earlier ones.
+- If a talent has no masks of a kind (Gura and Pekora have no `etc`), leave that kind out of `second`.
+
+### Mouth and nose blend images
+
+Difference blending darkens the skin wherever the `sub` image is bright: a dark line on skin becomes a bright line in the `sub` image. Additive blending lightens the skin wherever the `add` image is bright, for highlights. Open mouths that need solid color use `mouth-cutout`.
+
+A starting point for `sub` is `|original − base|` cropped around the feature, which gives back the original wherever the feature is darker than the skin:
+
+```sh
+magick <id>-original.webp <id>-base.webp -compose difference -composite -crop WxH+X+Y +repage <id>-mouth-blend-sub.webp
+```
+
+This is close to, but not exactly, what the existing files contain (tested on Gura and Fubuki: average error 8–19 out of 255), so the author probably touched them up by hand.
+
+Nose files are scaled by the mouth's scale, and the nose is only drawn when a mouth exists.
+
+## JSON entry
+
+Where the entry sits in `talents.json` sets its place in the dropdown and in up/down cycling. The current order is roughly by branch and generation: sora, fubuki, haato, okayu, korone, pekora, coco, ollie, anya, calli, kiara, ina, gura, ame.
+
+`"enabled": false` keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator still checks disabled talents, so it reports their missing images.
+
+The examples below are Gura's values.
+
+### `name`
+
+```json
+"name": {
+	"last": "gawr", "first": "gura",
+	"lastBefore": "gawr", "lastAfter": "gawr",
+	"firstBefore": "gu", "firstAfter": "ra"
+}
+```
+
+All lowercase; the app capitalizes the first letter of each part for display. See [Names](#names) for how the parts combine.
+
+### `draw.first`: this talent as the donor (A)
+
+Coordinates here are fractions (0–1) of the feature image's own width or height: a pixel position divided by that dimension.
+
+| Field | Meaning |
+|---|---|
+| `hair.colors`, `body.colors`, `etc.colors` | Hex colors (`#rrggbb`) applied to the other talent's masks, most important first. Pick them from this talent's own art. |
+| `mouth.x`, `mouth.y` | The point in the mouth image that lands on the face's center line, at the other talent's `mouth.y`. Usually the mouth's center. |
+| `mouth.width` | How much of the mouth image's width counts as the mouth. It gets scaled to match the other talent's `mouth.width`. Roughly the width of the non-black area (Gura: 1.0, Haato: 0.859). |
+| `mouth.hasSub`, `hasAdd`, `hasCutout` | Which mouth files exist. |
+| `nose.x`, `nose.y` | The point in the nose image (usually the tip) that lands on the center line, at the other talent's `nose.y`. |
+| `nose.hasSub`, `hasAdd` | Which nose files exist. |
+| `eyes.xLeft`, `eyes.xRight` | The eye's outer and inner corners in the eye image. These are **not** the image edges, since lashes stick out past the corners (Gura: 0.052 / 0.974; Ollie: 0.22 / 0.93). The inner corner is the one that gets positioned. |
+| `eyes.y` | The vertical point in the eye image (usually the eye's middle) that lands at the other talent's `eyes.y`. |
+| `eyes.areDifferent` | `true` if there's an `eye-right` file. |
+
+### `draw.second`: this talent as the body (B)
+
+Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000, so pixel ÷ 1000).
+
+| Field | Meaning |
+|---|---|
+| `faceCenterX` | X of the face's vertical center line. Mouth, nose and eyes are centered on it. |
+| `mouth.y`, `mouth.width` | Y of the mouth and the mouth's width. The donor's mouth is scaled to this width. |
+| `nose.y` | Y of the nose. |
+| `eyes.y` | Y of the eyes' middle. |
+| `eyes.width` | One eye's width, outer to inner corner. |
+| `eyes.faceCenterXToEyeDistance` | Distance from `faceCenterX` to an eye's inner corner. |
+| `eyes.sides` | `"both"`, `"left"` or `"right"`: which eyes get drawn, for faces with one eye hidden. All current talents use `"both"`. |
+| `hair.count`, `body.count`, `etc.count` | How many mask files of each kind exist. Leave out kinds with none. |
+| `unitinu.faceChinY` | Y of the chin tip. The mirror cut goes through (`faceCenterX`, `faceChinY`). |
+| `rotation` | Optional head tilt in degrees; negative tilts counter-clockwise. Only Sora (−10.71) and Haato (−1.6) use it. **Read [Tilted heads](#tilted-heads) before using this.** |
+| `areEyesOnTop` | Optional. Draws the eyes after the masks instead of before (Coco). Doesn't combine with `rotation`, because eyes drawn on top skip the rotation. |
+
+### Measuring
+
+- **`second` values:** open `original` at 1000×1000 in an image editor. Read the pixel positions of the face's center line, the original mouth and nose, the eye corners and the chin, then divide by 1000.
+- **`first` values:** read positions inside each cropped feature image and divide by that image's width or height.
+- Only the fractions matter, not the size you measured at. Some existing values are clean fractions of other sizes (Ollie's `faceCenterX` 0.49953… = 541/1083).
+- Expect to adjust the values by eye afterwards. Many existing ones are round numbers (eye `xLeft` 0.12, 0.2) or have been tuned (commit `7d5c760`, "slightly decrease haato eye socket width").
+
+### Tilted heads
+
+`rotation` turns the canvas around its **top-left corner** (0, 0), not around the face. Every `second` coordinate is then measured in that rotated frame, including `unitinu.faceChinY`, because `drawUnitinu` rotates the chin point the same way. That's why Sora's `faceCenterX` is 0.38 even though her face is near the middle of the image.
+
+To turn a point you measured on the image, (X, Y) in pixels, into rotated-frame values for rotation θ:
+
+```
+x = X·cos θ + Y·sin θ
+y = −X·sin θ + Y·cos θ
+```
+
+Then divide by 1000. Check: Sora's mouth is at about (484.5, 517) on the image; with θ = −10.71° that gives (380, 598), which matches her `faceCenterX` 0.38 and `mouth.y` 0.598.
+
+## Names
+
+Code: [src/js/lib/name.js](../src/js/lib/name.js). For A + B, each part (last, first) is built like this:
+
+1. Join A's `Before` with B's `After`. If A's piece ends with the letter B's piece starts with, drop one copy: Ina + Kiara: "ina" + "ara" gives "inara".
+2. If the result equals either talent's original name, use A's `Before` plus B's full name instead: Pekora + Gura: "peko" + "ra" = "pekora", so "peko" + "gura" = "pekogura".
+3. An entry in `customNames.json`, keyed by `"<idA> <idB>"`, replaces both parts for that pair and order (`"calli kiara": {"last": "morinashi", "first": "clara"}`).
+
+To preview every name a new talent makes, in both orders (replace `gura`):
+
+```sh
+node -e "const n=require('./src/js/lib/name'),t=require('./src/js/lib/talent');for(const o of t.getTalentIdsAll()){if(o==='gura')continue;console.log(n.getFusionStringByIds('gura',o).padEnd(28),n.getFusionStringByIds(o,'gura'))}"
+```
+
+Don't use `printAllNameVariationsForTalent()` for this: it prints "Undefined Undefined" on every line (see the known issue in [CLAUDE.md](../CLAUDE.md)).
+
+## Verifying
+
+1. `python scripts/validate-talent.py <id>` checks the JSON against the files: missing or extra files, sizes, channels, matching sizes within a feature, grayscale masks, required fields. It needs Pillow. Errors are real problems; warnings are judgment calls. All 14 current talents pass with no errors; Coco, Calli and Ina get gray-level warnings on purpose.
+2. `npm test`.
+3. `npm run dev` (webpack dev server, port 8080 by default) and look at:
+   - `?f=<id>&s=<id>`: the original portrait
+   - `?f=<id>&s=<other>` with several others: the new talent's features and colors on other bodies
+   - `?f=<other>&s=<id>`: other features and colors on the new body
+   - mirror mode (the button below the result), through all six variants, with the new talent as the body
+4. To review layers side by side:
+   ```sh
+   cd static/images/talents
+   magick montage -label '%f' <id>-original.webp <id>-base.webp <id>-hair-*.webp <id>-body-*.webp <id>-etc-*.webp -background '#888' -tile 4x -geometry 300x300+6+6 /path/to/sheet.png
+   ```
+
+## Pitfalls
+
+- **A missing image hangs silently.** `createImageLoadPromise` only listens for successful loads, so a 404 (a typo in a filename, a count that's too high, a `has*` flag without its file) leaves the result blank with no error. Run the validator.
+- **Tilted heads use rotated coordinates.** See [Tilted heads](#tilted-heads).
+- **Feature files must match in size.** `draw.js` throws if a talent's mouth files, its nose files or its two eye files differ in size, or if its masks differ in size from `base`.
+- **Eyes are placed by their inner corner**, the `xRight` side of the image, not by the image's center.
