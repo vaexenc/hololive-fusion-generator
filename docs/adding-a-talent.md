@@ -29,7 +29,7 @@ The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven light
 
 The generated WebPs are included. To rebuild them with ImageMagick 7, put the original `gura-base-new.png`, `ollie-base-new.png`, `towa.png`, `botan.png` and `7188.png` (Suisei) in `_ignore/` and run `node scripts/prepare-tonal.js`. To rebuild only Towa, run `node scripts/prepare-tonal.js towa`. The script uses the existing clean bases for the facial patches.
 
-For a body with independently shaded grayscale masks, set `draw.tonal.maskShading` to `true` and measure `levels` on those masks. Botan uses this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
+For a body with independently shaded grayscale masks, set `draw.tonal.maskShading` to `true` and measure `levels` on those masks. Botan and Polka use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
 
 ## Checklist
 
@@ -58,7 +58,7 @@ Each talent's images go in its own folder, `static/images/talents/<id>/`, named 
 | `small.webp` | 100×100 | RGB | Dropdown thumbnail. Usually a resize of `original`; Ame's is a tighter crop. |
 | `hair-N.webp`, `body-N`, `etc-N` | same as base | RGBA | Grayscale recolor masks (see below). N counts from 0. |
 | `eye-left.webp` | any | RGBA | The viewer's-left eye, cropped, transparent outside. |
-| `eye-right.webp` | same as eye-left | RGBA | Only when the eyes differ (Ollie). Save it already mirrored, so it looks like a left eye. |
+| `eye-right.webp` | same as eye-left | RGBA | Only when the eyes differ (Ollie and Polka). Save it already mirrored, so it looks like a left eye. |
 | `mouth-blend-sub.webp` | any | RGB | Dark parts of the mouth, on black. Drawn with "difference" blending. |
 | `mouth-blend-add.webp` | same as sub | RGB | Light parts of the mouth, on black. Drawn with additive blending. |
 | `mouth-cutout.webp` | same as sub | RGBA | An opaque open mouth, drawn normally (Ame, Okayu, Ollie, Pekora). |
@@ -91,7 +91,7 @@ Nose files are scaled by the mouth's scale, and the nose is only drawn when a mo
 
 ## JSON entry
 
-Where the entry sits in `talents.json` sets its place in the dropdown and in up/down cycling. The current order is roughly by branch and generation: sora, suisei, fubuki, haato, okayu, korone, pekora, coco, towa, botan, ollie, anya, calli, kiara, ina, gura, ame.
+Where the entry sits in `talents.json` sets its place in the dropdown and in up/down cycling. The current order is roughly by branch and generation: sora, suisei, fubuki, haato, okayu, korone, pekora, coco, towa, botan, polka, ollie, anya, calli, kiara, ina, gura, ame.
 
 `"enabled": false` keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator still checks disabled talents, so it reports their missing images.
 

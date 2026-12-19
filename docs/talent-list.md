@@ -4,12 +4,12 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
-| hololive Japan | 35 | 8 | 10 |
+| hololive Japan | 35 | 8 | 11 |
 | hololive Indonesia | 9 | 0 | 2 |
 | hololive English | 16 | 4 | 5 |
 | hololive DEV_IS | 9 | 1 | 0 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **17** |
+| **Total** | **69** | **19** | **18** |
 
 ## hololive Japan
 
@@ -82,7 +82,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 | Momosuzu Nene | 2020-08-13 | Active |  |
 | Shishiro Botan | 2020-08-14 | Active | ✅ |
 | Mano Aloe | 2020-08-15 | Resigned 2020-08-31 |  |
-| Omaru Polka | 2020-08-16 | Active |  |
+| Omaru Polka | 2020-08-16 | Active | ✅ |
 
 ### Gen 6 (Secret Society holoX)
 

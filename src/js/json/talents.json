@@ -951,6 +951,118 @@
 			}
 		}
 	},
+	"polka": {
+		"id": "polka",
+		"enabled": true,
+		"name": {
+			"last": "omaru",
+			"first": "polka",
+			"lastBefore": "o",
+			"lastAfter": "maru",
+			"firstBefore": "pol",
+			"firstAfter": "ka"
+		},
+		"draw": {
+			"tonal": {
+				"maskShading": true,
+				"highlightLimit": {
+					"hair": [0.58, 0.65, 0.6],
+					"body": [0.86, 0.8, 0.55],
+					"etc": [0.8, 0.7]
+				},
+				"levels": {
+					"hair": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					],
+					"body": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					],
+					"etc": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					]
+				},
+				"hair": [
+					["#382127", "#895333", "#cea479", "#f2d7b3", "#ffebc9", "#fff8e4", "#ffffff"],
+					["#461632", "#942359", "#d13b87", "#ed80bb", "#f999ce", "#ffb9e6", "#fffbff"],
+					["#080713", "#171322", "#231c2c", "#393241", "#665564", "#b09899", "#f4e7e8"]
+				],
+				"body": [
+					["#210614", "#500711", "#8a0a17", "#bf1830", "#e94451", "#ff8988", "#ffeadb"],
+					["#061227", "#0c2757", "#1458a2", "#278cde", "#61b9f1", "#abdfff", "#f7fcff"],
+					["#05030a", "#11101b", "#1c1826", "#2c2632", "#514853", "#988580", "#fff4ec"]
+				],
+				"etc": [
+					["#361218", "#754127", "#b98627", "#e4bd58", "#fde78e", "#fff9cd", "#ffffff"],
+					["#270921", "#721137", "#b41255", "#ea2671", "#f962aa", "#ffaace", "#fff8fe"]
+				]
+			},
+			"first": {
+				"hair": {
+					"colors": ["#f2d7b3", "#ed80bb", "#393241"]
+				},
+				"body": {
+					"colors": ["#bf1830", "#278cde", "#2c2632"]
+				},
+				"etc": {
+					"colors": ["#e4bd58", "#ea2671"]
+				},
+				"mouth": {
+					"x": 0.5,
+					"y": 0.5,
+					"width": 0.80952,
+					"hasSub": true,
+					"hasAdd": true
+				},
+				"nose": {
+					"x": 0.525,
+					"y": 0.525,
+					"hasSub": true,
+					"hasAdd": true
+				},
+				"eyes": {
+					"areDifferent": true,
+					"xLeft": 0.13636,
+					"xRight": 0.90909,
+					"y": 0.56
+				}
+			},
+			"second": {
+				"hair": {
+					"count": 3
+				},
+				"body": {
+					"count": 3
+				},
+				"etc": {
+					"count": 2
+				},
+				"mouth": {
+					"y": 0.63,
+					"width": 0.066
+				},
+				"nose": {
+					"y": 0.59
+				},
+				"eyes": {
+					"sides": "both",
+					"faceCenterXToEyeDistance": 0.036,
+					"width": 0.083,
+					"y": 0.546
+				},
+				"faceCenterX": 0.5,
+				"unitinu": {
+					"faceChinY": 0.694,
+					"upAngle": 9,
+					"downPadding": 0.045
+				}
+			}
+		}
+	},
 	"ollie": {
 		"id": "ollie",
 		"enabled": true,

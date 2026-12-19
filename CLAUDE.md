@@ -43,4 +43,4 @@ The existing talents' layer art (painting out the face, cutting out features, gr
 
 ## Status (2026-12-19)
 
-17 talents, all enabled. Hoshimachi Suisei (`suisei`), Tokoyami Towa (`towa`) and Shishiro Botan (`botan`) were added on 2026-12-19. The README says development is on hold.
+18 talents, all enabled. Hoshimachi Suisei (`suisei`), Tokoyami Towa (`towa`), Shishiro Botan (`botan`), and Omaru Polka (`polka`) were added on 2026-12-19. The README says development is on hold.
