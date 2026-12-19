@@ -29,6 +29,8 @@ The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven light
 
 The generated WebPs are included. To rebuild them with ImageMagick 7, put the original `gura-base-new.png`, `ollie-base-new.png`, `towa.png`, `botan.png` and `7188.png` (Suisei) in `_ignore/` and run `node scripts/prepare-tonal.js`. To rebuild only Towa, run `node scripts/prepare-tonal.js towa`. The script uses the existing clean bases for the facial patches.
 
+For a body with independently shaded grayscale masks, set `draw.tonal.maskShading` to `true` and measure `levels` on those masks. Botan uses this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
+
 ## Checklist
 
 A typical commit (see `git show 1b160bc`, "create fubuki") contains:
@@ -42,7 +44,7 @@ A typical commit (see `git show 1b160bc`, "create fubuki") contains:
 
 The info panel's talent count and combination count update by themselves.
 
-Then [verify](#verifying).
+Before committing, complete [verification](#verifying), including the [mask coverage checks](#mask-coverage-checks).
 
 ## Images
 
@@ -193,6 +195,19 @@ Don't use `printAllNameVariationsForTalent()` for this: it prints "Undefined Und
    cd static/images/talents/<id>
    magick montage -label '%f' original.webp base.webp hair-*.webp body-*.webp etc-*.webp -background '#888' -tile 4x -geometry 300x300+6+6 /path/to/sheet.png
    ```
+
+5. Complete the mask coverage checks below, then run `npm run build` from the repository root.
+
+### Mask coverage checks
+
+Run these checks for every new talent. The validator checks file structure and grayscale values. A mask can pass both checks and still leave a visible seam.
+
+1. Open `?f=haato&s=<id>` and `?f=kiara&s=<id>` in the browser. Inspect each 1000×1000 canvas at native size. These donors put contrasting colors on adjacent materials. Repeat with `&render=classic` to check the shared masks.
+2. Compare with `original.webp`. Follow hair tips across skin and clothing, then check collars, straps, stripes, zippers, fur, jewelry and the outer silhouette. Look for exposed original colors, white or gray hairlines, speckles, abrupt straight cuts and color bleeding onto skin or hardware. Preserve intentional trim and highlights.
+3. Give each mask a distinct flat color and composite its alpha over the clean portrait in draw order (`hair`, `body`, `etc`, lowest index first). Zoom in on seams. Check that adjacent masks cover the intended material through the antialiased edge. Two half-opaque layers leave a quarter of the base visible. Extend the underlying mask beneath the edge where needed.
+4. If a bright line remains under full coverage, inspect the clean portrait's lightness along that edge. Resizing can create bright pixels beside dark seams, and a near-white tonal ramp can amplify them. Check the resize filter and the material's `highlightLimit` before widening the mask.
+5. Also check Towa as the donor at 2× zoom. Follow narrow stripes across seams and shadows, especially where hair overlaps clothing. On Botan, check that the three right stripes stay continuous through the waist and that no extra stripe appears on the arm.
+6. Fix any defects and render the same donors again at the same size. Compare before and after, check neighboring details for new artifacts, and rerun the validator and tests after changes.
 
 ## Pitfalls
 
