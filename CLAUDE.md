@@ -20,7 +20,7 @@ The project uses npm (`package-lock.json`); don't switch it to pnpm. The "Browse
 - `src/js/main.js`: the picker UI, dropdown, buttons, URL parameters (`?f=<id>&s=<id>`).
 - `src/js/lib/`: CommonJS modules so Jest can `require` them; webpack bundles them alongside the ES modules.
 - `src/js/lib/backgroundImages.js`: runs at build time through `val-loader` and lists `static/images/backgrounds/`.
-- `static/`: copied as-is into the build. Talent images are `static/images/talents/<id>-<layer>.webp`.
+- `static/`: copied as-is into the build. Talent images are `static/images/talents/<id>/<layer>.webp`; `getTalentImageUrl` in `src/js/lib/talent.js` builds their URLs.
 
 ## Code style
 

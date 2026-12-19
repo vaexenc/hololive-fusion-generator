@@ -25,7 +25,7 @@ The code is in [src/js/draw.js](../src/js/draw.js) (`createImageManifest`, `draw
 
 A typical commit (see `git show 1b160bc`, "create fubuki") contains:
 
-- [ ] Images in `static/images/talents/` (see [Images](#images))
+- [ ] Images in `static/images/talents/<id>/` (see [Images](#images))
 - [ ] An entry in `src/js/json/talents.json` (see [JSON entry](#json-entry))
 - [ ] The count in `README.md` ("Currently features 15 out of 50+ talents")
 - [ ] Optional: name overrides in `src/js/json/customNames.json` (see [Names](#names))
@@ -38,22 +38,22 @@ Then [verify](#verifying).
 
 ## Images
 
-All images are `.webp`. Use lossy compression; existing `base` files are 60–110 KB.
+Each talent's images go in its own folder, `static/images/talents/<id>/`, named by layer as in the table. All images are `.webp`. Use lossy compression; existing `base` files are 60–110 KB.
 
 | File | Size | Channels | Contents |
 |---|---|---|---|
-| `<id>-original.webp` | same as base | RGB | The untouched portrait. |
-| `<id>-base.webp` | 1000×1000 | RGB | The portrait with eyes, mouth and nose painted out. Keep the blush. |
-| `<id>-medium.webp` | 500×500 | RGB | Picker thumbnail. A resize of `original`. |
-| `<id>-small.webp` | 100×100 | RGB | Dropdown thumbnail. Usually a resize of `original`; Ame's is a tighter crop. |
-| `<id>-hair-N.webp`, `-body-N`, `-etc-N` | same as base | RGBA | Grayscale recolor masks (see below). N counts from 0. |
-| `<id>-eye-left.webp` | any | RGBA | The viewer's-left eye, cropped, transparent outside. |
-| `<id>-eye-right.webp` | same as eye-left | RGBA | Only when the eyes differ (Ollie). Save it already mirrored, so it looks like a left eye. |
-| `<id>-mouth-blend-sub.webp` | any | RGB | Dark parts of the mouth, on black. Drawn with "difference" blending. |
-| `<id>-mouth-blend-add.webp` | same as sub | RGB | Light parts of the mouth, on black. Drawn with additive blending. |
-| `<id>-mouth-cutout.webp` | same as sub | RGBA | An opaque open mouth, drawn normally (Ame, Okayu, Ollie, Pekora). |
-| `<id>-nose-sub.webp` | any | RGB | Dark parts of the nose, on black. |
-| `<id>-nose-add.webp` | same as nose-sub | RGB | Light parts of the nose, on black. |
+| `original.webp` | same as base | RGB | The untouched portrait. |
+| `base.webp` | 1000×1000 | RGB | The portrait with eyes, mouth and nose painted out. Keep the blush. |
+| `medium.webp` | 500×500 | RGB | Picker thumbnail. A resize of `original`. |
+| `small.webp` | 100×100 | RGB | Dropdown thumbnail. Usually a resize of `original`; Ame's is a tighter crop. |
+| `hair-N.webp`, `body-N`, `etc-N` | same as base | RGBA | Grayscale recolor masks (see below). N counts from 0. |
+| `eye-left.webp` | any | RGBA | The viewer's-left eye, cropped, transparent outside. |
+| `eye-right.webp` | same as eye-left | RGBA | Only when the eyes differ (Ollie). Save it already mirrored, so it looks like a left eye. |
+| `mouth-blend-sub.webp` | any | RGB | Dark parts of the mouth, on black. Drawn with "difference" blending. |
+| `mouth-blend-add.webp` | same as sub | RGB | Light parts of the mouth, on black. Drawn with additive blending. |
+| `mouth-cutout.webp` | same as sub | RGBA | An opaque open mouth, drawn normally (Ame, Okayu, Ollie, Pekora). |
+| `nose-sub.webp` | any | RGB | Dark parts of the nose, on black. |
+| `nose-add.webp` | same as nose-sub | RGB | Light parts of the nose, on black. |
 
 Every current talent has at least one mouth file and one nose file. Which files exist must match the `hasSub`/`hasAdd`/`hasCutout` flags in its JSON.
 
@@ -72,7 +72,7 @@ Difference blending darkens the skin wherever the `sub` image is bright: a dark 
 A starting point for `sub` is `|original − base|` cropped around the feature, which gives back the original wherever the feature is darker than the skin:
 
 ```sh
-magick <id>-original.webp <id>-base.webp -compose difference -composite -crop WxH+X+Y +repage <id>-mouth-blend-sub.webp
+magick original.webp base.webp -compose difference -composite -crop WxH+X+Y +repage mouth-blend-sub.webp
 ```
 
 This is close to, but not exactly, what the existing files contain (tested on Gura and Fubuki: average error 8–19 out of 255), so the author probably touched them up by hand.
@@ -180,8 +180,8 @@ Don't use `printAllNameVariationsForTalent()` for this: it prints "Undefined Und
    - mirror mode (the button below the result), through all six variants, with the new talent as the body
 4. To review layers side by side:
    ```sh
-   cd static/images/talents
-   magick montage -label '%f' <id>-original.webp <id>-base.webp <id>-hair-*.webp <id>-body-*.webp <id>-etc-*.webp -background '#888' -tile 4x -geometry 300x300+6+6 /path/to/sheet.png
+   cd static/images/talents/<id>
+   magick montage -label '%f' original.webp base.webp hair-*.webp body-*.webp etc-*.webp -background '#888' -tile 4x -geometry 300x300+6+6 /path/to/sheet.png
    ```
 
 ## Pitfalls
