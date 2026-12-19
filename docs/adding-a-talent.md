@@ -29,7 +29,7 @@ The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven light
 
 The generated WebPs are included. To rebuild them with ImageMagick 7, put the original `gura-base-new.png`, `ollie-base-new.png`, `towa.png`, `botan.png` and `7188.png` (Suisei) in `_ignore/` and run `node scripts/prepare-tonal.js`. To rebuild only Towa, run `node scripts/prepare-tonal.js towa`. The script uses the existing clean bases for the facial patches.
 
-For a body with independently shaded grayscale masks, set `draw.tonal.maskShading` to `true` and measure `levels` on those masks. Botan, Polka, Nene and Reine use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
+For a body with independently shaded grayscale masks, set `draw.tonal.maskShading` to `true` and measure `levels` on those masks. Botan, Polka, Nene, Reine and Lamy use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
 
 ## Checklist
 

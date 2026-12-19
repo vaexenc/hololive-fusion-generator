@@ -4,12 +4,12 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
-| hololive Japan | 35 | 8 | 12 |
+| hololive Japan | 35 | 8 | 13 |
 | hololive Indonesia | 9 | 0 | 3 |
 | hololive English | 16 | 4 | 5 |
 | hololive DEV_IS | 9 | 1 | 0 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **20** |
+| **Total** | **69** | **19** | **21** |
 
 ## hololive Japan
 
@@ -78,7 +78,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
-| Yukihana Lamy | 2020-08-12 | Active |  |
+| Yukihana Lamy | 2020-08-12 | Active | ✅ |
 | Momosuzu Nene | 2020-08-13 | Active | ✅ |
 | Shishiro Botan | 2020-08-14 | Active | ✅ |
 | Mano Aloe | 2020-08-15 | Resigned 2020-08-31 |  |
