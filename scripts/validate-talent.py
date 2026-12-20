@@ -13,7 +13,7 @@ import sys
 from PIL import Image
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TALENTS = json.load(open(os.path.join(root, "src/js/json/talents.json"), encoding="utf-8"))
+TALENTS = json.load(open(os.path.join(root, "src/data/talents.json"), encoding="utf-8"))
 IMG = os.path.join(root, "static/images/talents")
 PALETTE = ["hair", "body", "etc"]
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")

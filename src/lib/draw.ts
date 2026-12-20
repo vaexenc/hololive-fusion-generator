@@ -1,136 +1,155 @@
-import {getTalentById, getTalentImageUrl} from "./lib/talent.js";
-import {applyMask, createRamp} from "./lib/tonal.js";
+import {
+	getTalentById,
+	getTalentImageUrl,
+	paletteTypes,
+	type DrawFirst,
+	type DrawSecond,
+	type PaletteType,
+	type Tonal
+} from "./talent.ts";
+import {applyMask, createRamp} from "./tonal.ts";
+import type {UnitinuType} from "./unitinu.ts";
 
-const paletteTypes = ["hair", "body", "etc"];
-const rectPointTypes = ["topLeft", "topRight", "bottomLeft", "bottomRight"];
+const rectPointTypes = ["topLeft", "topRight", "bottomLeft", "bottomRight"] as const;
 const unitinuAngle = degToRad(6);
 
-function createImage(url) {
+interface Point {
+	x: number;
+	y: number;
+}
+
+type Rect = Record<(typeof rectPointTypes)[number], Point>;
+
+interface Line {
+	x1: number;
+	y1: number;
+	x2: number;
+	y2: number;
+}
+
+interface Intersection {
+	intersectionX: number;
+	intersectionY: number;
+}
+
+interface Size {
+	width: number;
+	height: number;
+}
+
+type ImageManifest = {
+	baseImage: HTMLImageElement;
+	mouth?: {sub?: HTMLImageElement; add?: HTMLImageElement; cutout?: HTMLImageElement};
+	nose?: {sub?: HTMLImageElement; add?: HTMLImageElement};
+	eyes?: {left?: HTMLImageElement; right?: HTMLImageElement};
+} & Partial<Record<PaletteType, HTMLImageElement[]>>;
+
+function get2d(canvas: HTMLCanvasElement, settings?: CanvasRenderingContext2DSettings) {
+	return canvas.getContext("2d", settings)!;
+}
+
+function createImage(url: string): HTMLImageElement {
 	const image = new Image();
 	image.src = url;
 	return image;
 }
 
-function createImageLoadPromise(image) {
+function createImageLoadPromise(image: HTMLImageElement): Promise<HTMLImageElement> {
 	return new Promise((resolve, reject) => {
 		image.onload = () => resolve(image);
 		image.onerror = () => reject(new Error("Could not load " + image.src));
 	});
 }
 
-function addImageToImageLoadPromises(image, imageLoadPromises) {
-	imageLoadPromises.push(createImageLoadPromise(image));
-}
-
-async function createImageManifest(id1, id2, tonal) {
+async function createImageManifest(id1: string, id2: string, tonal: Tonal): Promise<ImageManifest> {
 	const talent1Draw = getTalentById(id1).draw.first;
 	const palette = getTalentById(id1).draw.tonal;
 	const talent2Draw = getTalentById(id2).draw.second;
-	const manifest = {};
-	const imageLoadPromises = [];
+	const imageLoadPromises: Promise<HTMLImageElement>[] = [];
 
-	const baseImage = createImage(getTalentImageUrl(id2, tonal.reuseBase ? "base" : "tonal-base"));
-	manifest.baseImage = baseImage;
-	addImageToImageLoadPromises(baseImage, imageLoadPromises);
+	function loadImage(url: string): HTMLImageElement {
+		const image = createImage(url);
+		imageLoadPromises.push(createImageLoadPromise(image));
+		return image;
+	}
+
+	const manifest: ImageManifest = {
+		baseImage: loadImage(getTalentImageUrl(id2, tonal.reuseBase ? "base" : "tonal-base"))
+	};
 
 	if (talent1Draw.mouth && talent2Draw.mouth) {
 		manifest.mouth = {};
-
 		if (talent1Draw.mouth.hasSub) {
-			const mouthBlendSubImage = createImage(getTalentImageUrl(id1, "mouth-blend-sub"));
-			manifest.mouth.sub = mouthBlendSubImage;
-			addImageToImageLoadPromises(mouthBlendSubImage, imageLoadPromises);
+			manifest.mouth.sub = loadImage(getTalentImageUrl(id1, "mouth-blend-sub"));
 		}
-
 		if (talent1Draw.mouth.hasAdd) {
-			const mouthBlendAddImage = createImage(getTalentImageUrl(id1, "mouth-blend-add"));
-			manifest.mouth.add = mouthBlendAddImage;
-			addImageToImageLoadPromises(mouthBlendAddImage, imageLoadPromises);
+			manifest.mouth.add = loadImage(getTalentImageUrl(id1, "mouth-blend-add"));
 		}
-
 		if (talent1Draw.mouth.hasCutout) {
-			const mouthCutoutImage = createImage(getTalentImageUrl(id1, "mouth-cutout"));
-			manifest.mouth.cutout = mouthCutoutImage;
-			addImageToImageLoadPromises(mouthCutoutImage, imageLoadPromises);
+			manifest.mouth.cutout = loadImage(getTalentImageUrl(id1, "mouth-cutout"));
 		}
 	}
 
 	if (talent1Draw.nose && talent2Draw.nose) {
 		manifest.nose = {};
-
 		if (talent1Draw.nose.hasSub) {
-			const noseSubImage = createImage(getTalentImageUrl(id1, "nose-sub"));
-			manifest.nose.sub = noseSubImage;
-			addImageToImageLoadPromises(noseSubImage, imageLoadPromises);
+			manifest.nose.sub = loadImage(getTalentImageUrl(id1, "nose-sub"));
 		}
-
 		if (talent1Draw.nose.hasAdd) {
-			const noseAddImage = createImage(getTalentImageUrl(id1, "nose-add"));
-			manifest.nose.add = noseAddImage;
-			addImageToImageLoadPromises(noseAddImage, imageLoadPromises);
+			manifest.nose.add = loadImage(getTalentImageUrl(id1, "nose-add"));
 		}
 	}
 
 	if (talent1Draw.eyes && talent2Draw.eyes) {
 		const sides = talent2Draw.eyes.sides;
 		manifest.eyes = {};
-
 		if (!(talent1Draw.eyes.areDifferent && sides === "right")) {
-			const eyeImageLeft = createImage(getTalentImageUrl(id1, "eye-left"));
-			manifest.eyes.left = eyeImageLeft;
-			addImageToImageLoadPromises(eyeImageLeft, imageLoadPromises);
+			manifest.eyes.left = loadImage(getTalentImageUrl(id1, "eye-left"));
 		}
-
 		if (talent1Draw.eyes.areDifferent && (sides === "both" || sides === "right")) {
-			const eyeImageRight = createImage(getTalentImageUrl(id1, "eye-right"));
-			manifest.eyes.right = eyeImageRight;
-			addImageToImageLoadPromises(eyeImageRight, imageLoadPromises);
+			manifest.eyes.right = loadImage(getTalentImageUrl(id1, "eye-right"));
 		}
 	}
 
 	for (const paletteType of paletteTypes) {
-		if (!palette[paletteType] || !talent2Draw[paletteType]) continue;
+		const mask = talent2Draw[paletteType];
+		if (!palette[paletteType] || !mask) continue;
 
-		manifest[paletteType] = [];
-		for (let i = 0; i < talent2Draw[paletteType].count; i++) {
+		const images: HTMLImageElement[] = [];
+		for (let i = 0; i < mask.count; i++) {
 			const name = paletteType + "-" + i;
 			const custom = tonal.masks && tonal.masks.includes(name);
-			const image = createImage(getTalentImageUrl(id2, custom ? "tonal-" + name : name));
-			manifest[paletteType].push(image);
-			addImageToImageLoadPromises(image, imageLoadPromises);
+			images.push(loadImage(getTalentImageUrl(id2, custom ? "tonal-" + name : name)));
 		}
+		manifest[paletteType] = images;
 	}
 
 	await Promise.all(imageLoadPromises);
 	return manifest;
 }
 
-function assertImagesAreSameSize(images) {
+function assertImagesAreSameSize(images: (HTMLImageElement | undefined)[]): void {
 	if (images.length <= 1) return;
-	const {width, height} = images[0];
+	const {width, height} = images[0]!;
 	for (const image of images) {
-		if (image.width !== width || image.height !== height)
+		if (image!.width !== width || image!.height !== height)
 			throw new Error("images are of different sizes");
 	}
 }
 
-function lerp(v0, v1, t) {
+function lerp(v0: number, v1: number, t: number): number {
 	return v0 * (1 - t) + v1 * t;
 }
 
-function getAspectRatio(width, height) {
+function getAspectRatio(width: number, height: number): number {
 	return width / height;
 }
 
-function degToRad(angle) {
+function degToRad(angle: number): number {
 	return (angle * Math.PI) / 180;
 }
 
-// function radToDeg(angle) {
-// 	return (angle * 180) / Math.PI;
-// }
-
-function proportionalScaleWidth(widthNew, widthOld, heightOld) {
+function proportionalScaleWidth(widthNew: number, widthOld: number, heightOld: number): Size {
 	const factor = widthNew / widthOld;
 	return {
 		width: widthNew,
@@ -138,7 +157,7 @@ function proportionalScaleWidth(widthNew, widthOld, heightOld) {
 	};
 }
 
-function proportionalScaleHeight(heightNew, widthOld, heightOld) {
+function proportionalScaleHeight(heightNew: number, widthOld: number, heightOld: number): Size {
 	const factor = heightNew / heightOld;
 	return {
 		width: widthOld * factor,
@@ -146,68 +165,76 @@ function proportionalScaleHeight(heightNew, widthOld, heightOld) {
 	};
 }
 
-function isAspectRatioGreaterThanOther(width1, height1, width2, height2) {
-	if (getAspectRatio(width1, height1) > getAspectRatio(width2, height2)) return true;
-	return false;
+function isAspectRatioGreaterThanOther(
+	width1: number,
+	height1: number,
+	width2: number,
+	height2: number
+): boolean {
+	return getAspectRatio(width1, height1) > getAspectRatio(width2, height2);
 }
 
-function resizeToContain(widthTarget, heightTarget, width, height) {
+function resizeToContain(
+	widthTarget: number,
+	heightTarget: number,
+	width: number,
+	height: number
+): Size {
 	if (isAspectRatioGreaterThanOther(width, height, widthTarget, heightTarget))
 		return proportionalScaleWidth(widthTarget, width, height);
 	return proportionalScaleHeight(heightTarget, width, height);
 }
 
-// function resizeToCover(widthTarget, heightTarget, width, height) {
-// 	if (isAspectRatioGreaterThanOther(width, height, widthTarget, heightTarget))
-// 		return proportionalScaleHeight(heightTarget, width, height);
-// 	return proportionalScaleWidth(widthTarget, width, height);
-// }
-
-function getAlignPos(lengthTarget, length, t) {
+function getAlignPos(lengthTarget: number, length: number, t: number): number {
 	return lerp(0, lengthTarget - length, t);
 }
 
-function drawBg(canvas) {
-	const ctx = canvas.getContext("2d");
+function drawBg(canvas: HTMLCanvasElement): void {
+	const ctx = get2d(canvas);
 	ctx.save();
 	ctx.fillStyle = "white";
 	ctx.fillRect(0, 0, canvas.width, canvas.height);
 	ctx.restore();
 }
 
-function createCanvasSameSize(canvas) {
+function createCanvasSameSize(canvas: HTMLCanvasElement): HTMLCanvasElement {
 	const newCanvas = document.createElement("canvas");
 	newCanvas.width = canvas.width;
 	newCanvas.height = canvas.height;
 	return newCanvas;
 }
 
-async function drawOriginalTalent(canvas, id) {
+async function drawOriginalTalent(canvas: HTMLCanvasElement, id: string): Promise<HTMLCanvasElement> {
 	const originalImage = createImage(getTalentImageUrl(id, "original"));
 	await createImageLoadPromise(originalImage);
 	canvas.width = originalImage.width;
 	canvas.height = originalImage.height;
-	const ctx = canvas.getContext("2d");
-	ctx.drawImage(originalImage, 0, 0);
+	get2d(canvas).drawImage(originalImage, 0, 0);
 	return canvas;
 }
 
-function setRotation(ctx, angle) {
+function setRotation(ctx: CanvasRenderingContext2D, angle: number | undefined): void {
 	if (!angle) return;
 	ctx.save();
 	ctx.rotate(degToRad(angle));
 }
 
-function unsetRotation(ctx, angle) {
+function unsetRotation(ctx: CanvasRenderingContext2D, angle: number | undefined): void {
 	if (!angle) return;
 	ctx.restore();
 }
 
-function drawEyes(ctx, imageManifest, talent1Draw, talent2Draw) {
-	assertImagesAreSameSize(Object.values(imageManifest.eyes));
+function drawEyes(
+	ctx: CanvasRenderingContext2D,
+	imageManifest: ImageManifest,
+	talent1Draw: DrawFirst,
+	talent2Draw: DrawSecond
+): void {
+	const eyes = imageManifest.eyes!;
+	assertImagesAreSameSize(Object.values(eyes));
 	const baseImage = imageManifest.baseImage;
 	const faceCenterX = baseImage.width * talent2Draw.faceCenterX;
-	const eyeImage = imageManifest.eyes.left || imageManifest.eyes.right;
+	const eyeImage = (eyes.left || eyes.right)!;
 	const eyeWidth = eyeImage.width * (talent1Draw.eyes.xRight - talent1Draw.eyes.xLeft);
 	const eyeWidthFace = baseImage.width * talent2Draw.eyes.width;
 	const eyeWidthFaceToEyeWidthRatio = eyeWidthFace / eyeWidth;
@@ -227,7 +254,7 @@ function drawEyes(ctx, imageManifest, talent1Draw, talent2Draw) {
 	}
 
 	if (sides === "both" || sides === "right") {
-		const eyeImage = imageManifest.eyes.right || imageManifest.eyes.left;
+		const eyeImage = (eyes.right || eyes.left)!;
 		const eyeX =
 			baseImage.width -
 			faceCenterX -
@@ -241,30 +268,30 @@ function drawEyes(ctx, imageManifest, talent1Draw, talent2Draw) {
 	}
 }
 
-function createHorizontalFlip(canvas) {
+function createHorizontalFlip(canvas: HTMLCanvasElement): HTMLCanvasElement {
 	const flipped = createCanvasSameSize(canvas);
-	const ctx = flipped.getContext("2d");
+	const ctx = get2d(flipped);
 	ctx.translate(canvas.width, 0);
 	ctx.scale(-1, 1);
 	ctx.drawImage(canvas, 0, 0);
 	return flipped;
 }
 
-function getDistance(x1, y1, x2, y2) {
+function getDistance(x1: number, y1: number, x2: number, y2: number): number {
 	return Math.sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2);
 }
 
-function getAngle(x1, y1, x2, y2) {
+function getAngle(x1: number, y1: number, x2: number, y2: number): number {
 	return Math.atan2(y2 - y1, x2 - x1);
 }
 
-function getPoint(x, y, angleRad, distance) {
+function getPoint(x: number, y: number, angleRad: number, distance: number): Point {
 	const newX = distance * Math.cos(angleRad) + x;
 	const newY = distance * Math.sin(angleRad) + y;
 	return {x: newX, y: newY};
 }
 
-function getBoundingBoxRect(rect) {
+function getBoundingBoxRect(rect: Rect) {
 	let left = Infinity,
 		right = -Infinity,
 		top = Infinity,
@@ -287,18 +314,18 @@ function getBoundingBoxRect(rect) {
 	};
 }
 
-function getRectAngle(rect) {
+function getRectAngle(rect: Rect): number {
 	return getAngle(rect.topLeft.x, rect.topLeft.y, rect.topRight.x, rect.topRight.y);
 }
 
-function translateRect(rect, x, y) {
+function translateRect(rect: Rect, x: number, y?: number): void {
 	for (const rectPointType of rectPointTypes) {
 		if (x) rect[rectPointType].x += x;
 		if (y) rect[rectPointType].y += y;
 	}
 }
 
-function getRectFittingIntoHeight(rect, height) {
+function getRectFittingIntoHeight(rect: Rect, height: number): Rect {
 	const heightRatio = height / getBoundingBoxRect(rect).height;
 	const angle = getRectAngle(rect);
 
@@ -337,7 +364,7 @@ function getRectFittingIntoHeight(rect, height) {
 	return newRect;
 }
 
-function collisionLineLine(line1, line2) {
+function collisionLineLine(line1: Line, line2: Line): Intersection | null {
 	const uA =
 		((line2.x2 - line2.x1) * (line1.y1 - line2.y1) -
 			(line2.y2 - line2.y1) * (line1.x1 - line2.x1)) /
@@ -359,7 +386,7 @@ function collisionLineLine(line1, line2) {
 	return null;
 }
 
-function collisionLineRect(line, rect) {
+function collisionLineRect(line: Line, rect: Rect): Intersection[] {
 	const intersections = [];
 
 	intersections.push(
@@ -398,10 +425,10 @@ function collisionLineRect(line, rect) {
 		})
 	);
 
-	return intersections.filter((v) => Boolean(v));
+	return intersections.filter((v) => v !== null);
 }
 
-function getRotatedPoint(point, origin, angle) {
+function getRotatedPoint(point: Point, origin: Point, angle: number): Point {
 	return getPoint(
 		origin.x,
 		origin.y,
@@ -410,7 +437,13 @@ function getRotatedPoint(point, origin, angle) {
 	);
 }
 
-function createHalfFromLeftSide(canvas, chinX, chinY, cutoutAngle, topPadding) {
+function createHalfFromLeftSide(
+	canvas: HTMLCanvasElement,
+	chinX: number,
+	chinY: number,
+	cutoutAngle: number,
+	topPadding: number
+): HTMLCanvasElement {
 	const cutoutWidth = canvas.width / 2;
 	const cutoutHeight = canvas.height;
 
@@ -449,7 +482,7 @@ function createHalfFromLeftSide(canvas, chinX, chinY, cutoutAngle, topPadding) {
 	const canvasPadded = document.createElement("canvas");
 	canvasPadded.width = canvasPaddedSize;
 	canvasPadded.height = canvasPaddedSize;
-	const canvasPaddedCtx = canvasPadded.getContext("2d");
+	const canvasPaddedCtx = get2d(canvasPadded);
 	drawBg(canvasPadded);
 	canvasPaddedCtx.drawImage(
 		canvas,
@@ -460,7 +493,7 @@ function createHalfFromLeftSide(canvas, chinX, chinY, cutoutAngle, topPadding) {
 	const canvasPaddedRotated = document.createElement("canvas");
 	canvasPaddedRotated.width = canvasPaddedSize;
 	canvasPaddedRotated.height = canvasPaddedSize;
-	const canvasPaddedRotatedCtx = canvasPaddedRotated.getContext("2d");
+	const canvasPaddedRotatedCtx = get2d(canvasPaddedRotated);
 	canvasPaddedRotatedCtx.translate(canvasPaddedSize / 2, canvasPaddedSize / 2);
 	canvasPaddedRotatedCtx.rotate(-cutoutAngle);
 	canvasPaddedRotatedCtx.translate(-canvas.width / 2, -canvas.height / 2);
@@ -475,7 +508,7 @@ function createHalfFromLeftSide(canvas, chinX, chinY, cutoutAngle, topPadding) {
 	const canvasFinal = document.createElement("canvas");
 	canvasFinal.width = cutoutWidth;
 	canvasFinal.height = cutoutHeight;
-	const canvasFinalCtx = canvasFinal.getContext("2d");
+	const canvasFinalCtx = get2d(canvasFinal);
 	const rectTopLeftFinal = getRotatedPoint(
 		{x: rectCutout.topLeft.x, y: rectCutout.topLeft.y},
 		{
@@ -510,7 +543,13 @@ function createHalfFromLeftSide(canvas, chinX, chinY, cutoutAngle, topPadding) {
 	return canvasFinal;
 }
 
-function createHalfFromRightSide(canvas, chinX, chinY, cutoutAngle, topPadding) {
+function createHalfFromRightSide(
+	canvas: HTMLCanvasElement,
+	chinX: number,
+	chinY: number,
+	cutoutAngle: number,
+	topPadding: number
+): HTMLCanvasElement {
 	return createHalfFromLeftSide(
 		createHorizontalFlip(canvas),
 		canvas.width - chinX,
@@ -520,11 +559,11 @@ function createHalfFromRightSide(canvas, chinX, chinY, cutoutAngle, topPadding) 
 	);
 }
 
-function createCanvasMirrorToRight(canvas) {
+function createCanvasMirrorToRight(canvas: HTMLCanvasElement): HTMLCanvasElement {
 	const newCanvas = document.createElement("canvas");
 	newCanvas.width = canvas.width * 2;
 	newCanvas.height = canvas.height;
-	const ctx = newCanvas.getContext("2d");
+	const ctx = get2d(newCanvas);
 	ctx.drawImage(canvas, 0, 0);
 	ctx.translate(newCanvas.width, 0);
 	ctx.scale(-1, 1);
@@ -532,8 +571,12 @@ function createCanvasMirrorToRight(canvas) {
 	return newCanvas;
 }
 
-function drawUnitinu(canvas, unitinuType, drawSecond) {
-	if (unitinuType.side === "none") return;
+function drawUnitinu(
+	canvas: HTMLCanvasElement,
+	unitinuType: UnitinuType,
+	drawSecond: DrawSecond
+): HTMLCanvasElement {
+	if (unitinuType.side === "none") return canvas;
 
 	const chinX = canvas.width * drawSecond.faceCenterX;
 	const chinY = canvas.height * drawSecond.unitinu.faceChinY;
@@ -554,26 +597,27 @@ function drawUnitinu(canvas, unitinuType, drawSecond) {
 		degToRad(drawSecond.rotation || 0)
 	);
 
-	let createHalfFunction;
-	if (unitinuType.side === "left") {
-		createHalfFunction = createHalfFromLeftSide;
-	} else {
-		createHalfFunction = createHalfFromRightSide;
-	}
+	const createHalfFunction =
+		unitinuType.side === "left" ? createHalfFromLeftSide : createHalfFromRightSide;
 
 	const half = createHalfFunction(canvas, chinXRotated, chinYRotated, cutoutAngle, topPadding);
 	// A curl rooted on the left can leave a disconnected tip on the right.
 	const trim = drawSecond.unitinu.rightTrimTop;
 	if (trim && unitinuType.side === "right" && unitinuType.angled !== "down") {
-		half.getContext("2d").clearRect(0, 0, half.width, half.height * trim);
+		get2d(half).clearRect(0, 0, half.width, half.height * trim);
 	}
 	return createCanvasMirrorToRight(half);
 }
 
-function drawTonalLayers(ctx, manifest, palette, tonal) {
+function drawTonalLayers(
+	ctx: CanvasRenderingContext2D,
+	manifest: ImageManifest,
+	palette: Tonal,
+	tonal: Tonal
+): void {
 	const {width, height} = ctx.canvas;
 	const output = ctx.getImageData(0, 0, width, height);
-	const scratch = createCanvasSameSize(ctx.canvas).getContext("2d", {willReadFrequently: true});
+	const scratch = get2d(createCanvasSameSize(ctx.canvas), {willReadFrequently: true});
 	scratch.globalCompositeOperation = "copy";
 	let source;
 	if (!tonal.maskShading) {
@@ -581,12 +625,13 @@ function drawTonalLayers(ctx, manifest, palette, tonal) {
 		source = scratch.getImageData(0, 0, width, height).data;
 	}
 	for (const type of paletteTypes) {
-		if (!manifest[type]) continue;
-		const colors = palette[type];
-		for (const [i, mask] of manifest[type].entries()) {
+		const masks = manifest[type];
+		if (!masks) continue;
+		const colors = palette[type]!;
+		for (const [i, mask] of masks.entries()) {
 			scratch.drawImage(mask, 0, 0);
 			const limits = tonal.highlightLimit && tonal.highlightLimit[type];
-			const ramp = createRamp(tonal.levels[type][i], colors[i % colors.length], limits && limits[i]);
+			const ramp = createRamp(tonal.levels[type]![i], colors[i % colors.length], limits && limits[i]);
 			const layer = scratch.getImageData(0, 0, width, height).data;
 			applyMask(output.data, source || layer, layer, ramp);
 		}
@@ -594,27 +639,24 @@ function drawTonalLayers(ctx, manifest, palette, tonal) {
 	ctx.putImageData(output, 0, 0);
 }
 
-async function drawResult(id1, id2) {
+async function drawResult(id1: string, id2: string): Promise<HTMLCanvasElement> {
 	const canvas = document.createElement("canvas");
 
 	if (id1 === id2) {
 		return drawOriginalTalent(canvas, id1);
 	}
 
-	const ctx = canvas.getContext("2d");
+	const ctx = get2d(canvas);
 	const tonal = getTalentById(id2).draw.tonal;
 	const imageManifest = await createImageManifest(id1, id2, tonal);
 	const talent1Draw = getTalentById(id1).draw.first;
 	const talent2Draw = getTalentById(id2).draw.second;
 	const baseImage = imageManifest.baseImage;
-	const paletteImages = [];
+	const paletteImages: HTMLImageElement[] = [];
 
 	for (const paletteType of paletteTypes) {
-		if (imageManifest[paletteType]) {
-			for (const image of imageManifest[paletteType]) {
-				paletteImages.push(image);
-			}
-		}
+		const images = imageManifest[paletteType];
+		if (images) paletteImages.push(...images);
 	}
 
 	assertImagesAreSameSize(paletteImages.concat([baseImage]));
@@ -625,11 +667,11 @@ async function drawResult(id1, id2) {
 	ctx.drawImage(baseImage, 0, 0);
 	ctx.imageSmoothingQuality = "high";
 	if (tonal.reuseBase) {
-		const gray = createCanvasSameSize(canvas).getContext("2d");
+		const gray = get2d(createCanvasSameSize(canvas));
 		gray.drawImage(baseImage, 0, 0);
 		gray.globalCompositeOperation = "saturation";
 		gray.fillRect(0, 0, canvas.width, canvas.height);
-		const masks = createCanvasSameSize(canvas).getContext("2d");
+		const masks = get2d(createCanvasSameSize(canvas));
 		for (const image of paletteImages) masks.drawImage(image, 0, 0);
 		gray.globalCompositeOperation = "destination-in";
 		gray.drawImage(masks.canvas, 0, 0);
@@ -642,9 +684,9 @@ async function drawResult(id1, id2) {
 	setRotation(ctx, rotation);
 
 	if (imageManifest.mouth) {
-		assertImagesAreSameSize(Object.values(imageManifest.mouth));
-		const mouthImage =
-			imageManifest.mouth.sub || imageManifest.mouth.add || imageManifest.mouth.cutout;
+		const mouth = imageManifest.mouth;
+		assertImagesAreSameSize(Object.values(mouth));
+		const mouthImage = (mouth.sub || mouth.add || mouth.cutout)!;
 		const mouthWidth = mouthImage.width * talent1Draw.mouth.width;
 		const mouthWidthFace = baseImage.width * talent2Draw.mouth.width;
 		const mouthYFace = baseImage.height * talent2Draw.mouth.y;
@@ -657,45 +699,28 @@ async function drawResult(id1, id2) {
 		const mouthX = faceCenterX - mouthSize.width * talent1Draw.mouth.x;
 		const mouthY = mouthYFace - mouthSize.height * talent1Draw.mouth.y;
 
-		if (imageManifest.mouth.sub) {
+		if (mouth.sub) {
 			ctx.save();
 			ctx.globalCompositeOperation = "difference";
-			ctx.drawImage(
-				imageManifest.mouth.sub,
-				mouthX,
-				mouthY,
-				mouthSize.width,
-				mouthSize.height
-			);
+			ctx.drawImage(mouth.sub, mouthX, mouthY, mouthSize.width, mouthSize.height);
 			ctx.restore();
 		}
 
-		if (imageManifest.mouth.add) {
+		if (mouth.add) {
 			ctx.save();
 			ctx.globalCompositeOperation = "lighter";
-			ctx.drawImage(
-				imageManifest.mouth.add,
-				mouthX,
-				mouthY,
-				mouthSize.width,
-				mouthSize.height
-			);
+			ctx.drawImage(mouth.add, mouthX, mouthY, mouthSize.width, mouthSize.height);
 			ctx.restore();
 		}
 
-		if (imageManifest.mouth.cutout) {
-			ctx.drawImage(
-				imageManifest.mouth.cutout,
-				mouthX,
-				mouthY,
-				mouthSize.width,
-				mouthSize.height
-			);
+		if (mouth.cutout) {
+			ctx.drawImage(mouth.cutout, mouthX, mouthY, mouthSize.width, mouthSize.height);
 		}
 
 		if (imageManifest.nose) {
-			assertImagesAreSameSize(Object.values(imageManifest.nose));
-			const noseImage = imageManifest.nose.sub || imageManifest.nose.add;
+			const nose = imageManifest.nose;
+			assertImagesAreSameSize(Object.values(nose));
+			const noseImage = (nose.sub || nose.add)!;
 			const noseYFace = baseImage.height * talent2Draw.nose.y;
 			const noseSize = proportionalScaleWidth(
 				mouthWidthFaceToMouthWidthRatio * noseImage.width,
@@ -705,29 +730,17 @@ async function drawResult(id1, id2) {
 			const noseX = faceCenterX - noseSize.width * talent1Draw.nose.x;
 			const noseY = noseYFace - noseSize.height * talent1Draw.nose.y;
 
-			if (imageManifest.nose.add) {
+			if (nose.add) {
 				ctx.save();
 				ctx.globalCompositeOperation = "lighter";
-				ctx.drawImage(
-					imageManifest.nose.add,
-					noseX,
-					noseY,
-					noseSize.width,
-					noseSize.height
-				);
+				ctx.drawImage(nose.add, noseX, noseY, noseSize.width, noseSize.height);
 				ctx.restore();
 			}
 
-			if (imageManifest.nose.sub) {
+			if (nose.sub) {
 				ctx.save();
 				ctx.globalCompositeOperation = "difference";
-				ctx.drawImage(
-					imageManifest.nose.sub,
-					noseX,
-					noseY,
-					noseSize.width,
-					noseSize.height
-				);
+				ctx.drawImage(nose.sub, noseX, noseY, noseSize.width, noseSize.height);
 				ctx.restore();
 			}
 		}
@@ -748,11 +761,20 @@ async function drawResult(id1, id2) {
 }
 
 let currentDrawId = 0;
-let lastFusion;
+let lastFusion: {key: string; canvas: HTMLCanvasElement} | undefined;
 
-async function drawFusion(canvasDOM, id1, id2, unitinuType) {
+/**
+ * Draws the fusion of id1's features onto id2's body into canvasDOM. When a newer call starts
+ * before this one has loaded its images, this one gives up without drawing.
+ */
+export async function drawFusion(
+	canvasDOM: HTMLCanvasElement,
+	id1: string,
+	id2: string,
+	unitinuType: UnitinuType
+): Promise<void> {
 	const drawId = ++currentDrawId;
-	const ctx = canvasDOM.getContext("2d");
+	const ctx = get2d(canvasDOM);
 	const key = [id1, id2].join("/");
 	// Mirror controls only change the final crop. Keep one unmirrored portrait.
 	let fusion = lastFusion && lastFusion.key === key ? lastFusion.canvas : null;
@@ -761,9 +783,10 @@ async function drawFusion(canvasDOM, id1, id2, unitinuType) {
 		if (currentDrawId !== drawId) return;
 		lastFusion = {key, canvas: fusion};
 	}
-	const canvasResult = unitinuType.side === "none"
-		? fusion
-		: drawUnitinu(fusion, unitinuType, getTalentById(id2).draw.second);
+	const canvasResult =
+		unitinuType.side === "none"
+			? fusion
+			: drawUnitinu(fusion, unitinuType, getTalentById(id2).draw.second);
 	drawBg(canvasDOM);
 	const {width: w, height: h} = resizeToContain(
 		canvasDOM.width,
@@ -779,5 +802,3 @@ async function drawFusion(canvasDOM, id1, id2, unitinuType) {
 		h
 	);
 }
-
-export {drawFusion};

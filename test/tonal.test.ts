@@ -1,22 +1,26 @@
-const {createRamp, applyMask} = require("../src/js/lib/tonal");
-const talents = require("../src/js/json/talents.json");
+import {expect, test} from "vitest";
+import {getTalentById, getTalentIdsEnabled, paletteTypes} from "../src/lib/talent.ts";
+import {applyMask, createRamp} from "../src/lib/tonal.ts";
 
-const enabledIds = Object.keys(talents).filter((id) => talents[id].enabled);
+const enabledIds = getTalentIdsEnabled();
 
 test.each(enabledIds)("%s has a full tonal palette and lightness levels for each mask", (id) => {
-	const {second, tonal} = talents[id].draw;
+	const {second, tonal} = getTalentById(id).draw;
 	expect(tonal).toBeDefined();
-	for (const type of ["hair", "body", "etc"]) {
-		if (tonal[type]) {
-			expect(tonal[type].length).toBeGreaterThan(0);
-			for (const colors of tonal[type]) {
+	for (const type of paletteTypes) {
+		const palette = tonal[type];
+		if (palette) {
+			expect(palette.length).toBeGreaterThan(0);
+			for (const colors of palette) {
 				expect(colors).toHaveLength(7);
 				for (const color of colors) expect(color).toMatch(/^#[a-f0-9]{6}$/i);
 			}
 		}
-		if (!second[type]) continue;
-		expect(tonal.levels[type]).toHaveLength(second[type].count);
-		for (const levels of tonal.levels[type]) {
+		const masks = second[type];
+		if (!masks) continue;
+		const levelsList = tonal.levels[type]!;
+		expect(levelsList).toHaveLength(masks.count);
+		for (const levels of levelsList) {
 			expect(levels).toHaveLength(7);
 			expect(levels[0]).toBe(0);
 			expect(levels[6]).toBe(255);

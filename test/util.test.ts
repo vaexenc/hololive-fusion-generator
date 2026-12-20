@@ -1,4 +1,5 @@
-const util = require("../src/js/lib/util");
+import {describe, expect, it} from "vitest";
+import * as util from "../src/lib/util.ts";
 
 describe("calculateVariations()", () => {
 	it("seems to work", () => {

@@ -1,5 +1,6 @@
-const talent = require("../src/js/lib/talent");
-const util = require("../src/js/lib/util");
+import {describe, expect, it} from "vitest";
+import * as talent from "../src/lib/talent.ts";
+import * as util from "../src/lib/util.ts";
 
 describe("getTalentById()", () => {
 	it("always returns the same object when called with the same id", () => {
@@ -105,5 +106,13 @@ describe("getTalentImageUrl()", () => {
 		expect(talent.getTalentImageUrl("suisei", "eye-left")).toBe(
 			"images/talents/suisei/eye-left.webp"
 		);
+	});
+});
+
+describe("talents.json", () => {
+	it("uses only known values for draw.second.eyes.sides", () => {
+		for (const id of talent.getTalentIdsAll()) {
+			expect(["both", "left", "right"]).toContain(talent.getTalentById(id).draw.second.eyes.sides);
+		}
 	});
 });

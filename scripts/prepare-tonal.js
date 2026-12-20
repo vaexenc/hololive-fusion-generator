@@ -1,7 +1,9 @@
 // Run with Node and ImageMagick 7. Only the old clean skin patches are needed
 // from base.webp. The rest of the plate comes from the full-size RGBA portrait.
-const {execFileSync} = require("child_process");
-const {resolve} = require("path");
+import {execFileSync} from "node:child_process";
+import {resolve} from "node:path";
+
+const __dirname = import.meta.dirname;
 
 const patches = {
 	botan: ["rectangle 398,260 620,362", "rectangle 483,366 528,405", "rectangle 484,413 540,440"],

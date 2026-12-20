@@ -1,0 +1,10 @@
+import {getBackgroundUrl} from "../lib/background.ts";
+
+export function Background({backgroundIndex}: {backgroundIndex: number}) {
+	return (
+		<div
+			className="fixed top-0 left-0 -z-999999 h-screen w-full bg-cover bg-center bg-no-repeat contrast-110"
+			style={{backgroundImage: `url(${getBackgroundUrl(backgroundIndex)})`}}
+		/>
+	);
+}

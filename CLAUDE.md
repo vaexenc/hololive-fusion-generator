@@ -1,30 +1,36 @@
 # Hololive Fusion Generator
 
-A static web page that combines two Hololive talents into one name and portrait, drawn on a canvas in the browser. Vanilla JS, bundled with webpack, deployed to GitHub Pages. The project calls characters "talents".
+A static web page that combines two Hololive talents into one name and portrait, drawn on a canvas in the browser. React and TypeScript, styled with Tailwind, built with Vite, deployed to GitHub Pages. The project calls characters "talents".
 
 ## Commands
 
-- `npm test`: Jest. Covers only `src/js/lib/` (names, talent lookup, util); nothing tests drawing.
-- `npm run dev`: webpack dev server on `0.0.0.0`, port 8080 by default. Check drawing changes here.
-- `npm run build`: production build into `dist/` (gitignored). npm also runs `postbuild` automatically, which uses the Windows `copy` command to put `CNAME` in `dist/`.
-- `npm run deploy`: builds and pushes `dist/` to the `gh-pages` branch, which **publishes the live site**. Ask before running it.
+- `pnpm dev`: Vite dev server on all interfaces, port 8080. Check drawing changes here.
+- `pnpm test`: Vitest. Covers only `src/lib/` (names, talent lookup, tonal ramps, util); nothing tests drawing.
+- `pnpm lint`: Oxlint.
+- `pnpm build`: type-checks with `tsc -b`, then builds into `dist/` (gitignored). `static/CNAME` is copied along.
+- `pnpm release`: builds and pushes `dist/` to the `gh-pages` branch, which **publishes the live site**. Ask before running it. (Not `pnpm deploy`, which is a built-in pnpm command.)
 - `python scripts/validate-talent.py [id ...]`: checks talents' JSON against their image files. Needs Pillow.
 
-The project uses npm (`package-lock.json`); don't switch it to pnpm. The "Browserslist: caniuse-lite is outdated" warning is harmless.
+The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm install`; never share `node_modules` between checkouts.
 
 ## Layout
 
-- `src/js/json/talents.json`: every talent's name parts and drawing data. Entry order is the dropdown order.
-- `src/js/json/customNames.json`: name overrides for specific pairs, keyed `"<idA> <idB>"`.
-- `src/js/draw.js`: canvas drawing (layering, blending, mirror mode).
-- `src/js/main.js`: the picker UI, dropdown, buttons, URL parameters (`?f=<id>&s=<id>`).
-- `src/js/lib/`: CommonJS modules so Jest can `require` them; webpack bundles them alongside the ES modules.
-- `src/js/lib/backgroundImages.js`: runs at build time through `val-loader` and lists `static/images/backgrounds/`.
-- `static/`: copied as-is into the build. Talent images are `static/images/talents/<id>/<layer>.webp`; `getTalentImageUrl` in `src/js/lib/talent.js` builds their URLs.
+- `src/data/talents.json`: every talent's name parts and drawing data. Entry order is the dropdown order. The `Talent` type in `src/lib/talent.ts` describes it, and `tsc` checks every entry against it.
+- `src/data/customNames.json`: name overrides for specific pairs, keyed `"<idA> <idB>"`.
+- `src/lib/draw.ts`: canvas drawing (layering, blending, mirror mode).
+- `src/lib/`: plain TypeScript with no React (names, talents, selection logic, backgrounds). Node 24 can import these directly, e.g. `node -e "import('./src/lib/name.ts').then(...)"`.
+- `src/App.tsx`, `src/components/`: the React UI. `App` holds the state (both picks, mirror mode, background, info panel); `main.tsx` reads the URL parameters (`?f=<id>&s=<id>`).
+- `src/index.css`: Tailwind setup: fonts, the `tall`/`wide` layout variants, keyframes, and the few rules that don't fit utility classes.
+- `vite.config.ts`: also defines `virtual:background-images`, the build-time list of `static/images/backgrounds/`.
+- `static/`: Vite's public folder, copied as-is into the build. Talent images are `static/images/talents/<id>/<layer>.webp`; `getTalentImageUrl` in `src/lib/talent.ts` builds their URLs.
 
 ## Code style
 
-Formatted with Prettier, but no config is committed. Match the existing code: tabs, double quotes, about 100 columns, no spaces inside braces (`{x: 0}`), no trailing commas. `.eslintrc.json` (extends `eslint:all`) exists locally but is gitignored.
+Formatted with Prettier, but no config is committed. Match the existing code: tabs, double quotes, about 100 columns, no spaces inside braces (`{x: 0}`), no trailing commas.
+
+React: the React Compiler memoizes components, so don't add `useMemo`, `useCallback` or `memo`. Keep render pure.
+
+Tailwind: text sizes, icon sizes and spacing use only Tailwind's default scale (`text-*`, `size-*`, the classic spacing steps), picking the nearest step rather than arbitrary values. Viewport and percentage values, colors, radii and shadows may stay arbitrary. Icons are Material Icons (Outlined) from `@material-design-icons/svg`, imported through SVGR as `...svg?react`. Fonts are self-hosted from `@fontsource`.
 
 ## Adding a talent
 
@@ -36,10 +42,6 @@ Read [docs/adding-a-talent.md](docs/adding-a-talent.md) first. It covers how fus
 Before committing each new talent, complete the [mask coverage checks](docs/adding-a-talent.md#mask-coverage-checks). Inspect the new body at 1000×1000 with Haato and Kiara as donors. The validator and tests can't detect visible gaps or color bleeding.
 
 The existing talents' layer art (painting out the face, cutting out features, grayscale masks) was done by hand in an image editor. Suisei's layers were generated by a script instead: `_ignore/suisei/build.py`, from the source art `_ignore/7188.png`. `_ignore/` is gitignored, so these exist only on the user's machine. The script finds regions by color plus hand-set zone boxes and fills in skin over the face features. The eye cutout is in `eye.py`. It rebuilds the parts that hair covers in the source (as lash, iris or white, per hand-set polygons in `geometry.py`), and takes the edge alpha from the colors, so no skin gets baked into the edge. `python eye.py` rebuilds just the eye, from a cache that `build.py` writes. It's the template to adapt for the next talent.
-
-## Known issues
-
-- `printAllNameVariations()` and `printAllNameVariationsForTalent()` in `src/js/lib/name.js` print "Undefined Undefined" on every line. `getFullNameStringDebug` reads `.lastName`/`.firstName`, but talents store `.name.last`/`.name.first` and fusions `.last`/`.first`. The tests only count `console.log` calls, so they pass. The guide has a working name-preview command.
 
 ## Status (2026-12-20)
 

@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts, Latin subset only (all talent names are ASCII). */
+@font-face {
+	font-family: "Lato";
+	font-style: normal;
+	font-weight: 400;
+	font-display: block;
+	src: url("@fontsource/lato/files/lato-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Lato";
+	font-style: normal;
+	font-weight: 700;
+	font-display: block;
+	src: url("@fontsource/lato/files/lato-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Pacifico";
+	font-style: normal;
+	font-weight: 400;
+	font-display: block;
+	src: url("@fontsource/pacifico/files/pacifico-latin-400-normal.woff2") format("woff2");
+}
+
+/* The layout is mobile first. `tall` is a phone with a long screen.
+ * Observations on Chrome on Android: decimal values don't work in max-aspect-ratio, it has to
+ * be a division of ints. It works on a 16:9 screen up until reaching 9/14, and on a 20:9 screen
+ * up until reaching 9/18.
+ * `wide` is the desktop layout. It comes second, so it wins where both match.
+ */
+@custom-variant tall {
+	@media (max-aspect-ratio: 9/16) {
+		@slot;
+	}
+}
+
+@custom-variant wide {
+	@media (min-width: 450px), (min-aspect-ratio: 0.57), (orientation: landscape) {
+		@slot;
+	}
+}
+
+@theme {
+	--font-sans: "Lato", sans-serif;
+	--font-title: "Pacifico", sans-serif;
+
+	--animate-info-button: info-button 2s linear infinite;
+	--animate-info-in: info-in 0.2s forwards;
+	--animate-info-out: info-out 0.2s forwards;
+	--animate-info-ame: info-ame 30s linear infinite;
+	--animate-canvas-loading: canvas-loading 0.2s linear forwards;
+
+	@keyframes info-button {
+		from {
+			transform: rotateZ(0deg);
+		}
+
+		to {
+			transform: rotateZ(360deg);
+		}
+	}
+
+	@keyframes info-in {
+		from {
+			visibility: visible;
+			opacity: 0;
+			transform: translate(-50%, -50%) scale(1.3);
+		}
+
+		to {
+			visibility: visible;
+			opacity: 1;
+			transform: translate(-50%, -50%) scale(1);
+		}
+	}
+
+	@keyframes info-out {
+		from {
+			opacity: 1;
+			visibility: visible;
+		}
+
+		to {
+			opacity: 0;
+			visibility: hidden;
+			transform: translate(-50%, -50%) scale(0.8);
+		}
+	}
+
+	@keyframes info-ame {
+		0% {
+			background-position: 400% 98%;
+		}
+
+		100% {
+			background-position: -400% 98%;
+		}
+	}
+
+	/* Shows the loading indicator only if the first fusion takes a moment. */
+	@keyframes canvas-loading {
+		0% {
+			background-image: none;
+		}
+
+		99% {
+			background-image: none; /* firefox fix */
+		}
+
+		100% {
+			background-image: url("/images/loading-indicator.webp");
+		}
+	}
+}
+
+@utility text-shadow-box {
+	text-shadow:
+		0 0 0.3em rgba(0, 0, 0, 0.6),
+		0 0 0.2em rgba(0, 0, 0, 0.4);
+}
+
+@utility text-shadow-title {
+	text-shadow: 0 0 0.75em rgba(5%, 5%, 5%, 0.3);
+}
+
+@utility drop-shadow-icon {
+	filter: drop-shadow(0 0 0.25em rgba(5%, 5%, 5%, 0.3)) drop-shadow(0 0 0.05em rgba(5%, 5%, 5%, 0.6));
+}
+
+@utility drop-shadow-icon-light {
+	filter: drop-shadow(0 0 0.25em rgba(5%, 5%, 5%, 0.2)) drop-shadow(0 0 0.05em rgba(5%, 5%, 5%, 0.5));
+}
+
+@utility scrollbar-light {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(100%, 100%, 100%, 0.8) transparent;
+
+	&::-webkit-scrollbar {
+		width: 6px;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background-color: rgba(100%, 100%, 100%, 0.8);
+	}
+
+	&::-webkit-scrollbar-track {
+		background-color: transparent;
+	}
+}
+
+@layer components {
+	.info-list li {
+		line-height: calc(var(--spacing) * 5);
+	}
+
+	.info-list li::marker {
+		content: "🍙 ";
+		font-size: var(--text-sm);
+	}
+
+	.info-list li li::marker {
+		font-size: var(--text-xs);
+	}
+}
+
+@layer base {
+	body {
+		background-color: #00050d;
+	}
+
+	/* Keeps the animated info button image loaded, which stops Firefox flickering on the first
+	 * hover. URLs are separated by spaces, e.g. url("a") url("b").
+	 */
+	body::after {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 1px;
+		height: 1px;
+		opacity: 0.00001;
+		z-index: -99999999;
+		content: url("/images/info-button-animated.webp");
+	}
+}

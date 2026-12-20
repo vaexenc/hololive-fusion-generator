@@ -1,0 +1,163 @@
+import CloseIcon from "@material-design-icons/svg/outlined/close.svg?react";
+import {useEffect} from "react";
+import {cycleBackground, getRandomDifferentBackgroundIndex} from "../lib/background.ts";
+import {calculateTalentVariationsEnabled, getTalentCountEnabled} from "../lib/talent.ts";
+
+/** "hidden" until first opened; "out" plays the closing animation and stays hidden. */
+export type InfoState = "hidden" | "in" | "out";
+
+interface InfoPanelProps {
+	state: InfoState;
+	onClose: () => void;
+	backgroundIndex: number;
+	onBackgroundChange: (backgroundIndex: number) => void;
+}
+
+const stateClasses: Record<InfoState, string> = {
+	hidden: "",
+	in: "animate-info-in select-auto",
+	out: "animate-info-out"
+};
+
+const backgroundButtonClasses =
+	"mx-0.5 mt-2 cursor-pointer rounded-[0.3em] border border-black/20 px-3 py-3 font-bold hover:bg-[rgb(90%,90%,90%)] active:bg-[rgb(85%,85%,85%)]";
+const linkClasses = "font-bold text-[rgb(30%,30%,30%)] underline hover:text-[rgb(121,121,121)]";
+const listClasses = "info-list list-disc pl-5 wide:pl-7";
+const nestedListClasses = "list-disc pl-4 wide:pl-6";
+
+export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}: InfoPanelProps) {
+	// Escape or a click anywhere outside closes the panel.
+	useEffect(() => {
+		if (state !== "in") return;
+
+		function onKeyDown(event: KeyboardEvent) {
+			if (event.key === "Escape") onClose();
+		}
+
+		window.addEventListener("click", onClose);
+		window.addEventListener("keydown", onKeyDown);
+		return () => {
+			window.removeEventListener("click", onClose);
+			window.removeEventListener("keydown", onKeyDown);
+		};
+	}, [state, onClose]);
+
+	return (
+		<section
+			onClick={(event) => event.stopPropagation()}
+			className={`invisible fixed top-1/2 left-1/2 z-900 w-[80vw] rounded-[10px] bg-[whitesmoke] p-2.5 pt-9 text-[rgb(10%,10%,10%)] opacity-0 shadow-[0_0_7vmin_rgba(0,0,0,0.9)] select-none [transform:translate(-50%,-50%)_scale(1)] wide:max-w-[60ch] ${stateClasses[state]}`}
+		>
+			<div
+				aria-hidden
+				className="absolute inset-0 rounded-[10px] bg-[url(/images/mogu.webp)] bg-size-[60%] bg-position-[101%_101%] bg-no-repeat opacity-45 wide:bg-size-[50%] wide:bg-position-[105%_105%]"
+			/>
+			<button
+				type="button"
+				aria-label="Close"
+				onClick={onClose}
+				className="absolute top-1 right-1 size-8 cursor-pointer text-[#222222]"
+			>
+				<CloseIcon aria-hidden className="size-full fill-current" />
+			</button>
+			<div className="relative max-h-[60vh] w-full overflow-auto pb-4 wide:px-4">
+				<h2 className="text-2xl font-bold">Background Switcher</h2>
+				<button
+					type="button"
+					onClick={() => onBackgroundChange(cycleBackground(backgroundIndex, -1))}
+					className={backgroundButtonClasses}
+				>
+					&lt; prev
+				</button>{" "}
+				<button
+					type="button"
+					onClick={() => onBackgroundChange(cycleBackground(backgroundIndex, 1))}
+					className={backgroundButtonClasses}
+				>
+					next &gt;
+				</button>{" "}
+				<button
+					type="button"
+					onClick={() => onBackgroundChange(getRandomDifferentBackgroundIndex(backgroundIndex))}
+					className={backgroundButtonClasses}
+				>
+					random
+				</button>
+				<h2 className="mt-5 text-2xl font-bold">Info</h2>
+				<ul className={listClasses}>
+					<li>
+						Current development progress:{" "}
+						<span className="whitespace-nowrap">{getTalentCountEnabled()} / 50+ talents</span>
+					</li>
+					<li>Possible combinations (without mirroring): {calculateTalentVariationsEnabled()}</li>
+				</ul>
+				<h2 className="mt-5 text-2xl font-bold">Credits</h2>
+				<ul className={listClasses}>
+					<li>
+						Made by vaexenc (
+						<a className={linkClasses} href="https://github.com/vaexenc/hololive-fusion-generator">
+							Repository
+						</a>
+						,{" "}
+						<a className={linkClasses} href="https://twitter.com/vaexenc">
+							Twitter
+						</a>
+						)
+					</li>
+					<li>
+						smol ame graphics by{" "}
+						<a className={linkClasses} href="https://twitter.com/walfieee">
+							Walfie
+						</a>
+					</li>
+					<li>
+						Okayu sprite from{" "}
+						<a className={linkClasses} href="https://www.youtube.com/watch?v=j6P_m6adkgc">
+							もぐもぐYUMMY！
+						</a>
+					</li>
+					<li>
+						Background graphics:
+						<ul className={nestedListClasses}>
+							<li>
+								<a className={linkClasses} href="https://www.youtube.com/watch?v=DlZYG2NVaqo">
+									Hololive Alternative 30 sec teaser video
+								</a>
+							</li>
+							<li>
+								<a className={linkClasses} href="https://www.youtube.com/watch?v=3RxlzJWWzdY">
+									Hololive Alternative full teaser video
+								</a>
+							</li>
+							<li>
+								<a className={linkClasses} href="https://alt.hololive.tv/en">
+									Hololive Alternative website
+								</a>
+							</li>
+						</ul>
+					</li>
+					<li>
+						<a className={linkClasses} href="https://en.hololive.tv">
+							Hololive
+						</a>{" "}
+						/{" "}
+						<a className={linkClasses} href="https://cover-corp.com/">
+							Cover Corporation
+						</a>
+					</li>
+					<li>
+						Inspired by{" "}
+						<a className={linkClasses} href="https://pokemon.alexonsager.net/">
+							Pokemon Fusion
+						</a>
+					</li>
+				</ul>
+				<br />
+				<p>This is an independent fan project and is not affiliated with Hololive.</p>
+			</div>
+			<div
+				aria-hidden
+				className="pointer-events-none absolute inset-0 -scale-x-100 animate-info-ame rounded-[10px] bg-[url(/images/loading-indicator.webp)] bg-size-[20%] bg-position-[100%_98%] bg-no-repeat wide:bg-size-[12%] wide:[animation-duration:50s]"
+			/>
+		</section>
+	);
+}

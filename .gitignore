@@ -1,8 +1,7 @@
-/.eslintrc.json
-/node_modules/
-/coverage/
-/src/sandbox.js
-/dist/*
-/.vscode/
-desktop.ini
 /_ignore/
+/.vscode/
+/coverage/
+/dist/*
+/node_modules/
+/src/sandbox.js
+desktop.ini

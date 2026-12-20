@@ -1,5 +1,6 @@
-const name = require("../src/js/lib/name");
-const talent = require("../src/js/lib/talent");
+import {describe, expect, it, vi} from "vitest";
+import * as name from "../src/lib/name.ts";
+import * as talent from "../src/lib/talent.ts";
 
 describe("getFullNameStringById()", () => {
 	it("returns 'Gawr Gura' on 'gura'", () => {
@@ -31,7 +32,7 @@ describe("getFusionStringByIds()", () => {
 
 describe("printAllNameVariationsForTalent()", () => {
 	it("calls console.log() the correct amount of times", () => {
-		const logSpy = jest.spyOn(console, "log").mockImplementation();
+		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 		name.printAllNameVariationsForTalent("gura");
 		expect(logSpy).toHaveBeenCalledTimes((talent.getTalentCountAll() - 1) * 2);
 		logSpy.mockRestore();
@@ -40,9 +41,19 @@ describe("printAllNameVariationsForTalent()", () => {
 
 describe("printAllNameVariations()", () => {
 	it("calls console.log() the correct amount of times", () => {
-		const logSpy = jest.spyOn(console, "log").mockImplementation();
-		name.printAllNameVariations("gura");
+		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+		name.printAllNameVariations();
 		expect(logSpy).toHaveBeenCalledTimes(talent.calculateTalentVariationsAll());
+		logSpy.mockRestore();
+	});
+});
+
+describe("printAllNameVariationsForTalent() output", () => {
+	it("prints talent names, not 'Undefined Undefined'", () => {
+		const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+		name.printAllNameVariationsForTalent("gura");
+		expect(logSpy).toHaveBeenCalledWith(expect.stringMatching(/^Gawr Gura \+ \w/));
+		expect(logSpy).not.toHaveBeenCalledWith(expect.stringContaining("Undefined"));
 		logSpy.mockRestore();
 	});
 });

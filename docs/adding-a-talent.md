@@ -18,11 +18,11 @@ If A and B are the same talent, the app shows `original` unchanged.
 
 So every talent needs three parts of data: `draw.first` (its features, used when it's A), `draw.second` (where things go on its face, used when it's B) and `draw.tonal` (its palettes, used when it's A, and its shading data, used when it's B).
 
-The code is in [src/js/draw.js](../src/js/draw.js) (`createImageManifest`, `drawResult`, `drawEyes`, `drawTonalLayers`) and the data in [src/js/json/talents.json](../src/js/json/talents.json).
+The code is in [src/lib/draw.ts](../src/lib/draw.ts) (`createImageManifest`, `drawResult`, `drawEyes`, `drawTonalLayers`) and the data in [src/data/talents.json](../src/data/talents.json). The `Talent` type in [src/lib/talent.ts](../src/lib/talent.ts) lists every field; `pnpm build` (through `tsc`) rejects an entry that is missing a required one.
 
 ### Recoloring
 
-Run `npm run dev` and open [Gura on Ollie](http://localhost:8080/?f=gura&s=ollie) or [Ollie on Gura](http://localhost:8080/?f=ollie&s=gura).
+Run `pnpm dev` and open [Gura on Ollie](http://localhost:8080/?f=gura&s=ollie) or [Ollie on Gura](http://localhost:8080/?f=ollie&s=gura).
 
 The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven lightness levels per mask in `draw.tonal.levels`. For an existing 1000 × 1000 clean portrait, set `draw.tonal.reuseBase` to true to sample `base.webp` directly. The renderer then desaturates the masked parts of `base` to neutralize the existing colors before applying the ramps. The first talent supplies seven matching colors per palette in `draw.tonal.hair`, `draw.tonal.body` and `draw.tonal.etc`, from ink through highlights. Pick them from this talent's own art. The renderer measures HSL lightness on the clean portrait and interpolates between those colors. Mask alpha controls coverage. For near-white materials, `highlightLimit` sets the fraction of contrast retained above the midtone per mask (default 1). Optional `masks` entries select a replacement such as `tonal-hair-1.webp`.
 
@@ -35,11 +35,11 @@ For a body with independently shaded grayscale masks, set `draw.tonal.maskShadin
 A typical commit (see `git show 1b160bc`, "create fubuki") contains:
 
 - [ ] Images in `static/images/talents/<id>/` (see [Images](#images))
-- [ ] An entry in `src/js/json/talents.json` (see [JSON entry](#json-entry))
+- [ ] An entry in `src/data/talents.json` (see [JSON entry](#json-entry))
 - [ ] The count in `README.md` and the counts and checkmark in `docs/talent-list.md`
-- [ ] Optional: name overrides in `src/js/json/customNames.json` (see [Names](#names))
-- [ ] Optional: a credit in `src/index.html` if the art needs one (Okayu's sprite has one)
-- [ ] Optional: a name test in `test/name.test.js`
+- [ ] Optional: name overrides in `src/data/customNames.json` (see [Names](#names))
+- [ ] Optional: a credit in `src/components/InfoPanel.tsx` if the art needs one (Okayu's sprite has one)
+- [ ] Optional: a name test in `test/name.test.ts`
 
 The info panel's talent count and combination count update by themselves.
 
@@ -168,7 +168,7 @@ Then divide by 1000. Check: Sora's mouth is at about (484.5, 517) on the image; 
 
 ## Names
 
-Code: [src/js/lib/name.js](../src/js/lib/name.js). For A + B, each part (last, first) is built like this:
+Code: [src/lib/name.ts](../src/lib/name.ts). For A + B, each part (last, first) is built like this:
 
 1. Join A's `Before` with B's `After`. If A's piece ends with the letter B's piece starts with, drop one copy: Ina + Kiara: "ina" + "ara" gives "inara".
 2. If the result equals either talent's original name, use A's `Before` plus B's full name instead: Pekora + Gura: "peko" + "ra" = "pekora", so "peko" + "gura" = "pekogura".
@@ -177,16 +177,16 @@ Code: [src/js/lib/name.js](../src/js/lib/name.js). For A + B, each part (last, f
 To preview every name a new talent makes, in both orders (replace `gura`):
 
 ```sh
-node -e "const n=require('./src/js/lib/name'),t=require('./src/js/lib/talent');for(const o of t.getTalentIdsAll()){if(o==='gura')continue;console.log(n.getFusionStringByIds('gura',o).padEnd(28),n.getFusionStringByIds(o,'gura'))}"
+node -e "Promise.all([import('./src/lib/name.ts'),import('./src/lib/talent.ts')]).then(([n,t])=>{for(const o of t.getTalentIdsAll()){if(o==='gura')continue;console.log(n.getFusionStringByIds('gura',o).padEnd(28),n.getFusionStringByIds(o,'gura'))}})"
 ```
 
-Don't use `printAllNameVariationsForTalent()` for this: it prints "Undefined Undefined" on every line (see the known issue in [CLAUDE.md](../CLAUDE.md)).
+This needs Node 24 or later, which runs the TypeScript modules directly. `printAllNameVariationsForTalent("gura")` prints the same pairs one per line.
 
 ## Verifying
 
 1. `python scripts/validate-talent.py <id>` checks the JSON against the files: missing or extra files, sizes, channels, matching sizes within a feature, grayscale masks, required fields. It needs Pillow. Errors are real problems; warnings are judgment calls.
-2. `npm test`.
-3. `npm run dev` (webpack dev server, port 8080 by default) and look at:
+2. `pnpm test`.
+3. `pnpm dev` (Vite dev server, port 8080) and look at:
    - `?f=<id>&s=<id>`: the original portrait
    - `?f=<id>&s=<other>` with several others: the new talent's features and colors on other bodies
    - `?f=<other>&s=<id>`: other features and colors on the new body
@@ -197,7 +197,7 @@ Don't use `printAllNameVariationsForTalent()` for this: it prints "Undefined Und
    magick montage -label '%f' original.webp base.webp hair-*.webp body-*.webp etc-*.webp -background '#888' -tile 4x -geometry 300x300+6+6 /path/to/sheet.png
    ```
 
-5. Complete the mask coverage checks below, then run `npm run build` from the repository root.
+5. Complete the mask coverage checks below, then run `pnpm build` from the repository root.
 
 ### Mask coverage checks
 

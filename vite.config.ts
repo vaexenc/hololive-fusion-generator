@@ -1,0 +1,71 @@
+import fs from "node:fs";
+import babel from "@rolldown/plugin-babel";
+import tailwindcss from "@tailwindcss/vite";
+import react, {reactCompilerPreset} from "@vitejs/plugin-react";
+import svgr from "vite-plugin-svgr";
+import {defineConfig, type Plugin} from "vite";
+
+// Lists static/images/backgrounds/ at build time as `virtual:background-images`.
+function backgroundImages(): Plugin {
+	const id = "virtual:background-images";
+	const resolvedId = "\0" + id;
+	const dir = "static/images/backgrounds";
+	const getNumber = (fileName: string) => Number(/^bg(\d+)\./.exec(fileName)?.[1]);
+	return {
+		name: "background-images",
+		resolveId(source) {
+			if (source === id) return resolvedId;
+		},
+		load(loadId) {
+			if (loadId !== resolvedId) return;
+			const fileNames = fs
+				.readdirSync(dir)
+				.filter((fileName) => /^bg\d+\.(jpg|png|webp)$/.test(fileName))
+				.sort((a, b) => getNumber(a) - getNumber(b));
+			return `export default ${JSON.stringify(fileNames)};`;
+		},
+		configureServer(server) {
+			server.watcher.add(dir);
+		}
+	};
+}
+
+// Preloads the self-hosted fonts so `font-display: block` hides text only briefly.
+function preloadFonts(): Plugin {
+	return {
+		name: "preload-fonts",
+		apply: "build",
+		transformIndexHtml: {
+			order: "post",
+			handler(_html, context) {
+				if (!context.bundle) return;
+				return Object.keys(context.bundle)
+					.filter((fileName) => fileName.endsWith(".woff2"))
+					.map((fileName) => ({
+						tag: "link",
+						attrs: {
+							rel: "preload",
+							href: "/" + fileName,
+							as: "font",
+							type: "font/woff2",
+							crossorigin: ""
+						},
+						injectTo: "head"
+					}));
+			}
+		}
+	};
+}
+
+export default defineConfig({
+	publicDir: "static",
+	server: {host: true, port: 8080},
+	plugins: [
+		react(),
+		babel({presets: [reactCompilerPreset()]}),
+		tailwindcss(),
+		svgr(),
+		backgroundImages(),
+		preloadFonts()
+	]
+});
