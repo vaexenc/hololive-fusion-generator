@@ -1828,6 +1828,94 @@ export const talents: Record<string, Talent> = {
 		}
 	},
 
+	iofi: {
+		enabled: true,
+		name: {
+			last: "airani",
+			first: "iofifteen",
+			lastBefore: "aira",
+			lastAfter: "rani",
+			firstBefore: "iofi",
+			firstAfter: "fifteen"
+		},
+		first: {
+			mouth: {
+				x: 0.4956521739130435,
+				y: 0.6190476190476191,
+				width: 0.9739130434782609,
+				hasSub: true,
+				hasAdd: true
+			},
+			nose: {
+				x: 0.5789473684210527,
+				y: 0.6923076923076923,
+				hasSub: true,
+				hasAdd: true
+			},
+			eyes: {
+				areDifferent: true,
+				xLeft: 0.075,
+				xRight: 0.955,
+				y: 0.5328467153284672
+			},
+			palettes: {
+				hair: [
+					["#371a21", "#825759", "#c3989a", "#e9cecd", "#f8e6e5", "#fff4f1", "#fffefd"],
+					["#3e2138", "#894864", "#d17d98", "#ff9fbc", "#b4d9f4", "#bdfaf8", "#f6ffff"]
+				],
+				body: [
+					["#040819", "#121b33", "#1f2c48", "#344567", "#576688", "#98a9cc", "#fdfdff"],
+					["#211a23", "#83717e", "#c5a5a9", "#eddcdc", "#faf4ef", "#fffdf7", "#ffffff"]
+				],
+				etc: [
+					["#301720", "#882537", "#d75577", "#f68da2", "#ffafc5", "#ffdceb", "#fffffe"],
+					["#0f121f", "#15213b", "#62773a", "#b8d949", "#dcef6c", "#fffeb0", "#fffffd"],
+					["#111016", "#3a5778", "#759bd4", "#addcfe", "#d3f0ff", "#ebffff", "#ffffff"],
+					["#5e3a32", "#965331", "#c0893e", "#edc75d", "#ffeb93", "#fffbc2", "#fffff0"],
+					["#111016", "#3a3944", "#6f6874", "#aba6a9", "#d4ced2", "#efeef2", "#ffffff"]
+				]
+			}
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.508,
+				width: 0.056
+			},
+			nose: {
+				y: 0.463
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.039,
+				width: 0.088,
+				y: 0.419
+			},
+			unitinu: {
+				faceChinY: 0.573,
+				downPadding: 0.045
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84}
+				],
+				body: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.72}
+				],
+				etc: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]}
+				]
+			}
+		}
+	},
+
 	ollie: {
 		enabled: true,
 		name: {
