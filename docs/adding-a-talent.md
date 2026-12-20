@@ -177,10 +177,10 @@ Code: [src/lib/name.ts](../src/lib/name.ts). For A + B, each part (last, first) 
 To preview every name a new talent makes, in both orders (replace `gura`):
 
 ```sh
-node -e "Promise.all([import('./src/lib/name.ts'),import('./src/lib/talent.ts')]).then(([n,t])=>{for(const o of t.getTalentIdsAll()){if(o==='gura')continue;console.log(n.getFusionStringByIds('gura',o).padEnd(28),n.getFusionStringByIds(o,'gura'))}})"
+node scripts/print-names.ts gura
 ```
 
-This needs Node 24 or later, which runs the TypeScript modules directly. `printAllNameVariationsForTalent("gura")` prints the same pairs one per line.
+This needs Node 24 or later, which runs TypeScript directly. Without an id it prints every pair.
 
 ## Verifying
 
