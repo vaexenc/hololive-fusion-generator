@@ -876,6 +876,120 @@
 		}
 	},
 
+	"kanata": {
+		"id": "kanata",
+		"enabled": true,
+		"name": {
+			"last": "amane",
+			"first": "kanata",
+			"lastBefore": "ama",
+			"lastAfter": "ne",
+			"firstBefore": "kana",
+			"firstAfter": "ta"
+		},
+		"draw": {
+			"tonal": {
+				"maskShading": true,
+				"highlightLimit": {
+					"hair": [0.66, 0.88, 0.57],
+					"body": [0.68, 0.78, 0.85],
+					"etc": [0.8, 0.85, 0.67]
+				},
+				"levels": {
+					"hair": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					],
+					"body": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					],
+					"etc": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					]
+				},
+				"hair": [
+					["#191830", "#485179", "#98a1b9", "#d0d4de", "#e4e8f1", "#f4f8ff", "#ffffff"],
+					["#070915", "#081941", "#093387", "#1a5ce8", "#4385ff", "#84cafa", "#eafaff"],
+					["#2f1624", "#7d343e", "#ca7284", "#ffb9c2", "#ffd3d8", "#ffeaf0", "#ffffff"]
+				],
+				"body": [
+					["#08152e", "#112b73", "#2063c9", "#418ce8", "#71bbff", "#98e6fa", "#ecffff"],
+					["#252132", "#6b6576", "#b2aebe", "#e9e5e4", "#f6f2f1", "#fffaf7", "#ffffff"],
+					["#06040a", "#150f18", "#241c25", "#342930", "#4d4449", "#716468", "#ccc1c6"]
+				],
+				"etc": [
+					["#321b0b", "#71491f", "#b58652", "#dbb86f", "#ffdf7e", "#fffac4", "#ffffff"],
+					["#040822", "#0a1f68", "#1854b8", "#3380eb", "#639fee", "#9ce2eb", "#e5feff"],
+					["#132139", "#326891", "#68b6d2", "#ade2ea", "#c6eaf2", "#e8f8ff", "#ffffff"]
+				]
+			},
+			"first": {
+				"hair": {
+					"colors": ["#d0d4de", "#1a5ce8", "#ffb9c2"]
+				},
+				"body": {
+					"colors": ["#418ce8", "#e9e5e4", "#342930"]
+				},
+				"etc": {
+					"colors": ["#dbb86f", "#3380eb", "#ade2ea"]
+				},
+				"mouth": {
+					"x": 0.5,
+					"y": 0.47619047619047616,
+					"hasSub": true,
+					"hasAdd": true,
+					"width": 0.8048780487804879
+				},
+				"nose": {
+					"x": 0.4479166666666667,
+					"y": 0.8214285714285714,
+					"hasSub": true,
+					"hasAdd": true
+				},
+				"eyes": {
+					"areDifferent": true,
+					"xLeft": 0.0641399416909621,
+					"xRight": 0.9475218658892128,
+					"y": 0.4954954954954955
+				}
+			},
+			"second": {
+				"hair": {
+					"count": 3
+				},
+				"body": {
+					"count": 3
+				},
+				"etc": {
+					"count": 3
+				},
+				"mouth": {
+					"y": 0.528,
+					"width": 0.025
+				},
+				"nose": {
+					"y": 0.482
+				},
+				"eyes": {
+					"sides": "both",
+					"faceCenterXToEyeDistance": 0.038,
+					"width": 0.101,
+					"y": 0.426
+				},
+				"faceCenterX": 0.499,
+				"unitinu": {
+					"faceChinY": 0.568,
+					"upAngle": 6,
+					"downPadding": 0.05
+				}
+			}
+		}
+	},
 	"coco": {
 		"id": "coco",
 		"enabled": true,

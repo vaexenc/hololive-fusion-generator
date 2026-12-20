@@ -4,12 +4,12 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
-| hololive Japan | 35 | 8 | 15 |
+| hololive Japan | 35 | 8 | 16 |
 | hololive Indonesia | 9 | 0 | 3 |
 | hololive English | 16 | 4 | 5 |
 | hololive DEV_IS | 9 | 1 | 0 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **23** |
+| **Total** | **69** | **19** | **24** |
 
 ## hololive Japan
 
@@ -68,7 +68,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
-| Amane Kanata | 2019-12-27 | Graduated 2025-12-27 |  |
+| Amane Kanata | 2019-12-27 | Graduated 2025-12-27 | ✅ |
 | Kiryu Coco | 2019-12-28 | Graduated 2021-07-01 | ✅ |
 | Tsunomaki Watame | 2019-12-29 | Active |  |
 | Tokoyami Towa | 2020-01-03 | Active | ✅ |
