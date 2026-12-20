@@ -2,13 +2,13 @@
 
 How fusions are drawn, what files and data a new talent needs, and how to check the result.
 
-The project calls characters "talents". A talent's id is a short lowercase name (`gura`, `calli`) used as the JSON key, as the image filename prefix and in URL parameters (`?f=gura&s=calli`).
+The project calls characters "talents". A talent's id is a short lowercase name (`gura`, `calli`) used as the key in `talents.ts`, as the image folder name and in URL parameters (`?f=gura&s=calli`).
 
 ## How a fusion is drawn
 
 Picking talents A (first) and B (second) gives "A + B". B supplies the body, and A supplies the face features and colors:
 
-1. Start with B's clean portrait, with the eyes, mouth and nose painted out: `tonal-base`, or `base` if B sets `draw.tonal.reuseBase`. With `reuseBase`, desaturate the parts of `base` covered by B's recolor masks.
+1. Start with B's clean portrait, with the eyes, mouth and nose painted out: `tonal-base`, or `base` if B sets `second.reuseBase`. With `reuseBase`, desaturate the parts of `base` covered by B's recolor masks.
 2. Draw A's mouth and nose onto B's face, scaled to B's mouth width.
 3. Draw A's eyes scaled to B's eye width. If A has no separate right eye, mirror the left eye.
 4. Recolor each of B's masks (`hair-N`, `body-N`, `etc-N`) with A's palettes (see [Recoloring](#recoloring)). Masks are drawn over the eyes, so hair can cover them. Set `areEyesOnTop` to reverse that.
@@ -16,26 +16,26 @@ Picking talents A (first) and B (second) gives "A + B". B supplies the body, and
 
 If A and B are the same talent, the app shows `original` unchanged.
 
-So every talent needs three parts of data: `draw.first` (its features, used when it's A), `draw.second` (where things go on its face, used when it's B) and `draw.tonal` (its palettes, used when it's A, and its shading data, used when it's B).
+So every talent needs two parts of drawing data: `first` (its features and palettes, used when it's A) and `second` (where things go on its face and its recolor masks, used when it's B).
 
-The code is in [src/lib/draw.ts](../src/lib/draw.ts) (`createImageManifest`, `drawResult`, `drawEyes`, `drawTonalLayers`) and the data in [src/data/talents.json](../src/data/talents.json). The `Talent` type in [src/lib/talent.ts](../src/lib/talent.ts) lists every field; `pnpm build` (through `tsc`) rejects an entry that is missing a required one.
+The code is in [src/lib/draw.ts](../src/lib/draw.ts) (`createImageManifest`, `drawResult`, `drawEyes`, `drawTonalLayers`) and the data in [src/data/talents.ts](../src/data/talents.ts). The `Talent` type in [src/lib/talent.ts](../src/lib/talent.ts) lists every field. Because the data is TypeScript, `tsc` checks every entry: the editor underlines a missing, misspelled or wrongly typed field as you type, and `pnpm build` rejects it.
 
 ### Recoloring
 
 Run `pnpm dev` and open [Gura on Ollie](http://localhost:5173/?f=gura&s=ollie) or [Ollie on Gura](http://localhost:5173/?f=ollie&s=gura).
 
-The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven lightness levels per mask in `draw.tonal.levels`. For an existing 1000 × 1000 clean portrait, set `draw.tonal.reuseBase` to true to sample `base.webp` directly. The renderer then desaturates the masked parts of `base` to neutralize the existing colors before applying the ramps. The first talent supplies seven matching colors per palette in `draw.tonal.hair`, `draw.tonal.body` and `draw.tonal.etc`, from ink through highlights. Pick them from this talent's own art. The renderer measures HSL lightness on the clean portrait and interpolates between those colors. Mask alpha controls coverage. For near-white materials, `highlightLimit` sets the fraction of contrast retained above the midtone per mask (default 1). Optional `masks` entries select a replacement such as `tonal-hair-1.webp`.
+The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven lightness levels per mask, as each mask's `levels` in `second.masks`. For an existing 1000 × 1000 clean portrait, set `second.reuseBase` to true to sample `base.webp` directly. The renderer then desaturates the masked parts of `base` to neutralize the existing colors before applying the ramps. The first talent supplies seven matching colors per palette in `first.palettes.hair`, `.body` and `.etc`, from ink through highlights. Pick them from this talent's own art. The renderer measures HSL lightness on the clean portrait and interpolates between those colors. Mask alpha controls coverage. For near-white materials, a mask's `highlightLimit` sets the fraction of contrast retained above the midtone (default 1). A mask's optional `file` selects a replacement image, such as Gura's `tonal-hair-1`.
 
 The generated WebPs are included. To rebuild them with ImageMagick 7, put the original `gura-base-new.png`, `ollie-base-new.png`, `towa.png`, `botan.png` and `7188.png` (Suisei) in `_ignore/` and run `node scripts/prepare-tonal.js`. To rebuild only Towa, run `node scripts/prepare-tonal.js towa`. The script uses the existing clean bases for the facial patches.
 
-For a body with independently shaded grayscale masks, set `draw.tonal.maskShading` to `true` and measure `levels` on those masks. Botan, Polka, Nene, Reine, Lamy, Aqua, Mio, Kanata, Fauna, La+, Moona, and Matsuri use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
+For a body with independently shaded grayscale masks, set `second.maskShading` to `true` and measure `levels` on those masks. Botan, Polka, Nene, Reine, Lamy, Aqua, Mio, Kanata, Fauna, La+, Moona, and Matsuri use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
 
 ## Checklist
 
 A typical commit (see `git show 1b160bc`, "create fubuki") contains:
 
 - [ ] Images in `static/images/talents/<id>/` (see [Images](#images))
-- [ ] An entry in `src/data/talents.json` (see [JSON entry](#json-entry))
+- [ ] An entry in `src/data/talents.ts` (see [Data entry](#data-entry))
 - [ ] The count in `README.md` and the counts and checkmark in `docs/talent-list.md`
 - [ ] Optional: name overrides in `src/data/customNames.json` (see [Names](#names))
 - [ ] Optional: a credit in `src/components/InfoPanel.tsx` if the art needs one (Okayu's sprite has one)
@@ -64,15 +64,15 @@ Each talent's images go in its own folder, `static/images/talents/<id>/`, named 
 | `nose-sub.webp` | any | RGB | Dark parts of the nose, on black. |
 | `nose-add.webp` | same as nose-sub | RGB | Light parts of the nose, on black. |
 
-Every current talent has at least one mouth file and one nose file. Which files exist must match the `hasSub`/`hasAdd`/`hasCutout` flags in its JSON.
+Every current talent has at least one mouth file and one nose file. Which files exist must match the `hasSub`/`hasAdd`/`hasCutout` flags in its entry.
 
 ### Recolor masks
 
 - A mask covers one region (main hair, a hair streak, a jacket, a ribbon). Opaque pixels replace `base` there.
-- Masks are grayscale. Usually only their alpha matters, because the shading comes from the clean portrait. With `draw.tonal.maskShading`, the mask's own gray values supply the shading, and `levels` are measured on the mask.
+- Masks are grayscale. Usually only their alpha matters, because the shading comes from the clean portrait. With `second.maskShading`, the mask's own gray values supply the shading, and `levels` are measured on the mask.
 - When B is the body, B's mask *i* of a kind gets A's palette *i* of that kind, wrapping around if A has fewer palettes. Order masks and palettes from most to least important: `hair-0` is the main hair, `hair-1` a secondary color, and so on.
 - Masks are drawn in the order hair, body, etc, each from 0 up, so later masks cover earlier ones.
-- If a talent has no masks of a kind (Gura and Pekora have no `etc`), leave that kind out of `second`.
+- Each mask file needs an entry in `second.masks`, in order. If a talent has no masks of a kind (Gura and Pekora have no `etc`), leave that kind out.
 
 ### Mouth and nose blend images
 
@@ -90,29 +90,34 @@ Crop the mouth and nose separately. Within each feature, apply the same crop to 
 
 After cropping, subtract the left and top offsets from the original anchor in pixels, then divide by the new width and height to get `first` coordinates. Preserve the mouth's measured width in pixels by setting `first.mouth.width` to `oldValue * oldWidth / newWidth`. This also preserves the nose scale because the renderer scales both features from the mouth width.
 
-## JSON entry
+## Data entry
 
-Where the entry sits in `talents.json` sets its place in the dropdown and in up/down cycling. The current order is roughly by branch and generation: sora, suisei, fubuki, matsuri, haato, aqua, mio, okayu, korone, pekora, kanata, coco, towa, botan, polka, nene, lamy, laplus, moona, ollie, anya, reine, calli, kiara, ina, gura, ame, fauna.
+Entries are TypeScript object literals, formatted with Prettier like the rest of the code. Comments are allowed, for example to explain a tuned value.
 
-`"enabled": false` keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator still checks disabled talents, so it reports their missing images.
+Where the entry sits in `talents.ts` sets its place in the dropdown and in up/down cycling. The current order is roughly by branch and generation: sora, suisei, fubuki, matsuri, haato, aqua, mio, okayu, korone, pekora, kanata, coco, towa, botan, polka, nene, lamy, laplus, moona, ollie, anya, reine, calli, kiara, ina, gura, ame, fauna.
+
+`enabled: false` keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator still checks disabled talents, so it reports their missing images.
 
 The examples below are Gura's values.
 
 ### `name`
 
-```json
-"name": {
-	"last": "gawr", "first": "gura",
-	"lastBefore": "gawr", "lastAfter": "gawr",
-	"firstBefore": "gu", "firstAfter": "ra"
-}
+```ts
+name: {
+	last: "gawr",
+	first: "gura",
+	lastBefore: "gawr",
+	lastAfter: "gawr",
+	firstBefore: "gu",
+	firstAfter: "ra"
+},
 ```
 
 All lowercase; the app capitalizes the first letter of each part for display. See [Names](#names) for how the parts combine.
 
-### `draw.first`: this talent as the donor (A)
+### `first`: this talent as the donor (A)
 
-Coordinates here are fractions (0–1) of the feature image's own width or height: a pixel position divided by that dimension. The donor's colors are in `draw.tonal` (see [Recoloring](#recoloring)).
+Coordinates here are fractions (0–1) of the feature image's own width or height: a pixel position divided by that dimension.
 
 | Field | Meaning |
 |---|---|
@@ -124,8 +129,9 @@ Coordinates here are fractions (0–1) of the feature image's own width or heigh
 | `eyes.xLeft`, `eyes.xRight` | The eye's outer and inner corners in the eye image. These are **not** the image edges, since lashes stick out past the corners (Gura: 0.052 / 0.974; Ollie: 0.22 / 0.93). The inner corner is the one that gets positioned. |
 | `eyes.y` | The vertical point in the eye image (usually the eye's middle) that lands at the other talent's `eyes.y`. |
 | `eyes.areDifferent` | `true` if there's an `eye-right` file. |
+| `palettes.hair`, `palettes.body`, `palettes.etc` | Lists of seven colors each, from ink through highlights (see [Recoloring](#recoloring)). Palette *i* recolors the body's mask *i* of that kind, wrapping around. |
 
-### `draw.second`: this talent as the body (B)
+### `second`: this talent as the body (B)
 
 Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000, so pixel ÷ 1000).
 
@@ -138,13 +144,15 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 | `eyes.width` | One eye's width, outer to inner corner. |
 | `eyes.faceCenterXToEyeDistance` | Distance from `faceCenterX` to an eye's inner corner. |
 | `eyes.sides` | `"both"`, `"left"` or `"right"`: which eyes get drawn, for faces with one eye hidden. All current talents use `"both"`. |
-| `hair.count`, `body.count`, `etc.count` | How many mask files of each kind exist. Leave out kinds with none. |
 | `unitinu.faceChinY` | Y of the chin tip. The mirror cut goes through (`faceCenterX`, `faceChinY`). |
 | `unitinu.upAngle` | Optional upward mirror angle in degrees. Defaults to 6. Botan uses 8 so the cut clears the strand above her head. |
 | `unitinu.downPadding` | Optional extra space above the head in downward mirror views, as a fraction of image height. Defaults to 0. Towa uses 0.04 to keep her cap visible. |
 | `unitinu.rightTrimTop` | Optional fraction of the mirrored half's height to clear at the top in straight and upward right-side views. Matsuri uses this to remove the detached tip of her hair curl. |
 | `rotation` | Optional head tilt in degrees. Negative values tilt counter-clockwise, as with Sora (−10.71), Haato (−1.6) and Towa (−2.25). **Read [Tilted heads](#tilted-heads) before using this.** |
 | `areEyesOnTop` | Optional. Draws the eyes after the masks instead of before (Coco). Doesn't combine with `rotation`, because eyes drawn on top skip the rotation. |
+| `reuseBase` | Optional. Starts from `base` instead of `tonal-base` (see [Recoloring](#recoloring)). |
+| `maskShading` | Optional. Takes each mask's shading from its own gray values instead of the clean portrait. |
+| `masks.hair`, `masks.body`, `masks.etc` | One entry per mask file `<kind>-N`, in order: `{levels: [...]}`, plus an optional `highlightLimit` and `file` (see [Recoloring](#recoloring)). Leave out kinds with none. |
 
 ### Measuring
 
@@ -184,7 +192,7 @@ This needs Node 24 or later, which runs TypeScript directly. Without an id it pr
 
 ## Verifying
 
-1. `python scripts/validate-talent.py <id>` checks the JSON against the files: missing or extra files, sizes, channels, matching sizes within a feature, grayscale masks, required fields. It needs Pillow. Errors are real problems; warnings are judgment calls.
+1. `python scripts/validate-talent.py <id>` checks the entry against the files: missing or extra files, sizes, channels, matching sizes within a feature, grayscale masks, required fields. It needs Pillow and Node 24. Errors are real problems; warnings are judgment calls.
 2. `pnpm test`.
 3. `pnpm dev` (Vite dev server, port 5173) and look at:
    - `?f=<id>&s=<id>`: the original portrait
@@ -212,7 +220,7 @@ Run these checks for every new talent. The validator checks file structure and g
 
 ## Pitfalls
 
-- **A missing image only shows in the console.** A 404 (a typo in a filename, a count that's too high, a `has*` flag without its file) stops the fusion from drawing. The loading indicator stays up, and the console says "Could not load" with the URL. Run the validator.
+- **A missing image only shows in the console.** A 404 (a typo in a filename, a mask entry or `has*` flag without its file) stops the fusion from drawing. The loading indicator stays up, and the console says "Could not load" with the URL. Run the validator.
 - **Tilted heads use rotated coordinates.** See [Tilted heads](#tilted-heads).
-- **Feature files must match in size.** `draw.js` throws if a talent's mouth files, its nose files or its two eye files differ in size, or if its masks differ in size from `base`.
+- **Feature files must match in size.** `draw.ts` throws if a talent's mouth files, its nose files or its two eye files differ in size, or if its masks differ in size from `base`.
 - **Eyes are placed by their inner corner**, the `xRight` side of the image, not by the image's center.

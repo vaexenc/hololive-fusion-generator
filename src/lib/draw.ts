@@ -4,8 +4,7 @@ import {
 	paletteTypes,
 	type DrawFirst,
 	type DrawSecond,
-	type PaletteType,
-	type Tonal
+	type PaletteType
 } from "./talent.ts";
 import type {TalentPair} from "./selection.ts";
 import {applyMask, createRamp} from "./tonal.ts";
@@ -67,13 +66,11 @@ function createImageLoadPromise(image: HTMLImageElement): Promise<HTMLImageEleme
 
 /** Lists the layers of id1's features on id2's body, turning each file's URL into `layer(url)`. */
 function mapFusionLayers<T>(id1: string, id2: string, layer: (url: string) => T): Manifest<T> {
-	const talent1Draw = getTalentById(id1).draw.first;
-	const palette = getTalentById(id1).draw.tonal;
-	const talent2Draw = getTalentById(id2).draw.second;
-	const tonal = getTalentById(id2).draw.tonal;
+	const talent1Draw = getTalentById(id1).first;
+	const talent2Draw = getTalentById(id2).second;
 
 	const manifest: Manifest<T> = {
-		baseImage: layer(getTalentImageUrl(id2, tonal.reuseBase ? "base" : "tonal-base"))
+		baseImage: layer(getTalentImageUrl(id2, talent2Draw.reuseBase ? "base" : "tonal-base"))
 	};
 
 	if (talent1Draw.mouth && talent2Draw.mouth) {
@@ -111,16 +108,11 @@ function mapFusionLayers<T>(id1: string, id2: string, layer: (url: string) => T)
 	}
 
 	for (const paletteType of paletteTypes) {
-		const mask = talent2Draw[paletteType];
-		if (!palette[paletteType] || !mask) continue;
-
-		const images: T[] = [];
-		for (let i = 0; i < mask.count; i++) {
-			const name = paletteType + "-" + i;
-			const custom = tonal.masks && tonal.masks.includes(name);
-			images.push(layer(getTalentImageUrl(id2, custom ? "tonal-" + name : name)));
-		}
-		manifest[paletteType] = images;
+		const masks = talent2Draw.masks[paletteType];
+		if (!talent1Draw.palettes[paletteType] || !masks) continue;
+		manifest[paletteType] = masks.map((mask, i) =>
+			layer(getTalentImageUrl(id2, mask.file ?? paletteType + "-" + i))
+		);
 	}
 
 	return manifest;
@@ -618,26 +610,27 @@ function createUnitinu(
 function drawTonalLayers(
 	ctx: CanvasRenderingContext2D,
 	manifest: ImageManifest,
-	palette: Tonal,
-	tonal: Tonal
+	talent1Draw: DrawFirst,
+	talent2Draw: DrawSecond
 ): void {
 	const {width, height} = ctx.canvas;
 	const output = ctx.getImageData(0, 0, width, height);
 	const scratch = get2d(createCanvasSameSize(ctx.canvas), {willReadFrequently: true});
 	scratch.globalCompositeOperation = "copy";
 	let source;
-	if (!tonal.maskShading) {
+	if (!talent2Draw.maskShading) {
 		scratch.drawImage(manifest.baseImage, 0, 0);
 		source = scratch.getImageData(0, 0, width, height).data;
 	}
 	for (const type of paletteTypes) {
-		const masks = manifest[type];
-		if (!masks) continue;
-		const colors = palette[type]!;
-		for (const [i, mask] of masks.entries()) {
-			scratch.drawImage(mask, 0, 0);
-			const limits = tonal.highlightLimit && tonal.highlightLimit[type];
-			const ramp = createRamp(tonal.levels[type]![i], colors[i % colors.length], limits && limits[i]);
+		const images = manifest[type];
+		if (!images) continue;
+		const palettes = talent1Draw.palettes[type]!;
+		const masks = talent2Draw.masks[type]!;
+		for (const [i, image] of images.entries()) {
+			scratch.drawImage(image, 0, 0);
+			const {levels, highlightLimit} = masks[i];
+			const ramp = createRamp(levels, palettes[i % palettes.length], highlightLimit);
 			const layer = scratch.getImageData(0, 0, width, height).data;
 			applyMask(output.data, source || layer, layer, ramp);
 		}
@@ -653,10 +646,9 @@ async function drawResult(id1: string, id2: string): Promise<HTMLCanvasElement> 
 	}
 
 	const ctx = get2d(canvas);
-	const tonal = getTalentById(id2).draw.tonal;
 	const imageManifest = await createImageManifest(id1, id2);
-	const talent1Draw = getTalentById(id1).draw.first;
-	const talent2Draw = getTalentById(id2).draw.second;
+	const talent1Draw = getTalentById(id1).first;
+	const talent2Draw = getTalentById(id2).second;
 	const baseImage = imageManifest.baseImage;
 	const paletteImages: HTMLImageElement[] = [];
 
@@ -672,7 +664,7 @@ async function drawResult(id1: string, id2: string): Promise<HTMLCanvasElement> 
 
 	ctx.drawImage(baseImage, 0, 0);
 	ctx.imageSmoothingQuality = "high";
-	if (tonal.reuseBase) {
+	if (talent2Draw.reuseBase) {
 		const gray = get2d(createCanvasSameSize(canvas));
 		gray.drawImage(baseImage, 0, 0);
 		gray.globalCompositeOperation = "saturation";
@@ -758,7 +750,7 @@ async function drawResult(id1: string, id2: string): Promise<HTMLCanvasElement> 
 
 	unsetRotation(ctx, rotation);
 
-	drawTonalLayers(ctx, imageManifest, getTalentById(id1).draw.tonal, tonal);
+	drawTonalLayers(ctx, imageManifest, talent1Draw, talent2Draw);
 
 	if (imageManifest.eyes && talent2Draw.areEyesOnTop) {
 		drawEyes(ctx, imageManifest, talent1Draw, talent2Draw);
@@ -820,7 +812,7 @@ export async function drawFusion(
 	const ctx = get2d(canvasDOM);
 	const fusion = await getFusion(id1, id2);
 	if (currentDrawId !== drawId) return false;
-	const drawSecond = getTalentById(id2).draw.second;
+	const drawSecond = getTalentById(id2).second;
 	const portrait =
 		unitinuType.side === "none" ? fusion : createUnitinu(fusion, unitinuType, drawSecond);
 	drawBg(canvasDOM);

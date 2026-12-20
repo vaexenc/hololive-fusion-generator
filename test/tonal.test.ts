@@ -4,26 +4,18 @@ import {applyMask, createRamp} from "../src/lib/tonal.ts";
 
 const enabledIds = getTalentIdsEnabled();
 
-test.each(enabledIds)("%s has a full tonal palette and lightness levels for each mask", (id) => {
-	const {second, tonal} = getTalentById(id).draw;
-	expect(tonal).toBeDefined();
+// The types already require seven colors per palette and seven levels from 0 to 255 per mask.
+test.each(enabledIds)("%s has valid palette colors and increasing mask levels", (id) => {
+	const {first, second} = getTalentById(id);
 	for (const type of paletteTypes) {
-		const palette = tonal[type];
-		if (palette) {
-			expect(palette.length).toBeGreaterThan(0);
-			for (const colors of palette) {
-				expect(colors).toHaveLength(7);
+		const palettes = first.palettes[type];
+		if (palettes) {
+			expect(palettes.length).toBeGreaterThan(0);
+			for (const colors of palettes) {
 				for (const color of colors) expect(color).toMatch(/^#[a-f0-9]{6}$/i);
 			}
 		}
-		const masks = second[type];
-		if (!masks) continue;
-		const levelsList = tonal.levels[type]!;
-		expect(levelsList).toHaveLength(masks.count);
-		for (const levels of levelsList) {
-			expect(levels).toHaveLength(7);
-			expect(levels[0]).toBe(0);
-			expect(levels[6]).toBe(255);
+		for (const {levels} of second.masks[type] ?? []) {
 			expect(levels.every((v, i) => !i || v > levels[i - 1])).toBe(true);
 		}
 	}

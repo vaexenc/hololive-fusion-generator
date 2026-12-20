@@ -93,11 +93,3 @@ describe("getTalentImageUrl()", () => {
 		);
 	});
 });
-
-describe("talents.json", () => {
-	it("uses only known values for draw.second.eyes.sides", () => {
-		for (const id of talent.getTalentIdsAll()) {
-			expect(["both", "left", "right"]).toContain(talent.getTalentById(id).draw.second.eyes.sides);
-		}
-	});
-});

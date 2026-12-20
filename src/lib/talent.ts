@@ -1,4 +1,4 @@
-import talentsJson from "../data/talents.json" with {type: "json"};
+import {talents} from "../data/talents.ts";
 import {calculateVariations} from "./util.ts";
 
 export const paletteTypes = ["hair", "body", "etc"] as const;
@@ -14,7 +14,22 @@ export interface TalentName {
 	firstAfter: string;
 }
 
-/** Where talent A's features are in its own images, used when it is the first talent. */
+type Seven<T> = [T, T, T, T, T, T, T];
+
+/** Seven colors, from ink through highlights. */
+export type Palette = Seven<`#${string}`>;
+
+/** One recolor mask of the body. */
+export interface Mask {
+	/** The body's lightness at each of the palette's seven colors, increasing from 0 to 255. */
+	levels: [0, number, number, number, number, number, 255];
+	/** For near-white materials: the fraction of contrast kept above the midtone. Defaults to 1. */
+	highlightLimit?: number;
+	/** An image to use instead of `<kind>-<i>`, such as Gura's generated `tonal-hair-1`. */
+	file?: string;
+}
+
+/** Talent A's features in its own images and its colors, used when it is the first talent. */
 export interface DrawFirst {
 	eyes: {areDifferent: boolean; xLeft: number; xRight: number; y: number};
 	mouth: {
@@ -26,40 +41,38 @@ export interface DrawFirst {
 		y: number;
 	};
 	nose: {hasSub: boolean; hasAdd?: boolean; x: number; y: number};
+	/** Palette i of a kind recolors the body's mask i of that kind, wrapping around. */
+	palettes: ByPalette<Palette[]>;
 }
 
-/** Where things go on talent B's face, used when it is the second talent. */
-export interface DrawSecond extends ByPalette<{count: number}> {
+/** Talent B's face layout and recolor masks, used when it is the second talent. */
+export interface DrawSecond {
 	faceCenterX: number;
 	rotation?: number;
 	areEyesOnTop?: boolean;
-	/** "both", "left" or "right"; test/talent.test.ts checks the values. */
-	eyes: {faceCenterXToEyeDistance: number; sides: string; width: number; y: number};
+	eyes: {
+		faceCenterXToEyeDistance: number;
+		sides: "both" | "left" | "right";
+		width: number;
+		y: number;
+	};
 	mouth: {width: number; y: number};
 	nose: {y: number};
 	unitinu: {faceChinY: number; upAngle?: number; downPadding?: number; rightTrimTop?: number};
-}
-
-/** Seven colors per mask, from ink through highlights. */
-export type Palette = string[][];
-
-export interface Tonal extends ByPalette<Palette> {
-	levels: ByPalette<number[][]>;
-	highlightLimit?: ByPalette<number[]>;
-	maskShading?: boolean;
-	masks?: string[];
+	/** Starts from `base` instead of `tonal-base`, desaturated under the masks. */
 	reuseBase?: boolean;
+	/** Takes each mask's shading from its own gray values instead of the clean portrait. */
+	maskShading?: boolean;
+	/** Drawn in the order hair, body, etc, each from 0 up. Leave out kinds with none. */
+	masks: ByPalette<Mask[]>;
 }
 
 export interface Talent {
-	id: string;
 	enabled: boolean;
 	name: TalentName;
-	draw: {first: DrawFirst; second: DrawSecond; tonal: Tonal};
+	first: DrawFirst;
+	second: DrawSecond;
 }
-
-// The annotation makes `tsc` check every entry of talents.json against Talent.
-const talents: Record<string, Talent> = talentsJson;
 
 export function getTalentById(id: string): Talent {
 	const talent = talents[id];

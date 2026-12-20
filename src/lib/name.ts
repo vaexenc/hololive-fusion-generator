@@ -32,9 +32,11 @@ function fusePart(talent1: Talent, talent2: Talent, part: NamePart): string {
 	return fusion === name1 || fusion === name2 ? join(before, name2) : fusion;
 }
 
-function fuseNames(talent1: Talent, talent2: Talent): FullName {
-	if (talent1 === talent2) return talent1.name;
-	const customName = customNames[talent1.id + " " + talent2.id];
+function fuseNames(id1: string, id2: string): FullName {
+	const talent1 = getTalentById(id1);
+	const talent2 = getTalentById(id2);
+	if (id1 === id2) return talent1.name;
+	const customName = customNames[id1 + " " + id2];
 	if (customName) return customName;
 	return {last: fusePart(talent1, talent2, "last"), first: fusePart(talent1, talent2, "first")};
 }
@@ -48,5 +50,5 @@ export function getFullNameStringById(id: string): string {
 }
 
 export function getFusionStringByIds(id1: string, id2: string): string {
-	return formatName(fuseNames(getTalentById(id1), getTalentById(id2)));
+	return formatName(fuseNames(id1, id2));
 }

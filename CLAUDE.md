@@ -9,14 +9,14 @@ A static web page that combines two Hololive talents into one name and portrait,
 - `pnpm lint`: Oxlint.
 - `pnpm build`: type-checks with `tsc -b`, then builds into `dist/` (gitignored). `static/CNAME` is copied along.
 - `pnpm release`: builds and pushes `dist/` to the `gh-pages` branch, which **publishes the live site**. Ask before running it. (Not `pnpm deploy`, which is a built-in pnpm command.)
-- `python scripts/validate-talent.py [id ...]`: checks talents' JSON against their image files. Needs Pillow.
+- `python scripts/validate-talent.py [id ...]`: checks talents' data against their image files. Needs Pillow and Node 24.
 - `node scripts/print-names.ts [id ...]`: prints the fused names of every pair, or only of pairs with these talents. Needs Node 24.
 
 The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm install`; never share `node_modules` between checkouts.
 
 ## Layout
 
-- `src/data/talents.json`: every talent's name parts and drawing data. Entry order is the dropdown order. The `Talent` type in `src/lib/talent.ts` describes it, and `tsc` checks every entry against it.
+- `src/data/talents.ts`: every talent's name parts and drawing data, as a TypeScript object literal. Entry order is the dropdown order. The `Talent` type in `src/lib/talent.ts` describes it, and `tsc` checks every entry against it, including misspelled fields.
 - `src/data/customNames.json`: name overrides for specific pairs, keyed `"<idA> <idB>"`.
 - `src/lib/draw.ts`: canvas drawing (layering, blending, mirror mode). Keeps the last few fusions and prefetches the layers of the pairs one arrow press away.
 - `src/lib/`: plain TypeScript with no React (names, talents, selection logic, backgrounds). Node 24 can import these directly, e.g. `node -e "import('./src/lib/name.ts').then(...)"`.
@@ -35,7 +35,7 @@ Tailwind: text sizes, icon sizes and spacing use only Tailwind's default scale (
 
 ## Adding a talent
 
-Read [docs/adding-a-talent.md](docs/adding-a-talent.md) first. It covers how fusions are drawn, every image layer and JSON field, how to measure coordinates, name rules, verification and pitfalls. The two pitfalls that cost the most time:
+Read [docs/adding-a-talent.md](docs/adding-a-talent.md) first. It covers how fusions are drawn, every image layer and data field, how to measure coordinates, name rules, verification and pitfalls. The two pitfalls that cost the most time:
 
 - A missing or misnamed image leaves the loading indicator up for good, with only a console error ("Could not load ..."). Run the validator.
 - `rotation` turns the canvas around the image's top-left corner, so a tilted talent's `second` coordinates are in a rotated frame.

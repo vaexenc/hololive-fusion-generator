@@ -1,19 +1,23 @@
-"""Check a talent's JSON entry against its image files.
+"""Check a talent's entry in src/data/talents.ts against its image files.
 
 Usage: python scripts/validate-talent.py [talent-id ...]
-With no ids, checks every talent in talents.json. Needs Pillow (pip install pillow).
+With no ids, checks every talent. Needs Pillow (pip install pillow) and Node 24.
 Exit code 1 if any talent has errors. Warnings are judgment calls, not failures.
 See docs/adding-a-talent.md for what each check means.
 """
 import json
 import os
 import re
+import subprocess
 import sys
 
 from PIL import Image
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TALENTS = json.load(open(os.path.join(root, "src/data/talents.json"), encoding="utf-8"))
+TALENTS = json.loads(subprocess.run(
+    ["node", "-e", "import('./src/data/talents.ts')"
+                   ".then(m => process.stdout.write(JSON.stringify(m.talents)))"],
+    cwd=root, stdout=subprocess.PIPE, encoding="utf-8", check=True).stdout)
 IMG = os.path.join(root, "static/images/talents")
 PALETTE = ["hair", "body", "etc"]
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
@@ -22,7 +26,7 @@ HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 def check(tid):
     errs, warns = [], []
     t = TALENTS[tid]
-    first, second = t["draw"]["first"], t["draw"]["second"]
+    first, second = t["first"], t["second"]
     expected = set()
 
     def img(suffix, mode=None, size=None):
@@ -41,8 +45,6 @@ def check(tid):
             errs.append(f"{name} is {im.size}, expected {size}")
         return im
 
-    if t.get("id") != tid:
-        errs.append(f"id field {t.get('id')!r} != key {tid!r}")
     for k in ["last", "first", "lastBefore", "lastAfter", "firstBefore", "firstAfter"]:
         v = t["name"].get(k)
         if not v:
@@ -51,29 +53,24 @@ def check(tid):
             warns.append(f"name.{k} {v!r} not lowercase (existing entries are)")
 
     base = img("base", "rgb")
-    tonal = t["draw"].get("tonal")
-    if tonal is None:
-        errs.append("draw.tonal missing")
-        tonal = {}
-    elif tonal.get("reuseBase"):
+    if second.get("reuseBase"):
         if base and base.size != (1000, 1000):
             errs.append("reuseBase needs a 1000x1000 base")
     else:
         img("tonal-base", "rgba", (1000, 1000))
-    for mask in tonal.get("masks", []):
-        img("tonal-" + mask, "rgba", (1000, 1000))
     img("original", "rgb", base.size if base else None)
     img("medium", "rgb", (500, 500))
     img("small", "rgb", (100, 100))
 
     for kind in PALETTE:
-        palettes = tonal.get(kind)
+        palettes = first.get("palettes", {}).get(kind)
         if palettes is not None:
             for cols in palettes or [[]]:
                 if len(cols) != 7 or not all(HEX.match(c) for c in cols):
-                    errs.append(f"tonal.{kind} palette invalid: {cols}")
-        count = second.get(kind, {}).get("count", 0)
-        for i in range(count):
+                    errs.append(f"first.palettes.{kind} palette invalid: {cols}")
+        for i, mask in enumerate(second.get("masks", {}).get(kind, [])):
+            if mask.get("file"):
+                img(mask["file"], "rgba", (1000, 1000))
             im = img(f"{kind}-{i}", "rgba", base.size if base else None)
             if im is None or im.mode != "RGBA":
                 continue
@@ -90,7 +87,7 @@ def check(tid):
         if not layers or any(im is None for im in layers):
             return
         if len({im.size for im in layers}) > 1:
-            errs.append(f"{kind} images differ in size (draw.js asserts they match)")
+            errs.append(f"{kind} images differ in size (draw.ts asserts they match)")
             return
         # All layers share a crop. Ignore near-black blend noise and near-zero alpha.
         w, h = layers[0].size
@@ -147,7 +144,7 @@ def check(tid):
     folder = os.path.join(IMG, tid)
     on_disk = set(os.listdir(folder)) if os.path.isdir(folder) else set()
     for extra in sorted(on_disk - expected):
-        warns.append(f"unreferenced file {tid}/{extra} (count or has* flag too low?)")
+        warns.append(f"unreferenced file {tid}/{extra} (missing mask or has* flag?)")
     return errs, warns
 
 
@@ -155,7 +152,7 @@ ids = sys.argv[1:] or list(TALENTS)
 failed = False
 for tid in ids:
     if tid not in TALENTS:
-        print(f"{tid}: not in talents.json")
+        print(f"{tid}: not in talents.ts")
         failed = True
         continue
     errs, warns = check(tid)
