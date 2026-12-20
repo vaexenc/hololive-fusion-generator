@@ -1,73 +1,97 @@
 # Source art for the remaining talents
 
-Status as of 2026-12-19. The search is for official art that can become a 1000×1000 portrait for every talent not yet in the generator. The files are in `_ignore/remaining-renders/`, which is gitignored and exists only on the user's machine. Its `sources.txt` lists each file with its size and where it came from.
+Status as of 2026-12-20. The search is for official art that can become a 1000×1000 portrait for every talent not yet in the generator. The files are in `_ignore/remaining-renders/`, which is gitignored and exists only on the user's machine. Its `sources.txt` lists each file with its size and where it came from.
 
 ## Scope
 
 The roster comes from [talent-list.md](talent-list.md). These are excluded:
 
-- the 20 talents already in the project
 - terminated talents: Yozora Mel, Hitomi Chris and Uruha Rushia
 - hololive China and HOLOSTARS
 - A-chan, who is staff and not on the list
 
-Graduated and affiliate talents are included. So is Mano Aloe, who resigned and was not terminated. That leaves 59 talents.
+Graduated and affiliate talents are included. So is Mano Aloe, who resigned and was not terminated. When the search started, 20 talents were in the project and 59 remained. Since then, Lamy, Aqua, Mio, Kanata, Fauna, La+ and Moona have been added to the generator from files found here.
 
 ## What counts as usable
 
 - **Size.** A 1000×1000 crop at native resolution has to show the head and torso, framed like `_ignore/polka.png` and `_ignore/botan.png`. In those, the head runs from the top of the hair to the chin and takes about 38% of the frame. So the source needs a head of roughly 380 px or more. Aki's head is about 440 px and was accepted. Crop tight to the top of the hair, with little padding above.
 - **Pose.** Only a regular, neutral front view is usable. Dynamic poses, tilted heads, three-quarter views and hands on the face are all rejected.
-- **Outfit.** Use the debut outfit, in its current version. Some defaults were redrawn, for example IRyS (IRyS 2.0), Flare (the chest cutout was removed) and Nene. The first image on the official talent page (`pr-img_01`) is a good reference for the current version.
-- **Official art only.** Fan art is not acceptable. Many Danbooru posts are fan art, so check each one's artist and source.
-- **Format.** A transparent PNG is preferred. A white background is acceptable.
+- **Outfit.** Use the debut outfit, in its current version. Some defaults were redrawn, for example IRyS (IRyS 2.0), Flare (the chest cutout was removed) and Nene. Kaela's current default is the one on her official `pr-img_02`. The official talent page is the reference for the current version: `pr-img_01` is usually the default outfit, and `pr-img_02` is usually the same outfit as a neutral front view.
+- **Official art only.** Fan art is not acceptable. Art by the talent's designer, the official site, official accounts and press releases counts.
+- **Format.** A transparent PNG is preferred. A white or plain background is acceptable.
+
+## Status
+
+19 talents have a usable file in the root of `_ignore/remaining-renders/`. Seven of them are now in the generator.
+
+| Talent | File | Source |
+| --- | --- | --- |
+| Aki | aki.png | Danbooru 3931929 |
+| Mano Aloe | aloe.png | `_ignore/sorted, unfiltered` |
+| Aqua (in generator) | aqua.png | `_ignore/sorted, unfiltered` |
+| Ayame | ayame.jpg | `_ignore/sorted, unfiltered` |
+| Fauna (in generator) | fauna.png | `_ignore/sorted, unfiltered` |
+| Flare | flare.png | `_ignore/sorted, unfiltered`, revised costume |
+| Iofi | iofi.png | `_ignore/sorted, unfiltered` |
+| Iroha | iroha.png | old official site bust, 3226×3226, transparent |
+| IRyS | irys.jpg | redjuice's IRyS 2.0 design sheet, 5287×3728 |
+| Kanade | kanade.jpg | her pre-debut post on X, 1997×4096 |
+| Kanata (in generator) | kanata.png | `_ignore/sorted, unfiltered` |
+| Lamy (in generator) | lamy.png | Danbooru 4038107, old official site bust |
+| La+ (in generator) | laplus.png | `_ignore/sorted, unfiltered` |
+| Lui | lui.png | `_ignore/sorted, unfiltered` |
+| Matsuri | matsuri.png | `_ignore/sorted, unfiltered` |
+| Mio (in generator) | mio.jpg | Danbooru 3341438, designer's reveal art |
+| Moona (in generator) | moona.jpg | her debut post on X (via Danbooru 3859585) |
+| Risu | risu.jpg | designer yatomi's reference sheet on X, 4096×2840 |
+| Sana | sana.png | `_ignore/sorted, unfiltered` |
+
+Notes on the files that need care:
+
+- **Kanade:** flat yellow background, close to her hair color. A large face close-up overlaps the lower body from y≈1450 on the right, below any portrait crop.
+- **Risu:** a reference sheet. Crop x≈75–1075 from y≈240 to avoid the name text and the hood detail.
+- **IRyS:** a reference sheet with a patterned light gray background. Text starts at x≈1510, so crop around x 500–1500.
+
+40 talents have no usable file: Roboco, Miko, AZKi, Shion, Choco, Subaru, Noel, Marine, Watame, Luna, Koyori, Chloe, Mela, Sopia, Tsuzuri, Kyoko, Zeta, Kaela, Kobo, Kronii, Mumei, Bae, Shiori, Bijou, Nerissa, Fuwawa, Mococo, Elizabeth, Gigi, Cecilia, Raora, Ao, Ririka, Raden, Hajime, Riona, Niko, Su, Chihaya and Vivi.
 
 ## Folder layout (`_ignore/remaining-renders/`)
 
 | Location | Contents |
 | --- | --- |
-| root (15) | Usable: aki, aloe, aqua, ayame, fauna, flare, iofi, kanata, lamy, laplus, lui, matsuri, mio, moona, sana |
-| `_borderline/` (1) | bae: the front view on the reference sheet is neutral, but the head is only about 350 px (an estimate; check it) and text labels sit next to the figure |
-| `_undersized/` (40) | The best render found for each remaining talent. These are reference only: none meets the size bar, and many official ones are dynamic poses |
-| none (3) | subaru, marine, kanade: the only large files were dynamic poses and were removed. `_ignore/sorted, unfiltered/subaru/subaru.png` is a neutral front bust but only 800×800 |
+| root (19) | Usable files, listed above |
+| `_borderline/` (3) | `bae.png`: reference sheet, front view head about 350 px, text labels next to the figure. `luna_bust.png`: old official site bust, 3266×3265, transparent, debut outfit, but both hands are raised in a wave. `mumei_bust.jpg`: designer Azure's front bust in the default outfit, 2508×3279, but she is laughing with her eyes closed. |
+| `_undersized/` | Reference only, none meets the size bar. `<id>.webp` or `<id>.png` is the official `pr-img_01` or a local file. `<id>_pr-img_02.*` is the official neutral front view, added for 37 talents. `koyori_sheet.jpg`, `iroha_sheet.jpg` and `gigi_sheet.png` are designer reference sheets with heads of about 305–310 px. |
+
+Nothing is deleted from these folders; new finds are added next to the existing files.
 
 ## Open items
 
-1. **Wiki files to check.** The user is saving these into `_ignore/wiki-downloads/`. Nobody has looked at them yet, so their poses and outfit versions are unknown. Noel's `Full Illustration 02` (878×2851) was skipped because it is too narrow for a 1000 px crop.
-
-   ```
-   https://virtualyoutuber.fandom.com/wiki/File:Yuzuki_Choco_-_Full_Illustration_02.jpg
-   https://virtualyoutuber.fandom.com/wiki/File:Yuzuki_Choco_-_Full_Illustration_03.jpg
-   https://virtualyoutuber.fandom.com/wiki/File:Yuzuki_Choco_Full_Body.png
-   https://virtualyoutuber.fandom.com/wiki/File:Otonose_Kanade_Full_Body.jpg
-   https://virtualyoutuber.fandom.com/wiki/File:Ayunda_Risu_-_Full_Illustration_01-1.png
-   https://virtualyoutuber.fandom.com/wiki/File:Houshou_Marine_-_Full_Illustration_02.jpg
-   https://virtualyoutuber.fandom.com/wiki/File:Oozora_Subaru_-_Full_Illustration_04.jpg
-   https://virtualyoutuber.fandom.com/wiki/File:Murasaki_Shion_-_Full_Illustration_03-1.jpg
-   https://virtualyoutuber.fandom.com/wiki/File:Kazama_Iroha_Portrait.png
-   https://virtualyoutuber.fandom.com/wiki/File:Hakui_Koyori_Portrait.png
-   https://virtualyoutuber.fandom.com/wiki/File:Robocosan_2022_Portrait.png
-   https://virtualyoutuber.fandom.com/wiki/File:Hiodoshi_Ao_Full_Body.jpg
-   ```
-
-2. **Miko.** `_ignore/sorted, unfiltered/miko/miko.png` is 1070×1070 and transparent. It is a neutral front bust in her current default outfit, with the head at about 45% of the frame. It is large enough, but it looks like a render of her 3D model rather than a drawing. Undecided.
-3. **Kaela.** The official site's first image does not match the debut outfit (white dress, black jacket) in `_ignore/sorted, unfiltered/kaela`. Which one is her current default is unknown.
-4. **Upscaling.** Some neutral front views in the right outfit fall about 20–50% short: Subaru's 800 px bust, Luna, Watame, Chloe (unmasked), Iroha, Kobo, Mumei and Bae. An anime upscaler such as Real-ESRGAN's anime model, used at no more than 1.5×, would make them usable. No decision has been made.
-5. **No neutral front view at any size.** Several talents' only official art is a dynamic pose, for example Gigi, Cecilia, Raora, FuwaMoco, Bijou, Riona, Niko and IRyS 2.0. For these, the designer's concept or reference sheet is the remaining hope.
+1. **Borderline decisions.** Luna's waving bust, Mumei's eyes-closed bust and Bae's sheet need a decision.
+2. **Miko.** `_ignore/sorted, unfiltered/miko/miko.png` is 1070×1070 and transparent, a neutral front bust in her current default outfit. It is large enough, but it looks like a render of her 3D model rather than a drawing. None of her official images shows the default outfit in a neutral pose.
+3. **Alternate outfits.** Large neutral front views exist in outfits that are not the default: Choco's second outfit (1261×4096, Danbooru 3577181), Shion's gothic lolita dress (2097×3820, 4203950), Mumei's casual outfit (2000×3424, 7259985) and Shiori's red dress (2396×3000, 8707754). None was saved.
+4. **Leads not yet followed:**
+   - The Wayback listing for `custom-images.strikinglycdn.com` (the old site's second CDN host) timed out. It may hold more old-site busts, for example holoX.
+   - Designers' Pixiv originals can be larger than their X posts. Gigi's sheet is 6162×2400 on Pixiv against 4096×1595 on X. The other Justice designers (MEPHISTO, DSmile, Nekojira) and the Advent designers have not been checked on Pixiv.
+   - The official hololive DEV_IS account on X may have posted the debut visuals at full size.
+   - PR TIMES releases for ID gen 1, ID gen 3, IRyS, Advent, Justice and FLOW GLOW have not been found.
 
 ## Sources
 
 | Source | Notes |
 | --- | --- |
-| Official site (`hololive.hololivepro.com/en/talents/<slug>/`) | `pr-img_NN` images, mostly 2000×2000 WebP with the figure about 1850 px tall, so the head is about 250–300 px. Older full-size uploads such as `*_pr-img_211117.png` have been deleted (404). Use these for outfit reference. |
-| Old official site (www.hololive.tv, hosted on Strikingly) | Origin of polka.png and botan.png (busts from `/member`) and of large portfolio images (Iofi 2660×8640, Aqua 2048×4424, Haato 3992×3992). Offline; only Wayback copies remain. Filenames like `641506_266480.png` in `_ignore/sorted, unfiltered` are Strikingly CDN names. The portfolio pages (`/portfolio/items/<id>`) have not been scraped yet. Covers only talents from before mid-2021. |
-| PR TIMES, Cover company 30268 (`prtimes.jp/main/html/rd/p/0000NNNNN.000030268.html`, originals at `prtimes.jp/i/30268/<NNN>/origin/<file>`) | The ID gen 2 release (319) had 4500×7848 originals, which is where reine.jpg came from. Checked and small: 106, 196, 267, 562, 978 and 1060. Release 1269 (ASOBI★MAWARI-TAI!) only has a large logo. Not found yet: ID gen 1, ID gen 3, Council, IRyS, Advent, FLOW GLOW. The release list page renders client-side, so find releases by web search. |
-| Danbooru API | Works with a neutral User-Agent; the default browser UA gets a 403. Anonymous searches are limited to 2 tags. Character tags with `_(1st_costume)` exist for nearly every talent. `md5:<hash>` finds a post from a local file. `source:*hololive.tv*` and similar find official uploads. Mixed fan and official art. |
-| Virtual YouTuber Fandom wiki | The API works and lists every file with its size. The image CDN (static.wikia.nocookie.net) returns 403 to scripts; getting past it with a faked Referer was blocked as unauthorized access, so download these files by hand in a browser. |
-| hololive.wiki (Hololive Fan Wiki) | Could not connect. Might work in a real browser. |
-| Pixiv, X | Not tried. Designers post their reveal art there at full size. Ayame's 2660×7579 came from the designer's Pixiv. Probably needs a logged-in browser. |
+| Official site (`hololive.hololivepro.com/en/talents/<slug>/`) | `pr-img_NN` images, mostly 2000×2000 WebP with the figure about 1850 px tall, so the head is about 250–300 px. Older full-size PNG uploads have been deleted (404), and the old PNGs that Wayback kept are smaller (Kronii's was 1000×1440). The WordPress media API (`?rest_route=/wp/v2/media`) answers but returns nothing. Use these for outfit reference. |
+| Old official site (www.hololive.tv, hosted on Strikingly) | The CDN still serves originals: take an image URL from an archived page and drop the resize part, giving `https://user-images.strikinglycdn.com/res/hrscywv4p/image/upload/1369026/<name>`. To find names, use Wayback's CDX listing of that CDN path filtered on `1369026`, and the monthly snapshots of `/member` and `/memberold`. This gave Iroha and Luna; all other large busts there are talents already in the project, terminated talents or HOLOSTARS. The Japanese-named bust-ups (`…バストアップ…`) are only 800×800. |
+| PR TIMES, Cover company 30268 (`prtimes.jp/main/html/rd/p/0000NNNNN.000030268.html`, originals at `prtimes.jp/i/30268/<NNN>/origin/<file>`) | ID gen 2 (319) had 4500×7848 originals, the source of reine.jpg. Council (478) has 720×720 busts only; the `resize` path is a smaller 650×650 copy. Small: 106, 196, 267, 562, 978 (ReGLOSS) and 1060. Release 1269 (ASOBI★MAWARI-TAI!) only has a large logo. The release list renders client-side, so find releases by web search. |
+| Virtual YouTuber Fandom wiki | The API works; the image CDN returns 403 to scripts, so get files elsewhere. Each file page's wikitext has a `Source:` line, usually a post on X; follow it there. The talent page's "External links" section lists the talent's X account, and the infobox's `character_designer` field links the designer's. |
+| X, through fxtwitter | `https://api.fxtwitter.com/<user>/status/<id>` returns a post's images with their original sizes, and `https://pbs.twimg.com/media/<id>.jpg?name=orig` serves them. Originals are capped at 4096 px on the long side. Talents' own debut and pre-debut posts are worth checking: Moona's and Kanade's were 4096 px tall, while Ririka's and Ao's were only 900×1200 and 1450×2048. |
+| Danbooru API | Use only when the user allows it for the task. Needs a neutral User-Agent. Anonymous searches allow 2 tags. Useful searches: `source:*twitter.com/<account>/*` (and the `x.com` form) for a talent's or designer's own posts, `<character> <designer artist tag>`, and `<character> reference_sheet`. Find a designer's artist tag with `artists.json?search[url_matches]=*x.com/<handle>*`; the `twitter.com` form often finds nothing. Some posts are restricted and have no `file_url`. Many tall results are artbook scans from e-hentai, with paper texture. |
+| Pixiv, fanbox | Designers sometimes post larger versions here than on X (Gigi's sheet on Pixiv, redjuice's IRyS sheets on fanbox). Reached through Danbooru's source links so far. |
+| hololive.wiki (Hololive Fan Wiki) | Could not connect (TLS error). |
 
 ## Lessons
 
 - Measure head size in a native-resolution crop. Thumbnails mislead: Aki was first estimated at 360 px and is about 440 px, and Moona's 1261×4096 file was wrongly rejected because it looked small as a thumbnail.
 - Tall, narrow full-body files (about 1250×4096) usually pass. Files around 2800 px tall are close to the bar.
-- Danbooru's "official art" tag mostly finds birthday, album and event art. Large default-outfit design art is rare outside the old official site.
+- Designer reference sheets pass when they are tall enough: Risu's (2840 px tall) and IRyS's (3728) do, while sheets around 1300–1800 px tall (ReGLOSS, ASOBI★MAWARI-TAI!, Justice on X) do not.
+- `pr-img_02` is a neutral front view for most talents. An earlier note that Gigi, Cecilia, Raora, Riona and Niko had no neutral front view was wrong; it came from looking only at `pr-img_01`.
+- Danbooru's "official art" tag mostly finds birthday, album and event art. Large default-outfit design art is rare outside the old official site, designers' sheets and talents' own debut posts.
