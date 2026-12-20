@@ -59,7 +59,7 @@ function preloadFonts(): Plugin {
 
 export default defineConfig({
 	publicDir: "static",
-	server: {host: true, port: 8080},
+	server: {host: true},
 	plugins: [
 		react(),
 		babel({presets: [reactCompilerPreset()]}),
