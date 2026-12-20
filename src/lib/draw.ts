@@ -8,7 +8,7 @@ import {
 	type Tonal
 } from "./talent.ts";
 import {applyMask, createRamp} from "./tonal.ts";
-import type {UnitinuType} from "./unitinu.ts";
+import type {MirroredUnitinuType, UnitinuType} from "./unitinu.ts";
 
 const rectPointTypes = ["topLeft", "topRight", "bottomLeft", "bottomRight"] as const;
 const unitinuAngle = degToRad(6);
@@ -560,13 +560,11 @@ function createCanvasMirrorToRight(canvas: HTMLCanvasElement): HTMLCanvasElement
 	return newCanvas;
 }
 
-function drawUnitinu(
+function createUnitinu(
 	canvas: HTMLCanvasElement,
-	unitinuType: UnitinuType,
+	unitinuType: MirroredUnitinuType,
 	drawSecond: DrawSecond
 ): HTMLCanvasElement {
-	if (unitinuType.side === "none") return canvas;
-
 	const chinX = canvas.width * drawSecond.faceCenterX;
 	const chinY = canvas.height * drawSecond.unitinu.faceChinY;
 	let topPadding = 0;
@@ -765,26 +763,25 @@ export async function drawFusion(
 	const drawId = ++currentDrawId;
 	const ctx = get2d(canvasDOM);
 	const key = [id1, id2].join("/");
-	// Mirror controls only change the final crop. Keep one unmirrored portrait.
+	// Mirror controls only change the final crop, so the unmirrored fusion is kept for reuse.
 	let fusion = lastFusion && lastFusion.key === key ? lastFusion.canvas : null;
 	if (!fusion) {
 		fusion = await drawResult(id1, id2);
 		if (currentDrawId !== drawId) return;
 		lastFusion = {key, canvas: fusion};
 	}
-	const canvasResult =
-		unitinuType.side === "none"
-			? fusion
-			: drawUnitinu(fusion, unitinuType, getTalentById(id2).draw.second);
+	const drawSecond = getTalentById(id2).draw.second;
+	const portrait =
+		unitinuType.side === "none" ? fusion : createUnitinu(fusion, unitinuType, drawSecond);
 	drawBg(canvasDOM);
 	const {width: w, height: h} = resizeToContain(
 		canvasDOM.width,
 		canvasDOM.height,
-		canvasResult.width,
-		canvasResult.height
+		portrait.width,
+		portrait.height
 	);
 	ctx.drawImage(
-		canvasResult,
+		portrait,
 		getAlignPos(canvasDOM.width, w, 0.5),
 		getAlignPos(canvasDOM.height, h, 1),
 		w,

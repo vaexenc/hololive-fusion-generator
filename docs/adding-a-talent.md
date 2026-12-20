@@ -155,7 +155,7 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 
 ### Tilted heads
 
-`rotation` turns the canvas around its **top-left corner** (0, 0), not around the face. Every `second` coordinate is then measured in that rotated frame, including `unitinu.faceChinY`, because `drawUnitinu` rotates the chin point the same way. That's why Sora's `faceCenterX` is 0.38 even though her face is near the middle of the image.
+`rotation` turns the canvas around its **top-left corner** (0, 0), not around the face. Every `second` coordinate is then measured in that rotated frame, including `unitinu.faceChinY`, because `createUnitinu` rotates the chin point the same way. That's why Sora's `faceCenterX` is 0.38 even though her face is near the middle of the image.
 
 To turn a point you measured on the image, (X, Y) in pixels, into rotated-frame values for rotation θ:
 
