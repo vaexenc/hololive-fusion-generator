@@ -1491,6 +1491,92 @@ export const talents: Record<string, Talent> = {
 		}
 	},
 
+	lui: {
+		enabled: true,
+		name: {
+			last: "takane",
+			first: "lui",
+			lastBefore: "taka",
+			lastAfter: "kane",
+			firstBefore: "lu",
+			firstAfter: "ui"
+		},
+		first: {
+			mouth: {
+				x: 0.49645390070921985,
+				y: 0.4473684210526316,
+				width: 0.9078014184397163,
+				hasSub: true,
+				hasAdd: false
+			},
+			nose: {
+				x: 0.525,
+				y: 0.4782608695652174,
+				hasSub: true,
+				hasAdd: false
+			},
+			eyes: {
+				areDifferent: true,
+				xLeft: 0.2033898305084746,
+				xRight: 0.96045197740113,
+				y: 0.5357142857142857
+			},
+			palettes: {
+				hair: [
+					["#301820", "#672c32", "#a45155", "#d48888", "#ed9d9a", "#ffc2ba", "#fffafa"],
+					["#3c1d23", "#7d4344", "#b87377", "#e8adac", "#facfce", "#fff0ee", "#ffffff"]
+				],
+				body: [
+					["#0f0b12", "#29111f", "#48142d", "#70143d", "#961f55", "#d14e7d", "#f6b6d2"],
+					["#211a23", "#594957", "#9a8b97", "#d9cfd3", "#f1ebef", "#faf6f9", "#ffffff"],
+					["#040508", "#100d13", "#1e1c24", "#322f39", "#4d4a57", "#8b8791", "#faf9ff"],
+					["#370d1d", "#700f2a", "#9f1d3d", "#c5284a", "#f33860", "#ff8e9d", "#fff1ef"]
+				],
+				etc: [
+					["#301720", "#5e3620", "#a5693a", "#d69e58", "#f2c56c", "#ffe59a", "#fff8e4"],
+					["#111016", "#3a3944", "#6f6874", "#aba6a9", "#d4ced2", "#efeef2", "#ffffff"]
+				]
+			}
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.426,
+				width: 0.062
+			},
+			nose: {
+				y: 0.363
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.044,
+				width: 0.07,
+				y: 0.314
+			},
+			unitinu: {
+				faceChinY: 0.489,
+				downPadding: 0.022
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.94},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82}
+				],
+				body: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.75},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]}
+				],
+				etc: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]}
+				]
+			}
+		}
+	},
+
 	iroha: {
 		enabled: true,
 		name: {
