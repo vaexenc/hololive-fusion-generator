@@ -809,6 +809,91 @@ export const talents: Record<string, Talent> = {
 		}
 	},
 
+	flare: {
+		enabled: true,
+		name: {
+			last: "shiranui",
+			first: "flare",
+			lastBefore: "shira",
+			lastAfter: "nui",
+			firstBefore: "fla",
+			firstAfter: "are"
+		},
+		first: {
+			mouth: {
+				x: 0.5,
+				y: 0.34615384615384615,
+				width: 0.8780487804878049,
+				hasSub: true,
+				hasAdd: true
+			},
+			nose: {
+				x: 0.5096153846153846,
+				y: 0.6,
+				hasSub: true,
+				hasAdd: true
+			},
+			eyes: {
+				areDifferent: true,
+				xLeft: 0.18974358974358974,
+				xRight: 0.9179487179487179,
+				y: 0.48872180451127817
+			},
+			palettes: {
+				hair: [
+					["#3e171b", "#7d3030", "#b86447", "#e7aa73", "#ffcb91", "#ffe4af", "#fff4d6"],
+					["#422522", "#8d5b50", "#cdbbb3", "#e5e4e6", "#f7f5f7", "#fbfbff", "#ffffff"]
+				],
+				body: [
+					["#040619", "#071439", "#0c2e5b", "#23558a", "#4685b3", "#82bee2", "#e3faff"],
+					["#1b2435", "#58708c", "#89a7bc", "#bedbe4", "#e2edf1", "#fbfafa", "#ffffff"],
+					["#07173c", "#154678", "#3b7abb", "#6db1f0", "#a4dbfc", "#d0f4ff", "#ffffff"]
+				],
+				etc: [
+					["#210914", "#510f13", "#8b1c14", "#dc2409", "#f44c22", "#ff9263", "#ffede7"],
+					["#060820", "#171031", "#221a4a", "#392d6c", "#6063b7", "#9dbeed", "#ffffff"]
+				]
+			}
+		},
+		second: {
+			faceCenterX: 0.4995,
+			mouth: {
+				y: 0.525,
+				width: 0.068
+			},
+			nose: {
+				y: 0.4835
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.046,
+				width: 0.071,
+				y: 0.421
+			},
+			unitinu: {
+				faceChinY: 0.569,
+				upAngle: 2.5,
+				downPadding: 0.025
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.76}
+				],
+				body: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.66},
+					{levels: [0, 45, 91, 128, 166, 210, 255]}
+				],
+				etc: [
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84},
+					{levels: [0, 45, 91, 128, 166, 210, 255]}
+				]
+			}
+		}
+	},
+
 	kanata: {
 		enabled: true,
 		name: {

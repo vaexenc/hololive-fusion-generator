@@ -4,12 +4,12 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
-| hololive Japan | 35 | 8 | 20 |
+| hololive Japan | 35 | 8 | 21 |
 | hololive Indonesia | 9 | 0 | 4 |
 | hololive English | 16 | 4 | 6 |
 | hololive DEV_IS | 9 | 1 | 0 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **30** |
+| **Total** | **69** | **19** | **31** |
 
 ## hololive Japan
 
@@ -60,7 +60,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 | --- | --- | --- | --- |
 | Usada Pekora | 2019-07-17 | Active | ✅ |
 | Uruha Rushia | 2019-07-18 | Contract terminated 2022-02-24 |  |
-| Shiranui Flare | 2019-08-07 | Active |  |
+| Shiranui Flare | 2019-08-07 | Active | ✅ |
 | Shirogane Noel | 2019-08-08 | Active |  |
 | Houshou Marine | 2019-08-11 | Active |  |
 
