@@ -1,3 +1,6 @@
+import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
+import PrevIcon from "@material-design-icons/svg/outlined/chevron_left.svg?react";
+import NextIcon from "@material-design-icons/svg/outlined/chevron_right.svg?react";
 import CloseIcon from "@material-design-icons/svg/outlined/close.svg?react";
 import {useEffect, useRef} from "react";
 import {cycleBackground, getRandomDifferentBackgroundIndex} from "../lib/background.ts";
@@ -20,7 +23,8 @@ const stateClasses: Record<InfoState, string> = {
 };
 
 const backgroundButtonClasses =
-	"mx-0.5 mt-2 cursor-pointer rounded-[0.3em] border border-black/20 px-3 py-3 font-bold hover:bg-[rgb(90%,90%,90%)] active:bg-[rgb(85%,85%,85%)]";
+	"inline-flex h-10 cursor-pointer items-center gap-1 rounded-full bg-white text-sm font-bold shadow-sm ring-1 ring-black/10 transition hover:bg-neutral-100 active:scale-95 active:bg-neutral-200";
+const backgroundIconClasses = "size-5 fill-current";
 const linkClasses = "font-bold text-[rgb(30%,30%,30%)] underline hover:text-[rgb(121,121,121)]";
 const listClasses = "info-list list-disc space-y-1.5 pl-5 wide:pl-7";
 const nestedListClasses = "mt-1.5 list-disc space-y-1.5 pl-4 wide:pl-6";
@@ -77,27 +81,32 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 			</button>
 			<div className="relative max-h-[60vh] w-full overflow-auto pb-4 wide:px-4">
 				<h2 className="text-2xl font-bold">Background Switcher</h2>
-				<button
-					type="button"
-					onClick={() => onBackgroundChange(cycleBackground(backgroundIndex, -1))}
-					className={backgroundButtonClasses}
-				>
-					&lt; prev
-				</button>{" "}
-				<button
-					type="button"
-					onClick={() => onBackgroundChange(cycleBackground(backgroundIndex, 1))}
-					className={backgroundButtonClasses}
-				>
-					next &gt;
-				</button>{" "}
-				<button
-					type="button"
-					onClick={() => onBackgroundChange(getRandomDifferentBackgroundIndex(backgroundIndex))}
-					className={backgroundButtonClasses}
-				>
-					random
-				</button>
+				<div className="mt-2 flex flex-wrap gap-2">
+					<button
+						type="button"
+						onClick={() => onBackgroundChange(cycleBackground(backgroundIndex, -1))}
+						className={`${backgroundButtonClasses} pr-3 pl-2`}
+					>
+						<PrevIcon aria-hidden className={backgroundIconClasses} />
+						Prev
+					</button>
+					<button
+						type="button"
+						onClick={() => onBackgroundChange(cycleBackground(backgroundIndex, 1))}
+						className={`${backgroundButtonClasses} pr-2 pl-3`}
+					>
+						Next
+						<NextIcon aria-hidden className={backgroundIconClasses} />
+					</button>
+					<button
+						type="button"
+						onClick={() => onBackgroundChange(getRandomDifferentBackgroundIndex(backgroundIndex))}
+						className={`${backgroundButtonClasses} pr-3 pl-2.5`}
+					>
+						<RandomIcon aria-hidden className={backgroundIconClasses} />
+						Random
+					</button>
+				</div>
 				<h2 className="mt-5 text-2xl font-bold">Info</h2>
 				<ul className={listClasses}>
 					<li>
