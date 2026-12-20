@@ -7,6 +7,7 @@ A static web page that combines two Hololive talents into one name and portrait,
 - `pnpm dev`: Vite dev server on all interfaces, on Vite's default port 5173. Check drawing changes here.
 - `pnpm test`: Vitest. Covers only `src/lib/` (names, talent lookup, picking talents, tonal ramps, util); nothing tests drawing.
 - `pnpm lint`: Oxlint.
+- `pnpm fmt`: formats with oxfmt (`.oxfmtrc.json`). `pnpm fmt:check` only reports.
 - `pnpm build`: type-checks with `tsc -b`, then builds into `dist/` (gitignored). `static/CNAME` is copied along.
 - `pnpm release`: builds and pushes `dist/` to the `gh-pages` branch, which **publishes the live site**. Ask before running it. (Not `pnpm deploy`, which is a built-in pnpm command.)
 - `python scripts/validate-talent.py [id ...]`: checks talents' data against their image files. Needs Pillow and Node 24.
@@ -27,7 +28,7 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 
 ## Code style
 
-Formatted with Prettier, but no config is committed. Match the existing code: tabs, double quotes, about 100 columns, no spaces inside braces (`{x: 0}`), no trailing commas.
+Formatted with oxfmt (`.oxfmtrc.json`): tabs, double quotes, 120 columns, no spaces inside braces (`{x: 0}`), no trailing commas, sorted imports.
 
 React: the React Compiler memoizes components, so don't add `useMemo`, `useCallback` or `memo`. Keep render pure.
 

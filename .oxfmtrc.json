@@ -1,0 +1,23 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"ignorePatterns": ["*.md", "scripts/prepare-tonal.js"],
+	"bracketSpacing": false,
+	"endOfLine": "lf",
+	"printWidth": 120,
+	"quoteProps": "preserve",
+	"semi": true,
+	"singleAttributePerLine": false,
+	"singleQuote": false,
+	"tabWidth": 4,
+	"trailingComma": "none",
+	"useTabs": true,
+	"sortPackageJson": false,
+	"sortImports": {
+		"groups": [
+			["builtin", "external", "internal", "subpath", "unknown"],
+			["parent", "sibling", "index"]
+		],
+		"newlinesBetween": false,
+		"partitionByNewline": true
+	}
+}

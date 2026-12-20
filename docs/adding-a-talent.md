@@ -92,7 +92,7 @@ After cropping, subtract the left and top offsets from the original anchor in pi
 
 ## Data entry
 
-Entries are TypeScript object literals, formatted with Prettier like the rest of the code. Comments are allowed, for example to explain a tuned value.
+Entries are TypeScript object literals, formatted with oxfmt like the rest of the code. Comments are allowed, for example to explain a tuned value.
 
 Where the entry sits in `talents.ts` sets its place in the dropdown and in up/down cycling. The current order is roughly by branch and generation: sora, suisei, fubuki, matsuri, haato, aqua, mio, okayu, korone, pekora, flare, kanata, coco, towa, botan, polka, nene, lamy, laplus, lui, iroha, moona, iofi, ollie, anya, reine, calli, kiara, ina, gura, ame, sana, fauna.
 
