@@ -4,4 +4,4 @@
 
 Dynamically generate combinations of names and portraits of Hololive characters automatically on the fly.
 
-Currently features 32 of hololive's 80+ current and former talents. Made with React, TypeScript and Tailwind CSS.
+Currently features 33 of hololive's 80+ current and former talents. Made with React, TypeScript and Tailwind CSS.

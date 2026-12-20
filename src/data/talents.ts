@@ -2551,6 +2551,93 @@ export const talents: Record<string, Talent> = {
 		}
 	},
 
+	sana: {
+		enabled: true,
+		name: {
+			last: "tsukumo",
+			first: "sana",
+			lastBefore: "tsuku",
+			lastAfter: "kumo",
+			firstBefore: "sa",
+			firstAfter: "na"
+		},
+		first: {
+			mouth: {
+				x: 0.48695652173913045,
+				y: 0.16279069767441862,
+				width: 0.991304347826087,
+				hasSub: true,
+				hasAdd: true
+			},
+			nose: {
+				x: 0.5185185185185185,
+				y: 0.6341463414634146,
+				hasSub: true,
+				hasAdd: false
+			},
+			eyes: {
+				areDifferent: true,
+				xLeft: 0.18,
+				xRight: 0.92,
+				y: 0.5046728971962616
+			},
+			palettes: {
+				hair: [
+					["#322329", "#8a6b6a", "#cf9e8e", "#efd0b9", "#f0d9c6", "#e3f1ea", "#ffffff"]
+				],
+				body: [
+					["#301822", "#87605a", "#c38c77", "#e7c7b1", "#ede1d3", "#eff6f2", "#ffffff"],
+					["#020104", "#070b23", "#101540", "#121e70", "#293593", "#555cce", "#eeefff"],
+					["#010104", "#040408", "#07070e", "#0c1030", "#171940", "#353967", "#d5d9ff"],
+					["#321321", "#76394b", "#b65c71", "#d77e8a", "#e4979f", "#f0bcc5", "#fff5f5"]
+				],
+				etc: [
+					["#2b1517", "#6d3927", "#b46934", "#e6a668", "#ffd588", "#ffeba9", "#ffffff"],
+					["#250f27", "#7c0d49", "#be0057", "#ed007f", "#ff4fac", "#ff9cdd", "#fffaff"],
+					["#261c35", "#52456f", "#8d74a4", "#bfa9ca", "#e8cdda", "#f6e5f1", "#ffffff"],
+					["#0b0925", "#14134e", "#2e21b1", "#3032d0", "#5654ec", "#9193ff", "#ffffff"]
+				]
+			}
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.419,
+				width: 0.057
+			},
+			nose: {
+				y: 0.374
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.04,
+				width: 0.0555,
+				y: 0.3245
+			},
+			unitinu: {
+				faceChinY: 0.475,
+				upAngle: 3,
+				downPadding: 0.045
+			},
+			maskShading: true,
+			masks: {
+				hair: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88}],
+				body: [
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]}
+				],
+				etc: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.9},
+					{levels: [0, 45, 91, 128, 166, 210, 255]}
+				]
+			}
+		}
+	},
+
 	fauna: {
 		enabled: true,
 		name: {
