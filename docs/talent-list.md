@@ -4,12 +4,12 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
-| hololive Japan | 35 | 8 | 18 |
+| hololive Japan | 35 | 8 | 19 |
 | hololive Indonesia | 9 | 0 | 4 |
 | hololive English | 16 | 4 | 6 |
 | hololive DEV_IS | 9 | 1 | 0 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **28** |
+| **Total** | **69** | **19** | **29** |
 
 ## hololive Japan
 
@@ -92,7 +92,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 | Takane Lui | 2021-11-27 | Active |  |
 | Hakui Koyori | 2021-11-28 | Active |  |
 | Sakamata Chloe | 2021-11-29 | Affiliate since 2025-01-26 |  |
-| Kazama Iroha | 2021-11-30 | Active |  |
+| Kazama Iroha | 2021-11-30 | Active | ✅ |
 
 ### ASOBI★MAWARI-TAI!
 

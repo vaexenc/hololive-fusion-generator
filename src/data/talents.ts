@@ -1491,6 +1491,88 @@ export const talents: Record<string, Talent> = {
 		}
 	},
 
+	iroha: {
+		enabled: true,
+		name: {
+			last: "kazama",
+			first: "iroha",
+			lastBefore: "kaza",
+			lastAfter: "zama",
+			firstBefore: "iro",
+			firstAfter: "ha"
+		},
+		first: {
+			mouth: {
+				x: 0.4838709677419355,
+				y: 0.6,
+				width: 0.946236559139785,
+				hasSub: true,
+				hasAdd: false
+			},
+			nose: {
+				x: 0.07142857142857142,
+				y: 0.7692307692307693,
+				hasSub: true,
+				hasAdd: false
+			},
+			eyes: {
+				areDifferent: true,
+				xLeft: 0.0875,
+				xRight: 0.9125,
+				y: 0.543859649122807
+			},
+			palettes: {
+				hair: [
+					["#412527", "#855744", "#daa989", "#f7d9bb", "#ffedda", "#fff8ed", "#ffffff"]
+				],
+				body: [
+					["#10202a", "#213e4d", "#498397", "#8ccedd", "#abe4ed", "#d0f2f6", "#ffffff"],
+					["#473131", "#876356", "#d9b8a2", "#f2dfcf", "#feefdc", "#fffaf4", "#ffffff"],
+					["#070608", "#171216", "#292023", "#433238", "#60585b", "#9aa7ad", "#faf4ef"],
+					["#202638", "#536379", "#a7b6c3", "#dbe2e8", "#f0f3f6", "#fafcfc", "#ffffff"]
+				],
+				etc: [
+					["#35211e", "#6a5038", "#a08c51", "#dbb969", "#f3d288", "#ffe4a7", "#fff7e2"],
+					["#250c12", "#50101b", "#79202d", "#ae202b", "#ed5259", "#ff9491", "#ffe5d4"]
+				]
+			}
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.434,
+				width: 0.044
+			},
+			nose: {
+				y: 0.394
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.036,
+				width: 0.066,
+				y: 0.342
+			},
+			unitinu: {
+				faceChinY: 0.489,
+				downPadding: 0.035
+			},
+			maskShading: true,
+			masks: {
+				hair: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78}],
+				body: [
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.92},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.74},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8}
+				],
+				etc: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]}
+				]
+			}
+		}
+	},
+
 	moona: {
 		enabled: true,
 		name: {
