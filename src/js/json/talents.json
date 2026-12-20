@@ -2378,5 +2378,113 @@
 				}
 			}
 		}
+	},
+	"fauna": {
+		"id": "fauna",
+		"enabled": true,
+		"name": {
+			"last": "ceres",
+			"first": "fauna",
+			"lastBefore": "ce",
+			"lastAfter": "res",
+			"firstBefore": "fau",
+			"firstAfter": "na"
+		},
+		"draw": {
+			"tonal": {
+				"maskShading": true,
+				"highlightLimit": {
+					"hair": [0.74, 0.77],
+					"body": [0.42, 0.8],
+					"etc": [0.86, 0.68]
+				},
+				"levels": {
+					"hair": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					],
+					"body": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					],
+					"etc": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					]
+				},
+				"hair": [
+					["#213740", "#538275", "#abd695", "#def2aa", "#f1ffce", "#fcfff0", "#ffffff"],
+					["#112f48", "#235478", "#4da495", "#79dfb3", "#a0f4dc", "#c8fcf0", "#ffffff"]
+				],
+				"body": [
+					["#3c2534", "#837084", "#d4c3c6", "#fbf3eb", "#fffaf6", "#ffffff", "#ffffff"],
+					["#0b1220", "#1d1b32", "#33384e", "#476377", "#63889a", "#93bfcb", "#f5ffff"]
+				],
+				"etc": [
+					["#171330", "#242252", "#2e3379", "#465ca3", "#4996bc", "#66e8dd", "#edffff"],
+					["#563649", "#a58059", "#cea167", "#e4c88a", "#f7e3b4", "#fff0e3", "#ffffff"]
+				]
+			},
+			"first": {
+				"hair": {
+					"colors": ["#def2aa", "#79dfb3"]
+				},
+				"body": {
+					"colors": ["#fbf3eb", "#476377"]
+				},
+				"etc": {
+					"colors": ["#465ca3", "#e4c88a"]
+				},
+				"mouth": {
+					"x": 0.5,
+					"y": 0.48,
+					"width": 0.9387755102040817,
+					"hasSub": true,
+					"hasAdd": true
+				},
+				"nose": {
+					"x": 0.37735849056603776,
+					"y": 0.76,
+					"hasSub": true,
+					"hasAdd": true
+				},
+				"eyes": {
+					"areDifferent": true,
+					"xLeft": 0.21863799283154123,
+					"xRight": 0.956989247311828,
+					"y": 0.5714285714285714
+				}
+			},
+			"second": {
+				"hair": {
+					"count": 2
+				},
+				"body": {
+					"count": 2
+				},
+				"etc": {
+					"count": 2
+				},
+				"mouth": {
+					"y": 0.55,
+					"width": 0.049
+				},
+				"nose": {
+					"y": 0.493
+				},
+				"eyes": {
+					"sides": "both",
+					"faceCenterXToEyeDistance": 0.045,
+					"width": 0.101,
+					"y": 0.424
+				},
+				"faceCenterX": 0.465,
+				"unitinu": {
+					"faceChinY": 0.628,
+					"upAngle": 3.5,
+					"downPadding": 0.045
+				}
+			}
+		}
 	}
 }

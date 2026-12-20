@@ -6,10 +6,10 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 | --- | ---: | ---: | ---: |
 | hololive Japan | 35 | 8 | 16 |
 | hololive Indonesia | 9 | 0 | 3 |
-| hololive English | 16 | 4 | 5 |
+| hololive English | 16 | 4 | 6 |
 | hololive DEV_IS | 9 | 1 | 0 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **24** |
+| **Total** | **69** | **19** | **25** |
 
 ## hololive Japan
 
@@ -154,7 +154,7 @@ IRyS and the remaining Council members now form the unit Promise.
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
 | Tsukumo Sana | 2021-08-22 | Graduated 2022-07-31 |  |
-| Ceres Fauna | 2021-08-22 | Graduated 2025-01-04 |  |
+| Ceres Fauna | 2021-08-22 | Graduated 2025-01-04 | ✅ |
 | Ouro Kronii | 2021-08-22 | Active, now in Promise |  |
 | Nanashi Mumei | 2021-08-22 | Graduated 2025-04-28 |  |
 | Hakos Baelz | 2021-08-22 | Active, now in Promise |  |
