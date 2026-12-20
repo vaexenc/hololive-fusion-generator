@@ -13,6 +13,16 @@ export function stepTalent(id: string, step: number): string {
 	return talentIds[mod(talentIds.indexOf(id) + step, talentIds.length)];
 }
 
+/** The pairs one arrow press away, on either side. */
+export function getNeighborPairs([id1, id2]: TalentPair): TalentPair[] {
+	return [
+		[stepTalent(id1, -1), id2],
+		[stepTalent(id1, 1), id2],
+		[id1, stepTalent(id2, -1)],
+		[id1, stepTalent(id2, 1)]
+	];
+}
+
 /** A random talent that is none of `excluded`. Callers make sure one is left. */
 function getRandomTalentExcept(excluded: readonly string[]): string {
 	const candidates = talentIds.filter((id) => !excluded.includes(id));

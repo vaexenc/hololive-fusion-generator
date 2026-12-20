@@ -51,7 +51,6 @@
 	--animate-info-in: info-in 0.2s forwards;
 	--animate-info-out: info-out 0.2s forwards;
 	--animate-info-ame: info-ame 30s linear infinite;
-	--animate-canvas-loading: canvas-loading 0.2s linear forwards;
 
 	@keyframes info-button {
 		from {
@@ -97,21 +96,6 @@
 
 		100% {
 			background-position: -400% 98%;
-		}
-	}
-
-	/* Shows the loading indicator only if the first fusion takes a moment. */
-	@keyframes canvas-loading {
-		0% {
-			background-image: none;
-		}
-
-		99% {
-			background-image: none; /* firefox fix */
-		}
-
-		100% {
-			background-image: url("/images/loading-indicator.webp");
 		}
 	}
 }

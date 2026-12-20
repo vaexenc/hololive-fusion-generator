@@ -12,6 +12,18 @@ describe("stepTalent()", () => {
 	});
 });
 
+describe("getNeighborPairs()", () => {
+	it("steps each side once in both directions", () => {
+		const [id1, id2] = [talentIds[1], talentIds[5]];
+		expect(selection.getNeighborPairs([id1, id2])).toEqual([
+			[talentIds[0], id2],
+			[talentIds[2], id2],
+			[id1, talentIds[4]],
+			[id1, talentIds[6]]
+		]);
+	});
+});
+
 describe("randomizeOne()", () => {
 	it("changes only its side, to a talent different from both", () => {
 		for (let i = 0; i < 100; i++) {

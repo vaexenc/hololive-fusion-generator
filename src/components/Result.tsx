@@ -1,10 +1,10 @@
 import SwapIcon from "@material-design-icons/svg/outlined/swap_horiz.svg?react";
 import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
 import MirrorIcon from "@material-design-icons/svg/outlined/flip.svg?react";
-import {useEffect, useRef} from "react";
-import {drawFusion} from "../lib/draw.ts";
+import {useEffect, useRef, useState} from "react";
+import {drawFusion, prefetchFusions} from "../lib/draw.ts";
 import {getFusionStringByIds} from "../lib/name.ts";
-import type {TalentPair} from "../lib/selection.ts";
+import {getNeighborPairs, type TalentPair} from "../lib/selection.ts";
 import type {UnitinuType} from "../lib/unitinu.ts";
 import {IconButton} from "./IconButton.tsx";
 
@@ -26,15 +26,22 @@ function getMirrorButtonTransform({side, angled}: UnitinuType): string | undefin
 
 export function Result({pair, unitinuType, onSwap, onRandom, onMirror}: ResultProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
+	// The pair the canvas shows. It lags behind while a new pair's images load.
+	const [drawnPairKey, setDrawnPairKey] = useState("");
 	const [id1, id2] = pair;
+	const isLoading = drawnPairKey !== id1 + " " + id2;
 	const fusionName = getFusionStringByIds(id1, id2);
 	const {side} = unitinuType;
 
 	// drawFusion drops a draw that a newer one has overtaken, so quick clicks are safe.
 	useEffect(() => {
-		drawFusion(canvasRef.current!, id1, id2, unitinuType).catch((error: unknown) =>
-			console.error("Could not render fusion", error)
-		);
+		drawFusion(canvasRef.current!, id1, id2, unitinuType)
+			.then((drawn) => {
+				if (!drawn) return;
+				setDrawnPairKey(id1 + " " + id2);
+				prefetchFusions(getNeighborPairs([id1, id2]));
+			})
+			.catch((error: unknown) => console.error("Could not render fusion", error));
 	}, [id1, id2, unitinuType]);
 
 	// In mirror mode a flipped copy of the name is clipped to the other half.
@@ -47,12 +54,19 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror}: ResultPr
 
 	return (
 		<section className="order-3 m-1 flex basis-[70%] flex-col items-center p-1 text-white text-shadow-box tall:mt-4 tall:basis-[80%] wide:order-2 wide:mx-8 wide:my-auto wide:grow wide:basis-full wide:p-0">
-			<canvas
-				ref={canvasRef}
-				width={1000}
-				height={1000}
-				className="w-full animate-canvas-loading rounded-lg bg-white bg-size-[40%] bg-center bg-no-repeat"
-			/>
+			<div className="relative w-full">
+				<canvas ref={canvasRef} width={1000} height={1000} className="block w-full rounded-lg bg-white" />
+				{/* While a new pair loads, the previous portrait is washed out at once. */}
+				<div
+					aria-hidden
+					className={`pointer-events-none absolute inset-0 rounded-lg bg-white/60 ${isLoading ? "opacity-100 transition-opacity" : "opacity-0"}`}
+				/>
+				{/* The loading indicator only follows if loading takes long enough to notice. */}
+				<div
+					aria-hidden
+					className={`pointer-events-none absolute inset-0 bg-[url(/images/loading-indicator.webp)] bg-size-[40%] bg-center bg-no-repeat ${isLoading ? "opacity-100 transition-opacity delay-200 starting:opacity-0" : "opacity-0"}`}
+				/>
+			</div>
 			<div
 				className={`relative min-h-16 w-full text-center text-2xl font-semibold tracking-tight wide:mt-1 wide:min-h-24 wide:text-4xl ${side === "none" ? "" : "[word-spacing:100vw] select-none"}`}
 			>

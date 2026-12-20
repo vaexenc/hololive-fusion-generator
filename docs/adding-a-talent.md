@@ -212,7 +212,7 @@ Run these checks for every new talent. The validator checks file structure and g
 
 ## Pitfalls
 
-- **A missing image hangs silently.** `createImageLoadPromise` only listens for successful loads, so a 404 (a typo in a filename, a count that's too high, a `has*` flag without its file) leaves the result blank with no error. Run the validator.
+- **A missing image only shows in the console.** A 404 (a typo in a filename, a count that's too high, a `has*` flag without its file) stops the fusion from drawing. The loading indicator stays up, and the console says "Could not load" with the URL. Run the validator.
 - **Tilted heads use rotated coordinates.** See [Tilted heads](#tilted-heads).
 - **Feature files must match in size.** `draw.js` throws if a talent's mouth files, its nose files or its two eye files differ in size, or if its masks differ in size from `base`.
 - **Eyes are placed by their inner corner**, the `xRight` side of the image, not by the image's center.

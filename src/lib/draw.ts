@@ -7,6 +7,7 @@ import {
 	type PaletteType,
 	type Tonal
 } from "./talent.ts";
+import type {TalentPair} from "./selection.ts";
 import {applyMask, createRamp} from "./tonal.ts";
 import type {MirroredUnitinuType, UnitinuType} from "./unitinu.ts";
 
@@ -37,12 +38,15 @@ interface Size {
 	height: number;
 }
 
-type ImageManifest = {
-	baseImage: HTMLImageElement;
-	mouth?: {sub?: HTMLImageElement; add?: HTMLImageElement; cutout?: HTMLImageElement};
-	nose?: {sub?: HTMLImageElement; add?: HTMLImageElement};
-	eyes?: {left?: HTMLImageElement; right?: HTMLImageElement};
-} & Partial<Record<PaletteType, HTMLImageElement[]>>;
+/** The layers a fusion uses, as image files or loaded images. */
+type Manifest<T> = {
+	baseImage: T;
+	mouth?: {sub?: T; add?: T; cutout?: T};
+	nose?: {sub?: T; add?: T};
+	eyes?: {left?: T; right?: T};
+} & Partial<Record<PaletteType, T[]>>;
+
+type ImageManifest = Manifest<HTMLImageElement>;
 
 function get2d(canvas: HTMLCanvasElement, settings?: CanvasRenderingContext2DSettings) {
 	return canvas.getContext("2d", settings)!;
@@ -61,42 +65,37 @@ function createImageLoadPromise(image: HTMLImageElement): Promise<HTMLImageEleme
 	});
 }
 
-async function createImageManifest(id1: string, id2: string, tonal: Tonal): Promise<ImageManifest> {
+/** Lists the layers of id1's features on id2's body, turning each file's URL into `layer(url)`. */
+function mapFusionLayers<T>(id1: string, id2: string, layer: (url: string) => T): Manifest<T> {
 	const talent1Draw = getTalentById(id1).draw.first;
 	const palette = getTalentById(id1).draw.tonal;
 	const talent2Draw = getTalentById(id2).draw.second;
-	const imageLoadPromises: Promise<HTMLImageElement>[] = [];
+	const tonal = getTalentById(id2).draw.tonal;
 
-	function loadImage(url: string): HTMLImageElement {
-		const image = createImage(url);
-		imageLoadPromises.push(createImageLoadPromise(image));
-		return image;
-	}
-
-	const manifest: ImageManifest = {
-		baseImage: loadImage(getTalentImageUrl(id2, tonal.reuseBase ? "base" : "tonal-base"))
+	const manifest: Manifest<T> = {
+		baseImage: layer(getTalentImageUrl(id2, tonal.reuseBase ? "base" : "tonal-base"))
 	};
 
 	if (talent1Draw.mouth && talent2Draw.mouth) {
 		manifest.mouth = {};
 		if (talent1Draw.mouth.hasSub) {
-			manifest.mouth.sub = loadImage(getTalentImageUrl(id1, "mouth-blend-sub"));
+			manifest.mouth.sub = layer(getTalentImageUrl(id1, "mouth-blend-sub"));
 		}
 		if (talent1Draw.mouth.hasAdd) {
-			manifest.mouth.add = loadImage(getTalentImageUrl(id1, "mouth-blend-add"));
+			manifest.mouth.add = layer(getTalentImageUrl(id1, "mouth-blend-add"));
 		}
 		if (talent1Draw.mouth.hasCutout) {
-			manifest.mouth.cutout = loadImage(getTalentImageUrl(id1, "mouth-cutout"));
+			manifest.mouth.cutout = layer(getTalentImageUrl(id1, "mouth-cutout"));
 		}
 	}
 
 	if (talent1Draw.nose && talent2Draw.nose) {
 		manifest.nose = {};
 		if (talent1Draw.nose.hasSub) {
-			manifest.nose.sub = loadImage(getTalentImageUrl(id1, "nose-sub"));
+			manifest.nose.sub = layer(getTalentImageUrl(id1, "nose-sub"));
 		}
 		if (talent1Draw.nose.hasAdd) {
-			manifest.nose.add = loadImage(getTalentImageUrl(id1, "nose-add"));
+			manifest.nose.add = layer(getTalentImageUrl(id1, "nose-add"));
 		}
 	}
 
@@ -104,10 +103,10 @@ async function createImageManifest(id1: string, id2: string, tonal: Tonal): Prom
 		const sides = talent2Draw.eyes.sides;
 		manifest.eyes = {};
 		if (!(talent1Draw.eyes.areDifferent && sides === "right")) {
-			manifest.eyes.left = loadImage(getTalentImageUrl(id1, "eye-left"));
+			manifest.eyes.left = layer(getTalentImageUrl(id1, "eye-left"));
 		}
 		if (talent1Draw.eyes.areDifferent && (sides === "both" || sides === "right")) {
-			manifest.eyes.right = loadImage(getTalentImageUrl(id1, "eye-right"));
+			manifest.eyes.right = layer(getTalentImageUrl(id1, "eye-right"));
 		}
 	}
 
@@ -115,17 +114,37 @@ async function createImageManifest(id1: string, id2: string, tonal: Tonal): Prom
 		const mask = talent2Draw[paletteType];
 		if (!palette[paletteType] || !mask) continue;
 
-		const images: HTMLImageElement[] = [];
+		const images: T[] = [];
 		for (let i = 0; i < mask.count; i++) {
 			const name = paletteType + "-" + i;
 			const custom = tonal.masks && tonal.masks.includes(name);
-			images.push(loadImage(getTalentImageUrl(id2, custom ? "tonal-" + name : name)));
+			images.push(layer(getTalentImageUrl(id2, custom ? "tonal-" + name : name)));
 		}
 		manifest[paletteType] = images;
 	}
 
-	await Promise.all(imageLoadPromises);
 	return manifest;
+}
+
+async function createImageManifest(id1: string, id2: string): Promise<ImageManifest> {
+	const loads: Promise<HTMLImageElement>[] = [];
+	const manifest = mapFusionLayers(id1, id2, (url) => {
+		const image = createImage(url);
+		loads.push(createImageLoadPromise(image));
+		return image;
+	});
+	await Promise.all(loads);
+	return manifest;
+}
+
+/** Every image file the fusion of id1 onto id2 loads. */
+function getFusionLayerUrls(id1: string, id2: string): string[] {
+	if (id1 === id2) return [getTalentImageUrl(id1, "original")];
+	const urls: string[] = [];
+	mapFusionLayers(id1, id2, (url) => {
+		urls.push(url);
+	});
+	return urls;
 }
 
 function assertImagesAreSameSize(images: (HTMLImageElement | undefined)[]): void {
@@ -635,7 +654,7 @@ async function drawResult(id1: string, id2: string): Promise<HTMLCanvasElement> 
 
 	const ctx = get2d(canvas);
 	const tonal = getTalentById(id2).draw.tonal;
-	const imageManifest = await createImageManifest(id1, id2, tonal);
+	const imageManifest = await createImageManifest(id1, id2);
 	const talent1Draw = getTalentById(id1).draw.first;
 	const talent2Draw = getTalentById(id2).draw.second;
 	const baseImage = imageManifest.baseImage;
@@ -747,29 +766,60 @@ async function drawResult(id1: string, id2: string): Promise<HTMLCanvasElement> 
 	return canvas;
 }
 
+const maxCachedFusions = 4;
+/**
+ * Recent unmirrored fusions by pair, oldest first. Mirror changes, swapping back and stepping back
+ * reuse them, and a pair that is still being drawn is drawn only once.
+ */
+const fusions = new Map<string, Promise<HTMLCanvasElement>>();
+
+function getFusion(id1: string, id2: string): Promise<HTMLCanvasElement> {
+	const key = id1 + " " + id2;
+	let fusion = fusions.get(key);
+	if (fusion) {
+		fusions.delete(key);
+	} else {
+		const drawing = drawResult(id1, id2);
+		// Forget a failed draw, so the pair can be tried again.
+		drawing.catch(() => {
+			if (fusions.get(key) === drawing) fusions.delete(key);
+		});
+		fusion = drawing;
+	}
+	fusions.set(key, fusion);
+	if (fusions.size > maxCachedFusions) fusions.delete(fusions.keys().next().value!);
+	return fusion;
+}
+
+const prefetchedUrls = new Set<string>();
+
+/** Downloads the layers of fusions that are likely next, so they draw sooner. */
+export function prefetchFusions(pairs: readonly TalentPair[]): void {
+	for (const [id1, id2] of pairs) {
+		for (const url of getFusionLayerUrls(id1, id2)) {
+			if (prefetchedUrls.has(url)) continue;
+			prefetchedUrls.add(url);
+			createImage(url).fetchPriority = "low";
+		}
+	}
+}
+
 let currentDrawId = 0;
-let lastFusion: {key: string; canvas: HTMLCanvasElement} | undefined;
 
 /**
- * Draws the fusion of id1's features onto id2's body into canvasDOM. When a newer call starts
- * before this one has loaded its images, this one gives up without drawing.
+ * Draws the fusion of id1's features onto id2's body into canvasDOM, and resolves to whether it
+ * did: a call that a newer one overtakes while loading gives up without drawing.
  */
 export async function drawFusion(
 	canvasDOM: HTMLCanvasElement,
 	id1: string,
 	id2: string,
 	unitinuType: UnitinuType
-): Promise<void> {
+): Promise<boolean> {
 	const drawId = ++currentDrawId;
 	const ctx = get2d(canvasDOM);
-	const key = [id1, id2].join("/");
-	// Mirror controls only change the final crop, so the unmirrored fusion is kept for reuse.
-	let fusion = lastFusion && lastFusion.key === key ? lastFusion.canvas : null;
-	if (!fusion) {
-		fusion = await drawResult(id1, id2);
-		if (currentDrawId !== drawId) return;
-		lastFusion = {key, canvas: fusion};
-	}
+	const fusion = await getFusion(id1, id2);
+	if (currentDrawId !== drawId) return false;
 	const drawSecond = getTalentById(id2).draw.second;
 	const portrait =
 		unitinuType.side === "none" ? fusion : createUnitinu(fusion, unitinuType, drawSecond);
@@ -787,4 +837,5 @@ export async function drawFusion(
 		w,
 		h
 	);
+	return true;
 }
