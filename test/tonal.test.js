@@ -4,10 +4,10 @@ const talents = require("../src/js/json/talents.json");
 const enabledIds = Object.keys(talents).filter((id) => talents[id].enabled);
 
 test.each(enabledIds)("%s has a full tonal palette and lightness levels for each mask", (id) => {
-	const {first, second, tonal} = talents[id].draw;
+	const {second, tonal} = talents[id].draw;
 	expect(tonal).toBeDefined();
 	for (const type of ["hair", "body", "etc"]) {
-		if (first[type]) {
+		if (tonal[type]) {
 			expect(tonal[type].length).toBeGreaterThan(0);
 			for (const colors of tonal[type]) {
 				expect(colors).toHaveLength(7);

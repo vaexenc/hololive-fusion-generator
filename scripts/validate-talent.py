@@ -51,24 +51,27 @@ def check(tid):
             warns.append(f"name.{k} {v!r} not lowercase (existing entries are)")
 
     base = img("base", "rgb")
-    if "tonal" in t["draw"]:
-        if t["draw"]["tonal"].get("reuseBase"):
-            if base and base.size != (1000, 1000):
-                errs.append("tonal rendering needs a 1000x1000 base")
-        else:
-            img("tonal-base", "rgba", (1000, 1000))
-        for mask in t["draw"]["tonal"].get("masks", []):
-            img("tonal-" + mask, "rgba", (1000, 1000))
+    tonal = t["draw"].get("tonal")
+    if tonal is None:
+        errs.append("draw.tonal missing")
+        tonal = {}
+    elif tonal.get("reuseBase"):
+        if base and base.size != (1000, 1000):
+            errs.append("reuseBase needs a 1000x1000 base")
+    else:
+        img("tonal-base", "rgba", (1000, 1000))
+    for mask in tonal.get("masks", []):
+        img("tonal-" + mask, "rgba", (1000, 1000))
     img("original", "rgb", base.size if base else None)
     img("medium", "rgb", (500, 500))
     img("small", "rgb", (100, 100))
 
     for kind in PALETTE:
-        cols = first.get(kind, {}).get("colors")
-        if cols is not None:
-            bad = [c for c in cols if not HEX.match(c)]
-            if bad or not cols:
-                errs.append(f"first.{kind}.colors invalid: {cols}")
+        palettes = tonal.get(kind)
+        if palettes is not None:
+            for cols in palettes or [[]]:
+                if len(cols) != 7 or not all(HEX.match(c) for c in cols):
+                    errs.append(f"tonal.{kind} palette invalid: {cols}")
         count = second.get(kind, {}).get("count", 0)
         for i in range(count):
             im = img(f"{kind}-{i}", "rgba", base.size if base else None)
@@ -80,11 +83,8 @@ def check(tid):
                 errs.append(f"{kind}-{i} has no opaque pixels")
                 continue
             sat = max(max(p[:3]) - min(p[:3]) for p in px)
-            med = sorted(sum(p[:3]) // 3 for p in px)[len(px) // 2]
             if sat > 4:
                 warns.append(f"{kind}-{i} not grayscale (max saturation {sat})")
-            if not 90 <= med <= 170:
-                warns.append(f"{kind}-{i} median gray {med}, existing masks sit near 128")
 
     def check_blend_layers(kind, layers):
         if not layers or any(im is None for im in layers):

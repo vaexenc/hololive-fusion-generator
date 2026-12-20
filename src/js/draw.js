@@ -24,11 +24,12 @@ function addImageToImageLoadPromises(image, imageLoadPromises) {
 
 async function createImageManifest(id1, id2, tonal) {
 	const talent1Draw = getTalentById(id1).draw.first;
+	const palette = getTalentById(id1).draw.tonal;
 	const talent2Draw = getTalentById(id2).draw.second;
 	const manifest = {};
 	const imageLoadPromises = [];
 
-	const baseImage = createImage(getTalentImageUrl(id2, tonal && !tonal.reuseBase ? "tonal-base" : "base"));
+	const baseImage = createImage(getTalentImageUrl(id2, tonal.reuseBase ? "base" : "tonal-base"));
 	manifest.baseImage = baseImage;
 	addImageToImageLoadPromises(baseImage, imageLoadPromises);
 
@@ -88,12 +89,12 @@ async function createImageManifest(id1, id2, tonal) {
 	}
 
 	for (const paletteType of paletteTypes) {
-		if (!talent1Draw[paletteType] || !talent2Draw[paletteType]) continue;
+		if (!palette[paletteType] || !talent2Draw[paletteType]) continue;
 
 		manifest[paletteType] = [];
 		for (let i = 0; i < talent2Draw[paletteType].count; i++) {
 			const name = paletteType + "-" + i;
-			const custom = tonal && tonal.masks && tonal.masks.includes(name);
+			const custom = tonal.masks && tonal.masks.includes(name);
 			const image = createImage(getTalentImageUrl(id2, custom ? "tonal-" + name : name));
 			manifest[paletteType].push(image);
 			addImageToImageLoadPromises(image, imageLoadPromises);
@@ -593,7 +594,7 @@ function drawTonalLayers(ctx, manifest, palette, tonal) {
 	ctx.putImageData(output, 0, 0);
 }
 
-async function drawResult(id1, id2, tonal) {
+async function drawResult(id1, id2) {
 	const canvas = document.createElement("canvas");
 
 	if (id1 === id2) {
@@ -601,16 +602,10 @@ async function drawResult(id1, id2, tonal) {
 	}
 
 	const ctx = canvas.getContext("2d");
+	const tonal = getTalentById(id2).draw.tonal;
 	const imageManifest = await createImageManifest(id1, id2, tonal);
 	const talent1Draw = getTalentById(id1).draw.first;
-	const second = getTalentById(id2).draw.second;
-	const talent2Draw = tonal
-		? {
-			...second,
-			eyes: {...second.eyes, ...tonal.eyes},
-			mouth: {...second.mouth, width: tonal.mouthWidth || second.mouth.width}
-		}
-		: second;
+	const talent2Draw = getTalentById(id2).draw.second;
 	const baseImage = imageManifest.baseImage;
 	const paletteImages = [];
 
@@ -628,8 +623,8 @@ async function drawResult(id1, id2, tonal) {
 	canvas.height = baseImage.height;
 
 	ctx.drawImage(baseImage, 0, 0);
-	if (tonal) ctx.imageSmoothingQuality = "high";
-	if (!tonal || tonal.reuseBase) {
+	ctx.imageSmoothingQuality = "high";
+	if (tonal.reuseBase) {
 		const gray = createCanvasSameSize(canvas).getContext("2d");
 		gray.drawImage(baseImage, 0, 0);
 		gray.globalCompositeOperation = "saturation";
@@ -744,11 +739,7 @@ async function drawResult(id1, id2, tonal) {
 
 	unsetRotation(ctx, rotation);
 
-	if (tonal) {
-		drawTonalLayers(ctx, imageManifest, getTalentById(id1).draw.tonal, tonal);
-	} else {
-		drawOverlayLayers(ctx, imageManifest, talent1Draw);
-	}
+	drawTonalLayers(ctx, imageManifest, getTalentById(id1).draw.tonal, tonal);
 
 	if (imageManifest.eyes && talent2Draw.areEyesOnTop) {
 		drawEyes(ctx, imageManifest, talent1Draw, talent2Draw);
@@ -756,41 +747,17 @@ async function drawResult(id1, id2, tonal) {
 	return canvas;
 }
 
-function drawOverlayLayers(ctx, imageManifest, talent1Draw) {
-	for (const paletteType of paletteTypes) {
-		if (!imageManifest[paletteType]) continue;
-		for (const [i, paletteImage] of imageManifest[paletteType].entries()) {
-			ctx.save();
-			const color =
-				talent1Draw[paletteType].colors[i % talent1Draw[paletteType].colors.length];
-			const paletteLayer = createCanvasSameSize(ctx.canvas);
-			const ctxl = paletteLayer.getContext("2d");
-			ctxl.drawImage(paletteImage, 0, 0);
-			ctxl.fillStyle = color;
-			ctxl.globalCompositeOperation = "overlay";
-			ctxl.fillRect(0, 0, paletteLayer.width, paletteLayer.height);
-			ctxl.globalCompositeOperation = "destination-in";
-			ctxl.drawImage(paletteImage, 0, 0);
-			ctx.drawImage(paletteLayer, 0, 0);
-			ctx.restore();
-		}
-	}
-}
-
 let currentDrawId = 0;
 let lastFusion;
 
-async function drawFusion(canvasDOM, id1, id2, unitinuType, method = "tonal") {
+async function drawFusion(canvasDOM, id1, id2, unitinuType) {
 	const drawId = ++currentDrawId;
 	const ctx = canvasDOM.getContext("2d");
-	const tonal = method !== "classic" && id1 !== id2 && getTalentById(id1).draw.tonal
-		? getTalentById(id2).draw.tonal
-		: null;
-	const key = [id1, id2, Boolean(tonal)].join("/");
+	const key = [id1, id2].join("/");
 	// Mirror controls only change the final crop. Keep one unmirrored portrait.
 	let fusion = lastFusion && lastFusion.key === key ? lastFusion.canvas : null;
 	if (!fusion) {
-		fusion = await drawResult(id1, id2, tonal);
+		fusion = await drawResult(id1, id2);
 		if (currentDrawId !== drawId) return;
 		lastFusion = {key, canvas: fusion};
 	}

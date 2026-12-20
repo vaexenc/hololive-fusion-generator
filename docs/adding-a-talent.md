@@ -8,24 +8,23 @@ The project calls characters "talents". A talent's id is a short lowercase name 
 
 Picking talents A (first) and B (second) gives "A + B". B supplies the body, and A supplies the face features and colors:
 
-1. Start with B's `base`, B's portrait with the eyes, mouth and nose painted out.
-2. Desaturate the parts of `base` covered by B's recolor masks.
-3. Draw A's mouth and nose onto B's face, scaled to B's mouth width.
-4. Draw A's eyes scaled to B's eye width. If A has no separate right eye, mirror the left eye.
-5. Draw each of B's recolor masks (`hair-N`, `body-N`, `etc-N`) tinted with A's colors. Masks are drawn over the eyes, so hair can cover them. Set `areEyesOnTop` to reverse that.
-6. If mirror mode ("unitinu") is on, cut the image down the face's center line and mirror one half.
+1. Start with B's clean portrait, with the eyes, mouth and nose painted out: `tonal-base`, or `base` if B sets `draw.tonal.reuseBase`. With `reuseBase`, desaturate the parts of `base` covered by B's recolor masks.
+2. Draw A's mouth and nose onto B's face, scaled to B's mouth width.
+3. Draw A's eyes scaled to B's eye width. If A has no separate right eye, mirror the left eye.
+4. Recolor each of B's masks (`hair-N`, `body-N`, `etc-N`) with A's palettes (see [Recoloring](#recoloring)). Masks are drawn over the eyes, so hair can cover them. Set `areEyesOnTop` to reverse that.
+5. If mirror mode ("unitinu") is on, cut the image down the face's center line and mirror one half.
 
 If A and B are the same talent, the app shows `original` unchanged.
 
-So every talent needs two halves of data: `draw.first` (its features and colors, used when it's A) and `draw.second` (where things go on its face, used when it's B).
+So every talent needs three parts of data: `draw.first` (its features, used when it's A), `draw.second` (where things go on its face, used when it's B) and `draw.tonal` (its palettes, used when it's A, and its shading data, used when it's B).
 
-The code is in [src/js/draw.js](../src/js/draw.js) (`createImageManifest`, `drawResult`, `drawEyes`) and the data in [src/js/json/talents.json](../src/js/json/talents.json).
+The code is in [src/js/draw.js](../src/js/draw.js) (`createImageManifest`, `drawResult`, `drawEyes`, `drawTonalLayers`) and the data in [src/js/json/talents.json](../src/js/json/talents.json).
 
-### Tonal renderer
+### Recoloring
 
-Run `npm run dev` and open [Gura on Ollie](http://localhost:8080/?f=gura&s=ollie&render=tonal) or [Ollie on Gura](http://localhost:8080/?f=ollie&s=gura&render=tonal). All enabled talents have `draw.tonal`. Fusions use tonal rendering by default. Picking the same talent twice shows the original portrait. Use `&render=classic` to compare.
+Run `npm run dev` and open [Gura on Ollie](http://localhost:8080/?f=gura&s=ollie) or [Ollie on Gura](http://localhost:8080/?f=ollie&s=gura).
 
-The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven lightness levels per mask in `draw.tonal.levels`. For an existing 1000 ? 1000 clean portrait, set `draw.tonal.reuseBase` to true to sample `base.webp` directly. This uses the classic mask pass to neutralize the existing colors before applying the ramps. The first talent supplies seven matching colors per palette, from ink through highlights. The renderer measures HSL lightness on the clean portrait and interpolates between those colors. Mask alpha controls coverage. For near-white materials, `highlightLimit` sets the fraction of contrast retained above the midtone per mask (default 1). Optional `masks` entries select a replacement such as `tonal-hair-1.webp`. Optional `eyes` and `mouthWidth` adjust feature placement for this mode.
+The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven lightness levels per mask in `draw.tonal.levels`. For an existing 1000 × 1000 clean portrait, set `draw.tonal.reuseBase` to true to sample `base.webp` directly. The renderer then desaturates the masked parts of `base` to neutralize the existing colors before applying the ramps. The first talent supplies seven matching colors per palette in `draw.tonal.hair`, `draw.tonal.body` and `draw.tonal.etc`, from ink through highlights. Pick them from this talent's own art. The renderer measures HSL lightness on the clean portrait and interpolates between those colors. Mask alpha controls coverage. For near-white materials, `highlightLimit` sets the fraction of contrast retained above the midtone per mask (default 1). Optional `masks` entries select a replacement such as `tonal-hair-1.webp`.
 
 The generated WebPs are included. To rebuild them with ImageMagick 7, put the original `gura-base-new.png`, `ollie-base-new.png`, `towa.png`, `botan.png` and `7188.png` (Suisei) in `_ignore/` and run `node scripts/prepare-tonal.js`. To rebuild only Towa, run `node scripts/prepare-tonal.js towa`. The script uses the existing clean bases for the facial patches.
 
@@ -70,8 +69,8 @@ Every current talent has at least one mouth file and one nose file. Which files 
 ### Recolor masks
 
 - A mask covers one region (main hair, a hair streak, a jacket, a ribbon). Opaque pixels replace `base` there.
-- Masks are pure grayscale, and the gray value shades the color: mid-gray (128) gives the donor's color exactly, darker gray gives a darker shade, lighter gray a lighter one. Most masks have a median gray around 128. Calli's black clothes (`body-0`, median 52) are kept dark on purpose, so any color stays dark there.
-- When B is the body, B's mask *i* of a kind gets A's color *i* of that kind, wrapping around if A has fewer colors. Order masks and colors from most to least important: `hair-0` is the main hair, `hair-1` a secondary color, and so on.
+- Masks are grayscale. Usually only their alpha matters, because the shading comes from the clean portrait. With `draw.tonal.maskShading`, the mask's own gray values supply the shading, and `levels` are measured on the mask.
+- When B is the body, B's mask *i* of a kind gets A's palette *i* of that kind, wrapping around if A has fewer palettes. Order masks and palettes from most to least important: `hair-0` is the main hair, `hair-1` a secondary color, and so on.
 - Masks are drawn in the order hair, body, etc, each from 0 up, so later masks cover earlier ones.
 - If a talent has no masks of a kind (Gura and Pekora have no `etc`), leave that kind out of `second`.
 
@@ -113,11 +112,10 @@ All lowercase; the app capitalizes the first letter of each part for display. Se
 
 ### `draw.first`: this talent as the donor (A)
 
-Coordinates here are fractions (0–1) of the feature image's own width or height: a pixel position divided by that dimension.
+Coordinates here are fractions (0–1) of the feature image's own width or height: a pixel position divided by that dimension. The donor's colors are in `draw.tonal` (see [Recoloring](#recoloring)).
 
 | Field | Meaning |
 |---|---|
-| `hair.colors`, `body.colors`, `etc.colors` | Hex colors (`#rrggbb`) applied to the other talent's masks, most important first. Pick them from this talent's own art. |
 | `mouth.x`, `mouth.y` | The point in the mouth image that lands on the face's center line, at the other talent's `mouth.y`. Usually the mouth's center. |
 | `mouth.width` | How much of the mouth image's width counts as the mouth. It gets scaled to match the other talent's `mouth.width`. Roughly the width of the non-black area (Gura: 1.0, Haato: 0.977). |
 | `mouth.hasSub`, `hasAdd`, `hasCutout` | Which mouth files exist. |
@@ -186,7 +184,7 @@ Don't use `printAllNameVariationsForTalent()` for this: it prints "Undefined Und
 
 ## Verifying
 
-1. `python scripts/validate-talent.py <id>` checks the JSON against the files: missing or extra files, sizes, channels, matching sizes within a feature, grayscale masks, required fields. It needs Pillow. Errors are real problems; warnings are judgment calls. Coco, Calli, Ina and Suisei get gray-level warnings on purpose.
+1. `python scripts/validate-talent.py <id>` checks the JSON against the files: missing or extra files, sizes, channels, matching sizes within a feature, grayscale masks, required fields. It needs Pillow. Errors are real problems; warnings are judgment calls.
 2. `npm test`.
 3. `npm run dev` (webpack dev server, port 8080 by default) and look at:
    - `?f=<id>&s=<id>`: the original portrait
@@ -205,7 +203,7 @@ Don't use `printAllNameVariationsForTalent()` for this: it prints "Undefined Und
 
 Run these checks for every new talent. The validator checks file structure and grayscale values. A mask can pass both checks and still leave a visible seam.
 
-1. Open `?f=haato&s=<id>` and `?f=kiara&s=<id>` in the browser. Inspect each 1000×1000 canvas at native size. These donors put contrasting colors on adjacent materials. Repeat with `&render=classic` to check the shared masks.
+1. Open `?f=haato&s=<id>` and `?f=kiara&s=<id>` in the browser. Inspect each 1000×1000 canvas at native size. These donors put contrasting colors on adjacent materials.
 2. Compare with `original.webp`. Follow hair tips across skin and clothing, then check collars, straps, stripes, zippers, fur, jewelry and the outer silhouette. Look for exposed original colors, white or gray hairlines, speckles, abrupt straight cuts and color bleeding onto skin or hardware. Preserve intentional trim and highlights.
 3. Give each mask a distinct flat color and composite its alpha over the clean portrait in draw order (`hair`, `body`, `etc`, lowest index first). Zoom in on seams. Check that adjacent masks cover the intended material through the antialiased edge. Two half-opaque layers leave a quarter of the base visible. Extend the underlying mask beneath the edge where needed.
 4. If a bright line remains under full coverage, inspect the clean portrait's lightness along that edge. Resizing can create bright pixels beside dark seams, and a near-white tonal ramp can amplify them. Check the resize filter and the material's `highlightLimit` before widening the mask.
