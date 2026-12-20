@@ -1,5 +1,5 @@
 import CloseIcon from "@material-design-icons/svg/outlined/close.svg?react";
-import {useEffect} from "react";
+import {useEffect, useRef} from "react";
 import {cycleBackground, getRandomDifferentBackgroundIndex} from "../lib/background.ts";
 import {calculateTalentVariationsEnabled, getTalentCountEnabled} from "../lib/talent.ts";
 
@@ -14,9 +14,9 @@ interface InfoPanelProps {
 }
 
 const stateClasses: Record<InfoState, string> = {
-	hidden: "",
-	in: "animate-info-in select-auto",
-	out: "animate-info-out"
+	hidden: "select-none",
+	in: "animate-info-in",
+	out: "animate-info-out select-none"
 };
 
 const backgroundButtonClasses =
@@ -26,26 +26,42 @@ const listClasses = "info-list list-disc pl-5 wide:pl-7";
 const nestedListClasses = "list-disc pl-4 wide:pl-6";
 
 export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}: InfoPanelProps) {
+	const panelRef = useRef<HTMLElement>(null);
+
 	// Escape or a click anywhere outside closes the panel.
 	useEffect(() => {
 		if (state !== "in") return;
+
+		// Selecting text by dragging past the panel's edge ends in a click outside it.
+		let pressedInside = false;
+
+		function onPointerDown(event: PointerEvent) {
+			pressedInside = panelRef.current!.contains(event.target as Node);
+		}
+
+		function onClick() {
+			if (!pressedInside) onClose();
+		}
 
 		function onKeyDown(event: KeyboardEvent) {
 			if (event.key === "Escape") onClose();
 		}
 
-		window.addEventListener("click", onClose);
+		window.addEventListener("pointerdown", onPointerDown);
+		window.addEventListener("click", onClick);
 		window.addEventListener("keydown", onKeyDown);
 		return () => {
-			window.removeEventListener("click", onClose);
+			window.removeEventListener("pointerdown", onPointerDown);
+			window.removeEventListener("click", onClick);
 			window.removeEventListener("keydown", onKeyDown);
 		};
 	}, [state, onClose]);
 
 	return (
 		<section
+			ref={panelRef}
 			onClick={(event) => event.stopPropagation()}
-			className={`invisible fixed top-1/2 left-1/2 z-900 w-[80vw] rounded-[10px] bg-[whitesmoke] p-2.5 pt-9 text-[rgb(10%,10%,10%)] opacity-0 shadow-[0_0_7vmin_rgba(0,0,0,0.9)] select-none [transform:translate(-50%,-50%)_scale(1)] wide:max-w-[60ch] ${stateClasses[state]}`}
+			className={`invisible fixed top-1/2 left-1/2 z-900 w-[80vw] rounded-[10px] bg-[whitesmoke] p-2.5 pt-9 text-[rgb(10%,10%,10%)] opacity-0 shadow-[0_0_7vmin_rgba(0,0,0,0.9)] [transform:translate(-50%,-50%)_scale(1)] wide:max-w-[60ch] ${stateClasses[state]}`}
 		>
 			<div
 				aria-hidden
