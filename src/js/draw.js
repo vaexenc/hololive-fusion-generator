@@ -240,22 +240,13 @@ function drawEyes(ctx, imageManifest, talent1Draw, talent2Draw) {
 	}
 }
 
-function cloneCanvas(canvas) {
-	const newCanvas = document.createElement("canvas");
-	newCanvas.width = canvas.width;
-	newCanvas.height = canvas.height;
-	const ctx = newCanvas.getContext("2d");
-	ctx.drawImage(canvas, 0, 0);
-	return newCanvas;
-}
-
 function createHorizontalFlip(canvas) {
-	const canvasClone = cloneCanvas(canvas);
-	const ctx = canvasClone.getContext("2d");
+	const flipped = createCanvasSameSize(canvas);
+	const ctx = flipped.getContext("2d");
 	ctx.translate(canvas.width, 0);
 	ctx.scale(-1, 1);
 	ctx.drawImage(canvas, 0, 0);
-	return canvasClone;
+	return flipped;
 }
 
 function getDistance(x1, y1, x2, y2) {
