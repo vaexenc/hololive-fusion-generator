@@ -560,9 +560,13 @@ function drawUnitinu(canvas, unitinuType, drawSecond) {
 		createHalfFunction = createHalfFromRightSide;
 	}
 
-	return createCanvasMirrorToRight(
-		createHalfFunction(canvas, chinXRotated, chinYRotated, cutoutAngle, topPadding)
-	);
+	const half = createHalfFunction(canvas, chinXRotated, chinYRotated, cutoutAngle, topPadding);
+	// A curl rooted on the left can leave a disconnected tip on the right.
+	const trim = drawSecond.unitinu.rightTrimTop;
+	if (trim && unitinuType.side === "right" && unitinuType.angled !== "down") {
+		half.getContext("2d").clearRect(0, 0, half.width, half.height * trim);
+	}
+	return createCanvasMirrorToRight(half);
 }
 
 function drawTonalLayers(ctx, manifest, palette, tonal) {

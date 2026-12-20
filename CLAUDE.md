@@ -43,4 +43,4 @@ The existing talents' layer art (painting out the face, cutting out features, gr
 
 ## Status (2026-12-20)
 
-27 talents, all enabled. Hoshimachi Suisei (`suisei`), Tokoyami Towa (`towa`), Shishiro Botan (`botan`), Omaru Polka (`polka`), Momosuzu Nene (`nene`), Pavolia Reine (`reine`), and Yukihana Lamy (`lamy`) were added on 2026-12-19. Minato Aqua (`aqua`), Ookami Mio (`mio`), Amane Kanata (`kanata`), Ceres Fauna (`fauna`), La+ Darknesss (`laplus`), and Moona Hoshinova (`moona`) were added on 2026-12-20. The README says development is on hold.
+28 talents, all enabled. Hoshimachi Suisei (`suisei`), Tokoyami Towa (`towa`), Shishiro Botan (`botan`), Omaru Polka (`polka`), Momosuzu Nene (`nene`), Pavolia Reine (`reine`), and Yukihana Lamy (`lamy`) were added on 2026-12-19. Minato Aqua (`aqua`), Ookami Mio (`mio`), Amane Kanata (`kanata`), Ceres Fauna (`fauna`), La+ Darknesss (`laplus`), Moona Hoshinova (`moona`), and Natsuiro Matsuri (`matsuri`) were added on 2026-12-20. The README says development is on hold.

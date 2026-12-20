@@ -29,7 +29,7 @@ The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven light
 
 The generated WebPs are included. To rebuild them with ImageMagick 7, put the original `gura-base-new.png`, `ollie-base-new.png`, `towa.png`, `botan.png` and `7188.png` (Suisei) in `_ignore/` and run `node scripts/prepare-tonal.js`. To rebuild only Towa, run `node scripts/prepare-tonal.js towa`. The script uses the existing clean bases for the facial patches.
 
-For a body with independently shaded grayscale masks, set `draw.tonal.maskShading` to `true` and measure `levels` on those masks. Botan, Polka, Nene, Reine, Lamy, Aqua, Mio, Kanata, Fauna, La+, and Moona use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
+For a body with independently shaded grayscale masks, set `draw.tonal.maskShading` to `true` and measure `levels` on those masks. Botan, Polka, Nene, Reine, Lamy, Aqua, Mio, Kanata, Fauna, La+, Moona, and Matsuri use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
 
 ## Checklist
 
@@ -93,7 +93,7 @@ After cropping, subtract the left and top offsets from the original anchor in pi
 
 ## JSON entry
 
-Where the entry sits in `talents.json` sets its place in the dropdown and in up/down cycling. The current order is roughly by branch and generation: sora, suisei, fubuki, haato, aqua, mio, okayu, korone, pekora, kanata, coco, towa, botan, polka, nene, lamy, laplus, moona, ollie, anya, reine, calli, kiara, ina, gura, ame, fauna.
+Where the entry sits in `talents.json` sets its place in the dropdown and in up/down cycling. The current order is roughly by branch and generation: sora, suisei, fubuki, matsuri, haato, aqua, mio, okayu, korone, pekora, kanata, coco, towa, botan, polka, nene, lamy, laplus, moona, ollie, anya, reine, calli, kiara, ina, gura, ame, fauna.
 
 `"enabled": false` keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator still checks disabled talents, so it reports their missing images.
 
@@ -144,6 +144,7 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 | `unitinu.faceChinY` | Y of the chin tip. The mirror cut goes through (`faceCenterX`, `faceChinY`). |
 | `unitinu.upAngle` | Optional upward mirror angle in degrees. Defaults to 6. Botan uses 8 so the cut clears the strand above her head. |
 | `unitinu.downPadding` | Optional extra space above the head in downward mirror views, as a fraction of image height. Defaults to 0. Towa uses 0.04 to keep her cap visible. |
+| `unitinu.rightTrimTop` | Optional fraction of the mirrored half's height to clear at the top in straight and upward right-side views. Matsuri uses this to remove the detached tip of her hair curl. |
 | `rotation` | Optional head tilt in degrees. Negative values tilt counter-clockwise, as with Sora (−10.71), Haato (−1.6) and Towa (−2.25). **Read [Tilted heads](#tilted-heads) before using this.** |
 | `areEyesOnTop` | Optional. Draws the eyes after the masks instead of before (Coco). Doesn't combine with `rotation`, because eyes drawn on top skip the rotation. |
 

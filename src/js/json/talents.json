@@ -280,6 +280,116 @@
 		}
 	},
 
+	"matsuri": {
+		"id": "matsuri",
+		"enabled": true,
+		"name": {
+			"last": "natsuiro",
+			"first": "matsuri",
+			"lastBefore": "natsu",
+			"lastAfter": "iro",
+			"firstBefore": "matsu",
+			"firstAfter": "ri"
+		},
+		"draw": {
+			"tonal": {
+				"maskShading": true,
+				"highlightLimit": {
+					"hair": [0.92, 1],
+					"body": [0.88, 0.8, 0.68],
+					"etc": [0.95, 0.94]
+				},
+				"levels": {
+					"hair": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					],
+					"body": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					],
+					"etc": [
+						[0, 45, 91, 128, 166, 210, 255],
+						[0, 45, 91, 128, 166, 210, 255]
+					]
+				},
+				"hair": [
+					["#22151f", "#4a3339", "#69535a", "#927578", "#b18d87", "#eccaa9", "#fff9ec"],
+					["#181423", "#302637", "#494253", "#716b80", "#a797ac", "#dbbfbd", "#fff3e6"]
+				],
+				"body": [
+					["#411d25", "#783421", "#be6230", "#f4a64b", "#ffbe5e", "#ffdc90", "#fffbea"],
+					["#09070b", "#141015", "#201b1c", "#312d2f", "#4d4241", "#848087", "#f8f6ff"],
+					["#131825", "#384256", "#92a3b2", "#e1e9ed", "#f0f6fa", "#fbfeff", "#ffffff"]
+				],
+				"etc": [
+					["#102014", "#223515", "#507721", "#a8da45", "#cefc5c", "#eaff94", "#ffffe6"],
+					["#391823", "#792d1a", "#ad5128", "#df893e", "#ffbf59", "#ffe289", "#fffce8"]
+				]
+			},
+			"first": {
+				"hair": {
+					"colors": ["#927578", "#716b80"]
+				},
+				"body": {
+					"colors": ["#f4a64b", "#312d2f", "#e1e9ed"]
+				},
+				"etc": {
+					"colors": ["#a8da45", "#df893e"]
+				},
+				"mouth": {
+					"x": 0.5,
+					"y": 0.41025641025641024,
+					"width": 0.927536231884058,
+					"hasCutout": true
+				},
+				"nose": {
+					"x": 0.5862068965517241,
+					"y": 0.7681159420289855,
+					"hasSub": true,
+					"hasAdd": false
+				},
+				"eyes": {
+					"areDifferent": true,
+					"xLeft": 0.11637931034482758,
+					"xRight": 0.8663793103448276,
+					"y": 0.5355191256830601
+				}
+			},
+			"second": {
+				"hair": {
+					"count": 2
+				},
+				"body": {
+					"count": 3
+				},
+				"etc": {
+					"count": 2
+				},
+				"mouth": {
+					"y": 0.593,
+					"width": 0.058
+				},
+				"nose": {
+					"y": 0.53
+				},
+				"eyes": {
+					"sides": "both",
+					"faceCenterXToEyeDistance": 0.05,
+					"width": 0.087,
+					"y": 0.482
+				},
+				"faceCenterX": 0.5,
+				"unitinu": {
+					"faceChinY": 0.656,
+					"upAngle": 2.5,
+					"downPadding": 0.06,
+					"rightTrimTop": 0.065
+				}
+			}
+		}
+	},
 	"haato": {
 		"id": "haato",
 		"enabled": true,
