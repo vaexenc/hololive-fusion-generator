@@ -15,11 +15,13 @@
 		<meta property="twitter:creator" content="@vaexenc" />
 		<title>Hololive Fusion Generator</title>
 		<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+		<!-- Linked here rather than imported in main.tsx, so it also styles the noscript screen in dev. -->
+		<link rel="stylesheet" href="/src/index.css" />
 	</head>
 	<body class="font-sans">
 		<noscript>
 			<div class="fixed z-10000 grid size-full place-items-center bg-black">
-				<p class="text-center text-4xl text-[#dddddd]">(´・ω・`)<br />Please enable Javascript</p>
+				<p class="text-center text-[8vmin] leading-[normal] text-[#dddddd]">(´・ω・`)<br />Please enable Javascript</p>
 			</div>
 		</noscript>
 		<div id="root"></div>
