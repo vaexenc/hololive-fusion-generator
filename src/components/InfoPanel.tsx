@@ -22,8 +22,8 @@ const stateClasses: Record<InfoState, string> = {
 const backgroundButtonClasses =
 	"mx-0.5 mt-2 cursor-pointer rounded-[0.3em] border border-black/20 px-3 py-3 font-bold hover:bg-[rgb(90%,90%,90%)] active:bg-[rgb(85%,85%,85%)]";
 const linkClasses = "font-bold text-[rgb(30%,30%,30%)] underline hover:text-[rgb(121,121,121)]";
-const listClasses = "info-list list-disc pl-5 wide:pl-7";
-const nestedListClasses = "list-disc pl-4 wide:pl-6";
+const listClasses = "info-list list-disc space-y-1.5 pl-5 wide:pl-7";
+const nestedListClasses = "mt-1.5 list-disc space-y-1.5 pl-4 wide:pl-6";
 
 export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}: InfoPanelProps) {
 	const panelRef = useRef<HTMLElement>(null);
