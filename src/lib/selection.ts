@@ -1,44 +1,49 @@
 import {getTalentIdsEnabled} from "./talent.ts";
-import {getRandomInt, getRandomIntUnique, mod} from "./util.ts";
+import {getRandomInt, mod} from "./util.ts";
 
-/** Enabled talents in dropdown order. The pickers store indices into this list. */
+/** Enabled talents in dropdown order. */
 export const talentIds = getTalentIdsEnabled();
 
-export type TalentIndices = readonly [number, number];
+/** The picked talents: the first lends the face, the second the body. */
+export type TalentPair = readonly [string, string];
 export type Side = 0 | 1;
 
-export function stepTalentIndex(talentIndex: number, step: number): number {
-	return mod(talentIndex + step, talentIds.length);
+/** The talent `step` places away from `id` in dropdown order, wrapping around. */
+export function stepTalent(id: string, step: number): string {
+	return talentIds[mod(talentIds.indexOf(id) + step, talentIds.length)];
+}
+
+/** A random talent that is none of `excluded`. Callers make sure one is left. */
+function getRandomTalentExcept(excluded: readonly string[]): string {
+	const candidates = talentIds.filter((id) => !excluded.includes(id));
+	return candidates[getRandomInt(candidates.length)];
 }
 
 /** A new random talent for one side, different from both current ones. */
-export function randomizeOne(indices: TalentIndices, side: Side): TalentIndices {
-	if (talentIds.length <= 1) return indices;
-	const talentIndex = indices[side];
-	const newTalentIndex =
-		talentIds.length === 2
-			? stepTalentIndex(talentIndex, 1)
-			: getRandomIntUnique(talentIds.length, [talentIndex, indices[side === 0 ? 1 : 0]]);
-	return side === 0 ? [newTalentIndex, indices[1]] : [indices[0], newTalentIndex];
+export function randomizeOne(pair: TalentPair, side: Side): TalentPair {
+	if (talentIds.length <= 1) return pair;
+	const newId = talentIds.length === 2 ? stepTalent(pair[side], 1) : getRandomTalentExcept(pair);
+	return side === 0 ? [newId, pair[1]] : [pair[0], newId];
 }
 
 /** New random talents for both sides, each different from what it was and from each other. */
-export function randomizeBoth([oldTalentIndex1, oldTalentIndex2]: TalentIndices): TalentIndices {
-	if (talentIds.length <= 1) return [oldTalentIndex1, oldTalentIndex2];
-	const newTalentIndex1 = getRandomIntUnique(talentIds.length, oldTalentIndex1);
-	const newTalentIndex2 =
-		talentIds.length === 2
-			? stepTalentIndex(newTalentIndex1, 1)
-			: getRandomIntUnique(talentIds.length, [oldTalentIndex2, newTalentIndex1]);
-	return [newTalentIndex1, newTalentIndex2];
+export function randomizeBoth([oldId1, oldId2]: TalentPair): TalentPair {
+	if (talentIds.length <= 1) return [oldId1, oldId2];
+	const newId1 = getRandomTalentExcept([oldId1]);
+	const newId2 =
+		talentIds.length === 2 ? stepTalent(newId1, 1) : getRandomTalentExcept([oldId2, newId1]);
+	return [newId1, newId2];
+}
+
+function getTalentParam(params: URLSearchParams, name: string): string | undefined {
+	const id = params.get(name);
+	return id && talentIds.includes(id) ? id : undefined;
 }
 
 /** A random pair, overridden by the `f` (first) and `s` (second) URL parameters. */
-export function getInitialTalentIndices(search: string): TalentIndices {
-	const start = getRandomInt(talentIds.length);
+export function getInitialPair(search: string): TalentPair {
+	const start = talentIds[getRandomInt(talentIds.length)];
 	const [random1, random2] = randomizeBoth([start, start]);
-	const urlParams = new URLSearchParams(search);
-	const first = talentIds.indexOf(urlParams.get("f") ?? "");
-	const second = talentIds.indexOf(urlParams.get("s") ?? "");
-	return [first >= 0 ? first : random1, second >= 0 ? second : random2];
+	const params = new URLSearchParams(search);
+	return [getTalentParam(params, "f") ?? random1, getTalentParam(params, "s") ?? random2];
 }

@@ -5,11 +5,11 @@ import {getTalentImageUrl} from "../lib/talent.ts";
 
 interface TalentDropdownProps {
 	isOpen: boolean;
-	talentIndex: number;
-	onSelect: (talentIndex: number) => void;
+	talentId: string;
+	onSelect: (talentId: string) => void;
 }
 
-export function TalentDropdown({isOpen, talentIndex, onSelect}: TalentDropdownProps) {
+export function TalentDropdown({isOpen, talentId, onSelect}: TalentDropdownProps) {
 	const entriesRef = useRef<HTMLDivElement>(null);
 	const highlightedRef = useRef<HTMLDivElement>(null);
 
@@ -19,11 +19,11 @@ export function TalentDropdown({isOpen, talentIndex, onSelect}: TalentDropdownPr
 		const entry = highlightedRef.current;
 		if (!entries || !entry) return;
 		entries.scrollTop = entry.offsetTop - entries.offsetHeight / 2 + entry.offsetHeight / 2;
-	}, [talentIndex, isOpen]);
+	}, [talentId, isOpen]);
 
-	function onEntryPointer(event: MouseEvent, index: number) {
+	function onEntryPointer(event: MouseEvent, id: string) {
 		if (event.button !== 0) return;
-		onSelect(index);
+		onSelect(id);
 	}
 
 	return (
@@ -33,15 +33,15 @@ export function TalentDropdown({isOpen, talentIndex, onSelect}: TalentDropdownPr
 					ref={entriesRef}
 					className="relative my-2 max-h-96 overflow-y-auto wide:max-h-60 wide:scrollbar-light"
 				>
-					{talentIds.map((id, index) => {
-						const isHighlighted = index === talentIndex;
+					{talentIds.map((id) => {
+						const isHighlighted = id === talentId;
 						return (
 							<div
 								key={id}
 								ref={isHighlighted ? highlightedRef : undefined}
 								// mouseup too, so pressing elsewhere and releasing on an entry picks it.
-								onClick={(event) => onEntryPointer(event, index)}
-								onMouseUp={(event) => onEntryPointer(event, index)}
+								onClick={(event) => onEntryPointer(event, id)}
+								onMouseUp={(event) => onEntryPointer(event, id)}
 								className={`flex items-center p-1 pl-1.5 select-none hover:bg-[rgba(95%,95%,95%,0.4)] wide:pl-3 ${
 									isHighlighted
 										? "bg-white/60 wide:bg-transparent wide:bg-[linear-gradient(90deg,rgba(100%,100%,100%,0.8)_2%,transparent_2%)] wide:hover:bg-[rgba(95%,95%,95%,0.4)]"

@@ -3,15 +3,15 @@ import UpIcon from "@material-design-icons/svg/outlined/keyboard_arrow_up.svg?re
 import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
 import {useEffect, useRef, useState, type MouseEvent} from "react";
 import {getFullNameStringById} from "../lib/name.ts";
-import {talentIds, type Side} from "../lib/selection.ts";
+import type {Side} from "../lib/selection.ts";
 import {getTalentImageUrl} from "../lib/talent.ts";
 import {IconButton} from "./IconButton.tsx";
 import {TalentDropdown} from "./TalentDropdown.tsx";
 
 interface TalentSelectProps {
 	side: Side;
-	talentIndex: number;
-	onSelect: (talentIndex: number) => void;
+	talentId: string;
+	onSelect: (talentId: string) => void;
 	onStep: (step: 1 | -1) => void;
 	onRandom: () => void;
 }
@@ -21,11 +21,10 @@ const sideClasses = {
 	box: ["mr-0 wide:rotate-y-5", "ml-0 wide:-rotate-y-5"]
 };
 
-export function TalentSelect({side, talentIndex, onSelect, onStep, onRandom}: TalentSelectProps) {
+export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: TalentSelectProps) {
 	const [isOpen, setIsOpen] = useState(false);
 	// The click that opened the dropdown also reaches the document listener below.
 	const openingEvent = useRef<Event | null>(null);
-	const id = talentIds[talentIndex];
 
 	function openDropdown(event: MouseEvent) {
 		if (isOpen) return;
@@ -72,13 +71,13 @@ export function TalentSelect({side, talentIndex, onSelect, onStep, onRandom}: Ta
 						aria-label="Choose talent"
 						onClick={openDropdown}
 						className={`aspect-square w-full cursor-pointer rounded-lg bg-white bg-cover bg-center wide:hover:brightness-108 ${isOpen ? "rounded-b-none" : ""}`}
-						style={{backgroundImage: `url(${getTalentImageUrl(id, "medium")})`}}
+						style={{backgroundImage: `url(${getTalentImageUrl(talentId, "medium")})`}}
 					/>
 					<TalentDropdown
 						isOpen={isOpen}
-						talentIndex={talentIndex}
-						onSelect={(index) => {
-							onSelect(index);
+						talentId={talentId}
+						onSelect={(id) => {
+							onSelect(id);
 							setIsOpen(false);
 						}}
 					/>
@@ -90,7 +89,7 @@ export function TalentSelect({side, talentIndex, onSelect, onStep, onRandom}: Ta
 							onClick={openDropdown}
 							className="block cursor-pointer [word-break:break-word] tall:mt-1"
 						>
-							{getFullNameStringById(id)}
+							{getFullNameStringById(talentId)}
 						</button>
 					</div>
 					<div className={`flex ${hiddenWhileOpen}`}>

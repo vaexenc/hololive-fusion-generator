@@ -4,12 +4,12 @@ import MirrorIcon from "@material-design-icons/svg/outlined/flip.svg?react";
 import {useEffect, useRef} from "react";
 import {drawFusion} from "../lib/draw.ts";
 import {getFusionStringByIds} from "../lib/name.ts";
-import {talentIds, type TalentIndices} from "../lib/selection.ts";
+import type {TalentPair} from "../lib/selection.ts";
 import type {UnitinuType} from "../lib/unitinu.ts";
 import {IconButton} from "./IconButton.tsx";
 
 interface ResultProps {
-	talentIndices: TalentIndices;
+	pair: TalentPair;
 	unitinuType: UnitinuType;
 	onSwap: () => void;
 	onRandom: () => void;
@@ -24,10 +24,9 @@ function getMirrorButtonTransform({side, angled}: UnitinuType): string | undefin
 	return transform.join(" ").trim() || undefined;
 }
 
-export function Result({talentIndices, unitinuType, onSwap, onRandom, onMirror}: ResultProps) {
+export function Result({pair, unitinuType, onSwap, onRandom, onMirror}: ResultProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
-	const id1 = talentIds[talentIndices[0]];
-	const id2 = talentIds[talentIndices[1]];
+	const [id1, id2] = pair;
 	const fusionName = getFusionStringByIds(id1, id2);
 	const {side} = unitinuType;
 
