@@ -5,7 +5,7 @@ A static web page that combines two Hololive talents into one name and portrait,
 ## Commands
 
 - `pnpm dev`: Vite dev server on all interfaces, on Vite's default port 5173. Check drawing changes here.
-- `pnpm test`: Vitest. Covers only `src/lib/` (names, talent lookup, tonal ramps, util); nothing tests drawing.
+- `pnpm test`: Vitest. Covers only `src/lib/` (names, talent lookup, picking talents, tonal ramps, util); nothing tests drawing.
 - `pnpm lint`: Oxlint.
 - `pnpm build`: type-checks with `tsc -b`, then builds into `dist/` (gitignored). `static/CNAME` is copied along.
 - `pnpm release`: builds and pushes `dist/` to the `gh-pages` branch, which **publishes the live site**. Ask before running it. (Not `pnpm deploy`, which is a built-in pnpm command.)

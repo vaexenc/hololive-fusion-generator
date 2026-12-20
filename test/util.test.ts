@@ -9,14 +9,6 @@ describe("calculateVariations()", () => {
 	});
 });
 
-describe("getObjectLength()", () => {
-	it("seems to work", () => {
-		expect(util.getObjectLength({})).toBe(0);
-		expect(util.getObjectLength({a: 123})).toBe(1);
-		expect(util.getObjectLength({a: 123, b: 456})).toBe(2);
-	});
-});
-
 describe("getRandomInt()", () => {
 	it("returns 0 when argument is 0", () => {
 		for (let i = 0; i < 100; i++) expect(util.getRandomInt(0)).toBe(0);

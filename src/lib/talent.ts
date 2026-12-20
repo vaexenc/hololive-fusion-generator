@@ -1,5 +1,5 @@
 import talentsJson from "../data/talents.json" with {type: "json"};
-import {calculateVariations, getObjectLength} from "./util.ts";
+import {calculateVariations} from "./util.ts";
 
 export const paletteTypes = ["hair", "body", "etc"] as const;
 export type PaletteType = (typeof paletteTypes)[number];
@@ -71,10 +71,6 @@ export function getTalentIdsAll(): string[] {
 	return Object.keys(talents);
 }
 
-export function getTalentCountAll(): number {
-	return getObjectLength(talents);
-}
-
 export function getTalentIdsEnabled(): string[] {
 	return Object.entries(talents)
 		.filter(([, talent]) => talent.enabled)
@@ -87,10 +83,6 @@ export function getTalentCountEnabled(): number {
 
 export function calculateTalentVariationsEnabled(): number {
 	return calculateVariations(getTalentCountEnabled());
-}
-
-export function calculateTalentVariationsAll(): number {
-	return calculateVariations(getTalentCountAll());
 }
 
 export function getTalentImageUrl(id: string, layer: string): string {

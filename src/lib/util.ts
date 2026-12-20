@@ -2,10 +2,6 @@ export function calculateVariations(n: number): number {
 	return n * n - n;
 }
 
-export function getObjectLength(obj: object): number {
-	return Object.keys(obj).length;
-}
-
 export function getRandomInt(maxExclusive: number): number {
 	return Math.floor(maxExclusive * Math.random());
 }

@@ -479,17 +479,6 @@ function createHalfFromLeftSide(
 	translateRect(rectCutout, horizontalShiftAmount);
 
 	const canvasPaddedSize = getDistance(0, 0, canvas.width, canvas.height);
-	const canvasPadded = document.createElement("canvas");
-	canvasPadded.width = canvasPaddedSize;
-	canvasPadded.height = canvasPaddedSize;
-	const canvasPaddedCtx = get2d(canvasPadded);
-	drawBg(canvasPadded);
-	canvasPaddedCtx.drawImage(
-		canvas,
-		(canvasPaddedSize - canvas.width) / 2,
-		(canvasPaddedSize - canvas.height) / 2
-	);
-
 	const canvasPaddedRotated = document.createElement("canvas");
 	canvasPaddedRotated.width = canvasPaddedSize;
 	canvasPaddedRotated.height = canvasPaddedSize;

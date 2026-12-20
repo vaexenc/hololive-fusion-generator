@@ -63,7 +63,7 @@ describe("getTalentIdsEnabled()", () => {
 
 describe("getTalentCountEnabled()", () => {
 	const amountOfEnabledTalents = talent.getTalentCountEnabled();
-	const amountOfTalents = talent.getTalentCountAll();
+	const amountOfTalents = talent.getTalentIdsAll().length;
 
 	it("should be greater than or equal to 0", () => {
 		expect(amountOfEnabledTalents).toBeGreaterThanOrEqual(0);
@@ -83,21 +83,6 @@ describe("calculateTalentVariationsEnabled()", () => {
 		expect(talent.calculateTalentVariationsEnabled()).toBe(
 			util.calculateVariations(talent.getTalentCountEnabled())
 		);
-	});
-});
-
-describe("calculateTalentVariationsAll()", () => {
-	it("returns the same thing as when calculating manually", () => {
-		expect(talent.calculateTalentVariationsAll()).toBe(
-			util.calculateVariations(talent.getTalentCountAll())
-		);
-	});
-});
-
-describe("getTalentIdsAll()", () => {
-	it("has a length equal to getTalentCountAll()", () => {
-		const talentIds = talent.getTalentIdsAll();
-		expect(talentIds.length).toBe(talent.getTalentCountAll());
 	});
 });
 
