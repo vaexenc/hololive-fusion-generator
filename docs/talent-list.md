@@ -4,12 +4,12 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
-| hololive Japan | 35 | 8 | 21 |
+| hololive Japan | 35 | 8 | 22 |
 | hololive Indonesia | 9 | 0 | 6 |
 | hololive English | 16 | 4 | 8 |
 | hololive DEV_IS | 9 | 1 | 1 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **36** |
+| **Total** | **69** | **19** | **37** |
 
 ## hololive Japan
 
@@ -30,7 +30,7 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 | Yozora Mel | 2018-05-13 | Contract terminated 2024-01-16 |  |
 | Shirakami Fubuki | 2018-06-01 | Active | ✅ |
 | Natsuiro Matsuri | 2018-06-01 | Active | ✅ |
-| Aki Rosenthal | 2018-06-01 | Active |  |
+| Aki Rosenthal | 2018-06-01 | Active | ✅ |
 | Akai Haato | 2018-06-02 | Active | ✅ |
 | Hitomi Chris | 2018-06-03 | Contract terminated 2018-06-26 |  |
 
