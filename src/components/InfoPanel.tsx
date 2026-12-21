@@ -136,7 +136,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 					</li>
 					<li>
 						Okayu sprite from{" "}
-						<a className={linkClasses} href="https://www.youtube.com/watch?v=j6P_m6adkgc">
+						<a className={linkClasses} href="https://www.youtube.com/watch?v=j6P_m6adkgc" lang="ja">
 							もぐもぐYUMMY！
 						</a>
 					</li>
