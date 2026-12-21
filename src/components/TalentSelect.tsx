@@ -59,17 +59,19 @@ export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: Talen
 	}, [isOpen, onStep]);
 
 	const hiddenWhileOpen = isOpen ? "invisible" : "";
+	const sideName = sideNames[side];
+	const talentName = getFullNameStringById(talentId);
 
 	return (
 		<section
 			className={`basis-[46%] tall:basis-[48%] wide:m-auto wide:grow wide:basis-[60%] wide:perspective-[max(calc(900px_-_60vw),200px)] ${sideClasses.container[side]}`}
 		>
-			<h2 className="sr-only">{sideNames[side]}</h2>
+			<h2 className="sr-only">{sideName}</h2>
 			<div className={`m-1 p-1 text-white text-shadow-box wide:m-0 wide:p-0 ${sideClasses.box[side]}`}>
 				<div className="flex size-full flex-col items-center">
 					<button
 						type="button"
-						aria-label="Choose talent"
+						aria-label={`${sideName}: ${talentName}`}
 						onClick={openDropdown}
 						className={`aspect-square w-full cursor-pointer rounded-lg bg-white bg-cover bg-center wide:hover:brightness-108 ${isOpen ? "rounded-b-none" : ""}`}
 						style={{backgroundImage: `url(${getTalentImageUrl(talentId, "medium")})`}}
@@ -85,20 +87,33 @@ export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: Talen
 					<div
 						className={`min-h-8 text-center font-medium select-none wide:mt-1 wide:min-h-12 wide:text-2xl ${hiddenWhileOpen}`}
 					>
+						{/* Hidden from screen readers and Tab: the portrait button does the same and says the name. */}
 						<button
 							type="button"
+							tabIndex={-1}
+							aria-hidden
 							onClick={openDropdown}
 							className="block cursor-pointer [word-break:break-word] tall:mt-1"
 						>
-							{getFullNameStringById(talentId)}
+							{talentName}
 						</button>
 					</div>
 					<div className={`flex ${hiddenWhileOpen}`}>
-						<IconButton Icon={UpIcon} title="Previous" onClick={() => onStep(-1)} className="size-10" />
-						<IconButton Icon={DownIcon} title="Next" onClick={() => onStep(1)} className="size-10" />
+						<IconButton
+							Icon={UpIcon}
+							title={`Previous ${sideName.toLowerCase()}`}
+							onClick={() => onStep(-1)}
+							className="size-10"
+						/>
+						<IconButton
+							Icon={DownIcon}
+							title={`Next ${sideName.toLowerCase()}`}
+							onClick={() => onStep(1)}
+							className="size-10"
+						/>
 						<IconButton
 							Icon={RandomIcon}
-							title="Random"
+							title={`Random ${sideName.toLowerCase()}`}
 							onClick={onRandom}
 							className="size-10"
 							lightShadow

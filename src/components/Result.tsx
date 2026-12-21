@@ -30,6 +30,12 @@ function getMirrorButtonTransform({side, angled}: UnitinuType): string | undefin
 	return transform.join(" ").trim() || undefined;
 }
 
+/** Says which mode the mirror button is in, e.g. "Mirror: left half, tilted up". */
+function getMirrorButtonLabel({side, angled}: UnitinuType): string {
+	if (side === "none") return "Mirror: off";
+	return `Mirror: ${side} half${angled === "none" ? "" : `, tilted ${angled}`}`;
+}
+
 export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}: ResultProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	// The pair the canvas shows. It lags behind while a new pair's images load.
@@ -90,13 +96,18 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}
 				)}
 			</div>
 			<div className="relative flex w-full items-center justify-center">
-				<IconButton Icon={SwapIcon} title="Swap" onClick={onSwap} className="size-12" />
-				<IconButton Icon={RandomIcon} title="Random" onClick={onRandom} className="size-12" lightShadow />
+				<IconButton Icon={SwapIcon} title="Swap talents" onClick={onSwap} className="size-12" />
+				<IconButton Icon={RandomIcon} title="Random pair" onClick={onRandom} className="size-12" lightShadow />
 				<div
 					className={side === "none" ? "opacity-35 hover:opacity-45" : ""}
 					style={{transform: getMirrorButtonTransform(unitinuType)}}
 				>
-					<IconButton Icon={MirrorIcon} title="Mirror" onClick={onMirror} className="size-12" />
+					<IconButton
+						Icon={MirrorIcon}
+						title={getMirrorButtonLabel(unitinuType)}
+						onClick={onMirror}
+						className="size-12"
+					/>
 				</div>
 			</div>
 		</section>
