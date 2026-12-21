@@ -223,9 +223,16 @@ All other talents not yet added are already written family name first. The ASOBI
 
 Elizabeth Rose Bloodflame drops "Rose" completely, in her own name and in fusions, so the app shows her as "Bloodflame Elizabeth".
 
-### Open name questions
+### Fuwawa and Mococo
 
-- TODO: Fuwawa and Mococo share the surname Abyssgard, so fusing the two rebuilds "abyssgard" and rule 2 doubles it: "Abyssabyssgard". Undecided how to handle it, possibly with `customNames.ts` entries for both orders, such as "Abyssgard Fuwamoco" and "Abyssgard Mocofuwa" after their duo name FUWAMOCO.
+The twins share the surname Abyssgard, so their generated fusions double it: "Abyssabyssgard". Once both are added, override both orders in `customNames.ts` with their duo name, in capitals and without a surname:
+
+```ts
+"fuwawa mococo": {last: "", first: "FUWAMOCO"},
+"mococo fuwawa": {last: "", first: "MOCOFUWA"},
+```
+
+Add the entries only after both talents exist, because a test fails on custom names for unknown ids.
 
 ## Verifying
 
