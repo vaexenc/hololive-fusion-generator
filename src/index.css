@@ -159,6 +159,20 @@
 		background-color: #00050d;
 	}
 
+	/* Focus rings: white with a soft dark halo over the backgrounds, like the icons' shadows, and
+	 * dark in the light info panel. Elements with a box-shadow utility keep theirs.
+	 */
+	:focus-visible {
+		outline: 2px solid white;
+		outline-offset: 2px;
+		box-shadow: 0 0 4px 4px rgba(5%, 5%, 5%, 0.75);
+	}
+
+	dialog :focus-visible {
+		outline-color: rgb(30%, 30%, 30%);
+		box-shadow: none;
+	}
+
 	/* Keeps the animated info button image loaded, which stops Firefox flickering on the first
 	 * hover. URLs are separated by spaces, e.g. url("a") url("b").
 	 */

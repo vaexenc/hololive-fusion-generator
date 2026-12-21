@@ -15,7 +15,7 @@ export function Header({onInfoOpen}: HeaderProps) {
 				aria-haspopup="dialog"
 				onClick={onInfoOpen}
 				// backface-hidden fixes flickering when resuming the rotation animation in Firefox.
-				className="z-1000 size-10 animate-info-button cursor-pointer bg-[url(/images/info-button.webp)] bg-contain bg-center bg-no-repeat backface-hidden [animation-play-state:paused] hover:bg-[url(/images/info-button-animated.webp)] hover:[animation-play-state:running] wide:size-12"
+				className="z-1000 size-10 animate-info-button cursor-pointer rounded-md bg-[url(/images/info-button.webp)] bg-contain bg-center bg-no-repeat backface-hidden [animation-play-state:paused] hover:bg-[url(/images/info-button-animated.webp)] hover:[animation-play-state:running] wide:size-12"
 			/>
 		</header>
 	);

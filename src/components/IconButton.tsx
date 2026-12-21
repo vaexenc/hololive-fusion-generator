@@ -21,7 +21,7 @@ export function IconButton({Icon, title, onClick, className, iconClassName = "",
 			title={title}
 			aria-label={title}
 			onClick={onClick}
-			className={`mx-1 cursor-pointer text-white wide:mx-0.5 wide:transition-transform wide:duration-35 wide:hover:scale-120 wide:active:scale-90 ${className}`}
+			className={`mx-1 cursor-pointer rounded-md text-white wide:mx-0.5 wide:transition-transform wide:duration-35 wide:hover:scale-120 wide:active:scale-90 ${className}`}
 		>
 			<Icon
 				aria-hidden

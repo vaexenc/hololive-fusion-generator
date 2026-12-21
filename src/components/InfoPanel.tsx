@@ -81,7 +81,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 				type="button"
 				aria-label="Close"
 				onClick={onClose}
-				className="absolute top-2.5 right-2.5 size-8 cursor-pointer text-[#222222]"
+				className="absolute top-2.5 right-2.5 size-8 cursor-pointer rounded-md text-[#222222]"
 			>
 				<CloseIcon aria-hidden className="size-full fill-current" />
 			</button>
