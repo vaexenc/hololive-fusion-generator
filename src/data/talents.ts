@@ -249,7 +249,7 @@ export const talents: Record<string, Talent> = {
 				hasAdd: false,
 			},
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.11637931034482758,
 				xRight: 0.8663793103448276,
 				y: 0.5355191256830601,
@@ -335,7 +335,7 @@ export const talents: Record<string, Talent> = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.06097560975609756,
 				xRight: 0.9024390243902439,
 				y: 0.546875,
@@ -485,7 +485,7 @@ export const talents: Record<string, Talent> = {
 				hasAdd: false,
 			},
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.15335463258785942,
 				xRight: 0.939297124600639,
 				y: 0.5402843601895735,
@@ -567,7 +567,7 @@ export const talents: Record<string, Talent> = {
 				hasSub: true,
 			},
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.10894941634241245,
 				xRight: 0.9610894941634242,
 				y: 0.5251396648044693,
@@ -884,7 +884,7 @@ export const talents: Record<string, Talent> = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.18974358974358974,
 				xRight: 0.9179487179487179,
 				y: 0.48872180451127817,
@@ -969,7 +969,7 @@ export const talents: Record<string, Talent> = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.0641399416909621,
 				xRight: 0.9475218658892128,
 				y: 0.4954954954954955,
@@ -1558,7 +1558,7 @@ export const talents: Record<string, Talent> = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.03896103896103896,
 				xRight: 0.948051948051948,
 				y: 0.5064935064935064,
@@ -1643,7 +1643,7 @@ export const talents: Record<string, Talent> = {
 				hasAdd: false,
 			},
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.2033898305084746,
 				xRight: 0.96045197740113,
 				y: 0.5357142857142857,
@@ -1830,7 +1830,7 @@ export const talents: Record<string, Talent> = {
 				hasAdd: false,
 			},
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.0875,
 				xRight: 0.9125,
 				y: 0.543859649122807,
@@ -1907,7 +1907,7 @@ export const talents: Record<string, Talent> = {
 				hasAdd: false,
 			},
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.12091503267973856,
 				xRight: 0.9705882352941176,
 				y: 0.49387755102040815,
@@ -1988,7 +1988,7 @@ export const talents: Record<string, Talent> = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.1527777777777778,
 				xRight: 0.9305555555555556,
 				y: 0.5079365079365079,
@@ -2069,7 +2069,7 @@ export const talents: Record<string, Talent> = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.09811320754716982,
 				xRight: 0.8339622641509434,
 				y: 0.5194805194805194,
@@ -2936,7 +2936,7 @@ export const talents: Record<string, Talent> = {
 				hasAdd: false,
 			},
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.18,
 				xRight: 0.92,
 				y: 0.5046728971962616,
@@ -3021,7 +3021,7 @@ export const talents: Record<string, Talent> = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.21863799283154123,
 				xRight: 0.956989247311828,
 				y: 0.5714285714285714,
@@ -3091,7 +3091,7 @@ export const talents: Record<string, Talent> = {
 		},
 		first: {
 			eyes: {
-				areDifferent: true,
+				areDifferent: false,
 				xLeft: 0.03076923076923077,
 				xRight: 0.9846153846153847,
 				y: 0.4897959183673469,
