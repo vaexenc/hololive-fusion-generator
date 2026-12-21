@@ -140,8 +140,12 @@
 		line-height: calc(var(--spacing) * 5);
 	}
 
+	/* The empty alt text keeps screen readers from saying "rice ball" before each item. Browsers
+	 * without alt text in `content` drop the second line and keep the first.
+	 */
 	.info-list li::marker {
 		content: "🍙 ";
+		content: "🍙 " / "";
 		font-size: var(--text-sm);
 	}
 
