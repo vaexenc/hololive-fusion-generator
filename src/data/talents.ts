@@ -313,12 +313,12 @@ export const talents: Record<string, Talent> = {
 	aki: {
 		enabled: true,
 		name: {
-			last: "aki",
-			first: "rosenthal",
-			lastBefore: "aki",
-			lastAfter: "ki",
-			firstBefore: "rose",
-			firstAfter: "thal"
+			last: "rosenthal",
+			first: "aki",
+			lastBefore: "rose",
+			lastAfter: "thal",
+			firstBefore: "aki",
+			firstAfter: "ki"
 		},
 		first: {
 			nose: {
@@ -1862,12 +1862,12 @@ export const talents: Record<string, Talent> = {
 	moona: {
 		enabled: true,
 		name: {
-			last: "moona",
-			first: "hoshinova",
-			lastBefore: "moo",
-			lastAfter: "na",
-			firstBefore: "hoshi",
-			firstAfter: "nova"
+			last: "hoshinova",
+			first: "moona",
+			lastBefore: "hoshi",
+			lastAfter: "nova",
+			firstBefore: "moo",
+			firstAfter: "na"
 		},
 		first: {
 			mouth: {
