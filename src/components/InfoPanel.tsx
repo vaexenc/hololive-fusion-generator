@@ -26,7 +26,7 @@ const backgroundButtonClasses =
 	"inline-flex h-10 cursor-pointer items-center gap-1 rounded-full bg-white text-sm font-bold shadow-sm ring-1 ring-black/10 transition hover:bg-neutral-100 active:scale-95 active:bg-neutral-200";
 const backgroundIconClasses = "size-5 fill-current";
 const linkClasses = "font-bold text-[rgb(30%,30%,30%)] underline hover:text-[rgb(121,121,121)]";
-const listClasses = "info-list list-disc space-y-1.5 pl-5 wide:pl-7";
+const listClasses = "info-list mt-2 list-disc space-y-1.5 pl-5 wide:pl-7";
 const nestedListClasses = "mt-1.5 list-disc space-y-1.5 pl-4 wide:pl-6";
 
 /** Whether a press landed on the backdrop. The backdrop belongs to the dialog, so the press targets the dialog itself. */
@@ -81,7 +81,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 				type="button"
 				aria-label="Close"
 				onClick={onClose}
-				className="absolute top-1 right-1 size-8 cursor-pointer text-[#222222]"
+				className="absolute top-2.5 right-2.5 size-8 cursor-pointer text-[#222222]"
 			>
 				<CloseIcon aria-hidden className="size-full fill-current" />
 			</button>
@@ -182,8 +182,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 						</a>
 					</li>
 				</ul>
-				<br />
-				<p>This is an independent fan project and is not affiliated with Hololive.</p>
+				<p className="mt-8 text-sm">This is an independent fan project and is not affiliated with Hololive.</p>
 			</div>
 			<div
 				aria-hidden
