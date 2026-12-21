@@ -543,6 +543,105 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	shion: {
+		enabled: true,
+		name: {
+			last: "murasaki",
+			first: "shion",
+			lastBefore: "mura",
+			lastAfter: "saki",
+			firstBefore: "shio",
+			firstAfter: "ion",
+		},
+		first: {
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.10747663551401869,
+				xRight: 0.8738317757009346,
+				y: 0.5827814569536424,
+			},
+			nose: {
+				x: 0.4583333333333333,
+				y: 0.8048780487804879,
+				hasSub: true,
+			},
+			mouth: {
+				x: 0.4793814432989691,
+				y: 0.5517241379310345,
+				width: 0.9484536082474226,
+				hasSub: true,
+			},
+			palettes: {
+				hair: [["#0f0b12", "#4b404f", "#9a8d9d", "#d9ccda", "#ecdfe8", "#f6edf3", "#fffafa"]],
+				body: [
+					["#060407", "#19171d", "#31303b", "#434051", "#5c4f66", "#8a7d90", "#f4eef6"],
+					["#09060c", "#25182f", "#4d3363", "#744a8f", "#9055a6", "#b27fc6", "#f3e4f8"],
+					["#0b0912", "#271e30", "#44405a", "#716b8d", "#9f9ab2", "#dad0dd", "#fef9f4"],
+				],
+				etc: [
+					["#1a0812", "#572042", "#ac508c", "#ec6da7", "#ff7cb2", "#ffb3d2", "#fff2f8"],
+					["#1c0f0a", "#553525", "#a98044", "#e0b950", "#fff45f", "#fffba0", "#fffff0"],
+					["#0a0a14", "#302d4d", "#5e5fa1", "#877bee", "#9cbefe", "#e3e9fb", "#fefaf3"],
+					["#08120a", "#1f2e1a", "#4e7d2c", "#71c935", "#92e742", "#c0f95a", "#f8ffe0"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.4975,
+			mouth: {
+				y: 0.6295,
+				width: 0.0411,
+			},
+			nose: {
+				y: 0.5888,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0422,
+				width: 0.0732,
+				y: 0.5442,
+			},
+			unitinu: {
+				faceChinY: 0.6775,
+				upAngle: 4,
+				downPadding: 0.03,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				etc: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+			},
+		},
+	},
+
 	ayame: {
 		enabled: true,
 		name: {
