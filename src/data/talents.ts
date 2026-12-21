@@ -467,7 +467,7 @@ export const talents: Record<string, Talent> = {
 			first: "aqua",
 			lastBefore: "mina",
 			lastAfter: "to",
-			firstBefore: "a",
+			firstBefore: "aqu",
 			firstAfter: "qua",
 		},
 		first: {

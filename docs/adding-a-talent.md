@@ -191,7 +191,10 @@ To preview every name a new talent makes, in both orders (replace `gura`):
 node scripts/print-names.ts gura
 ```
 
-This needs Node 24 or later, which runs TypeScript directly. Without an id it prints every pair. Look for doubled pieces: two names that start the same way trigger rule 2 and repeat it, as in Takane Lui + Takanashi Kiara = "Takatakanashi Luara". Suisei and Moona had the same problem; `customNames.ts` fixes it with "Machinova Suina" and "Novamachi Moosei", made from the ends of the two surnames.
+This needs Node 24 or later, which runs TypeScript directly. Without an id it prints every pair. Check the output for:
+
+- **Doubled pieces.** Two names that start the same way trigger rule 2, which repeats that start. These are fine and stay: "Shirashiranui" (Fubuki + Flare), "Takatakanashi" (Lui + Kiara), "Kanakanata" (Kanade + Kanata). Suisei and Moona got `customNames.ts` entries instead: "Machinova Suina" and "Novamachi Moosei", made from the ends of the two surnames.
+- **Fusions that don't fuse.** If the other name already starts with A's `Before`, the fusion gives that name back unchanged. Aqua's `firstBefore` was "a", so Aqua + Aki gave "Aki"; with "aqu" it gives "Aquki".
 
 ### Single names
 
@@ -220,8 +223,7 @@ All other talents not yet added are already written family name first. The ASOBI
 ### Open name questions
 
 - TODO: names with three parts. Elizabeth Rose Bloodflame's `last` is "bloodflame"; undecided whether `first` is "elizabeth" or "elizabeth rose".
-- TODO: Fuwawa and Mococo share the surname Abyssgard, so fusing the two rebuilds "abyssgard" and rule 2 doubles it. Undecided how to handle it, possibly with `customNames.ts` entries for both orders.
-- TODO: Fubuki + Flare, Flare + Fubuki, Lui + Kiara and Kanade + Kanata still double a piece: "Shirashiranui", "Shirashirakami", "Takatakanashi", "Kanakanata". Undecided between `customNames.ts` entries and a code rule.
+- TODO: Fuwawa and Mococo share the surname Abyssgard, so fusing the two rebuilds "abyssgard" and rule 2 doubles it: "Abyssabyssgard". Undecided how to handle it, possibly with `customNames.ts` entries for both orders, such as "Abyssgard Fuwamoco" and "Abyssgard Mocofuwa" after their duo name FUWAMOCO.
 
 ## Verifying
 
