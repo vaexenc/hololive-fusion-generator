@@ -81,7 +81,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 | Yukihana Lamy | 2020-08-12 | Active | ✅ |
 | Momosuzu Nene | 2020-08-13 | Active | ✅ |
 | Shishiro Botan | 2020-08-14 | Active | ✅ |
-| Mano Aloe | 2020-08-15 | Resigned 2020-08-31 |  |
+| Mano Aloe | 2020-08-15 | Resigned 2020-08-31 | Won't be added |
 | Omaru Polka | 2020-08-16 | Active | ✅ |
 
 ### Gen 6 (Secret Society holoX)

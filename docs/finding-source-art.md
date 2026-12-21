@@ -9,8 +9,9 @@ The roster comes from [talent-list.md](talent-list.md). These are excluded:
 - terminated talents: Yozora Mel, Hitomi Chris and Uruha Rushia
 - hololive China and HOLOSTARS
 - A-chan, who is staff and not on the list
+- Mano Aloe, who won't be added (decided 2026-12-21), even though a usable file exists
 
-Graduated and affiliate talents are included. So is Mano Aloe, who resigned and was not terminated. When the search started, 20 talents were in the project and 59 remained. Since then, Lamy, Aqua, Mio, Kanata, Fauna, La+ and Moona have been added to the generator from files found here.
+Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. Since then, Lamy, Aqua, Mio, Kanata, Fauna, La+ and Moona have been added to the generator from files found here.
 
 ## What counts as usable
 
@@ -27,7 +28,7 @@ Graduated and affiliate talents are included. So is Mano Aloe, who resigned and 
 | Talent | File | Source |
 | --- | --- | --- |
 | Aki | aki.png | Danbooru 3931929 |
-| Mano Aloe | aloe.png | `_ignore/sorted, unfiltered` |
+| Mano Aloe (won't be added) | aloe.png | `_ignore/sorted, unfiltered` |
 | Aqua (in generator) | aqua.png | `_ignore/sorted, unfiltered` |
 | Ayame | ayame.jpg | `_ignore/sorted, unfiltered` |
 | Fauna (in generator) | fauna.png | `_ignore/sorted, unfiltered` |
