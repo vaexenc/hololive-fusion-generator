@@ -5,11 +5,11 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
 | hololive Japan | 35 | 8 | 21 |
-| hololive Indonesia | 9 | 0 | 5 |
+| hololive Indonesia | 9 | 0 | 6 |
 | hololive English | 16 | 4 | 8 |
 | hololive DEV_IS | 9 | 1 | 1 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **35** |
+| **Total** | **69** | **19** | **36** |
 
 ## hololive Japan
 
@@ -109,7 +109,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
-| Ayunda Risu | 2020-04-10 | Active |  |
+| Ayunda Risu | 2020-04-10 | Active | ✅ |
 | Moona Hoshinova | 2020-04-11 | Active | ✅ |
 | Airani Iofifteen | 2020-04-12 | Active | ✅ |
 

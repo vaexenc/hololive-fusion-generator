@@ -1702,6 +1702,87 @@ export const talents: Record<string, Talent> = {
 		}
 	},
 
+	risu: {
+		enabled: true,
+		name: {
+			last: "ayunda",
+			first: "risu",
+			lastBefore: "ayu",
+			lastAfter: "unda",
+			firstBefore: "ri",
+			firstAfter: "su"
+		},
+		first: {
+			nose: {
+				x: 0.5238095238095238,
+				y: 0.5925925925925926,
+				hasSub: true,
+				hasAdd: false
+			},
+			mouth: {
+				x: 0.5357142857142857,
+				y: 0.4375,
+				width: 0.9107142857142857,
+				hasSub: true,
+				hasAdd: true
+			},
+			eyes: {
+				areDifferent: true,
+				xLeft: 0.1527777777777778,
+				xRight: 0.9305555555555556,
+				y: 0.5079365079365079
+			},
+			palettes: {
+				hair: [
+					["#28131b", "#603a33", "#97614a", "#c38f75", "#e3b294", "#f7cea5", "#fff6de"],
+					["#3b1b1a", "#885042", "#bc8b72", "#dca887", "#efd4b1", "#fff3de", "#fff9ef"]
+				],
+				body: [
+					["#46162e", "#903f59", "#d17d8d", "#eea9b2", "#fac8c8", "#ffdbd0", "#fff5ee"],
+					["#4a2d37", "#8f6462", "#c8a9a4", "#ecd6c7", "#f8ebdc", "#fff6e9", "#ffffff"]
+				],
+				etc: [
+					["#3d1328", "#722037", "#a12e49", "#c63554", "#e75d71", "#ff9dac", "#fffafa"],
+					["#23251b", "#31562c", "#618437", "#97a842", "#c4c750", "#e1dc84", "#fffddd"]
+				]
+			}
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.384,
+				width: 0.051
+			},
+			nose: {
+				y: 0.346
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.042,
+				width: 0.056,
+				y: 0.296
+			},
+			unitinu: {
+				faceChinY: 0.438,
+				downPadding: 0.042
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88},
+					{levels: [0, 45, 91, 128, 166, 210, 255]}
+				],
+				body: [
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84}
+				],
+				etc: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.93}
+				]
+			}
+		}
+	},
 	moona: {
 		enabled: true,
 		name: {
