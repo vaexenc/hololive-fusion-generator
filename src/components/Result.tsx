@@ -14,6 +14,8 @@ interface ResultProps {
 	onSwap: () => void;
 	onRandom: () => void;
 	onMirror: () => void;
+	/** Changes when the talent editor needs a redraw. */
+	revision: number;
 }
 
 const mirrorButtonAngle = 13;
@@ -28,7 +30,7 @@ function getMirrorButtonTransform({side, angled}: UnitinuType): string | undefin
 	return transform.join(" ").trim() || undefined;
 }
 
-export function Result({pair, unitinuType, onSwap, onRandom, onMirror}: ResultProps) {
+export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}: ResultProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	// The pair the canvas shows. It lags behind while a new pair's images load.
 	const [drawnPairKey, setDrawnPairKey] = useState("");
@@ -46,7 +48,7 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror}: ResultPr
 				prefetchFusions(getNeighborPairs([id1, id2]));
 			})
 			.catch((error: unknown) => console.error("Could not render fusion", error));
-	}, [id1, id2, unitinuType]);
+	}, [id1, id2, unitinuType, revision]);
 
 	// In mirror mode a flipped copy of the name is clipped to the other half.
 	const nameClasses = "absolute top-0 w-full [word-break:break-word]";

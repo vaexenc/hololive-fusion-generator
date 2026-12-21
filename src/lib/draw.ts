@@ -706,7 +706,7 @@ const maxCachedFusions = 4;
  */
 const fusions = new Map<string, Promise<HTMLCanvasElement>>();
 
-function getFusion(id1: string, id2: string): Promise<HTMLCanvasElement> {
+export function getFusion(id1: string, id2: string): Promise<HTMLCanvasElement> {
 	const key = id1 + " " + id2;
 	let fusion = fusions.get(key);
 	if (fusion) {
@@ -722,6 +722,13 @@ function getFusion(id1: string, id2: string): Promise<HTMLCanvasElement> {
 	fusions.set(key, fusion);
 	if (fusions.size > maxCachedFusions) fusions.delete(fusions.keys().next().value!);
 	return fusion;
+}
+
+/** Drops the kept fusions with this talent, so they are drawn again with its current values. */
+export function forgetFusions(id: string): void {
+	for (const key of [...fusions.keys()]) {
+		if (key.split(" ").includes(id)) fusions.delete(key);
+	}
 }
 
 const prefetchedUrls = new Set<string>();

@@ -162,6 +162,7 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 - **`first` values:** trim transparent margins before measuring. For two different eyes, use one crop that encloses all visible pixels from both files. Read positions inside each cropped feature image and divide by that image's width or height.
 - Only the fractions matter, not the size you measured at. Some existing values are clean fractions of other sizes (Ollie's `faceCenterX` 0.49953… = 541/1083).
 - Expect to adjust the values by eye afterwards. Many existing ones are round numbers (eye `xLeft` 0.12, 0.2) or have been tuned (commit `7d5c760`, "slightly decrease haato eye socket width").
+- **Tuning by eye:** in `pnpm dev`, add `&edit` to the URL (`?f=<other>&s=<id>&edit`) to open the talent editor. It has a slider and a number box for each position of the left pick's `first` and the right pick's `second`, mirror fields included, and redraws as they change. Changes stay in the browser (localStorage) until reset. "Copy changes" copies them as lines like `gura.second.mouth.y: 0.5696252465483235 -> 0.572`, to apply to `talents.ts` (or to paste to an AI). Once `talents.ts` has a copied value, the page reloads and drops that change.
 
 ### Tilted heads
 

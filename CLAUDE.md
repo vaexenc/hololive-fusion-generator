@@ -4,8 +4,8 @@ A static web page that combines two Hololive talents into one name and portrait,
 
 ## Commands
 
-- `pnpm dev`: Vite dev server on all interfaces, on Vite's default port 5173. Check drawing changes here.
-- `pnpm test`: Vitest. Covers only `src/lib/` (names, talent lookup, picking talents, tonal ramps, util); nothing tests drawing.
+- `pnpm dev`: Vite dev server on all interfaces, on Vite's default port 5173. Check drawing changes here. `?edit` in the URL opens the talent editor.
+- `pnpm test`: Vitest. Covers `src/lib/` (names, talent lookup, picking talents, tonal ramps, util) and the talent editor's change list; nothing tests drawing.
 - `pnpm lint`: Oxlint.
 - `pnpm fmt`: formats with oxfmt (`.oxfmtrc.json`). `pnpm fmt:check` only reports.
 - `pnpm build`: type-checks with `tsc -b`, then builds into `dist/` (gitignored). `static/CNAME` is copied along.
@@ -21,7 +21,8 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 - `src/data/customNames.ts`: name overrides for specific pairs, keyed `"<idA> <idB>"`.
 - `src/lib/draw.ts`: canvas drawing (layering, blending, mirror mode). Keeps the last few fusions and prefetches the layers of the pairs one arrow press away.
 - `src/lib/`: plain TypeScript with no React (names, talents, selection logic, backgrounds). Node 24 can import these directly, e.g. `node -e "import('./src/lib/name.ts').then(...)"`.
-- `src/App.tsx`, `src/components/`: the React UI. `App` holds the state (both picks, mirror mode, background, info panel); `main.tsx` reads the URL parameters (`?f=<id>&s=<id>`).
+- `src/dev/`: the talent editor, dev only (`?edit`; the build leaves it out). Sliders for the positions of the talents on screen, which change the talent objects in place and redraw. The changes stay in localStorage and are copied as `<id>.<path>: old -> new` lines for `talents.ts`. [docs/adding-a-talent.md](docs/adding-a-talent.md#measuring) explains its use.
+- `src/App.tsx`, `src/components/`: the React UI. `App` holds the state (both picks, mirror mode, background, info panel); `main.tsx` reads the URL parameters (`?f=<id>&s=<id>`, and `edit` in dev).
 - `src/index.css`: Tailwind setup: fonts, the `tall`/`wide` layout variants, keyframes, and the few rules that don't fit utility classes.
 - `vite.config.ts`: also defines `virtual:background-images`, the build-time list of `static/images/backgrounds/`.
 - `static/`: Vite's public folder, copied as-is into the build. Talent images are `static/images/talents/<id>/<layer>.webp`; `getTalentImageUrl` in `src/lib/talent.ts` builds their URLs.

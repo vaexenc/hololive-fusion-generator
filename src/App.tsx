@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {lazy, Suspense, useState} from "react";
 import {Background} from "./components/Background.tsx";
 import {Header} from "./components/Header.tsx";
 import {InfoPanel, type InfoState} from "./components/InfoPanel.tsx";
@@ -7,13 +7,20 @@ import {TalentSelect} from "./components/TalentSelect.tsx";
 import {randomizeBoth, randomizeOne, stepTalent, type Side, type TalentPair} from "./lib/selection.ts";
 import {unitinuTypes} from "./lib/unitinu.ts";
 
+// The build leaves the editor out.
+const TalentEditor = import.meta.env.DEV ? lazy(() => import("./dev/TalentEditor.tsx")) : undefined;
+
 interface AppProps {
 	initialPair: TalentPair;
 	initialBackgroundIndex: number;
+	/** Shows the talent editor (`?edit`, dev only). */
+	isEditing: boolean;
 }
 
-export function App({initialPair, initialBackgroundIndex}: AppProps) {
+export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) {
 	const [pair, setPair] = useState(initialPair);
+	// Counts the talent editor's redraws.
+	const [revision, setRevision] = useState(0);
 	const [unitinuIndex, setUnitinuIndex] = useState(0);
 	const [backgroundIndex, setBackgroundIndex] = useState(initialBackgroundIndex);
 	const [infoState, setInfoState] = useState<InfoState>("hidden");
@@ -46,6 +53,7 @@ export function App({initialPair, initialBackgroundIndex}: AppProps) {
 					onSwap={() => setPair(([first, second]) => [second, first])}
 					onRandom={() => setPair(randomizeBoth)}
 					onMirror={() => setUnitinuIndex((index) => (index + 1) % unitinuTypes.length)}
+					revision={revision}
 				/>
 				{renderTalentSelect(1)}
 			</main>
@@ -55,6 +63,11 @@ export function App({initialPair, initialBackgroundIndex}: AppProps) {
 				backgroundIndex={backgroundIndex}
 				onBackgroundChange={setBackgroundIndex}
 			/>
+			{TalentEditor && isEditing && (
+				<Suspense>
+					<TalentEditor pair={pair} onRedraw={() => setRevision((count) => count + 1)} />
+				</Suspense>
+			)}
 		</>
 	);
 }
