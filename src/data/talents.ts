@@ -2488,6 +2488,87 @@ export const talents: Record<string, Talent> = {
 		}
 	},
 
+	irys: {
+		enabled: true,
+		name: {
+			last: "",
+			first: "iRyS",
+			lastBefore: "",
+			lastAfter: "",
+			firstBefore: "ir",
+			firstAfter: "rys"
+		},
+		first: {
+			nose: {
+				x: 0.4864864864864865,
+				y: 0.6595744680851063,
+				hasSub: true,
+				hasAdd: false
+			},
+			mouth: {
+				x: 0.5,
+				y: 0.375,
+				width: 0.8823529411764706,
+				hasSub: true,
+				hasAdd: true
+			},
+			eyes: {
+				areDifferent: true,
+				xLeft: 0.19753086419753085,
+				xRight: 0.9753086419753086,
+				y: 0.5
+			},
+			palettes: {
+				hair: [
+					["#18091e", "#480437", "#7d004f", "#b0005b", "#e5005b", "#ff3979", "#ffe8ee"],
+					["#240719", "#740026", "#c7002b", "#f00035", "#ff3551", "#ff9997", "#ffebf5"]
+				],
+				body: [
+					["#211631", "#5b4580", "#9780b4", "#bfabd7", "#e8daed", "#fdf9ff", "#ffffff"],
+					["#07040b", "#160918", "#311027", "#551939", "#804567", "#b37694", "#ffe9fb"]
+				],
+				etc: [
+					["#1b0014", "#61092a", "#aa0041", "#db1164", "#fb4791", "#ff9ccb", "#fffaff"],
+					["#07050c", "#151020", "#31183a", "#532249", "#81497d", "#c0a3bc", "#fff6ff"]
+				]
+			}
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.48365384615384616,
+				width: 0.057692307692307696
+			},
+			nose: {
+				y: 0.44326923076923075
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.038461538461538464,
+				width: 0.06057692307692308,
+				y: 0.3875
+			},
+			unitinu: {
+				faceChinY: 0.5403846153846154,
+				downPadding: 0.045
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88},
+					{levels: [0, 45, 91, 128, 166, 210, 255]}
+				],
+				body: [
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.89},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85}
+				],
+				etc: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82}
+				]
+			}
+		}
+	},
 	sana: {
 		enabled: true,
 		name: {

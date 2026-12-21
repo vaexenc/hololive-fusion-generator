@@ -6,10 +6,10 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 | --- | ---: | ---: | ---: |
 | hololive Japan | 35 | 8 | 21 |
 | hololive Indonesia | 9 | 0 | 5 |
-| hololive English | 16 | 4 | 7 |
+| hololive English | 16 | 4 | 8 |
 | hololive DEV_IS | 9 | 1 | 0 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **33** |
+| **Total** | **69** | **19** | **34** |
 
 ## hololive Japan
 
@@ -147,7 +147,7 @@ IRyS and the remaining Council members now form the unit Promise.
 
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
-| IRyS | 2021-07-11 | Active, now in Promise |  |
+| IRyS | 2021-07-11 | Active, now in Promise | ✅ |
 
 ### Council
 

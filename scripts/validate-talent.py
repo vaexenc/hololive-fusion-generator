@@ -45,12 +45,19 @@ def check(tid):
             errs.append(f"{name} is {im.size}, expected {size}")
         return im
 
-    for k in ["last", "first", "lastBefore", "lastAfter", "firstBefore", "firstAfter"]:
+    surname = ("last", "lastBefore", "lastAfter")
+    single_name = all(t["name"].get(k) == "" for k in surname)
+    for k in (*surname, "first", "firstBefore", "firstAfter"):
+        if single_name and k in surname:
+            continue
         v = t["name"].get(k)
         if not v:
             errs.append(f"name.{k} missing")
+        elif k in ("first", "last"):
+            if v[0].isupper():
+                warns.append(f"name.{k} {v!r} should start lowercase")
         elif v != v.lower():
-            warns.append(f"name.{k} {v!r} not lowercase (existing entries are)")
+            warns.append(f"name.{k} {v!r} should be lowercase")
 
     base = img("base", "rgb")
     if second.get("reuseBase"):

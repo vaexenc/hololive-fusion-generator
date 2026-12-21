@@ -7,11 +7,21 @@ describe("getFullNameStringById()", () => {
 	it("returns 'Gawr Gura' on 'gura'", () => {
 		expect(name.getFullNameStringById("gura")).toBe("Gawr Gura");
 	});
+
+	it("preserves IRyS's capitalization without a surname", () => {
+		expect(name.getFullNameStringById("irys")).toBe("IRyS");
+	});
 });
 
 describe("getFusionStringByIds()", () => {
 	it("returns name unchanged when both talents are the same", () => {
 		expect(name.getFusionStringByIds("gura", "gura")).toBe("Gawr Gura");
+		expect(name.getFusionStringByIds("irys", "irys")).toBe("IRyS");
+	});
+
+	it("keeps the other talent's surname in either order with IRyS", () => {
+		expect(name.getFusionStringByIds("irys", "gura")).toBe("Gawr Ira");
+		expect(name.getFusionStringByIds("gura", "irys")).toBe("Gawr Gurys");
 	});
 
 	it("creates 'Takamori Killiope' from kiara and calli", () => {
