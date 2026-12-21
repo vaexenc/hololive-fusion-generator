@@ -44,7 +44,7 @@ export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) 
 	return (
 		<>
 			<Background backgroundIndex={backgroundIndex} />
-			<Header onInfoOpen={() => setInfoState("in")} isInfoOpen={infoState === "in"} />
+			<Header onInfoOpen={() => setInfoState("in")} />
 			<main className="flex w-full flex-wrap justify-around wide:absolute wide:inset-0 wide:m-auto wide:max-w-6xl wide:min-w-xl wide:flex-nowrap wide:items-center wide:justify-center">
 				{renderTalentSelect(0)}
 				<Result

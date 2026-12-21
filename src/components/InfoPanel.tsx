@@ -2,7 +2,7 @@ import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
 import PrevIcon from "@material-design-icons/svg/outlined/chevron_left.svg?react";
 import NextIcon from "@material-design-icons/svg/outlined/chevron_right.svg?react";
 import CloseIcon from "@material-design-icons/svg/outlined/close.svg?react";
-import {useEffect, useRef} from "react";
+import {useEffect, useRef, type MouseEvent} from "react";
 import {cycleBackground, getRandomDifferentBackgroundIndex} from "../lib/background.ts";
 import {calculateTalentVariationsEnabled, getTalentCountEnabled} from "../lib/talent.ts";
 
@@ -29,43 +29,49 @@ const linkClasses = "font-bold text-[rgb(30%,30%,30%)] underline hover:text-[rgb
 const listClasses = "info-list list-disc space-y-1.5 pl-5 wide:pl-7";
 const nestedListClasses = "mt-1.5 list-disc space-y-1.5 pl-4 wide:pl-6";
 
+/** Whether a press landed on the backdrop. The backdrop belongs to the dialog, so the press targets the dialog itself. */
+function isOnBackdrop(event: MouseEvent<HTMLDialogElement>): boolean {
+	if (event.target !== event.currentTarget) return false;
+	const {left, right, top, bottom} = event.currentTarget.getBoundingClientRect();
+	return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+}
+
 export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}: InfoPanelProps) {
-	const panelRef = useRef<HTMLElement>(null);
+	const dialogRef = useRef<HTMLDialogElement>(null);
+	// Selecting text by dragging past the panel's edge ends in a click on the backdrop.
+	const pressedOnBackdrop = useRef(false);
 
-	// Escape or a click anywhere outside closes the panel.
+	// A modal dialog takes focus and makes the page behind it inert. It closes after the closing
+	// animation, and the browser hands focus back to the info button.
 	useEffect(() => {
-		if (state !== "in") return;
-
-		// Selecting text by dragging past the panel's edge ends in a click outside it.
-		let pressedInside = false;
-
-		function onPointerDown(event: PointerEvent) {
-			pressedInside = panelRef.current!.contains(event.target as Node);
-		}
-
-		function onClick() {
-			if (!pressedInside) onClose();
-		}
-
-		function onKeyDown(event: KeyboardEvent) {
-			if (event.key === "Escape") onClose();
-		}
-
-		window.addEventListener("pointerdown", onPointerDown);
-		window.addEventListener("click", onClick);
-		window.addEventListener("keydown", onKeyDown);
+		const dialog = dialogRef.current!;
+		if (state === "in" && !dialog.open) dialog.showModal();
+		if (state !== "out" || !dialog.open) return;
+		let isCancelled = false;
+		void Promise.allSettled(dialog.getAnimations().map((animation) => animation.finished)).then(() => {
+			if (!isCancelled) dialog.close();
+		});
 		return () => {
-			window.removeEventListener("pointerdown", onPointerDown);
-			window.removeEventListener("click", onClick);
-			window.removeEventListener("keydown", onKeyDown);
+			isCancelled = true;
 		};
-	}, [state, onClose]);
+	}, [state]);
 
 	return (
-		<section
-			ref={panelRef}
-			onClick={(event) => event.stopPropagation()}
-			className={`invisible fixed top-1/2 left-1/2 z-900 w-[80vw] rounded-[10px] bg-[whitesmoke] p-2.5 pt-9 text-[rgb(10%,10%,10%)] opacity-0 shadow-[0_0_7vmin_rgba(0,0,0,0.9)] [transform:translate(-50%,-50%)_scale(1)] wide:max-w-[60ch] ${stateClasses[state]}`}
+		<dialog
+			ref={dialogRef}
+			aria-label="Info"
+			// Escape would close the dialog at once, without the animation.
+			onCancel={(event) => {
+				event.preventDefault();
+				onClose();
+			}}
+			// The browser can still close it at once, e.g. on Escape pressed twice in a row.
+			onClose={() => state === "in" && onClose()}
+			onPointerDown={(event) => {
+				pressedOnBackdrop.current = isOnBackdrop(event);
+			}}
+			onClick={(event) => pressedOnBackdrop.current && isOnBackdrop(event) && onClose()}
+			className={`fixed top-1/2 left-1/2 w-[80vw] rounded-[10px] bg-[whitesmoke] p-2.5 pt-9 text-[rgb(10%,10%,10%)] shadow-[0_0_7vmin_rgba(0,0,0,0.9)] [transform:translate(-50%,-50%)_scale(1)] backdrop:bg-transparent wide:max-w-[60ch] ${stateClasses[state]}`}
 		>
 			<div
 				aria-hidden
@@ -183,6 +189,6 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 				aria-hidden
 				className="pointer-events-none absolute inset-0 -scale-x-100 animate-info-ame rounded-[10px] bg-[url(/images/loading-indicator.webp)] bg-size-[20%] bg-position-[100%_98%] bg-no-repeat wide:bg-size-[12%] wide:[animation-duration:50s]"
 			/>
-		</section>
+		</dialog>
 	);
 }

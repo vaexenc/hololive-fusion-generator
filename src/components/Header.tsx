@@ -1,18 +1,8 @@
-import type {MouseEvent} from "react";
-
 interface HeaderProps {
-	isInfoOpen: boolean;
 	onInfoOpen: () => void;
 }
 
-export function Header({isInfoOpen, onInfoOpen}: HeaderProps) {
-	function onInfoClick(event: MouseEvent) {
-		if (isInfoOpen) return;
-		onInfoOpen();
-		// Otherwise the info panel's outside-click handler would close it right away.
-		event.stopPropagation();
-	}
-
+export function Header({onInfoOpen}: HeaderProps) {
 	return (
 		// The right padding leaves room for the info button's corners while it spins.
 		<header className="relative flex items-center justify-between pt-1 pr-2.5 pl-4 tall:mb-1 wide:min-w-xl wide:pr-3.5">
@@ -22,7 +12,8 @@ export function Header({isInfoOpen, onInfoOpen}: HeaderProps) {
 			<button
 				type="button"
 				aria-label="Info"
-				onClick={onInfoClick}
+				aria-haspopup="dialog"
+				onClick={onInfoOpen}
 				// backface-hidden fixes flickering when resuming the rotation animation in Firefox.
 				className="z-1000 size-10 animate-info-button cursor-pointer bg-[url(/images/info-button.webp)] bg-contain bg-center bg-no-repeat backface-hidden [animation-play-state:paused] hover:bg-[url(/images/info-button-animated.webp)] hover:[animation-play-state:running] wide:size-12"
 			/>
