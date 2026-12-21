@@ -3,7 +3,7 @@ import MirrorIcon from "@material-design-icons/svg/outlined/flip.svg?react";
 import SwapIcon from "@material-design-icons/svg/outlined/swap_horiz.svg?react";
 import {useEffect, useRef, useState} from "react";
 import {drawFusion, prefetchFusions} from "../lib/draw.ts";
-import {getFusionStringByIds} from "../lib/name.ts";
+import {getFullNameStringById, getFusionStringByIds} from "../lib/name.ts";
 import {getNeighborPairs, type TalentPair} from "../lib/selection.ts";
 import type {UnitinuType} from "../lib/unitinu.ts";
 import {IconButton} from "./IconButton.tsx";
@@ -68,7 +68,15 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}
 		<section className="order-3 m-1 flex basis-[70%] flex-col items-center p-1 text-white text-shadow-box tall:mt-4 tall:basis-[80%] wide:order-2 wide:mx-8 wide:my-auto wide:grow wide:basis-full wide:p-0">
 			<h2 className="sr-only">Fusion</h2>
 			<div className="relative w-full">
-				<canvas ref={canvasRef} width={1000} height={1000} className="block w-full rounded-lg bg-white" />
+				<canvas
+					ref={canvasRef}
+					width={1000}
+					height={1000}
+					role="img"
+					aria-label={`Fusion of ${getFullNameStringById(id1)} and ${getFullNameStringById(id2)}`}
+					aria-busy={isLoading}
+					className="block w-full rounded-lg bg-white"
+				/>
 				{/* While a new pair loads, the previous portrait is washed out at once. */}
 				<div
 					aria-hidden
@@ -83,7 +91,12 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}
 			<div
 				className={`relative min-h-16 w-full text-center text-2xl font-semibold tracking-tight wide:mt-1 wide:min-h-24 wide:text-4xl ${side === "none" ? "" : "[word-spacing:100vw] select-none"}`}
 			>
-				<div className={`${nameClasses} ${mirrorClasses} tall:mt-1 ${side === "right" ? "-scale-x-100" : ""}`}>
+				{/* Screen readers announce each new name. */}
+				<div
+					aria-live="polite"
+					aria-atomic
+					className={`${nameClasses} ${mirrorClasses} tall:mt-1 ${side === "right" ? "-scale-x-100" : ""}`}
+				>
 					{fusionName}
 				</div>
 				{side !== "none" && (
