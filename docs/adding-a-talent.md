@@ -115,7 +115,7 @@ name: {
 
 `last` is the family name and `first` the given name. The app always shows the family name first, even where hololive writes the given name first: Moona Hoshinova is `last: "hoshinova"`, `first: "moona"` and shows as "Hoshinova Moona". [Name order](#name-order) lists the talents not yet added whose order needs swapping.
 
-The app capitalizes the first letter of each part for display. Use lowercase for fusion pieces and preserve internal capitals in full names, as in `first: "iRyS"`. For a talent with a single name, set `last`, `lastBefore` and `lastAfter` to `""`. Fusions keep the other talent's surname. See [Names](#names) for how the parts combine.
+The app capitalizes the first letter of each part for display. Use lowercase for fusion pieces and preserve internal capitals in full names, as in `first: "iRyS"`. For a talent with a single name, set `last`, `lastBefore` and `lastAfter` to `""`, and keep the name's capitals in `firstAfter` (IRyS: `firstAfter: "RyS"`); see [Single names](#single-names). See [Names](#names) for how the parts combine.
 
 ### `first`: this talent as the donor (A)
 
@@ -192,6 +192,12 @@ node scripts/print-names.ts gura
 
 This needs Node 24 or later, which runs TypeScript directly. Without an id it prints every pair. Look for doubled pieces: two surnames that start the same way trigger rule 2 and repeat it, as in Hoshinova Moona + Hoshimachi Suisei = "Hoshihoshimachi Moosei".
 
+### Single names
+
+IRyS, Roboco and AZKi have a single name. When the single-name talent comes first, the fusion keeps the other talent's surname and fuses the given names as usual: IRyS + Gura = "Gawr Ira". When it comes second, the fusion is a single name too: Gura + IRyS = "GuRyS". Two single names always give a single name.
+
+`firstAfter` keeps the talent's capitals, since it ends the fused name. `firstBefore` stays lowercase, so the fusion reads "Ira", not "IRa". The planned pieces for the two not yet added are Roboco `firstBefore: "robo"`, `firstAfter: "boco"` and AZKi `firstBefore: "az"`, `firstAfter: "ZKi"`.
+
 ### Name order
 
 hololive writes these talents' names given name first. Swap them when adding the talent:
@@ -214,7 +220,6 @@ All other talents not yet added are already written family name first. The ASOBI
 
 - TODO: names with three parts. Elizabeth Rose Bloodflame's `last` is "bloodflame"; undecided whether `first` is "elizabeth" or "elizabeth rose".
 - TODO: Fuwawa and Mococo share the surname Abyssgard, so fusing the two rebuilds "abyssgard" and rule 2 doubles it. Undecided how to handle it, possibly with `customNames.ts` entries for both orders.
-- TODO: single names (IRyS, and later Roboco and AZKi). The current behavior stays: an empty `last`, so fusions keep the other talent's surname. Still to be decided whether that's final.
 - TODO: Moona + Suisei and Suisei + Moona give "Hoshihoshimachi Moosei" and "Hoshihoshinova Suina". Undecided whether to add `customNames.ts` entries.
 
 ## Verifying

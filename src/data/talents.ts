@@ -2653,7 +2653,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "",
 			lastAfter: "",
 			firstBefore: "ir",
-			firstAfter: "rys"
+			firstAfter: "RyS"
 		},
 		first: {
 			nose: {

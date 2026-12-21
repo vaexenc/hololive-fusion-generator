@@ -56,6 +56,11 @@ def check(tid):
         elif k in ("first", "last"):
             if v[0].isupper():
                 warns.append(f"name.{k} {v!r} should start lowercase")
+        elif single_name and k == "firstAfter":
+            # Ends a single-name fusion, so it keeps the name's capitals: "RyS".
+            full = t["name"]["first"]
+            if v.lower() in full.lower() and v not in full:
+                warns.append(f"name.{k} {v!r} should keep the capitals of {full!r}")
         elif v != v.lower():
             warns.append(f"name.{k} {v!r} should be lowercase")
 

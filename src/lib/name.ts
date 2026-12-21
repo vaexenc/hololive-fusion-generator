@@ -35,7 +35,9 @@ function fuseNames(id1: string, id2: string): FullName {
 	if (id1 === id2) return talent1.name;
 	const customName = customNames[id1 + " " + id2];
 	if (customName) return customName;
-	return {last: fusePart(talent1, talent2, "last"), first: fusePart(talent1, talent2, "first")};
+	// A single-name talent in second place makes the fusion a single name too: Gura + IRyS = "GuRyS".
+	const last = talent2.name.last ? fusePart(talent1, talent2, "last") : "";
+	return {last, first: fusePart(talent1, talent2, "first")};
 }
 
 function formatName({last, first}: FullName): string {

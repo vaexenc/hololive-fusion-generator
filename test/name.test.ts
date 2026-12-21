@@ -19,9 +19,12 @@ describe("getFusionStringByIds()", () => {
 		expect(name.getFusionStringByIds("irys", "irys")).toBe("IRyS");
 	});
 
-	it("keeps the other talent's surname in either order with IRyS", () => {
+	it("keeps the other talent's surname when IRyS comes first", () => {
 		expect(name.getFusionStringByIds("irys", "gura")).toBe("Gawr Ira");
-		expect(name.getFusionStringByIds("gura", "irys")).toBe("Gawr Gurys");
+	});
+
+	it("makes a single name with IRyS's capitals when IRyS comes second", () => {
+		expect(name.getFusionStringByIds("gura", "irys")).toBe("GuRyS");
 	});
 
 	it("creates 'Takamori Killiope' from kiara and calli", () => {
