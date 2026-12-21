@@ -16,6 +16,8 @@ interface TalentSelectProps {
 	onRandom: () => void;
 }
 
+const sideNames = ["First talent", "Second talent"];
+
 const sideClasses = {
 	container: ["wide:order-1 wide:ml-4", "wide:order-3 wide:mr-4"],
 	box: ["mr-0 wide:rotate-y-5", "ml-0 wide:-rotate-y-5"],
@@ -62,6 +64,7 @@ export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: Talen
 		<section
 			className={`basis-[46%] tall:basis-[48%] wide:m-auto wide:grow wide:basis-[60%] wide:perspective-[max(calc(900px_-_60vw),200px)] ${sideClasses.container[side]}`}
 		>
+			<h2 className="sr-only">{sideNames[side]}</h2>
 			<div className={`m-1 p-1 text-white text-shadow-box wide:m-0 wide:p-0 ${sideClasses.box[side]}`}>
 				<div className="flex size-full flex-col items-center">
 					<button

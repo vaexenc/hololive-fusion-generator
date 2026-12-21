@@ -60,6 +60,7 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}
 
 	return (
 		<section className="order-3 m-1 flex basis-[70%] flex-col items-center p-1 text-white text-shadow-box tall:mt-4 tall:basis-[80%] wide:order-2 wide:mx-8 wide:my-auto wide:grow wide:basis-full wide:p-0">
+			<h2 className="sr-only">Fusion</h2>
 			<div className="relative w-full">
 				<canvas ref={canvasRef} width={1000} height={1000} className="block w-full rounded-lg bg-white" />
 				{/* While a new pair loads, the previous portrait is washed out at once. */}
