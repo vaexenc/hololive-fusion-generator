@@ -1,7 +1,7 @@
 import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
 import DownIcon from "@material-design-icons/svg/outlined/keyboard_arrow_down.svg?react";
 import UpIcon from "@material-design-icons/svg/outlined/keyboard_arrow_up.svg?react";
-import {useEffect, useRef, useState, type MouseEvent} from "react";
+import {useEffect, useId, useRef, useState, type MouseEvent} from "react";
 import {getFullNameStringById} from "../lib/name.ts";
 import type {Side} from "../lib/selection.ts";
 import {getTalentImageUrl} from "../lib/talent.ts";
@@ -27,6 +27,9 @@ export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: Talen
 	const [isOpen, setIsOpen] = useState(false);
 	// The click that opened the dropdown also reaches the document listener below.
 	const openingEvent = useRef<Event | null>(null);
+	const sectionRef = useRef<HTMLElement>(null);
+	const portraitRef = useRef<HTMLButtonElement>(null);
+	const listboxId = useId();
 
 	function openDropdown(event: MouseEvent) {
 		if (isOpen) return;
@@ -34,29 +37,23 @@ export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: Talen
 		setIsOpen(true);
 	}
 
+	function closeDropdown() {
+		// The list hides, so focus in it goes back to the portrait button.
+		if (sectionRef.current!.contains(document.activeElement)) portraitRef.current!.focus({preventScroll: true});
+		setIsOpen(false);
+	}
+
 	useEffect(() => {
 		if (!isOpen) return;
 
 		function onDocumentClick(event: globalThis.MouseEvent) {
 			if (event === openingEvent.current) return;
-			setIsOpen(false);
-		}
-
-		function onDocumentKeyDown(event: KeyboardEvent) {
-			if (event.key === "ArrowUp") onStep(-1);
-			else if (event.key === "ArrowDown") onStep(1);
-			else if (event.key === "Enter" || event.key === "Escape") setIsOpen(false);
-			else return;
-			event.preventDefault();
+			closeDropdown();
 		}
 
 		document.addEventListener("click", onDocumentClick);
-		document.addEventListener("keydown", onDocumentKeyDown);
-		return () => {
-			document.removeEventListener("click", onDocumentClick);
-			document.removeEventListener("keydown", onDocumentKeyDown);
-		};
-	}, [isOpen, onStep]);
+		return () => document.removeEventListener("click", onDocumentClick);
+	}, [isOpen]);
 
 	const hiddenWhileOpen = isOpen ? "invisible" : "";
 	const sideName = sideNames[side];
@@ -64,25 +61,33 @@ export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: Talen
 
 	return (
 		<section
+			ref={sectionRef}
 			className={`basis-[46%] tall:basis-[48%] wide:m-auto wide:grow wide:basis-[60%] wide:perspective-[max(calc(900px_-_60vw),200px)] ${sideClasses.container[side]}`}
 		>
 			<h2 className="sr-only">{sideName}</h2>
 			<div className={`m-1 p-1 text-white text-shadow-box wide:m-0 wide:p-0 ${sideClasses.box[side]}`}>
 				<div className="flex size-full flex-col items-center">
 					<button
+						ref={portraitRef}
 						type="button"
 						aria-label={`${sideName}: ${talentName}`}
+						aria-haspopup="listbox"
+						aria-expanded={isOpen}
+						aria-controls={listboxId}
 						onClick={openDropdown}
+						// Keeps focus in the open list, so that this click closes it instead of reopening it.
+						onMouseDown={(event) => isOpen && event.preventDefault()}
 						className={`aspect-square w-full cursor-pointer rounded-lg bg-white bg-cover bg-center wide:hover:brightness-108 ${isOpen ? "rounded-b-none" : ""}`}
 						style={{backgroundImage: `url(${getTalentImageUrl(talentId, "medium")})`}}
 					/>
 					<TalentDropdown
+						id={listboxId}
+						label={sideName}
 						isOpen={isOpen}
 						talentId={talentId}
-						onSelect={(id) => {
-							onSelect(id);
-							setIsOpen(false);
-						}}
+						onPick={onSelect}
+						onStep={onStep}
+						onClose={closeDropdown}
 					/>
 					<div
 						className={`min-h-8 text-center font-medium select-none wide:mt-1 wide:min-h-12 wide:text-2xl ${hiddenWhileOpen}`}
