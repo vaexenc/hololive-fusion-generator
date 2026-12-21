@@ -7,5 +7,7 @@ export const customNames: Record<string, FullName> = {
 	"kiara calli": {last: "takamori", first: "killiope"},
 	"ame ina": {last: "wahtson", first: "ame'nis"},
 	"ame gura": {last: "watsogawr", first: "amesame"},
-	"gura ame": {last: "gawrtson", first: "gurame"}
+	"gura ame": {last: "gawrtson", first: "gurame"},
+	"suisei moona": {last: "machinova", first: "suina"},
+	"moona suisei": {last: "novamachi", first: "moosei"}
 };

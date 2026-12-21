@@ -190,7 +190,7 @@ To preview every name a new talent makes, in both orders (replace `gura`):
 node scripts/print-names.ts gura
 ```
 
-This needs Node 24 or later, which runs TypeScript directly. Without an id it prints every pair. Look for doubled pieces: two surnames that start the same way trigger rule 2 and repeat it, as in Hoshinova Moona + Hoshimachi Suisei = "Hoshihoshimachi Moosei".
+This needs Node 24 or later, which runs TypeScript directly. Without an id it prints every pair. Look for doubled pieces: two names that start the same way trigger rule 2 and repeat it, as in Takane Lui + Takanashi Kiara = "Takatakanashi Luara". Suisei and Moona had the same problem; `customNames.ts` fixes it with "Machinova Suina" and "Novamachi Moosei", made from the ends of the two surnames.
 
 ### Single names
 
@@ -220,7 +220,7 @@ All other talents not yet added are already written family name first. The ASOBI
 
 - TODO: names with three parts. Elizabeth Rose Bloodflame's `last` is "bloodflame"; undecided whether `first` is "elizabeth" or "elizabeth rose".
 - TODO: Fuwawa and Mococo share the surname Abyssgard, so fusing the two rebuilds "abyssgard" and rule 2 doubles it. Undecided how to handle it, possibly with `customNames.ts` entries for both orders.
-- TODO: Moona + Suisei and Suisei + Moona give "Hoshihoshimachi Moosei" and "Hoshihoshinova Suina". Undecided whether to add `customNames.ts` entries.
+- TODO: Fubuki + Flare, Flare + Fubuki, Lui + Kiara and Kanade + Kanata still double a piece: "Shirashiranui", "Shirashirakami", "Takatakanashi", "Kanakanata". Undecided between `customNames.ts` entries and a code rule.
 
 ## Verifying
 
