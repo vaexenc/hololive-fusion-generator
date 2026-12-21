@@ -8,7 +8,7 @@ import {
 	roundToStep,
 	secondFields,
 	setValue,
-	type Field
+	type Field,
 } from "../src/dev/talentEdits.ts";
 
 function getField(path: string): Field {

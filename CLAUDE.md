@@ -29,7 +29,7 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 
 ## Code style
 
-Formatted with oxfmt (`.oxfmtrc.json`): tabs, double quotes, 120 columns, no spaces inside braces (`{x: 0}`), no trailing commas, sorted imports.
+Formatted with oxfmt (`.oxfmtrc.json`): tabs, double quotes, 120 columns, no spaces inside braces (`{x: 0}`), trailing commas in multi-line structures, sorted imports.
 
 React: the React Compiler memoizes components, so don't add `useMemo`, `useCallback` or `memo`. Keep render pure.
 

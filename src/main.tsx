@@ -16,5 +16,5 @@ createRoot(document.getElementById("root")!).render(
 			initialBackgroundIndex={decideBackgroundIndex()}
 			isEditing={isEditing}
 		/>
-	</StrictMode>
+	</StrictMode>,
 );

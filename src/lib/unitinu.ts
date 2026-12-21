@@ -15,5 +15,5 @@ export const unitinuTypes: readonly UnitinuType[] = [
 	{side: "left", angled: "down"},
 	{side: "right", angled: "none"},
 	{side: "right", angled: "up"},
-	{side: "right", angled: "down"}
+	{side: "right", angled: "down"},
 ];

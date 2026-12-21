@@ -18,7 +18,7 @@ interface TalentSelectProps {
 
 const sideClasses = {
 	container: ["wide:order-1 wide:ml-4", "wide:order-3 wide:mr-4"],
-	box: ["mr-0 wide:rotate-y-5", "ml-0 wide:-rotate-y-5"]
+	box: ["mr-0 wide:rotate-y-5", "ml-0 wide:-rotate-y-5"],
 };
 
 export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: TalentSelectProps) {

@@ -5,7 +5,7 @@ import {
 	paletteTypes,
 	type DrawFirst,
 	type DrawSecond,
-	type PaletteType
+	type PaletteType,
 } from "./talent.ts";
 import {applyMask, createRamp} from "./tonal.ts";
 import type {MirroredUnitinuType, UnitinuType} from "./unitinu.ts";
@@ -70,7 +70,7 @@ function mapFusionLayers<T>(id1: string, id2: string, layer: (url: string) => T)
 	const talent2Draw = getTalentById(id2).second;
 
 	const manifest: Manifest<T> = {
-		baseImage: layer(getTalentImageUrl(id2, talent2Draw.reuseBase ? "base" : "tonal-base"))
+		baseImage: layer(getTalentImageUrl(id2, talent2Draw.reuseBase ? "base" : "tonal-base")),
 	};
 
 	if (talent1Draw.mouth && talent2Draw.mouth) {
@@ -111,7 +111,7 @@ function mapFusionLayers<T>(id1: string, id2: string, layer: (url: string) => T)
 		const masks = talent2Draw.masks[paletteType];
 		if (!talent1Draw.palettes[paletteType] || !masks) continue;
 		manifest[paletteType] = masks.map((mask, i) =>
-			layer(getTalentImageUrl(id2, mask.file ?? paletteType + "-" + i))
+			layer(getTalentImageUrl(id2, mask.file ?? paletteType + "-" + i)),
 		);
 	}
 
@@ -163,7 +163,7 @@ function proportionalScaleWidth(widthNew: number, widthOld: number, heightOld: n
 	const factor = widthNew / widthOld;
 	return {
 		width: widthNew,
-		height: heightOld * factor
+		height: heightOld * factor,
 	};
 }
 
@@ -171,7 +171,7 @@ function proportionalScaleHeight(heightNew: number, widthOld: number, heightOld:
 	const factor = heightNew / heightOld;
 	return {
 		width: widthOld * factor,
-		height: heightNew
+		height: heightNew,
 	};
 }
 
@@ -228,7 +228,7 @@ function drawEyes(
 	ctx: CanvasRenderingContext2D,
 	imageManifest: ImageManifest,
 	talent1Draw: DrawFirst,
-	talent2Draw: DrawSecond
+	talent2Draw: DrawSecond,
 ): void {
 	const eyes = imageManifest.eyes!;
 	assertImagesAreSameSize(Object.values(eyes));
@@ -242,7 +242,7 @@ function drawEyes(
 	const eyeSize = proportionalScaleWidth(
 		eyeWidthFaceToEyeWidthRatio * eyeImage.width,
 		eyeImage.width,
-		eyeImage.height
+		eyeImage.height,
 	);
 	const eyeY = baseImage.height * talent2Draw.eyes.y - eyeSize.height * talent1Draw.eyes.y;
 	const sides = talent2Draw.eyes.sides;
@@ -305,7 +305,7 @@ function getBoundingBoxRect(rect: Rect) {
 		top: top,
 		bottom: bottom,
 		width: right - left,
-		height: bottom - top
+		height: bottom - top,
 	};
 }
 
@@ -336,7 +336,7 @@ function getRectFittingIntoHeight(rect: Rect, height: number): Rect {
 		topLeft: topLeft,
 		topRight: topRight,
 		bottomLeft: bottomLeft,
-		bottomRight: bottomRight
+		bottomRight: bottomRight,
 	};
 
 	translateRect(newRect, 0, -getBoundingBoxRect(newRect).top);
@@ -355,7 +355,7 @@ function collisionLineLine(line1: Line, line2: Line): Intersection | null {
 	if (uA >= 0 && uA <= 1 && uB >= 0 && uB <= 1) {
 		return {
 			intersectionX: line1.x1 + uA * (line1.x2 - line1.x1),
-			intersectionY: line1.y1 + uA * (line1.y2 - line1.y1)
+			intersectionY: line1.y1 + uA * (line1.y2 - line1.y1),
 		};
 	}
 
@@ -370,8 +370,8 @@ function collisionLineRect(line: Line, rect: Rect): Intersection[] {
 			x1: rect.topLeft.x,
 			y1: rect.topLeft.y,
 			x2: rect.topRight.x,
-			y2: rect.topRight.y
-		})
+			y2: rect.topRight.y,
+		}),
 	);
 
 	intersections.push(
@@ -379,8 +379,8 @@ function collisionLineRect(line: Line, rect: Rect): Intersection[] {
 			x1: rect.topRight.x,
 			y1: rect.topRight.y,
 			x2: rect.bottomRight.x,
-			y2: rect.bottomRight.y
-		})
+			y2: rect.bottomRight.y,
+		}),
 	);
 
 	intersections.push(
@@ -388,8 +388,8 @@ function collisionLineRect(line: Line, rect: Rect): Intersection[] {
 			x1: rect.bottomRight.x,
 			y1: rect.bottomRight.y,
 			x2: rect.bottomLeft.x,
-			y2: rect.bottomLeft.y
-		})
+			y2: rect.bottomLeft.y,
+		}),
 	);
 
 	intersections.push(
@@ -397,8 +397,8 @@ function collisionLineRect(line: Line, rect: Rect): Intersection[] {
 			x1: rect.bottomLeft.x,
 			y1: rect.bottomLeft.y,
 			x2: rect.topLeft.x,
-			y2: rect.topLeft.y
-		})
+			y2: rect.topLeft.y,
+		}),
 	);
 
 	return intersections.filter((v) => v !== null);
@@ -409,7 +409,7 @@ function getRotatedPoint(point: Point, origin: Point, angle: number): Point {
 		origin.x,
 		origin.y,
 		getAngle(origin.x, origin.y, point.x, point.y) + angle,
-		getDistance(origin.x, origin.y, point.x, point.y)
+		getDistance(origin.x, origin.y, point.x, point.y),
 	);
 }
 
@@ -418,7 +418,7 @@ function createHalfFromLeftSide(
 	chinX: number,
 	chinY: number,
 	cutoutAngle: number,
-	topPadding: number
+	topPadding: number,
 ): HTMLCanvasElement {
 	const cutoutWidth = canvas.width / 2;
 	const cutoutHeight = canvas.height;
@@ -433,9 +433,9 @@ function createHalfFromLeftSide(
 			topLeft: topLeft,
 			topRight: topRight,
 			bottomLeft: bottomLeft,
-			bottomRight: bottomRight
+			bottomRight: bottomRight,
 		},
-		canvas.height
+		canvas.height,
 	);
 
 	translateRect(rectCutout, -1000000);
@@ -445,7 +445,7 @@ function createHalfFromLeftSide(
 	for (const intersection of intersections) {
 		horizontalShiftAmount = Math.min(
 			horizontalShiftAmount,
-			getDistance(chinX, chinY, intersection.intersectionX, intersection.intersectionY)
+			getDistance(chinX, chinY, intersection.intersectionX, intersection.intersectionY),
 		);
 	}
 
@@ -471,9 +471,9 @@ function createHalfFromLeftSide(
 		{x: rectCutout.topLeft.x, y: rectCutout.topLeft.y},
 		{
 			x: canvasPaddedRotated.width / 2,
-			y: canvasPaddedRotated.height / 2
+			y: canvasPaddedRotated.height / 2,
 		},
-		-cutoutAngle
+		-cutoutAngle,
 	);
 
 	canvasFinalCtx.drawImage(
@@ -485,7 +485,7 @@ function createHalfFromLeftSide(
 		0,
 		0,
 		canvasFinal.width,
-		canvasFinal.height
+		canvasFinal.height,
 	);
 
 	return canvasFinal;
@@ -496,7 +496,7 @@ function createHalfFromRightSide(
 	chinX: number,
 	chinY: number,
 	cutoutAngle: number,
-	topPadding: number
+	topPadding: number,
 ): HTMLCanvasElement {
 	return createHalfFromLeftSide(createHorizontalFlip(canvas), canvas.width - chinX, chinY, cutoutAngle, topPadding);
 }
@@ -516,7 +516,7 @@ function createCanvasMirrorToRight(canvas: HTMLCanvasElement): HTMLCanvasElement
 function createUnitinu(
 	canvas: HTMLCanvasElement,
 	unitinuType: MirroredUnitinuType,
-	drawSecond: DrawSecond
+	drawSecond: DrawSecond,
 ): HTMLCanvasElement {
 	const chinX = canvas.width * drawSecond.faceCenterX;
 	const chinY = canvas.height * drawSecond.unitinu.faceChinY;
@@ -534,7 +534,7 @@ function createUnitinu(
 	const {x: chinXRotated, y: chinYRotated} = getRotatedPoint(
 		{x: chinX, y: chinY},
 		{x: 0, y: 0},
-		degToRad(drawSecond.rotation || 0)
+		degToRad(drawSecond.rotation || 0),
 	);
 
 	const createHalfFunction = unitinuType.side === "left" ? createHalfFromLeftSide : createHalfFromRightSide;
@@ -552,7 +552,7 @@ function drawTonalLayers(
 	ctx: CanvasRenderingContext2D,
 	manifest: ImageManifest,
 	talent1Draw: DrawFirst,
-	talent2Draw: DrawSecond
+	talent2Draw: DrawSecond,
 ): void {
 	const {width, height} = ctx.canvas;
 	const output = ctx.getImageData(0, 0, width, height);
@@ -633,7 +633,7 @@ async function drawResult(id1: string, id2: string): Promise<HTMLCanvasElement> 
 		const mouthSize = proportionalScaleWidth(
 			mouthWidthFaceToMouthWidthRatio * mouthImage.width,
 			mouthImage.width,
-			mouthImage.height
+			mouthImage.height,
 		);
 		const mouthX = faceCenterX - mouthSize.width * talent1Draw.mouth.x;
 		const mouthY = mouthYFace - mouthSize.height * talent1Draw.mouth.y;
@@ -664,7 +664,7 @@ async function drawResult(id1: string, id2: string): Promise<HTMLCanvasElement> 
 			const noseSize = proportionalScaleWidth(
 				mouthWidthFaceToMouthWidthRatio * noseImage.width,
 				noseImage.width,
-				noseImage.height
+				noseImage.height,
 			);
 			const noseX = faceCenterX - noseSize.width * talent1Draw.nose.x;
 			const noseY = noseYFace - noseSize.height * talent1Draw.nose.y;
@@ -754,7 +754,7 @@ export async function drawFusion(
 	canvasDOM: HTMLCanvasElement,
 	id1: string,
 	id2: string,
-	unitinuType: UnitinuType
+	unitinuType: UnitinuType,
 ): Promise<boolean> {
 	const drawId = ++currentDrawId;
 	const ctx = get2d(canvasDOM);

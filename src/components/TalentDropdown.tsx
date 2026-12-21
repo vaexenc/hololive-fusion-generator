@@ -51,7 +51,7 @@ export function TalentDropdown({isOpen, talentId, onSelect}: TalentDropdownProps
 								<div
 									className="mr-1.5 size-10 shrink-0 rounded-[0.2em] bg-white bg-cover bg-center bg-no-repeat wide:size-8"
 									style={{
-										backgroundImage: `url(${getTalentImageUrl(id, "small")})`
+										backgroundImage: `url(${getTalentImageUrl(id, "small")})`,
 									}}
 								/>
 								<div className="overflow-hidden text-ellipsis wide:whitespace-nowrap">

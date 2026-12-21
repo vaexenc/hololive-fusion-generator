@@ -24,7 +24,7 @@ function getMirrorButtonTransform({side, angled}: UnitinuType): string | undefin
 	const rotation = {
 		none: "",
 		up: `rotateZ(${-mirrorButtonAngle}deg)`,
-		down: `rotateZ(${mirrorButtonAngle}deg)`
+		down: `rotateZ(${mirrorButtonAngle}deg)`,
 	};
 	const transform = [side === "right" ? "scaleX(-1)" : "", side === "none" ? "" : rotation[angled]];
 	return transform.join(" ").trim() || undefined;
@@ -55,7 +55,7 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}
 	const mirrorClasses = {
 		none: "",
 		left: "[clip-path:inset(0_50%_0_0)] pr-12 wide:pr-20",
-		right: "[clip-path:inset(0_0_0_50%)] pl-12 wide:pl-20"
+		right: "[clip-path:inset(0_0_0_50%)] pl-12 wide:pl-20",
 	}[side];
 
 	return (

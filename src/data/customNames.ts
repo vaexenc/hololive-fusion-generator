@@ -9,5 +9,5 @@ export const customNames: Record<string, FullName> = {
 	"ame gura": {last: "watsogawr", first: "amesame"},
 	"gura ame": {last: "gawrtson", first: "gurame"},
 	"suisei moona": {last: "machinova", first: "suina"},
-	"moona suisei": {last: "novamachi", first: "moosei"}
+	"moona suisei": {last: "novamachi", first: "moosei"},
 };

@@ -26,7 +26,7 @@ function backgroundImages(): Plugin {
 		},
 		configureServer(server) {
 			server.watcher.add(dir);
-		}
+		},
 	};
 }
 
@@ -48,12 +48,12 @@ function preloadFonts(): Plugin {
 							href: "/" + fileName,
 							as: "font",
 							type: "font/woff2",
-							crossorigin: ""
+							crossorigin: "",
 						},
-						injectTo: "head"
+						injectTo: "head",
 					}));
-			}
-		}
+			},
+		},
 	};
 }
 
@@ -66,6 +66,6 @@ export default defineConfig({
 		tailwindcss(),
 		svgr(),
 		backgroundImages(),
-		preloadFonts()
-	]
+		preloadFonts(),
+	],
 });

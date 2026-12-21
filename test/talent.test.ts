@@ -81,7 +81,7 @@ describe("getTalentCountEnabled()", () => {
 describe("calculateTalentVariationsEnabled()", () => {
 	it("returns the same thing as when calculating manually", () => {
 		expect(talent.calculateTalentVariationsEnabled()).toBe(
-			util.calculateVariations(talent.getTalentCountEnabled())
+			util.calculateVariations(talent.getTalentCountEnabled()),
 		);
 	});
 });

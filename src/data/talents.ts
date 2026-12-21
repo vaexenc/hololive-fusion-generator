@@ -10,7 +10,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "toki",
 			lastAfter: "kino",
 			firstBefore: "so",
-			firstAfter: "ora"
+			firstAfter: "ora",
 		},
 		first: {
 			mouth: {
@@ -18,63 +18,63 @@ export const talents: Record<string, Talent> = {
 				y: 0.5555555555555556,
 				width: 0.995260663507109,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.5476190476190477,
 				y: 0.6250000000000001,
-				hasSub: true
+				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.12,
 				xRight: 0.9276485788113695,
-				y: 0.5174825174825175
+				y: 0.5174825174825175,
 			},
 			palettes: {
 				hair: [
 					["#120c1b", "#291323", "#542932", "#865147", "#b97f65", "#f2c8a4", "#fff6e9"],
 					["#211123", "#563039", "#925953", "#bc8875", "#e9b399", "#ffe2c9", "#fffaf5"],
-					["#201423", "#58353a", "#935e56", "#c2967e", "#edbfa0", "#ffe1c8", "#fffcf6"]
+					["#201423", "#58353a", "#935e56", "#c2967e", "#edbfa0", "#ffe1c8", "#fffcf6"],
 				],
 				body: [
 					["#100e34", "#302471", "#574bca", "#868ef8", "#a6baff", "#dcdfff", "#ffffff"],
 					["#100b27", "#23104c", "#382076", "#503aa4", "#8764d4", "#b7a1fc", "#f4edff"],
 					["#250c29", "#6b0d43", "#b61757", "#fc2a73", "#ff729e", "#ffbace", "#fff8fb"],
-					["#1e172f", "#615882", "#c1badd", "#f3efff", "#ffffff", "#ffffff", "#ffffff"]
+					["#1e172f", "#615882", "#c1badd", "#f3efff", "#ffffff", "#ffffff", "#ffffff"],
 				],
 				etc: [
 					["#250c29", "#6b0d43", "#b61757", "#fc2a73", "#ff729e", "#ffbace", "#fff8fb"],
-					["#22172a", "#714435", "#c99154", "#fefdcc", "#fffeda", "#fffff4", "#ffffff"]
-				]
-			}
+					["#22172a", "#714435", "#c99154", "#fefdcc", "#fffeda", "#fffff4", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.38,
 			rotation: -10.71,
 			mouth: {
 				y: 0.598,
-				width: 0.06
+				width: 0.06,
 			},
 			nose: {
-				y: 0.545
+				y: 0.545,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.046,
 				width: 0.091,
-				y: 0.48
+				y: 0.48,
 			},
 			unitinu: {
-				faceChinY: 0.63
+				faceChinY: 0.63,
 			},
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 31, 51, 84, 118, 155, 255]}],
 				body: [{levels: [0, 75, 119, 173, 190, 210, 255]}, {levels: [0, 114, 196, 240, 248, 253, 255]}],
-				etc: [{levels: [0, 80, 121, 151, 176, 225, 255]}, {levels: [0, 90, 155, 201, 219, 238, 255]}]
-			}
-		}
+				etc: [{levels: [0, 80, 121, 151, 176, 225, 255]}, {levels: [0, 90, 155, 201, 219, 238, 255]}],
+			},
+		},
 	},
 
 	suisei: {
@@ -85,58 +85,58 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "hoshi",
 			lastAfter: "machi",
 			firstBefore: "sui",
-			firstAfter: "sei"
+			firstAfter: "sei",
 		},
 		first: {
 			mouth: {
 				x: 0.5,
 				y: 0.5263157894736842,
 				width: 0.9850746268656716,
-				hasSub: true
+				hasSub: true,
 			},
 			nose: {
 				x: 0.9215686274509803,
 				y: 0.8888888888888888,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.0603448275862069,
 				xRight: 0.978448275862069,
-				y: 0.5294117647058824
+				y: 0.5294117647058824,
 			},
 			palettes: {
 				hair: [["#0a1126", "#193263", "#4c70af", "#88b6ec", "#a8dbff", "#e0faff", "#ffffff"]],
 				body: [
 					["#0a0a11", "#22212d", "#474651", "#72737a", "#a2a4aa", "#d3d6e0", "#ffffff"],
 					["#08071c", "#151437", "#202058", "#2a2971", "#454695", "#8e9aca", "#f3f7ff"],
-					["#181627", "#524f67", "#b6b5c6", "#f1f2f7", "#ffffff", "#ffffff", "#ffffff"]
+					["#181627", "#524f67", "#b6b5c6", "#f1f2f7", "#ffffff", "#ffffff", "#ffffff"],
 				],
 				etc: [
 					["#211224", "#663a36", "#ab705c", "#e5b197", "#fdd7bb", "#ffead5", "#ffffff"],
 					["#0c0b21", "#1a1940", "#302960", "#3d4284", "#6573af", "#acbfe2", "#ffffff"],
-					["#0a0915", "#1e1d29", "#383a4a", "#5a5e71", "#838a9f", "#c0ccdf", "#ffffff"]
-				]
-			}
+					["#0a0915", "#1e1d29", "#383a4a", "#5a5e71", "#838a9f", "#c0ccdf", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.500375939849624,
-				width: 0.04962406015037594
+				width: 0.04962406015037594,
 			},
 			nose: {
-				y: 0.4680451127819549
+				y: 0.4680451127819549,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.03195488721804511,
 				width: 0.08007518796992481,
-				y: 0.39924812030075185
+				y: 0.39924812030075185,
 			},
 			unitinu: {
-				faceChinY: 0.5545112781954887
+				faceChinY: 0.5545112781954887,
 			},
 			masks: {
 				hair: [{levels: [0, 68, 139, 185, 202, 225, 255]}],
@@ -144,10 +144,10 @@ export const talents: Record<string, Talent> = {
 				etc: [
 					{levels: [0, 43, 118, 176, 211, 236, 255]},
 					{levels: [0, 35, 62, 94, 133, 189, 255]},
-					{levels: [0, 18, 36, 53, 73, 143, 255]}
-				]
-			}
-		}
+					{levels: [0, 18, 36, 53, 73, 143, 255]},
+				],
+			},
+		},
 	},
 
 	fubuki: {
@@ -158,71 +158,71 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "shira",
 			lastAfter: "kami",
 			firstBefore: "fubu",
-			firstAfter: "buki"
+			firstAfter: "buki",
 		},
 		first: {
 			mouth: {
 				x: 0.4908256880733945,
 				y: 0.8124125,
 				width: 0.9368807339449542,
-				hasSub: true
+				hasSub: true,
 			},
 			nose: {
 				x: 0.45454545454545453,
 				y: 0.8433734939759037,
-				hasSub: true
+				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.155,
 				xRight: 0.92,
-				y: 0.5
+				y: 0.5,
 			},
 			palettes: {
 				hair: [
 					["#211e2c", "#82797d", "#d1cbc9", "#fbf9f5", "#fffffa", "#ffffff", "#ffffff"],
 					["#221e2a", "#6e6468", "#bcb1ae", "#ede8e6", "#fbf8f6", "#fffffd", "#ffffff"],
-					["#090711", "#17151c", "#2a252b", "#3b373b", "#5e5661", "#9d939a", "#fffbfa"]
+					["#090711", "#17151c", "#2a252b", "#3b373b", "#5e5661", "#9d939a", "#fffbfa"],
 				],
 				body: [
 					["#211e2c", "#82797d", "#d1cbc9", "#fbf9f5", "#fffffa", "#ffffff", "#ffffff"],
 					["#091632", "#22466c", "#5a9dc5", "#a2e1ff", "#c4f0ff", "#ecfcff", "#ffffff"],
-					["#0b0913", "#17151c", "#2a252b", "#3c383c", "#5d5560", "#9d939a", "#fffbfa"]
+					["#0b0913", "#17151c", "#2a252b", "#3c383c", "#5d5560", "#9d939a", "#fffbfa"],
 				],
-				etc: [["#1d1720", "#57494c", "#94827b", "#c2b4aa", "#e1d2c3", "#f8eee3", "#ffffff"]]
-			}
+				etc: [["#1d1720", "#57494c", "#94827b", "#c2b4aa", "#e1d2c3", "#f8eee3", "#ffffff"]],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.4554118447923758,
-				width: 0.044
+				width: 0.044,
 			},
 			nose: {
-				y: 0.3951667801225323
+				y: 0.3951667801225323,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.038,
 				width: 0.068,
-				y: 0.3573859768550034
+				y: 0.3573859768550034,
 			},
 			unitinu: {
-				faceChinY: 0.5010211027910143
+				faceChinY: 0.5010211027910143,
 			},
 			reuseBase: true,
 			masks: {
 				hair: [
 					{levels: [0, 86, 172, 245, 253, 254, 255], highlightLimit: 0.2},
-					{levels: [0, 98, 177, 235, 249, 254, 255], highlightLimit: 0.35}
+					{levels: [0, 98, 177, 235, 249, 254, 255], highlightLimit: 0.35},
 				],
 				body: [
 					{levels: [0, 52, 171, 245, 253, 254, 255], highlightLimit: 0.2},
-					{levels: [0, 89, 153, 202, 211, 229, 255]}
+					{levels: [0, 89, 153, 202, 211, 229, 255]},
 				],
-				etc: [{levels: [0, 79, 133, 182, 197, 224, 255]}]
-			}
-		}
+				etc: [{levels: [0, 79, 133, 182, 197, 224, 255]}],
+			},
+		},
 	},
 
 	matsuri: {
@@ -233,81 +233,81 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "natsu",
 			lastAfter: "iro",
 			firstBefore: "matsu",
-			firstAfter: "ri"
+			firstAfter: "ri",
 		},
 		first: {
 			mouth: {
 				x: 0.5,
 				y: 0.41025641025641024,
 				width: 0.927536231884058,
-				hasCutout: true
+				hasCutout: true,
 			},
 			nose: {
 				x: 0.5862068965517241,
 				y: 0.7681159420289855,
 				hasSub: true,
-				hasAdd: false
+				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.11637931034482758,
 				xRight: 0.8663793103448276,
-				y: 0.5355191256830601
+				y: 0.5355191256830601,
 			},
 			palettes: {
 				hair: [
 					["#22151f", "#4a3339", "#69535a", "#927578", "#b18d87", "#eccaa9", "#fff9ec"],
-					["#181423", "#302637", "#494253", "#716b80", "#a797ac", "#dbbfbd", "#fff3e6"]
+					["#181423", "#302637", "#494253", "#716b80", "#a797ac", "#dbbfbd", "#fff3e6"],
 				],
 				body: [
 					["#411d25", "#783421", "#be6230", "#f4a64b", "#ffbe5e", "#ffdc90", "#fffbea"],
 					["#09070b", "#141015", "#201b1c", "#312d2f", "#4d4241", "#848087", "#f8f6ff"],
-					["#131825", "#384256", "#92a3b2", "#e1e9ed", "#f0f6fa", "#fbfeff", "#ffffff"]
+					["#131825", "#384256", "#92a3b2", "#e1e9ed", "#f0f6fa", "#fbfeff", "#ffffff"],
 				],
 				etc: [
 					["#102014", "#223515", "#507721", "#a8da45", "#cefc5c", "#eaff94", "#ffffe6"],
-					["#391823", "#792d1a", "#ad5128", "#df893e", "#ffbf59", "#ffe289", "#fffce8"]
-				]
-			}
+					["#391823", "#792d1a", "#ad5128", "#df893e", "#ffbf59", "#ffe289", "#fffce8"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.593,
-				width: 0.058
+				width: 0.058,
 			},
 			nose: {
-				y: 0.53
+				y: 0.53,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.05,
 				width: 0.087,
-				y: 0.482
+				y: 0.482,
 			},
 			unitinu: {
 				faceChinY: 0.656,
 				upAngle: 2.5,
 				downPadding: 0.06,
-				rightTrimTop: 0.065
+				rightTrimTop: 0.065,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.92},
-					{levels: [0, 45, 91, 128, 166, 210, 255]}
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.95},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.94}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.94},
+				],
+			},
+		},
 	},
 
 	aki: {
@@ -318,60 +318,60 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "rose",
 			lastAfter: "thal",
 			firstBefore: "aki",
-			firstAfter: "ki"
+			firstAfter: "ki",
 		},
 		first: {
 			nose: {
 				x: 0.4375,
 				y: 0.3076923076923077,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			mouth: {
 				x: 0.509090909090909,
 				y: 0.35,
 				width: 0.8363636363636363,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.06097560975609756,
 				xRight: 0.9024390243902439,
-				y: 0.546875
+				y: 0.546875,
 			},
 			palettes: {
 				hair: [["#30061f", "#68303e", "#ba715d", "#eead86", "#f8dcae", "#fff1c8", "#ffffff"]],
 				body: [
 					["#200a2a", "#453773", "#7472ae", "#959ade", "#b6caff", "#cfe3ff", "#ffffff"],
 					["#240c25", "#33234a", "#353581", "#4654af", "#556dd4", "#8faaff", "#ffffff"],
-					["#320d29", "#6a446a", "#a499bd", "#cabbe1", "#e4d7f4", "#fbf9fe", "#ffffff"]
+					["#320d29", "#6a446a", "#a499bd", "#cabbe1", "#e4d7f4", "#fbf9fe", "#ffffff"],
 				],
 				etc: [
 					["#270320", "#590c31", "#9c1453", "#d51463", "#ff3587", "#ff92b7", "#ffffff"],
-					["#211a20", "#42502a", "#617f2d", "#92b24e", "#c1fc5b", "#efffab", "#ffffff"]
-				]
-			}
+					["#211a20", "#42502a", "#617f2d", "#92b24e", "#c1fc5b", "#efffab", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			rotation: -2.5,
 			faceCenterX: 0.494,
 			mouth: {
 				y: 0.406,
-				width: 0.046
+				width: 0.046,
 			},
 			nose: {
-				y: 0.345
+				y: 0.345,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.04,
 				width: 0.069,
-				y: 0.307
+				y: 0.307,
 			},
 			unitinu: {
 				faceChinY: 0.462,
-				downPadding: 0.045
+				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
@@ -379,11 +379,11 @@ export const talents: Record<string, Talent> = {
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.86},
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82},
 				],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}]
-			}
-		}
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+			},
+		},
 	},
 
 	haato: {
@@ -394,70 +394,70 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "aka",
 			lastAfter: "kai",
 			firstBefore: "haa",
-			firstAfter: "aato"
+			firstAfter: "aato",
 		},
 		first: {
 			mouth: {
 				x: 0.5038167938931297,
 				y: 0.8928571428571429,
 				width: 0.9770992366412213,
-				hasSub: true
+				hasSub: true,
 			},
 			nose: {
 				x: 0.6818181818181818,
 				y: 0.3888888888888889,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.095,
 				xRight: 0.94,
-				y: 0.49523809523809526
+				y: 0.49523809523809526,
 			},
 			palettes: {
 				hair: [
 					["#31142a", "#88413a", "#d4936e", "#ffe3ae", "#fff0cd", "#fffbe9", "#ffffff"],
-					["#301327", "#793538", "#bd7553", "#f9d3a7", "#ffdfc1", "#fff2dc", "#ffffff"]
+					["#301327", "#793538", "#bd7553", "#f9d3a7", "#ffdfc1", "#fff2dc", "#ffffff"],
 				],
 				body: [
 					["#0b1027", "#16255a", "#274480", "#3d70b8", "#69a3e1", "#bfdcff", "#ffffff"],
 					["#230e20", "#660f36", "#9d2246", "#de445d", "#fe7990", "#ffc1cb", "#fffafa"],
-					["#1e172c", "#675979", "#cbbdcd", "#fff9f4", "#fffffd", "#ffffff", "#ffffff"]
+					["#1e172c", "#675979", "#cbbdcd", "#fff9f4", "#fffffd", "#ffffff", "#ffffff"],
 				],
 				etc: [
 					["#230e20", "#660f36", "#9d2246", "#de445d", "#fe7990", "#ffc1cb", "#fffafa"],
 					["#0b1027", "#16255a", "#274480", "#3d70b8", "#69a3e1", "#bfdcff", "#ffffff"],
-					["#281522", "#773735", "#c8804f", "#ffdb90", "#ffeab3", "#fff6d9", "#ffffff"]
-				]
-			}
+					["#281522", "#773735", "#c8804f", "#ffdb90", "#ffeab3", "#fff6d9", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.488,
 			rotation: -1.6,
 			mouth: {
 				y: 0.3785,
-				width: 0.043
+				width: 0.043,
 			},
 			nose: {
-				y: 0.339
+				y: 0.339,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.041,
 				width: 0.077,
-				y: 0.29
+				y: 0.29,
 			},
 			unitinu: {
-				faceChinY: 0.47
+				faceChinY: 0.47,
 			},
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 83, 152, 209, 225, 243, 255]}, {levels: [0, 60, 101, 136, 164, 203, 255]}],
 				body: [{levels: [0, 55, 90, 120, 135, 183, 255]}, {levels: [0, 54, 88, 136, 165, 205, 255]}],
-				etc: [{levels: [0, 48, 89, 136, 165, 205, 255]}, {levels: [0, 63, 107, 154, 191, 220, 255]}]
-			}
-		}
+				etc: [{levels: [0, 48, 89, 136, 165, 205, 255]}, {levels: [0, 63, 107, 154, 191, 220, 255]}],
+			},
+		},
 	},
 
 	aqua: {
@@ -468,7 +468,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "mina",
 			lastAfter: "to",
 			firstBefore: "a",
-			firstAfter: "qua"
+			firstAfter: "qua",
 		},
 		first: {
 			mouth: {
@@ -476,71 +476,71 @@ export const talents: Record<string, Talent> = {
 				y: 0.30158730158730157,
 				width: 0.9545454545454546,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.5454545454545454,
 				y: 0.5531914893617021,
 				hasSub: true,
-				hasAdd: false
+				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.15335463258785942,
 				xRight: 0.939297124600639,
-				y: 0.5402843601895735
+				y: 0.5402843601895735,
 			},
 			palettes: {
 				hair: [
 					["#270e27", "#69305b", "#a85186", "#da91c3", "#f2b6e2", "#ffdcf4", "#ffffff"],
-					["#101438", "#275889", "#6a9fce", "#a4e8ff", "#cdf6ff", "#eafaff", "#ffffff"]
+					["#101438", "#275889", "#6a9fce", "#a4e8ff", "#cdf6ff", "#eafaff", "#ffffff"],
 				],
 				body: [
 					["#07061c", "#121440", "#242663", "#383b7a", "#575996", "#7379ac", "#edf1ff"],
-					["#302235", "#736287", "#b5a4c7", "#e7dff0", "#f6f2fa", "#fdfbff", "#ffffff"]
+					["#302235", "#736287", "#b5a4c7", "#e7dff0", "#f6f2fa", "#fdfbff", "#ffffff"],
 				],
 				etc: [
 					["#05071b", "#0b0e32", "#121643", "#191e55", "#383b80", "#6267ab", "#d8dbfd"],
-					["#110d26", "#1f1f48", "#373862", "#4e5196", "#7e80b4", "#b5b8d5", "#ffffff"]
-				]
-			}
+					["#110d26", "#1f1f48", "#373862", "#4e5196", "#7e80b4", "#b5b8d5", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.496,
 			mouth: {
 				y: 0.532,
-				width: 0.049
+				width: 0.049,
 			},
 			nose: {
-				y: 0.499
+				y: 0.499,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.046,
 				width: 0.082,
-				y: 0.439
+				y: 0.439,
 			},
 			unitinu: {
 				faceChinY: 0.588,
 				upAngle: 9,
-				downPadding: 0.045
+				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.76},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.45}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.45},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82},
+				],
+			},
+		},
 	},
 
 	mio: {
@@ -551,7 +551,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "oo",
 			lastAfter: "kami",
 			firstBefore: "mi",
-			firstAfter: "o"
+			firstAfter: "o",
 		},
 		first: {
 			mouth: {
@@ -559,69 +559,69 @@ export const talents: Record<string, Talent> = {
 				y: 0.46875,
 				width: 0.7772020725388601,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.5128205128205128,
 				y: 0.71875,
-				hasSub: true
+				hasSub: true,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.10894941634241245,
 				xRight: 0.9610894941634242,
-				y: 0.5251396648044693
+				y: 0.5251396648044693,
 			},
 			palettes: {
 				hair: [
 					["#09080c", "#151319", "#222024", "#312e30", "#4d4755", "#88809a", "#e8e4fa"],
-					["#200a0c", "#4d111a", "#7b1a25", "#b32835", "#dc4e57", "#f48791", "#fff1ed"]
+					["#200a0c", "#4d111a", "#7b1a25", "#b32835", "#dc4e57", "#f48791", "#fff1ed"],
 				],
 				body: [
 					["#090811", "#18161f", "#252330", "#383540", "#544f68", "#928aa6", "#ece6ff"],
 					["#25080c", "#630e19", "#961122", "#c31c39", "#ea4358", "#ff8480", "#fff6f1"],
-					["#271927", "#655165", "#a595b1", "#e4dcef", "#fffbfa", "#fffefd", "#ffffff"]
+					["#271927", "#655165", "#a595b1", "#e4dcef", "#fffbfa", "#fffefd", "#ffffff"],
 				],
 				etc: [
 					["#260f10", "#77311e", "#b45a1c", "#e99e43", "#ffcb54", "#fff69b", "#ffffff"],
-					["#2a0a13", "#780d19", "#a9182b", "#c32138", "#f54a55", "#ff8478", "#ffffff"]
-				]
-			}
+					["#2a0a13", "#780d19", "#a9182b", "#c32138", "#f54a55", "#ff8478", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.519,
-				width: 0.05
+				width: 0.05,
 			},
 			nose: {
-				y: 0.475
+				y: 0.475,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.034,
 				width: 0.073,
-				y: 0.437
+				y: 0.437,
 			},
 			unitinu: {
 				faceChinY: 0.57,
 				upAngle: 6,
-				downPadding: 0.045
+				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.79},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.65}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.65},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
 				],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.98}]
-			}
-		}
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.98}],
+			},
+		},
 	},
 
 	okayu: {
@@ -632,7 +632,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "neko",
 			lastAfter: "mata",
 			firstBefore: "oka",
-			firstAfter: "kayu"
+			firstAfter: "kayu",
 		},
 		first: {
 			mouth: {
@@ -641,61 +641,61 @@ export const talents: Record<string, Talent> = {
 				width: 1.1,
 				hasSub: true,
 				hasAdd: true,
-				hasCutout: true
+				hasCutout: true,
 			},
 			nose: {
 				x: 0.45,
 				y: 0.8260869565217391,
-				hasSub: true
+				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.14,
 				xRight: 0.91,
-				y: 0.5402298850574713
+				y: 0.5402298850574713,
 			},
 			palettes: {
 				hair: [
 					["#20152d", "#57416b", "#b499d4", "#f4e4ff", "#fff3ff", "#fffaff", "#ffffff"],
-					["#1f1232", "#513671", "#9d70c5", "#e7c6ff", "#f7deff", "#ffeeff", "#ffffff"]
+					["#1f1232", "#513671", "#9d70c5", "#e7c6ff", "#f7deff", "#ffeeff", "#ffffff"],
 				],
 				body: [
 					["#0b0b12", "#292735", "#494956", "#787d80", "#a5a8b6", "#d4d5e0", "#ffffff"],
 					["#1e0e2f", "#562075", "#9337b1", "#d36aed", "#f69bff", "#ffcaff", "#ffffff"],
-					["#090710", "#191821", "#28272f", "#3a383d", "#5d5967", "#94919c", "#ffffff"]
+					["#090710", "#191821", "#28272f", "#3a383d", "#5d5967", "#94919c", "#ffffff"],
 				],
 				etc: [
 					["#211132", "#57296d", "#9752b5", "#d391e8", "#f1baff", "#fbdcff", "#ffffff"],
 					["#1a1523", "#635771", "#bbb0ce", "#f7f4ff", "#ffffff", "#ffffff", "#ffffff"],
-					["#090710", "#15141a", "#24232a", "#353535", "#585560", "#898692", "#ffffff"]
-				]
-			}
+					["#090710", "#15141a", "#24232a", "#353535", "#585560", "#898692", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.4991289198606272,
 			mouth: {
 				y: 0.448,
-				width: 0.047
+				width: 0.047,
 			},
 			nose: {
-				y: 0.3980836236933798
+				y: 0.3980836236933798,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.044,
 				width: 0.087,
-				y: 0.356
+				y: 0.356,
 			},
 			unitinu: {
-				faceChinY: 0.5121951219512195
+				faceChinY: 0.5121951219512195,
 			},
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 96, 181, 237, 247, 253, 255]}],
 				body: [{levels: [0, 52, 95, 125, 153, 193, 255]}, {levels: [0, 81, 130, 173, 190, 216, 255]}],
-				etc: [{levels: [0, 84, 127, 163, 186, 219, 255]}]
-			}
-		}
+				etc: [{levels: [0, 84, 127, 163, 186, 219, 255]}],
+			},
+		},
 	},
 
 	korone: {
@@ -706,7 +706,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "inu",
 			lastAfter: "gami",
 			firstBefore: "koro",
-			firstAfter: "rone"
+			firstAfter: "rone",
 		},
 		first: {
 			mouth: {
@@ -714,54 +714,54 @@ export const talents: Record<string, Talent> = {
 				y: 0.45454545454545453,
 				width: 0.875,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.4230769230769231,
 				y: 0.851851851851852,
-				hasSub: true
+				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.11,
 				xRight: 0.89,
-				y: 0.49206349206349204
+				y: 0.49206349206349204,
 			},
 			palettes: {
 				hair: [
 					["#190f1c", "#49212c", "#7a4245", "#a6706a", "#d89b83", "#f5c3a9", "#fff8e9"],
 					["#160b17", "#381a29", "#582d31", "#844d45", "#b97860", "#e4a285", "#fff0db"],
-					["#24121e", "#713344", "#a96463", "#d39c94", "#f1baa5", "#ffdfc3", "#fffaf4"]
+					["#24121e", "#713344", "#a96463", "#d39c94", "#f1baa5", "#ffdfc3", "#fffaf4"],
 				],
 				body: [
 					["#221426", "#744839", "#c59957", "#fae79a", "#fff3bd", "#fffade", "#ffffff"],
 					["#260b1c", "#721b3d", "#b63254", "#ec5f7a", "#ff8b9b", "#ffc6d1", "#fffafa"],
 					["#0e122c", "#244568", "#41889f", "#7ec9d5", "#b2eef1", "#d6ffff", "#ffffff"],
-					["#13121e", "#424052", "#878994", "#d1d8d5", "#edf4ef", "#f9ffff", "#ffffff"]
+					["#13121e", "#424052", "#878994", "#d1d8d5", "#edf4ef", "#f9ffff", "#ffffff"],
 				],
 				etc: [
 					["#260b1c", "#721b3d", "#b63254", "#ec5f7a", "#ff8b9b", "#ffc6d1", "#fffafa"],
-					["#0e122c", "#244568", "#41889f", "#7ec9d5", "#b2eef1", "#d6ffff", "#ffffff"]
-				]
-			}
+					["#0e122c", "#244568", "#41889f", "#7ec9d5", "#b2eef1", "#d6ffff", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.376,
-				width: 0.051
+				width: 0.051,
 			},
 			nose: {
-				y: 0.342
+				y: 0.342,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.038,
 				width: 0.065,
-				y: 0.283
+				y: 0.283,
 			},
 			unitinu: {
-				faceChinY: 0.431
+				faceChinY: 0.431,
 			},
 			reuseBase: true,
 			masks: {
@@ -770,10 +770,10 @@ export const talents: Record<string, Talent> = {
 				etc: [
 					{levels: [0, 71, 116, 159, 181, 217, 255]},
 					{levels: [0, 80, 125, 165, 185, 221, 255]},
-					{levels: [0, 54, 100, 156, 190, 233, 255]}
-				]
-			}
-		}
+					{levels: [0, 54, 100, 156, 190, 233, 255]},
+				],
+			},
+		},
 	},
 
 	pekora: {
@@ -784,7 +784,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "usa",
 			lastAfter: "sada",
 			firstBefore: "peko",
-			firstAfter: "kora"
+			firstAfter: "kora",
 		},
 		first: {
 			mouth: {
@@ -793,70 +793,70 @@ export const talents: Record<string, Talent> = {
 				width: 0.7356687898089171,
 				hasSub: true,
 				hasAdd: true,
-				hasCutout: true
+				hasCutout: true,
 			},
 			nose: {
 				x: 0.5106382978723404,
 				y: 0.8269230769230769,
-				hasSub: true
+				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.16,
 				xRight: 0.89,
-				y: 0.49044585987261147
+				y: 0.49044585987261147,
 			},
 			palettes: {
 				hair: [
 					["#141329", "#354576", "#718ac4", "#acc0f2", "#cddaff", "#eff5ff", "#ffffff"],
 					["#1b182c", "#757696", "#bbc1d6", "#f6f8ff", "#ffffff", "#ffffff", "#ffffff"],
 					["#0d0e25", "#272957", "#434575", "#5f6aaf", "#8a9dd7", "#bdd2ff", "#f7ffff"],
-					["#181729", "#484760", "#8686a5", "#bdbdd7", "#d7dbf4", "#f3f4ff", "#ffffff"]
+					["#181729", "#484760", "#8686a5", "#bdbdd7", "#d7dbf4", "#f3f4ff", "#ffffff"],
 				],
 				body: [
 					["#1b182c", "#757696", "#bbc1d6", "#f6f8ff", "#ffffff", "#ffffff", "#ffffff"],
 					["#080e32", "#162679", "#2445bc", "#4375f5", "#76abff", "#b4dcff", "#f1fcff"],
 					["#10142a", "#2d5079", "#678fcf", "#a0cdfb", "#bce6ff", "#eaf8ff", "#ffffff"],
-					["#151529", "#494f6c", "#98a1bb", "#dce5f1", "#f0f6ff", "#ffffff", "#ffffff"]
+					["#151529", "#494f6c", "#98a1bb", "#dce5f1", "#f0f6ff", "#ffffff", "#ffffff"],
 				],
 				etc: [
 					["#2d0c20", "#751633", "#d74323", "#ff8437", "#ffb664", "#ffe1b4", "#fffff2"],
 					["#080e32", "#162679", "#2445bc", "#4375f5", "#76abff", "#b4dcff", "#f1fcff"],
-					["#10142a", "#2d5079", "#678fcf", "#a0cdfb", "#bce6ff", "#eaf8ff", "#ffffff"]
-				]
-			}
+					["#10142a", "#2d5079", "#678fcf", "#a0cdfb", "#bce6ff", "#eaf8ff", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.522,
-				width: 0.045
+				width: 0.045,
 			},
 			nose: {
-				y: 0.48433333333333334
+				y: 0.48433333333333334,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.033,
 				width: 0.055,
-				y: 0.44666666666666666
+				y: 0.44666666666666666,
 			},
 			unitinu: {
-				faceChinY: 0.5633333333333334
+				faceChinY: 0.5633333333333334,
 			},
 			reuseBase: true,
 			masks: {
 				hair: [
 					{levels: [0, 98, 164, 209, 233, 249, 255]},
-					{levels: [0, 115, 205, 245, 250, 254, 255], highlightLimit: 0.35}
+					{levels: [0, 115, 205, 245, 250, 254, 255], highlightLimit: 0.35},
 				],
 				body: [
 					{levels: [0, 110, 194, 242, 249, 253, 255], highlightLimit: 0.4},
 					{levels: [0, 102, 166, 203, 223, 239, 255]},
-					{levels: [0, 69, 118, 151, 176, 215, 255]}
-				]
-			}
-		}
+					{levels: [0, 69, 118, 151, 176, 215, 255]},
+				],
+			},
+		},
 	},
 
 	flare: {
@@ -867,7 +867,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "shira",
 			lastAfter: "nui",
 			firstBefore: "fla",
-			firstAfter: "are"
+			firstAfter: "are",
 		},
 		first: {
 			mouth: {
@@ -875,73 +875,73 @@ export const talents: Record<string, Talent> = {
 				y: 0.34615384615384615,
 				width: 0.8780487804878049,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.5096153846153846,
 				y: 0.6,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.18974358974358974,
 				xRight: 0.9179487179487179,
-				y: 0.48872180451127817
+				y: 0.48872180451127817,
 			},
 			palettes: {
 				hair: [
 					["#3e171b", "#7d3030", "#b86447", "#e7aa73", "#ffcb91", "#ffe4af", "#fff4d6"],
-					["#422522", "#8d5b50", "#cdbbb3", "#e5e4e6", "#f7f5f7", "#fbfbff", "#ffffff"]
+					["#422522", "#8d5b50", "#cdbbb3", "#e5e4e6", "#f7f5f7", "#fbfbff", "#ffffff"],
 				],
 				body: [
 					["#040619", "#071439", "#0c2e5b", "#23558a", "#4685b3", "#82bee2", "#e3faff"],
 					["#1b2435", "#58708c", "#89a7bc", "#bedbe4", "#e2edf1", "#fbfafa", "#ffffff"],
-					["#07173c", "#154678", "#3b7abb", "#6db1f0", "#a4dbfc", "#d0f4ff", "#ffffff"]
+					["#07173c", "#154678", "#3b7abb", "#6db1f0", "#a4dbfc", "#d0f4ff", "#ffffff"],
 				],
 				etc: [
 					["#210914", "#510f13", "#8b1c14", "#dc2409", "#f44c22", "#ff9263", "#ffede7"],
-					["#060820", "#171031", "#221a4a", "#392d6c", "#6063b7", "#9dbeed", "#ffffff"]
-				]
-			}
+					["#060820", "#171031", "#221a4a", "#392d6c", "#6063b7", "#9dbeed", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.4995,
 			mouth: {
 				y: 0.525,
-				width: 0.068
+				width: 0.068,
 			},
 			nose: {
-				y: 0.4835
+				y: 0.4835,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.046,
 				width: 0.071,
-				y: 0.421
+				y: 0.421,
 			},
 			unitinu: {
 				faceChinY: 0.569,
 				upAngle: 2.5,
-				downPadding: 0.025
+				downPadding: 0.025,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.76}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.76},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.66},
-					{levels: [0, 45, 91, 128, 166, 210, 255]}
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84},
-					{levels: [0, 45, 91, 128, 166, 210, 255]}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+				],
+			},
+		},
 	},
 
 	kanata: {
@@ -952,7 +952,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "ama",
 			lastAfter: "ne",
 			firstBefore: "kana",
-			firstAfter: "ta"
+			firstAfter: "ta",
 		},
 		first: {
 			mouth: {
@@ -960,77 +960,77 @@ export const talents: Record<string, Talent> = {
 				y: 0.47619047619047616,
 				width: 0.8048780487804879,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.4479166666666667,
 				y: 0.8214285714285714,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.0641399416909621,
 				xRight: 0.9475218658892128,
-				y: 0.4954954954954955
+				y: 0.4954954954954955,
 			},
 			palettes: {
 				hair: [
 					["#191830", "#485179", "#98a1b9", "#d0d4de", "#e4e8f1", "#f4f8ff", "#ffffff"],
 					["#070915", "#081941", "#093387", "#1a5ce8", "#4385ff", "#84cafa", "#eafaff"],
-					["#2f1624", "#7d343e", "#ca7284", "#ffb9c2", "#ffd3d8", "#ffeaf0", "#ffffff"]
+					["#2f1624", "#7d343e", "#ca7284", "#ffb9c2", "#ffd3d8", "#ffeaf0", "#ffffff"],
 				],
 				body: [
 					["#08152e", "#112b73", "#2063c9", "#418ce8", "#71bbff", "#98e6fa", "#ecffff"],
 					["#252132", "#6b6576", "#b2aebe", "#e9e5e4", "#f6f2f1", "#fffaf7", "#ffffff"],
-					["#06040a", "#150f18", "#241c25", "#342930", "#4d4449", "#716468", "#ccc1c6"]
+					["#06040a", "#150f18", "#241c25", "#342930", "#4d4449", "#716468", "#ccc1c6"],
 				],
 				etc: [
 					["#321b0b", "#71491f", "#b58652", "#dbb86f", "#ffdf7e", "#fffac4", "#ffffff"],
 					["#040822", "#0a1f68", "#1854b8", "#3380eb", "#639fee", "#9ce2eb", "#e5feff"],
-					["#132139", "#326891", "#68b6d2", "#ade2ea", "#c6eaf2", "#e8f8ff", "#ffffff"]
-				]
-			}
+					["#132139", "#326891", "#68b6d2", "#ade2ea", "#c6eaf2", "#e8f8ff", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.499,
 			mouth: {
 				y: 0.528,
-				width: 0.025
+				width: 0.025,
 			},
 			nose: {
-				y: 0.482
+				y: 0.482,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.038,
 				width: 0.101,
-				y: 0.426
+				y: 0.426,
 			},
 			unitinu: {
 				faceChinY: 0.568,
 				upAngle: 6,
-				downPadding: 0.05
+				downPadding: 0.05,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.66},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.57}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.57},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.67}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.67},
+				],
+			},
+		},
 	},
 
 	coco: {
@@ -1041,85 +1041,85 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "ki",
 			lastAfter: "ryu",
 			firstBefore: "coco",
-			firstAfter: "coco"
+			firstAfter: "coco",
 		},
 		first: {
 			mouth: {
 				x: 0.49107142857142855,
 				y: 0.6923076923076923,
 				width: 0.9642857142857143,
-				hasSub: true
+				hasSub: true,
 			},
 			nose: {
 				x: 0.46875,
 				y: 0.6944444444444445,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.2,
 				xRight: 0.8976744186046511,
-				y: 0.5
+				y: 0.5,
 			},
 			palettes: {
 				hair: [
 					["#2c0f1b", "#8b2431", "#d65538", "#fd945e", "#ffb774", "#ffe0ad", "#fffff2"],
 					["#37152b", "#9e4025", "#e99b2b", "#fcfa60", "#ffff99", "#fffeda", "#ffffff"],
-					["#100916", "#2d0b1c", "#460e28", "#552039", "#8a3553", "#cd6884", "#ffdedc"]
+					["#100916", "#2d0b1c", "#460e28", "#552039", "#8a3553", "#cd6884", "#ffdedc"],
 				],
 				body: [
 					["#0d0a11", "#241d2c", "#453846", "#645a67", "#91818a", "#c5b9c1", "#fffcff"],
 					["#180917", "#46122f", "#792244", "#a23f60", "#c76a83", "#f697ad", "#fff1f4"],
 					["#211429", "#836774", "#d4c0bf", "#fef6f3", "#fffaf8", "#ffffff", "#ffffff"],
 					["#230b15", "#550e22", "#8c0f26", "#b92934", "#e54f51", "#ff8b7d", "#fff1ed"],
-					["#2a1325", "#823323", "#c16c29", "#f4af48", "#ffd578", "#fff4ae", "#ffffff"]
+					["#2a1325", "#823323", "#c16c29", "#f4af48", "#ffd578", "#fff4ae", "#ffffff"],
 				],
 				etc: [
 					["#210713", "#530620", "#920817", "#c10417", "#ee3548", "#ff8187", "#ffe7df"],
 					["#0e0b26", "#22154d", "#382787", "#574fb9", "#9285ed", "#c1bbff", "#f6f5ff"],
-					["#311322", "#943d24", "#d58434", "#fccf54", "#ffe48b", "#fff8c8", "#fffffa"]
-				]
-			}
+					["#311322", "#943d24", "#d58434", "#fccf54", "#ffe48b", "#fff8c8", "#fffffa"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.373,
-				width: 0.047
+				width: 0.047,
 			},
 			nose: {
-				y: 0.3365
+				y: 0.3365,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.036,
 				width: 0.063,
-				y: 0.287
+				y: 0.287,
 			},
 			areEyesOnTop: true,
 			unitinu: {
-				faceChinY: 0.4145
+				faceChinY: 0.4145,
 			},
 			reuseBase: true,
 			masks: {
 				hair: [
 					{levels: [0, 80, 128, 171, 195, 219, 255]},
 					{levels: [0, 81, 140, 175, 196, 218, 255]},
-					{levels: [0, 46, 79, 113, 148, 196, 255]}
+					{levels: [0, 46, 79, 113, 148, 196, 255]},
 				],
 				body: [
 					{levels: [0, 35, 62, 90, 112, 165, 255]},
 					{levels: [0, 59, 100, 149, 175, 211, 255]},
-					{levels: [0, 38, 79, 112, 140, 177, 255]}
+					{levels: [0, 38, 79, 112, 140, 177, 255]},
 				],
 				etc: [
 					{levels: [0, 52, 88, 122, 173, 214, 255]},
 					{levels: [0, 68, 108, 129, 154, 188, 255]},
-					{levels: [0, 87, 133, 175, 210, 235, 255]}
-				]
-			}
-		}
+					{levels: [0, 87, 133, 175, 210, 235, 255]},
+				],
+			},
+		},
 	},
 
 	towa: {
@@ -1130,71 +1130,71 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "toko",
 			lastAfter: "yami",
 			firstBefore: "to",
-			firstAfter: "wa"
+			firstAfter: "wa",
 		},
 		first: {
 			mouth: {
 				x: 0.4954128440366973,
 				y: 0.36363636363636365,
 				width: 0.981651376146789,
-				hasSub: true
+				hasSub: true,
 			},
 			nose: {
 				x: 0.92,
 				y: 0.5405405405405406,
-				hasSub: true
+				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.1554054054054054,
 				xRight: 0.9054054054054054,
-				y: 0.5069124423963134
+				y: 0.5069124423963134,
 			},
 			palettes: {
 				hair: [
 					["#170f28", "#49305c", "#785693", "#a482bd", "#c89cdb", "#edc9f8", "#fffaff"],
-					["#26102c", "#803366", "#d967a4", "#fa95c9", "#ffb5d8", "#ffdeea", "#fffaff"]
+					["#26102c", "#803366", "#d967a4", "#fa95c9", "#ffb5d8", "#ffdeea", "#fffaff"],
 				],
 				body: [
 					["#141022", "#534a64", "#b3a8bb", "#f1efef", "#faf8fc", "#ffffff", "#ffffff"],
 					["#090711", "#1a1622", "#2c2834", "#393541", "#504a5d", "#857d93", "#eeeafa"],
-					["#200e25", "#6a2349", "#b63671", "#e54c8c", "#ff79ab", "#ffb6d6", "#fff3fa"]
+					["#200e25", "#6a2349", "#b63671", "#e54c8c", "#ff79ab", "#ffb6d6", "#fff3fa"],
 				],
 				etc: [
 					["#200e25", "#6a2349", "#b63671", "#e54c8c", "#ff79ab", "#ffb6d6", "#fff3fa"],
-					["#181923", "#535724", "#adbf32", "#dbf03f", "#edff71", "#f7ffae", "#ffffed"]
-				]
-			}
+					["#181923", "#535724", "#adbf32", "#dbf03f", "#edff71", "#f7ffae", "#ffffed"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.48395,
 			rotation: -2.25,
 			mouth: {
 				y: 0.48333,
-				width: 0.03934
+				width: 0.03934,
 			},
 			nose: {
-				y: 0.43696
+				y: 0.43696,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.0454,
 				width: 0.08173,
-				y: 0.37531
+				y: 0.37531,
 			},
 			unitinu: {
 				faceChinY: 0.53887,
-				downPadding: 0.04
+				downPadding: 0.04,
 			},
 			masks: {
 				hair: [{levels: [0, 83, 129, 158, 180, 205, 255]}, {levels: [0, 103, 167, 199, 215, 232, 255]}],
 				body: [
 					{levels: [0, 96, 188, 240, 245, 251, 255], highlightLimit: 0.35},
-					{levels: [0, 20, 43, 60, 75, 120, 255]}
+					{levels: [0, 20, 43, 60, 75, 120, 255]},
 				],
-				etc: [{levels: [0, 65, 123, 151, 174, 211, 255]}, {levels: [0, 75, 131, 152, 166, 210, 255]}]
-			}
-		}
+				etc: [{levels: [0, 65, 123, 151, 174, 211, 255]}, {levels: [0, 75, 131, 152, 166, 210, 255]}],
+			},
+		},
 	},
 
 	botan: {
@@ -1205,7 +1205,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "shishi",
 			lastAfter: "shiro",
 			firstBefore: "bo",
-			firstAfter: "tan"
+			firstAfter: "tan",
 		},
 		first: {
 			mouth: {
@@ -1213,52 +1213,52 @@ export const talents: Record<string, Talent> = {
 				y: 0.6521739130434783,
 				width: 0.9508249180327869,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.9122807017543859,
 				y: 0.8571428571428571,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.17614678899082567,
 				xRight: 0.9798165137614678,
-				y: 0.3864474576271188
+				y: 0.3864474576271188,
 			},
 			palettes: {
 				hair: [["#271c24", "#634d58", "#ac9496", "#e6dedc", "#f2eae8", "#fff7f6", "#ffffff"]],
 				body: [
 					["#080710", "#1a1721", "#272432", "#393745", "#56505b", "#99868a", "#f7edef"],
 					["#342531", "#736c7b", "#c4b8b2", "#efece7", "#faf5ef", "#fffcfa", "#ffffff"],
-					["#050408", "#120e14", "#1e191f", "#302832", "#473941", "#80727c", "#ede1dc"]
+					["#050408", "#120e14", "#1e191f", "#302832", "#473941", "#80727c", "#ede1dc"],
 				],
 				etc: [
 					["#2a1416", "#643831", "#af7746", "#dfba77", "#f7da94", "#fff2c4", "#fffef9"],
-					["#080710", "#1a1721", "#272432", "#393745", "#56505b", "#99868a", "#f7edef"]
-				]
-			}
+					["#080710", "#1a1721", "#272432", "#393745", "#56505b", "#99868a", "#f7edef"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.511,
 			mouth: {
 				y: 0.427,
-				width: 0.0374
+				width: 0.0374,
 			},
 			nose: {
-				y: 0.394
+				y: 0.394,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.034,
 				width: 0.071,
-				y: 0.33
+				y: 0.33,
 			},
 			unitinu: {
 				faceChinY: 0.477,
 				upAngle: 8,
-				downPadding: 0.04
+				downPadding: 0.04,
 			},
 			maskShading: true,
 			masks: {
@@ -1266,14 +1266,14 @@ export const talents: Record<string, Talent> = {
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.42},
-					{levels: [0, 45, 91, 128, 166, 210, 255]}
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.35}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.35},
+				],
+			},
+		},
 	},
 
 	polka: {
@@ -1284,7 +1284,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "o",
 			lastAfter: "maru",
 			firstBefore: "pol",
-			firstAfter: "ka"
+			firstAfter: "ka",
 		},
 		first: {
 			mouth: {
@@ -1292,75 +1292,75 @@ export const talents: Record<string, Talent> = {
 				y: 0.46153846153846156,
 				width: 0.8429712396694216,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.5242718446601942,
 				y: 0.574468085106383,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.02973531598513012,
 				xRight: 0.9776940520446096,
-				y: 0.40408163265306135
+				y: 0.40408163265306135,
 			},
 			palettes: {
 				hair: [
 					["#382127", "#895333", "#cea479", "#f2d7b3", "#ffebc9", "#fff8e4", "#ffffff"],
 					["#461632", "#942359", "#d13b87", "#ed80bb", "#f999ce", "#ffb9e6", "#fffbff"],
-					["#080713", "#171322", "#231c2c", "#393241", "#665564", "#b09899", "#f4e7e8"]
+					["#080713", "#171322", "#231c2c", "#393241", "#665564", "#b09899", "#f4e7e8"],
 				],
 				body: [
 					["#210614", "#500711", "#8a0a17", "#bf1830", "#e94451", "#ff8988", "#ffeadb"],
 					["#061227", "#0c2757", "#1458a2", "#278cde", "#61b9f1", "#abdfff", "#f7fcff"],
-					["#05030a", "#11101b", "#1c1826", "#2c2632", "#514853", "#988580", "#fff4ec"]
+					["#05030a", "#11101b", "#1c1826", "#2c2632", "#514853", "#988580", "#fff4ec"],
 				],
 				etc: [
 					["#361218", "#754127", "#b98627", "#e4bd58", "#fde78e", "#fff9cd", "#ffffff"],
-					["#270921", "#721137", "#b41255", "#ea2671", "#f962aa", "#ffaace", "#fff8fe"]
-				]
-			}
+					["#270921", "#721137", "#b41255", "#ea2671", "#f962aa", "#ffaace", "#fff8fe"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.63,
-				width: 0.066
+				width: 0.066,
 			},
 			nose: {
-				y: 0.59
+				y: 0.59,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.036,
 				width: 0.083,
-				y: 0.546
+				y: 0.546,
 			},
 			unitinu: {
 				faceChinY: 0.694,
 				upAngle: 9,
-				downPadding: 0.045
+				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.58},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.65},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.6}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.6},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.86},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.55}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.55},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7},
+				],
+			},
+		},
 	},
 
 	nene: {
@@ -1371,7 +1371,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "momo",
 			lastAfter: "suzu",
 			firstBefore: "ne",
-			firstAfter: "ne"
+			firstAfter: "ne",
 		},
 		first: {
 			mouth: {
@@ -1379,73 +1379,73 @@ export const talents: Record<string, Talent> = {
 				y: 0.4791666666666667,
 				width: 0.9078947368421053,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.5094339622641509,
 				y: 0.7692307692307693,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.0648854961832061,
 				xRight: 0.9694656488549618,
-				y: 0.5531914893617021
+				y: 0.5531914893617021,
 			},
 			palettes: {
 				hair: [
 					["#401921", "#96553c", "#d69a6f", "#ffe3a1", "#fff1bd", "#fffade", "#ffffff"],
-					["#401326", "#9a374c", "#d4617d", "#ff97b1", "#ffb2be", "#ffd6da", "#ffffff"]
+					["#401326", "#9a374c", "#d4617d", "#ff97b1", "#ffb2be", "#ffd6da", "#ffffff"],
 				],
 				body: [
 					["#38110d", "#843116", "#d95c16", "#ff9326", "#ffaf40", "#ffd789", "#ffffff"],
 					["#401f1c", "#8f675e", "#ddbeb5", "#f8eeeb", "#fff8f5", "#fffefd", "#ffffff"],
-					["#13080a", "#311c18", "#4d3025", "#674939", "#916047", "#be8c61", "#ffeac3"]
+					["#13080a", "#311c18", "#4d3025", "#674939", "#916047", "#be8c61", "#ffeac3"],
 				],
 				etc: [
 					["#471815", "#955025", "#d79830", "#ffda58", "#ffeb8c", "#fff9c6", "#ffffff"],
-					["#5b1735", "#c94867", "#f7889a", "#ffc4cb", "#ffdfeb", "#fff4fa", "#ffffff"]
-				]
-			}
+					["#5b1735", "#c94867", "#f7889a", "#ffc4cb", "#ffdfeb", "#fff4fa", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.502,
 			mouth: {
 				y: 0.386,
-				width: 0.046
+				width: 0.046,
 			},
 			nose: {
-				y: 0.353
+				y: 0.353,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.036,
 				width: 0.079,
-				y: 0.298
+				y: 0.298,
 			},
 			unitinu: {
 				faceChinY: 0.442,
 				upAngle: 7,
-				downPadding: 0.045
+				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.46},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.66}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.66},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.53}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.53},
+				],
+			},
+		},
 	},
 
 	lamy: {
@@ -1456,7 +1456,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "yuki",
 			lastAfter: "hana",
 			firstBefore: "la",
-			firstAfter: "my"
+			firstAfter: "my",
 		},
 		first: {
 			mouth: {
@@ -1464,73 +1464,73 @@ export const talents: Record<string, Talent> = {
 				y: 0.4528301886792453,
 				width: 0.5562790697674419,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.45121951219512196,
 				y: 0.5365853658536586,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.07546296296296297,
 				xRight: 0.9737962962962964,
-				y: 0.48125
+				y: 0.48125,
 			},
 			palettes: {
 				hair: [
 					["#17203a", "#394971", "#6e90ba", "#a9d6f7", "#cbeaff", "#ebfaff", "#ffffff"],
-					["#1b2544", "#405479", "#7aa7c8", "#bde6f3", "#d6f3f6", "#f9fce3", "#ffffff"]
+					["#1b2544", "#405479", "#7aa7c8", "#bde6f3", "#d6f3f6", "#f9fce3", "#ffffff"],
 				],
 				body: [
 					["#081635", "#10376e", "#205ea2", "#559cdd", "#80c6f5", "#c3ecff", "#f8feff"],
 					["#302131", "#77647a", "#bcaec1", "#f1e5df", "#fcf5ec", "#fffbf4", "#ffffff"],
-					["#070715", "#151727", "#252938", "#393d4a", "#56586b", "#8b91ad", "#efeef9"]
+					["#070715", "#151727", "#252938", "#393d4a", "#56586b", "#8b91ad", "#efeef9"],
 				],
 				etc: [
 					["#361218", "#754127", "#b98627", "#e4bd58", "#fde78e", "#fff9cd", "#ffffff"],
-					["#03192f", "#083c76", "#117eb2", "#33baf4", "#84e4ff", "#ccffff", "#ffffff"]
-				]
-			}
+					["#03192f", "#083c76", "#117eb2", "#33baf4", "#84e4ff", "#ccffff", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.518,
 			mouth: {
 				y: 0.541,
-				width: 0.026
+				width: 0.026,
 			},
 			nose: {
-				y: 0.501
+				y: 0.501,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.029,
 				width: 0.078,
-				y: 0.454
+				y: 0.454,
 			},
 			unitinu: {
 				faceChinY: 0.582,
 				upAngle: 8,
-				downPadding: 0.045
+				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.65},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.6}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.6},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.86},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.55}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.55},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7},
+				],
+			},
+		},
 	},
 
 	laplus: {
@@ -1541,7 +1541,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "la",
 			lastAfter: "+",
 			firstBefore: "dark",
-			firstAfter: "nesss"
+			firstAfter: "nesss",
 		},
 		first: {
 			mouth: {
@@ -1549,73 +1549,73 @@ export const talents: Record<string, Talent> = {
 				y: 0.3,
 				width: 0.94,
 				hasSub: true,
-				hasAdd: false
+				hasAdd: false,
 			},
 			nose: {
 				x: 0.4838709677419355,
 				y: 0.8571428571428571,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.03896103896103896,
 				xRight: 0.948051948051948,
-				y: 0.5064935064935064
+				y: 0.5064935064935064,
 			},
 			palettes: {
 				hair: [
 					["#211a38", "#68577a", "#b6a7c3", "#e5dbed", "#f6effc", "#fdfbff", "#ffffff"],
-					["#21142f", "#422f72", "#7257a5", "#946ac9", "#b794e2", "#e1b5ff", "#fff8ff"]
+					["#21142f", "#422f72", "#7257a5", "#946ac9", "#b794e2", "#e1b5ff", "#fff8ff"],
 				],
 				body: [
 					["#0c0819", "#21172d", "#352842", "#473754", "#624e70", "#947ead", "#f1e2ff"],
 					["#211137", "#3c2367", "#734ca7", "#a46cda", "#be87ed", "#dcb2ff", "#ffffff"],
-					["#300e18", "#8c4026", "#d8843f", "#ffc76b", "#ffe199", "#fff4d3", "#ffffff"]
+					["#300e18", "#8c4026", "#d8843f", "#ffc76b", "#ffe199", "#fff4d3", "#ffffff"],
 				],
 				etc: [
 					["#070410", "#140e23", "#201730", "#30253e", "#49405d", "#8c809f", "#f4eefa"],
-					["#140d32", "#271855", "#50308f", "#8248c5", "#a775de", "#cdb0ef", "#fffaff"]
-				]
-			}
+					["#140d32", "#271855", "#50308f", "#8248c5", "#a775de", "#cdb0ef", "#fffaff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.566,
-				width: 0.038
+				width: 0.038,
 			},
 			nose: {
-				y: 0.531
+				y: 0.531,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.03,
 				width: 0.07,
-				y: 0.488
+				y: 0.488,
 			},
 			unitinu: {
 				faceChinY: 0.604,
 				upAngle: 2.1,
-				downPadding: 0.055
+				downPadding: 0.055,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.95},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.77},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.91},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85},
+				],
+			},
+		},
 	},
 
 	lui: {
@@ -1626,7 +1626,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "taka",
 			lastAfter: "kane",
 			firstBefore: "lu",
-			firstAfter: "ui"
+			firstAfter: "ui",
 		},
 		first: {
 			mouth: {
@@ -1634,71 +1634,71 @@ export const talents: Record<string, Talent> = {
 				y: 0.4473684210526316,
 				width: 0.9078014184397163,
 				hasSub: true,
-				hasAdd: false
+				hasAdd: false,
 			},
 			nose: {
 				x: 0.525,
 				y: 0.4782608695652174,
 				hasSub: true,
-				hasAdd: false
+				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.2033898305084746,
 				xRight: 0.96045197740113,
-				y: 0.5357142857142857
+				y: 0.5357142857142857,
 			},
 			palettes: {
 				hair: [
 					["#301820", "#672c32", "#a45155", "#d48888", "#ed9d9a", "#ffc2ba", "#fffafa"],
-					["#3c1d23", "#7d4344", "#b87377", "#e8adac", "#facfce", "#fff0ee", "#ffffff"]
+					["#3c1d23", "#7d4344", "#b87377", "#e8adac", "#facfce", "#fff0ee", "#ffffff"],
 				],
 				body: [
 					["#0f0b12", "#29111f", "#48142d", "#70143d", "#961f55", "#d14e7d", "#f6b6d2"],
 					["#211a23", "#594957", "#9a8b97", "#d9cfd3", "#f1ebef", "#faf6f9", "#ffffff"],
 					["#040508", "#100d13", "#1e1c24", "#322f39", "#4d4a57", "#8b8791", "#faf9ff"],
-					["#370d1d", "#700f2a", "#9f1d3d", "#c5284a", "#f33860", "#ff8e9d", "#fff1ef"]
+					["#370d1d", "#700f2a", "#9f1d3d", "#c5284a", "#f33860", "#ff8e9d", "#fff1ef"],
 				],
 				etc: [
 					["#301720", "#5e3620", "#a5693a", "#d69e58", "#f2c56c", "#ffe59a", "#fff8e4"],
-					["#111016", "#3a3944", "#6f6874", "#aba6a9", "#d4ced2", "#efeef2", "#ffffff"]
-				]
-			}
+					["#111016", "#3a3944", "#6f6874", "#aba6a9", "#d4ced2", "#efeef2", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.426,
-				width: 0.062
+				width: 0.062,
 			},
 			nose: {
-				y: 0.363
+				y: 0.363,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.044,
 				width: 0.07,
-				y: 0.314
+				y: 0.314,
 			},
 			unitinu: {
 				faceChinY: 0.489,
-				downPadding: 0.022
+				downPadding: 0.022,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.94},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.75},
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]}
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
 				],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}]
-			}
-		}
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+			},
+		},
 	},
 
 	iroha: {
@@ -1709,7 +1709,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "kaza",
 			lastAfter: "zama",
 			firstBefore: "iro",
-			firstAfter: "ha"
+			firstAfter: "ha",
 		},
 		first: {
 			mouth: {
@@ -1717,19 +1717,19 @@ export const talents: Record<string, Talent> = {
 				y: 0.6,
 				width: 0.946236559139785,
 				hasSub: true,
-				hasAdd: false
+				hasAdd: false,
 			},
 			nose: {
 				x: 0.07142857142857142,
 				y: 0.7692307692307693,
 				hasSub: true,
-				hasAdd: false
+				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.0875,
 				xRight: 0.9125,
-				y: 0.543859649122807
+				y: 0.543859649122807,
 			},
 			palettes: {
 				hair: [["#412527", "#855744", "#daa989", "#f7d9bb", "#ffedda", "#fff8ed", "#ffffff"]],
@@ -1737,32 +1737,32 @@ export const talents: Record<string, Talent> = {
 					["#10202a", "#213e4d", "#498397", "#8ccedd", "#abe4ed", "#d0f2f6", "#ffffff"],
 					["#473131", "#876356", "#d9b8a2", "#f2dfcf", "#feefdc", "#fffaf4", "#ffffff"],
 					["#070608", "#171216", "#292023", "#433238", "#60585b", "#9aa7ad", "#faf4ef"],
-					["#202638", "#536379", "#a7b6c3", "#dbe2e8", "#f0f3f6", "#fafcfc", "#ffffff"]
+					["#202638", "#536379", "#a7b6c3", "#dbe2e8", "#f0f3f6", "#fafcfc", "#ffffff"],
 				],
 				etc: [
 					["#35211e", "#6a5038", "#a08c51", "#dbb969", "#f3d288", "#ffe4a7", "#fff7e2"],
-					["#250c12", "#50101b", "#79202d", "#ae202b", "#ed5259", "#ff9491", "#ffe5d4"]
-				]
-			}
+					["#250c12", "#50101b", "#79202d", "#ae202b", "#ed5259", "#ff9491", "#ffe5d4"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.434,
-				width: 0.044
+				width: 0.044,
 			},
 			nose: {
-				y: 0.394
+				y: 0.394,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.036,
 				width: 0.066,
-				y: 0.342
+				y: 0.342,
 			},
 			unitinu: {
 				faceChinY: 0.489,
-				downPadding: 0.035
+				downPadding: 0.035,
 			},
 			maskShading: true,
 			masks: {
@@ -1771,11 +1771,11 @@ export const talents: Record<string, Talent> = {
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.92},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.74},
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
 				],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}]
-			}
-		}
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+			},
+		},
 	},
 
 	risu: {
@@ -1786,78 +1786,78 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "ayu",
 			lastAfter: "unda",
 			firstBefore: "ri",
-			firstAfter: "su"
+			firstAfter: "su",
 		},
 		first: {
 			nose: {
 				x: 0.5238095238095238,
 				y: 0.5925925925925926,
 				hasSub: true,
-				hasAdd: false
+				hasAdd: false,
 			},
 			mouth: {
 				x: 0.5357142857142857,
 				y: 0.4375,
 				width: 0.9107142857142857,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.1527777777777778,
 				xRight: 0.9305555555555556,
-				y: 0.5079365079365079
+				y: 0.5079365079365079,
 			},
 			palettes: {
 				hair: [
 					["#28131b", "#603a33", "#97614a", "#c38f75", "#e3b294", "#f7cea5", "#fff6de"],
-					["#3b1b1a", "#885042", "#bc8b72", "#dca887", "#efd4b1", "#fff3de", "#fff9ef"]
+					["#3b1b1a", "#885042", "#bc8b72", "#dca887", "#efd4b1", "#fff3de", "#fff9ef"],
 				],
 				body: [
 					["#46162e", "#903f59", "#d17d8d", "#eea9b2", "#fac8c8", "#ffdbd0", "#fff5ee"],
-					["#4a2d37", "#8f6462", "#c8a9a4", "#ecd6c7", "#f8ebdc", "#fff6e9", "#ffffff"]
+					["#4a2d37", "#8f6462", "#c8a9a4", "#ecd6c7", "#f8ebdc", "#fff6e9", "#ffffff"],
 				],
 				etc: [
 					["#3d1328", "#722037", "#a12e49", "#c63554", "#e75d71", "#ff9dac", "#fffafa"],
-					["#23251b", "#31562c", "#618437", "#97a842", "#c4c750", "#e1dc84", "#fffddd"]
-				]
-			}
+					["#23251b", "#31562c", "#618437", "#97a842", "#c4c750", "#e1dc84", "#fffddd"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.384,
-				width: 0.051
+				width: 0.051,
 			},
 			nose: {
-				y: 0.346
+				y: 0.346,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.042,
 				width: 0.056,
-				y: 0.296
+				y: 0.296,
 			},
 			unitinu: {
 				faceChinY: 0.438,
-				downPadding: 0.042
+				downPadding: 0.042,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88},
-					{levels: [0, 45, 91, 128, 166, 210, 255]}
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.93}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.93},
+				],
+			},
+		},
 	},
 	moona: {
 		enabled: true,
@@ -1867,7 +1867,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "hoshi",
 			lastAfter: "nova",
 			firstBefore: "moo",
-			firstAfter: "na"
+			firstAfter: "na",
 		},
 		first: {
 			mouth: {
@@ -1875,72 +1875,72 @@ export const talents: Record<string, Talent> = {
 				y: 0.3333333333333333,
 				width: 0.8571428571428571,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.5,
 				y: 0.6777777777777778,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.09811320754716982,
 				xRight: 0.8339622641509434,
-				y: 0.5194805194805194
+				y: 0.5194805194805194,
 			},
 			palettes: {
 				hair: [
 					["#201532", "#423263", "#725797", "#a894d8", "#c0ade6", "#e1d7f8", "#ffffff"],
-					["#211433", "#3e2d5a", "#624987", "#816bc1", "#aa95cc", "#efd58c", "#ffffff"]
+					["#211433", "#3e2d5a", "#624987", "#816bc1", "#aa95cc", "#efd58c", "#ffffff"],
 				],
 				body: [
 					["#0d0a12", "#1c191b", "#2d2b2c", "#403d39", "#5c5753", "#968b8a", "#f6f1ff"],
 					["#251e39", "#5d537d", "#a898bf", "#e3d8ef", "#f2ecfc", "#fcfaff", "#ffffff"],
-					["#091733", "#163566", "#2a5185", "#458dc0", "#61b9fa", "#9adffb", "#f2fdff"]
+					["#091733", "#163566", "#2a5185", "#458dc0", "#61b9fa", "#9adffb", "#f2fdff"],
 				],
 				etc: [
 					["#29151b", "#542d2a", "#82533c", "#ba835b", "#e6b07f", "#ffdea0", "#fffde8"],
-					["#071931", "#15417c", "#237bb1", "#3fb9de", "#5be5f1", "#b5faff", "#ffffff"]
-				]
-			}
+					["#071931", "#15417c", "#237bb1", "#3fb9de", "#5be5f1", "#b5faff", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.561,
-				width: 0.043
+				width: 0.043,
 			},
 			nose: {
-				y: 0.498
+				y: 0.498,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.059,
 				width: 0.102,
-				y: 0.443
+				y: 0.443,
 			},
 			unitinu: {
 				faceChinY: 0.63,
-				downPadding: 0.01
+				downPadding: 0.01,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.92},
-					{levels: [0, 45, 91, 128, 166, 210, 255]}
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.74},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.72},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.92}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.92},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.95},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.94}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.94},
+				],
+			},
+		},
 	},
 
 	iofi: {
@@ -1951,7 +1951,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "aira",
 			lastAfter: "rani",
 			firstBefore: "iofi",
-			firstAfter: "fifteen"
+			firstAfter: "fifteen",
 		},
 		first: {
 			mouth: {
@@ -1959,76 +1959,76 @@ export const talents: Record<string, Talent> = {
 				y: 0.6190476190476191,
 				width: 0.9739130434782609,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.5789473684210527,
 				y: 0.6923076923076923,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.075,
 				xRight: 0.955,
-				y: 0.5328467153284672
+				y: 0.5328467153284672,
 			},
 			palettes: {
 				hair: [
 					["#371a21", "#825759", "#c3989a", "#e9cecd", "#f8e6e5", "#fff4f1", "#fffefd"],
-					["#3e2138", "#894864", "#d17d98", "#ff9fbc", "#b4d9f4", "#bdfaf8", "#f6ffff"]
+					["#3e2138", "#894864", "#d17d98", "#ff9fbc", "#b4d9f4", "#bdfaf8", "#f6ffff"],
 				],
 				body: [
 					["#040819", "#121b33", "#1f2c48", "#344567", "#576688", "#98a9cc", "#fdfdff"],
-					["#211a23", "#83717e", "#c5a5a9", "#eddcdc", "#faf4ef", "#fffdf7", "#ffffff"]
+					["#211a23", "#83717e", "#c5a5a9", "#eddcdc", "#faf4ef", "#fffdf7", "#ffffff"],
 				],
 				etc: [
 					["#301720", "#882537", "#d75577", "#f68da2", "#ffafc5", "#ffdceb", "#fffffe"],
 					["#0f121f", "#15213b", "#62773a", "#b8d949", "#dcef6c", "#fffeb0", "#fffffd"],
 					["#111016", "#3a5778", "#759bd4", "#addcfe", "#d3f0ff", "#ebffff", "#ffffff"],
 					["#5e3a32", "#965331", "#c0893e", "#edc75d", "#ffeb93", "#fffbc2", "#fffff0"],
-					["#111016", "#3a3944", "#6f6874", "#aba6a9", "#d4ced2", "#efeef2", "#ffffff"]
-				]
-			}
+					["#111016", "#3a3944", "#6f6874", "#aba6a9", "#d4ced2", "#efeef2", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.508,
-				width: 0.056
+				width: 0.056,
 			},
 			nose: {
-				y: 0.463
+				y: 0.463,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.039,
 				width: 0.088,
-				y: 0.419
+				y: 0.419,
 			},
 			unitinu: {
 				faceChinY: 0.573,
-				downPadding: 0.045
+				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.72}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.72},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+				],
+			},
+		},
 	},
 
 	ollie: {
@@ -2039,66 +2039,66 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "kurei",
 			lastAfter: "reiji",
 			firstBefore: "olli",
-			firstAfter: "llie"
+			firstAfter: "llie",
 		},
 		first: {
 			mouth: {
 				x: 0.4976303317535545,
 				y: 0.42051282051282046,
 				width: 0.7232227488151658,
-				hasCutout: true
+				hasCutout: true,
 			},
 			nose: {
 				x: 0.4523809523809524,
 				y: 0.8909090909090909,
-				hasSub: true
+				hasSub: true,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.22,
 				xRight: 0.93,
-				y: 0.5418994413407822
+				y: 0.5418994413407822,
 			},
 			palettes: {
 				hair: [
 					["#160c1d", "#490c29", "#9d002e", "#d9003d", "#f52055", "#ff557b", "#ff9eb2"],
-					["#201327", "#672041", "#bc5374", "#e899b1", "#ffc9d9", "#ffe4e9", "#fffaff"]
+					["#201327", "#672041", "#bc5374", "#e899b1", "#ffc9d9", "#ffe4e9", "#fffaff"],
 				],
 				body: [
 					["#090716", "#141221", "#242435", "#414e63", "#7288a2", "#bdcbd9", "#fafbff"],
-					["#230e22", "#550f29", "#ac1037", "#df1743", "#f95870", "#ffb8bb", "#fff1ea"]
+					["#230e22", "#550f29", "#ac1037", "#df1743", "#f95870", "#ffb8bb", "#fff1ea"],
 				],
-				etc: [["#1a0b19", "#580d25", "#9d1937", "#db2443", "#f65a77", "#ffb6c4", "#fff5fb"]]
-			}
+				etc: [["#1a0b19", "#580d25", "#9d1937", "#db2443", "#f65a77", "#ffb6c4", "#fff5fb"]],
+			},
 		},
 		second: {
 			faceCenterX: 0.4995383194829178,
 			mouth: {
 				y: 0.59,
-				width: 0.0646
+				width: 0.0646,
 			},
 			nose: {
-				y: 0.530932594644506
+				y: 0.530932594644506,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.05,
 				width: 0.089,
-				y: 0.471
+				y: 0.471,
 			},
 			unitinu: {
-				faceChinY: 0.6611265004616805
+				faceChinY: 0.6611265004616805,
 			},
 			masks: {
 				hair: [
 					{levels: [0, 48, 90, 119, 152, 205, 255]},
 					{levels: [0, 74, 142, 204, 218, 235, 255]},
-					{levels: [0, 80, 138, 212, 226, 242, 255]}
+					{levels: [0, 80, 138, 212, 226, 242, 255]},
 				],
 				body: [{levels: [0, 25, 39, 86, 128, 196, 255]}, {levels: [0, 50, 94, 130, 158, 204, 255]}],
-				etc: [{levels: [0, 45, 80, 116, 160, 208, 255]}]
-			}
-		}
+				etc: [{levels: [0, 45, 80, 116, 160, 208, 255]}],
+			},
+		},
 	},
 
 	anya: {
@@ -2109,71 +2109,71 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "melfi",
 			lastAfter: "fissa",
 			firstBefore: "an",
-			firstAfter: "nya"
+			firstAfter: "nya",
 		},
 		first: {
 			mouth: {
 				x: 0.5328947368421053,
 				y: 0.85,
 				width: 0.868421052631579,
-				hasSub: true
+				hasSub: true,
 			},
 			nose: {
 				x: 0.5,
 				y: 0.23076923076923078,
-				hasSub: true
+				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.11,
 				xRight: 0.92,
-				y: 0.32
+				y: 0.32,
 			},
 			palettes: {
 				hair: [
 					["#160e1b", "#49313c", "#74525a", "#99797e", "#c49b95", "#e8c0ad", "#fff7ed"],
 					["#2b1422", "#81462e", "#c08843", "#f8d176", "#ffe79e", "#fff2ca", "#fffff4"],
 					["#201120", "#5e362e", "#916452", "#bf977a", "#e2b394", "#ffd4b0", "#fff6ea"],
-					["#2c101e", "#7b352e", "#b56442", "#f6b575", "#ffd593", "#fff0cd", "#ffffff"]
+					["#2c101e", "#7b352e", "#b56442", "#f6b575", "#ffd593", "#fff0cd", "#ffffff"],
 				],
 				body: [
 					["#0a0a18", "#242237", "#41435d", "#61637c", "#9093ac", "#c2c7dc", "#ffffff"],
 					["#2b1422", "#81462e", "#c08843", "#f8d176", "#ffe79e", "#fff2ca", "#fffff4"],
-					["#170e1b", "#422536", "#714c63", "#9a7e90", "#c7a3ac", "#f5d3d8", "#ffffff"]
+					["#170e1b", "#422536", "#714c63", "#9a7e90", "#c7a3ac", "#f5d3d8", "#ffffff"],
 				],
 				etc: [
 					["#2b1422", "#81462e", "#c08843", "#f8d176", "#ffe79e", "#fff2ca", "#fffff4"],
 					["#0a0a18", "#242237", "#41435d", "#61637c", "#9093ac", "#c2c7dc", "#ffffff"],
 					["#170e1b", "#422536", "#714c63", "#9a7e90", "#c7a3ac", "#f5d3d8", "#ffffff"],
-					["#191723", "#53464a", "#968781", "#cec8bc", "#e7e3d5", "#fffaf0", "#ffffff"]
-				]
-			}
+					["#191723", "#53464a", "#968781", "#cec8bc", "#e7e3d5", "#fffaf0", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5031166518254675,
 			mouth: {
 				y: 0.5525378450578807,
-				width: 0.0675
+				width: 0.0675,
 			},
 			nose: {
-				y: 0.4866429207479964
+				y: 0.4866429207479964,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.055,
 				width: 0.109,
-				y: 0.43766696349065004
+				y: 0.43766696349065004,
 			},
 			unitinu: {
-				faceChinY: 0.6148708815672307
+				faceChinY: 0.6148708815672307,
 			},
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 53, 99, 138, 171, 218, 255]}, {levels: [0, 78, 135, 182, 212, 237, 255]}],
 				body: [{levels: [0, 45, 81, 110, 155, 219, 255]}, {levels: [0, 68, 134, 194, 218, 240, 255]}],
-				etc: [{levels: [0, 67, 131, 186, 219, 244, 255]}]
-			}
-		}
+				etc: [{levels: [0, 67, 131, 186, 219, 244, 255]}],
+			},
+		},
 	},
 
 	reine: {
@@ -2184,7 +2184,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "pavo",
 			lastAfter: "lia",
 			firstBefore: "rei",
-			firstAfter: "ne"
+			firstAfter: "ne",
 		},
 		first: {
 			mouth: {
@@ -2192,73 +2192,73 @@ export const talents: Record<string, Talent> = {
 				y: 0.4583333333333333,
 				width: 0.9822857142857143,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.4956521739130435,
 				y: 0.8734615384615385,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.020072992700729927,
 				xRight: 0.9945255474452555,
-				y: 0.4857142857142857
+				y: 0.4857142857142857,
 			},
 			palettes: {
 				hair: [
 					["#24132d", "#644569", "#a28bab", "#eee2ec", "#f8eef6", "#fffbfc", "#ffffff"],
-					["#080e2e", "#111e4d", "#092f70", "#0b4691", "#414795", "#8464a6", "#ead1ef"]
+					["#080e2e", "#111e4d", "#092f70", "#0b4691", "#414795", "#8464a6", "#ead1ef"],
 				],
 				body: [
 					["#080b29", "#0e2048", "#103a77", "#19549d", "#2771ad", "#73a7d6", "#e8fbff"],
 					["#301623", "#7b536d", "#c9b9ce", "#f5eff3", "#fdf9fd", "#ffffff", "#ffffff"],
-					["#082338", "#12555d", "#308881", "#5dbab1", "#87d4c6", "#b2eade", "#f7ffff"]
+					["#082338", "#12555d", "#308881", "#5dbab1", "#87d4c6", "#b2eade", "#f7ffff"],
 				],
 				etc: [
 					["#411423", "#865445", "#b88e69", "#e9d2a4", "#fff0cd", "#fffce3", "#ffffff"],
-					["#031332", "#062164", "#0044ab", "#0485d8", "#10dcdc", "#7ffafa", "#ffffff"]
-				]
-			}
+					["#031332", "#062164", "#0044ab", "#0485d8", "#10dcdc", "#7ffafa", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.501,
 			mouth: {
 				y: 0.379,
-				width: 0.055
+				width: 0.055,
 			},
 			nose: {
-				y: 0.347
+				y: 0.347,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.025,
 				width: 0.089,
-				y: 0.283
+				y: 0.283,
 			},
 			unitinu: {
 				faceChinY: 0.437,
 				upAngle: 7,
-				downPadding: 0.045
+				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.46},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.66}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.66},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.53}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.53},
+				],
+			},
+		},
 	},
 
 	calli: {
@@ -2269,66 +2269,66 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "mori",
 			lastAfter: "mori",
 			firstBefore: "calli",
-			firstAfter: "lliope"
+			firstAfter: "lliope",
 		},
 		first: {
 			mouth: {
 				x: 0.4946236559139785,
 				y: 0.19101123595505615,
 				width: 0.8817204301075269,
-				hasSub: true
+				hasSub: true,
 			},
 			nose: {
 				x: 0.47058823529411764,
 				y: 0.6944444444444444,
-				hasSub: true
+				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.15,
 				xRight: 0.91,
-				y: 0.5638297872340425
+				y: 0.5638297872340425,
 			},
 			palettes: {
 				hair: [
 					["#240f22", "#833952", "#cf7f98", "#f8ccde", "#ffe0ec", "#fff3f8", "#ffffff"],
-					["#250d24", "#681837", "#b44063", "#e48096", "#ffa8b6", "#ffd4e0", "#fff6f8"]
+					["#250d24", "#681837", "#b44063", "#e48096", "#ffa8b6", "#ffd4e0", "#fff6f8"],
 				],
 				body: [
 					["#080609", "#171318", "#211f23", "#302c2c", "#4f474b", "#867882", "#f4e7e5"],
-					["#180e15", "#482e30", "#705044", "#9b7f6c", "#cca381", "#ffe1aa", "#fffcf0"]
+					["#180e15", "#482e30", "#705044", "#9b7f6c", "#cca381", "#ffe1aa", "#fffcf0"],
 				],
 				etc: [
 					["#230716", "#5b0b27", "#960d3a", "#ca1748", "#f64963", "#ff939e", "#fff4ec"],
-					["#2c0f1f", "#7d2347", "#c0496b", "#f68d9f", "#ffb1c5", "#ffdae4", "#ffffff"]
-				]
-			}
+					["#2c0f1f", "#7d2347", "#c0496b", "#f68d9f", "#ffb1c5", "#ffdae4", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.49571317225253314,
 			mouth: {
 				y: 0.5416991426344505,
-				width: 0.0646921278254092
+				width: 0.0646921278254092,
 			},
 			nose: {
-				y: 0.49727201870615745
+				y: 0.49727201870615745,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.0535,
 				width: 0.0925,
-				y: 0.4247856586126267
+				y: 0.4247856586126267,
 			},
 			unitinu: {
-				faceChinY: 0.6137957911145752
+				faceChinY: 0.6137957911145752,
 			},
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 96, 162, 215, 231, 244, 255]}],
 				body: [{levels: [0, 20, 38, 59, 90, 140, 255]}, {levels: [0, 49, 83, 118, 150, 194, 255]}],
-				etc: [{levels: [0, 39, 74, 105, 130, 171, 255]}]
-			}
-		}
+				etc: [{levels: [0, 39, 74, 105, 130, 171, 255]}],
+			},
+		},
 	},
 
 	kiara: {
@@ -2339,7 +2339,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "taka",
 			lastAfter: "nashi",
 			firstBefore: "kia",
-			firstAfter: "ara"
+			firstAfter: "ara",
 		},
 		first: {
 			mouth: {
@@ -2347,76 +2347,76 @@ export const talents: Record<string, Talent> = {
 				y: 0.6590909090909091,
 				width: 0.9135802469135802,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.3902439024390244,
 				y: 0.7142857142857142,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.14583333333333334,
 				xRight: 0.95,
-				y: 0.5103448275862069
+				y: 0.5103448275862069,
 			},
 			palettes: {
 				hair: [
 					["#2e0d23", "#951033", "#e34139", "#ff8161", "#ffa573", "#ffd2ac", "#fffbe1"],
 					["#111832", "#276070", "#6eb3ad", "#bdead7", "#d1f8d1", "#efffda", "#ffffff"],
-					["#0d1533", "#1d4976", "#337fa2", "#63b8d6", "#95e3eb", "#d1fff9", "#ffffff"]
+					["#0d1533", "#1d4976", "#337fa2", "#63b8d6", "#95e3eb", "#d1fff9", "#ffffff"],
 				],
 				body: [
 					["#330820", "#900e1d", "#d32d11", "#fd622a", "#ff9649", "#ffcb85", "#fff5d8"],
 					["#090720", "#131336", "#242452", "#393e78", "#616ca4", "#97a2ce", "#f0f5ff"],
 					["#1d112a", "#715674", "#cabbd1", "#fdfaff", "#ffffff", "#ffffff", "#ffffff"],
-					["#270519", "#7e001d", "#b70a0a", "#f2270a", "#ff6a32", "#ffb263", "#fff2b0"]
+					["#270519", "#7e001d", "#b70a0a", "#f2270a", "#ff6a32", "#ffb263", "#fff2b0"],
 				],
 				etc: [
 					["#081828", "#125668", "#1cab99", "#69ebc9", "#aeffdd", "#ddffef", "#ffffff"],
 					["#201332", "#62612a", "#a5b42c", "#e0f962", "#f5ff9c", "#fcffd7", "#ffffff"],
-					["#2b0f20", "#8e3326", "#db7341", "#febc6e", "#ffda94", "#fff2c7", "#ffffff"]
-				]
-			}
+					["#2b0f20", "#8e3326", "#db7341", "#febc6e", "#ffda94", "#fff2c7", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5006337135614702,
 			mouth: {
 				y: 0.5395014786649768,
-				width: 0.06252640473172792
+				width: 0.06252640473172792,
 			},
 			nose: {
-				y: 0.4816223067173637
+				y: 0.4816223067173637,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.051964512040557666,
 				width: 0.084,
-				y: 0.4224757076468103
+				y: 0.4224757076468103,
 			},
 			unitinu: {
-				faceChinY: 0.6037177862272919
+				faceChinY: 0.6037177862272919,
 			},
 			reuseBase: true,
 			masks: {
 				hair: [
 					{levels: [0, 101, 150, 182, 211, 235, 255]},
 					{levels: [0, 115, 165, 205, 222, 240, 255]},
-					{levels: [0, 95, 137, 162, 198, 229, 255]}
+					{levels: [0, 95, 137, 162, 198, 229, 255]},
 				],
 				body: [
 					{levels: [0, 72, 109, 141, 164, 203, 255]},
 					{levels: [0, 46, 76, 98, 133, 182, 255]},
-					{levels: [0, 65, 108, 129, 156, 194, 255]}
+					{levels: [0, 65, 108, 129, 156, 194, 255]},
 				],
 				etc: [
 					{levels: [0, 84, 128, 170, 192, 219, 255]},
 					{levels: [0, 107, 150, 184, 206, 231, 255]},
-					{levels: [0, 87, 143, 182, 204, 226, 255]}
-				]
-			}
-		}
+					{levels: [0, 87, 143, 182, 204, 226, 255]},
+				],
+			},
+		},
 	},
 
 	ina: {
@@ -2427,7 +2427,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "nino",
 			lastAfter: "mae",
 			firstBefore: "ina",
-			firstAfter: "'nis"
+			firstAfter: "'nis",
 		},
 		first: {
 			mouth: {
@@ -2435,72 +2435,72 @@ export const talents: Record<string, Talent> = {
 				y: 0.4090909090909091,
 				width: 1.2235294117647058,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.4642857142857143,
 				y: 0.72,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.16037735849056603,
 				xRight: 0.9716981132075472,
-				y: 0.5
+				y: 0.5,
 			},
 			palettes: {
 				hair: [
 					["#0d081c", "#261933", "#483455", "#695982", "#977caf", "#cba9d5", "#fff1ff"],
 					["#2e101e", "#7e312c", "#c2653c", "#f3a35f", "#ffc57b", "#ffe8b7", "#fffff1"],
 					["#0b0914", "#21142d", "#342840", "#50445e", "#766486", "#ad99b9", "#ebdff4"],
-					["#271121", "#8b382d", "#d67b4c", "#ffba76", "#ffd995", "#fff3c5", "#ffffff"]
+					["#271121", "#8b382d", "#d67b4c", "#ffba76", "#ffd995", "#fff3c5", "#ffffff"],
 				],
 				body: [
 					["#0b0811", "#221a2b", "#363141", "#554d5f", "#827589", "#b6a2ba", "#fffaff"],
 					["#100a21", "#351e46", "#5c416e", "#876b9c", "#b398c4", "#dac9eb", "#fff8ff"],
-					["#161328", "#665875", "#b1a3c2", "#e8e4ed", "#f5f1fc", "#ffffff", "#ffffff"]
+					["#161328", "#665875", "#b1a3c2", "#e8e4ed", "#f5f1fc", "#ffffff", "#ffffff"],
 				],
 				etc: [
 					["#200a1b", "#510e2a", "#762040", "#a94665", "#d67587", "#ffb8b6", "#fff0db"],
 					["#1b0920", "#441438", "#753766", "#ad6ca2", "#ce8fb9", "#f2bfd5", "#fff7f9"],
-					["#161328", "#665875", "#b1a3c2", "#e8e4ed", "#f5f1fc", "#ffffff", "#ffffff"]
-				]
-			}
+					["#161328", "#665875", "#b1a3c2", "#e8e4ed", "#f5f1fc", "#ffffff", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5013404825737265,
 			mouth: {
 				y: 0.5663538873994638,
-				width: 0.04
+				width: 0.04,
 			},
 			nose: {
-				y: 0.524798927613941
+				y: 0.524798927613941,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.036193029490616625,
 				width: 0.062,
-				y: 0.48525469168900803
+				y: 0.48525469168900803,
 			},
 			unitinu: {
-				faceChinY: 0.6065683646112601
+				faceChinY: 0.6065683646112601,
 			},
 			reuseBase: true,
 			masks: {
 				hair: [
 					{levels: [0, 42, 70, 98, 137, 188, 255]},
 					{levels: [0, 60, 108, 163, 186, 215, 255]},
-					{levels: [0, 34, 58, 79, 103, 150, 255]}
+					{levels: [0, 34, 58, 79, 103, 150, 255]},
 				],
 				body: [
 					{levels: [0, 35, 58, 83, 115, 162, 255]},
 					{levels: [0, 48, 89, 123, 143, 182, 255]},
-					{levels: [0, 97, 173, 229, 242, 250, 255]}
+					{levels: [0, 97, 173, 229, 242, 250, 255]},
 				],
-				etc: [{levels: [0, 39, 80, 119, 144, 192, 255]}]
-			}
-		}
+				etc: [{levels: [0, 39, 80, 119, 144, 192, 255]}],
+			},
+		},
 	},
 
 	gura: {
@@ -2511,65 +2511,65 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "gawr",
 			lastAfter: "gawr",
 			firstBefore: "gu",
-			firstAfter: "ra"
+			firstAfter: "ra",
 		},
 		first: {
 			mouth: {
 				x: 0.4895833333333333,
 				y: 0.9090909090909091,
 				width: 1,
-				hasSub: true
+				hasSub: true,
 			},
 			nose: {
 				x: 0.47058823529411764,
 				y: 0.6595744680851063,
-				hasSub: true
+				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.052434456928838954,
 				xRight: 0.9737827715355806,
-				y: 0.5
+				y: 0.5,
 			},
 			palettes: {
 				hair: [
 					["#121933", "#475777", "#9aaac3", "#e9eff7", "#f5f9fc", "#ffffff", "#ffffff"],
 					["#07152e", "#173364", "#305e9d", "#589ede", "#8fd5f3", "#c5f6ff", "#ffffff"],
-					["#0c1935", "#254566", "#649dbe", "#a3dfee", "#c6f4f6", "#eeffff", "#ffffff"]
+					["#0c1935", "#254566", "#649dbe", "#a3dfee", "#c6f4f6", "#eeffff", "#ffffff"],
 				],
 				body: [
 					["#060d20", "#102442", "#1a456e", "#347ead", "#59b4da", "#b2edff", "#ffffff"],
-					["#0d1d39", "#1c527e", "#479ac9", "#91e1f4", "#c5f5ff", "#f6ffff", "#ffffff"]
+					["#0d1d39", "#1c527e", "#479ac9", "#91e1f4", "#c5f5ff", "#f6ffff", "#ffffff"],
 				],
-				etc: [["#0d193a", "#18416a", "#2083b7", "#47c2ee", "#74e4ff", "#bafaff", "#ffffff"]]
-			}
+				etc: [["#0d193a", "#18416a", "#2083b7", "#47c2ee", "#74e4ff", "#bafaff", "#ffffff"]],
+			},
 		},
 		second: {
 			faceCenterX: 0.49940828402366866,
 			mouth: {
 				y: 0.5696252465483235,
-				width: 0.065
+				width: 0.065,
 			},
 			nose: {
-				y: 0.5088757396449705
+				y: 0.5088757396449705,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.05798816568047337,
 				width: 0.09861932938856016,
-				y: 0.44260355029585796
+				y: 0.44260355029585796,
 			},
 			unitinu: {
-				faceChinY: 0.6378698224852071
+				faceChinY: 0.6378698224852071,
 			},
 			masks: {
 				hair: [
 					{levels: [0, 100, 173, 225, 245, 251, 255]},
-					{levels: [0, 75, 120, 156, 183, 222, 255], file: "tonal-hair-1"}
+					{levels: [0, 75, 120, 156, 183, 222, 255], file: "tonal-hair-1"},
 				],
-				body: [{levels: [0, 40, 75, 104, 133, 186, 255]}, {levels: [0, 70, 129, 179, 205, 230, 255]}]
-			}
-		}
+				body: [{levels: [0, 40, 75, 104, 133, 186, 255]}, {levels: [0, 70, 129, 179, 205, 230, 255]}],
+			},
+		},
 	},
 
 	ame: {
@@ -2580,7 +2580,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "watso",
 			lastAfter: "tson",
 			firstBefore: "ame",
-			firstAfter: "melia"
+			firstAfter: "melia",
 		},
 		first: {
 			mouth: {
@@ -2588,61 +2588,61 @@ export const talents: Record<string, Talent> = {
 				y: 0.41415929203539825,
 				width: 0.95,
 				hasSub: true,
-				hasCutout: true
+				hasCutout: true,
 			},
 			nose: {
 				x: 0.6136363636363636,
 				y: 0.7777777777777778,
-				hasSub: true
+				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
 				xLeft: 0.2,
 				xRight: 0.92,
-				y: 0.543
+				y: 0.543,
 			},
 			palettes: {
 				hair: [
 					["#271626", "#734432", "#c88f54", "#fad99b", "#ffeab8", "#fff4de", "#ffffff"],
-					["#2e1421", "#793a2d", "#b86d43", "#f4cb94", "#ffe2b2", "#fff2dc", "#ffffff"]
+					["#2e1421", "#793a2d", "#b86d43", "#f4cb94", "#ffe2b2", "#fff2dc", "#ffffff"],
 				],
 				body: [
 					["#241329", "#795140", "#c99976", "#fae5cd", "#fff2de", "#fffff9", "#ffffff"],
 					["#1b0c16", "#43202b", "#692e35", "#8f5048", "#be775f", "#eeb294", "#fff5d9"],
 					["#171428", "#615b76", "#b8afc2", "#f2f0f3", "#fbfafa", "#ffffff", "#ffffff"],
-					["#280b1e", "#760f2a", "#b12240", "#ea4f5f", "#ff8188", "#ffbfba", "#fffaf5"]
+					["#280b1e", "#760f2a", "#b12240", "#ea4f5f", "#ff8188", "#ffbfba", "#fffaf5"],
 				],
 				etc: [
 					["#280b1e", "#760f2a", "#b12240", "#ea4f5f", "#ff8188", "#ffbfba", "#fffaf5"],
-					["#231020", "#703347", "#b76f77", "#f2c8ca", "#ffe0dc", "#fff0ed", "#ffffff"]
-				]
-			}
+					["#231020", "#703347", "#b76f77", "#f2c8ca", "#ffe0dc", "#fff0ed", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5423728813559322,
 			mouth: {
 				y: 0.5623130608175474,
-				width: 0.06580259222333001
+				width: 0.06580259222333001,
 			},
 			nose: {
-				y: 0.4945164506480558
+				y: 0.4945164506480558,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.0575,
 				width: 0.105,
-				y: 0.42572283150548357
+				y: 0.42572283150548357,
 			},
 			unitinu: {
-				faceChinY: 0.638085742771685
+				faceChinY: 0.638085742771685,
 			},
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 98, 163, 213, 233, 247, 255]}, {levels: [0, 89, 139, 172, 202, 232, 255]}],
 				body: [{levels: [0, 95, 166, 221, 236, 248, 255]}, {levels: [0, 66, 103, 129, 174, 222, 255]}],
-				etc: [{levels: [0, 77, 126, 156, 194, 228, 255]}]
-			}
-		}
+				etc: [{levels: [0, 77, 126, 156, 194, 228, 255]}],
+			},
+		},
 	},
 
 	irys: {
@@ -2653,78 +2653,78 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "",
 			lastAfter: "",
 			firstBefore: "ir",
-			firstAfter: "RyS"
+			firstAfter: "RyS",
 		},
 		first: {
 			nose: {
 				x: 0.4864864864864865,
 				y: 0.6595744680851063,
 				hasSub: true,
-				hasAdd: false
+				hasAdd: false,
 			},
 			mouth: {
 				x: 0.5,
 				y: 0.375,
 				width: 0.8823529411764706,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.19753086419753085,
 				xRight: 0.9753086419753086,
-				y: 0.5
+				y: 0.5,
 			},
 			palettes: {
 				hair: [
 					["#18091e", "#480437", "#7d004f", "#b0005b", "#e5005b", "#ff3979", "#ffe8ee"],
-					["#240719", "#740026", "#c7002b", "#f00035", "#ff3551", "#ff9997", "#ffebf5"]
+					["#240719", "#740026", "#c7002b", "#f00035", "#ff3551", "#ff9997", "#ffebf5"],
 				],
 				body: [
 					["#211631", "#5b4580", "#9780b4", "#bfabd7", "#e8daed", "#fdf9ff", "#ffffff"],
-					["#07040b", "#160918", "#311027", "#551939", "#804567", "#b37694", "#ffe9fb"]
+					["#07040b", "#160918", "#311027", "#551939", "#804567", "#b37694", "#ffe9fb"],
 				],
 				etc: [
 					["#1b0014", "#61092a", "#aa0041", "#db1164", "#fb4791", "#ff9ccb", "#fffaff"],
-					["#07050c", "#151020", "#31183a", "#532249", "#81497d", "#c0a3bc", "#fff6ff"]
-				]
-			}
+					["#07050c", "#151020", "#31183a", "#532249", "#81497d", "#c0a3bc", "#fff6ff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.48365384615384616,
-				width: 0.057692307692307696
+				width: 0.057692307692307696,
 			},
 			nose: {
-				y: 0.44326923076923075
+				y: 0.44326923076923075,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.038461538461538464,
 				width: 0.06057692307692308,
-				y: 0.3875
+				y: 0.3875,
 			},
 			unitinu: {
 				faceChinY: 0.5403846153846154,
-				downPadding: 0.045
+				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88},
-					{levels: [0, 45, 91, 128, 166, 210, 255]}
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.89},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82},
+				],
+			},
+		},
 	},
 	sana: {
 		enabled: true,
@@ -2734,7 +2734,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "tsuku",
 			lastAfter: "kumo",
 			firstBefore: "sa",
-			firstAfter: "na"
+			firstAfter: "na",
 		},
 		first: {
 			mouth: {
@@ -2742,19 +2742,19 @@ export const talents: Record<string, Talent> = {
 				y: 0.16279069767441862,
 				width: 0.991304347826087,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.5185185185185185,
 				y: 0.6341463414634146,
 				hasSub: true,
-				hasAdd: false
+				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.18,
 				xRight: 0.92,
-				y: 0.5046728971962616
+				y: 0.5046728971962616,
 			},
 			palettes: {
 				hair: [["#322329", "#8a6b6a", "#cf9e8e", "#efd0b9", "#f0d9c6", "#e3f1ea", "#ffffff"]],
@@ -2762,35 +2762,35 @@ export const talents: Record<string, Talent> = {
 					["#301822", "#87605a", "#c38c77", "#e7c7b1", "#ede1d3", "#eff6f2", "#ffffff"],
 					["#020104", "#070b23", "#101540", "#121e70", "#293593", "#555cce", "#eeefff"],
 					["#010104", "#040408", "#07070e", "#0c1030", "#171940", "#353967", "#d5d9ff"],
-					["#321321", "#76394b", "#b65c71", "#d77e8a", "#e4979f", "#f0bcc5", "#fff5f5"]
+					["#321321", "#76394b", "#b65c71", "#d77e8a", "#e4979f", "#f0bcc5", "#fff5f5"],
 				],
 				etc: [
 					["#2b1517", "#6d3927", "#b46934", "#e6a668", "#ffd588", "#ffeba9", "#ffffff"],
 					["#250f27", "#7c0d49", "#be0057", "#ed007f", "#ff4fac", "#ff9cdd", "#fffaff"],
 					["#261c35", "#52456f", "#8d74a4", "#bfa9ca", "#e8cdda", "#f6e5f1", "#ffffff"],
-					["#0b0925", "#14134e", "#2e21b1", "#3032d0", "#5654ec", "#9193ff", "#ffffff"]
-				]
-			}
+					["#0b0925", "#14134e", "#2e21b1", "#3032d0", "#5654ec", "#9193ff", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.419,
-				width: 0.057
+				width: 0.057,
 			},
 			nose: {
-				y: 0.374
+				y: 0.374,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.04,
 				width: 0.0555,
-				y: 0.3245
+				y: 0.3245,
 			},
 			unitinu: {
 				faceChinY: 0.475,
 				upAngle: 3,
-				downPadding: 0.045
+				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
@@ -2799,16 +2799,16 @@ export const talents: Record<string, Talent> = {
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84},
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]}
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.9},
-					{levels: [0, 45, 91, 128, 166, 210, 255]}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+				],
+			},
+		},
 	},
 
 	fauna: {
@@ -2819,7 +2819,7 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "ce",
 			lastAfter: "res",
 			firstBefore: "fau",
-			firstAfter: "na"
+			firstAfter: "na",
 		},
 		first: {
 			mouth: {
@@ -2827,71 +2827,71 @@ export const talents: Record<string, Talent> = {
 				y: 0.48,
 				width: 0.9387755102040817,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			nose: {
 				x: 0.37735849056603776,
 				y: 0.76,
 				hasSub: true,
-				hasAdd: true
+				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.21863799283154123,
 				xRight: 0.956989247311828,
-				y: 0.5714285714285714
+				y: 0.5714285714285714,
 			},
 			palettes: {
 				hair: [
 					["#213740", "#538275", "#abd695", "#def2aa", "#f1ffce", "#fcfff0", "#ffffff"],
-					["#112f48", "#235478", "#4da495", "#79dfb3", "#a0f4dc", "#c8fcf0", "#ffffff"]
+					["#112f48", "#235478", "#4da495", "#79dfb3", "#a0f4dc", "#c8fcf0", "#ffffff"],
 				],
 				body: [
 					["#3c2534", "#837084", "#d4c3c6", "#fbf3eb", "#fffaf6", "#ffffff", "#ffffff"],
-					["#0b1220", "#1d1b32", "#33384e", "#476377", "#63889a", "#93bfcb", "#f5ffff"]
+					["#0b1220", "#1d1b32", "#33384e", "#476377", "#63889a", "#93bfcb", "#f5ffff"],
 				],
 				etc: [
 					["#171330", "#242252", "#2e3379", "#465ca3", "#4996bc", "#66e8dd", "#edffff"],
-					["#563649", "#a58059", "#cea167", "#e4c88a", "#f7e3b4", "#fff0e3", "#ffffff"]
-				]
-			}
+					["#563649", "#a58059", "#cea167", "#e4c88a", "#f7e3b4", "#fff0e3", "#ffffff"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.465,
 			mouth: {
 				y: 0.55,
-				width: 0.049
+				width: 0.049,
 			},
 			nose: {
-				y: 0.493
+				y: 0.493,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.045,
 				width: 0.101,
-				y: 0.424
+				y: 0.424,
 			},
 			unitinu: {
 				faceChinY: 0.628,
 				upAngle: 3.5,
-				downPadding: 0.045
+				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.74},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.77}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.77},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.42},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
 				],
 				etc: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.86},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68}
-				]
-			}
-		}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68},
+				],
+			},
+		},
 	},
 	kanade: {
 		enabled: true,
@@ -2901,76 +2901,76 @@ export const talents: Record<string, Talent> = {
 			lastBefore: "oto",
 			lastAfter: "nose",
 			firstBefore: "kana",
-			firstAfter: "nade"
+			firstAfter: "nade",
 		},
 		first: {
 			nose: {
 				x: 0.38461538461538464,
 				y: 0.765625,
 				hasSub: true,
-				hasAdd: false
+				hasAdd: false,
 			},
 			mouth: {
 				x: 0.4864864864864865,
 				y: 0.8,
 				width: 0.9405405405405406,
 				hasSub: true,
-				hasAdd: false
+				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: true,
 				xLeft: 0.12091503267973856,
 				xRight: 0.9705882352941176,
-				y: 0.49387755102040815
+				y: 0.49387755102040815,
 			},
 			palettes: {
 				hair: [
 					["#382020", "#99534a", "#f5ac80", "#ffe5ae", "#fff1cc", "#fff9e2", "#fffef8"],
-					["#51132c", "#bb4049", "#ef5d65", "#ff8981", "#ffae96", "#ffdebf", "#fff8e6"]
+					["#51132c", "#bb4049", "#ef5d65", "#ff8981", "#ffae96", "#ffdebf", "#fff8e6"],
 				],
 				body: [
 					["#29171a", "#987464", "#d2b29d", "#f0dfd4", "#f6eae2", "#fff7ed", "#ffffff"],
 					["#150915", "#311a17", "#523122", "#774b39", "#976853", "#dfb692", "#fffce6"],
-					["#241520", "#71626f", "#b9aabb", "#eae5ee", "#fbf8fa", "#fffefe", "#ffffff"]
+					["#241520", "#71626f", "#b9aabb", "#eae5ee", "#fbf8fa", "#fffefe", "#ffffff"],
 				],
 				etc: [
 					["#250914", "#640d19", "#94101c", "#bc2534", "#d53a4c", "#ff8880", "#ffefe2"],
-					["#2d1514", "#573229", "#936850", "#cca889", "#eed3a5", "#fff1d2", "#fffdf7"]
-				]
-			}
+					["#2d1514", "#573229", "#936850", "#cca889", "#eed3a5", "#fff1d2", "#fffdf7"],
+				],
+			},
 		},
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.49375,
-				width: 0.05390625
+				width: 0.05390625,
 			},
 			nose: {
-				y: 0.45
+				y: 0.45,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.04375,
 				width: 0.07890625,
-				y: 0.390625
+				y: 0.390625,
 			},
 			unitinu: {
 				faceChinY: 0.5625,
-				downPadding: 0.068
+				downPadding: 0.068,
 			},
 			maskShading: true,
 			masks: {
 				hair: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
-					{levels: [0, 45, 91, 128, 166, 210, 255]}
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82},
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.67}
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.67},
 				],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}]
-			}
-		}
-	}
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+			},
+		},
+	},
 };

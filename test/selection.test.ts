@@ -19,7 +19,7 @@ describe("getNeighborPairs()", () => {
 			[talentIds[0], id2],
 			[talentIds[2], id2],
 			[id1, talentIds[4]],
-			[id1, talentIds[6]]
+			[id1, talentIds[6]],
 		]);
 	});
 });

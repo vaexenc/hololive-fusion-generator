@@ -19,7 +19,7 @@ export function getNeighborPairs([id1, id2]: TalentPair): TalentPair[] {
 		[stepTalent(id1, -1), id2],
 		[stepTalent(id1, 1), id2],
 		[id1, stepTalent(id2, -1)],
-		[id1, stepTalent(id2, 1)]
+		[id1, stepTalent(id2, 1)],
 	];
 }
 

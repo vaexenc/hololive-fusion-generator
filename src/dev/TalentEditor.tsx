@@ -20,7 +20,7 @@ import {
 	setValue,
 	subscribe,
 	type Edits,
-	type Field
+	type Field,
 } from "./talentEdits.ts";
 
 interface TalentEditorProps {

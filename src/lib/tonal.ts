@@ -9,7 +9,7 @@ export function createRamp(stops: number[], colors: string[], highlightLimit = 1
 		hex
 			.slice(1)
 			.match(/../g)!
-			.map((n) => parseInt(n, 16))
+			.map((n) => parseInt(n, 16)),
 	);
 	for (let i = 1; i < stops.length; i++) {
 		for (let shade = stops[i - 1]; shade <= stops[i]; shade++) {
@@ -35,7 +35,7 @@ export function applyMask(
 	pixels: Pixels,
 	source: ArrayLike<number>,
 	mask: ArrayLike<number>,
-	ramp: Uint8ClampedArray
+	ramp: Uint8ClampedArray,
 ): void {
 	for (let i = 0; i < pixels.length; i += 4) {
 		if (!mask[i + 3] || !pixels[i + 3]) continue;

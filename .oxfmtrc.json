@@ -9,7 +9,7 @@
 	"singleAttributePerLine": false,
 	"singleQuote": false,
 	"tabWidth": 4,
-	"trailingComma": "none",
+	"trailingComma": "all",
 	"useTabs": true,
 	"sortPackageJson": false,
 	"sortImports": {

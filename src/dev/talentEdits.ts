@@ -36,7 +36,7 @@ export const firstFields: readonly Field[] = [
 	{path: "first.nose.y", ...fraction, span: 0.1},
 	{path: "first.eyes.xLeft", ...fraction, span: 0.1},
 	{path: "first.eyes.xRight", ...fraction, span: 0.1},
-	{path: "first.eyes.y", ...fraction, span: 0.1}
+	{path: "first.eyes.y", ...fraction, span: 0.1},
 ];
 
 /** The second talent's face layout and mirror cut. */
@@ -53,7 +53,7 @@ export const secondFields: readonly Field[] = [
 	// 0 would mean the default, because draw.ts treats a missing and a zero upAngle alike.
 	{path: "second.unitinu.upAngle", step: 0.1, span: 5, min: 0.1, default: 6},
 	{path: "second.unitinu.downPadding", ...fraction, span: 0.05, default: 0},
-	{path: "second.unitinu.rightTrimTop", ...fraction, span: 0.1, default: 0}
+	{path: "second.unitinu.rightTrimTop", ...fraction, span: 0.1, default: 0},
 ];
 
 const fields = [...firstFields, ...secondFields];

@@ -19,7 +19,7 @@ interface InfoPanelProps {
 const stateClasses: Record<InfoState, string> = {
 	hidden: "select-none",
 	in: "animate-info-in",
-	out: "animate-info-out select-none"
+	out: "animate-info-out select-none",
 };
 
 const backgroundButtonClasses =
