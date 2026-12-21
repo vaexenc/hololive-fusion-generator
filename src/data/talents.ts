@@ -543,6 +543,111 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	ayame: {
+		enabled: true,
+		name: {
+			last: "nakiri",
+			first: "ayame",
+			lastBefore: "naki",
+			lastAfter: "kiri",
+			firstBefore: "aya",
+			firstAfter: "yame",
+		},
+		first: {
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.057692307692307696,
+				xRight: 0.9759615384615384,
+				y: 0.4858757062146893,
+			},
+			nose: {
+				x: 0.3103448275862069,
+				y: 0.8734177215189873,
+				hasSub: true,
+			},
+			mouth: {
+				x: 0.4965986394557823,
+				y: 0.4189189189189189,
+				width: 0.9455782312925171,
+				hasSub: true,
+				hasCutout: true,
+			},
+			palettes: {
+				hair: [
+					["#100f16", "#4a414b", "#99868e", "#d7cbd0", "#ebe6eb", "#f6f5fa", "#ffffff"],
+					["#220e17", "#690e23", "#b3213a", "#dc4357", "#e6848a", "#f7bbc0", "#fffafa"],
+				],
+				body: [
+					["#080710", "#161522", "#262633", "#383643", "#544854", "#94828a", "#fff6f5"],
+					["#140102", "#470006", "#780207", "#a6030b", "#d12c44", "#ff8d8a", "#fff7ef"],
+					["#08080a", "#0d1715", "#192829", "#233735", "#4a6357", "#81aaa2", "#f9fffd"],
+				],
+				etc: [
+					["#1b0308", "#560719", "#8c0c21", "#c22246", "#ec5562", "#fb9898", "#fff3e8"],
+					["#200607", "#713105", "#b77123", "#f5b740", "#ffdc56", "#fff398", "#fffff2"],
+					["#190f15", "#573e42", "#ab8383", "#e5c4ba", "#f7e0d9", "#fff6ef", "#ffffff"],
+				],
+			},
+		},
+		second: {
+			rotation: -14.5,
+			faceCenterX: 0.4004,
+			mouth: {
+				y: 0.58,
+				width: 0.05,
+			},
+			nose: {
+				y: 0.534,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.034,
+				width: 0.071,
+				y: 0.491,
+			},
+			unitinu: {
+				faceChinY: 0.633,
+				upAngle: 7.5,
+				downPadding: 0.04,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+						highlightLimit: 0.87,
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				etc: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+						highlightLimit: 0.8,
+					},
+				],
+			},
+		},
+	},
+
 	mio: {
 		enabled: true,
 		name: {
