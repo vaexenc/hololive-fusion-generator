@@ -85,7 +85,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 			>
 				<CloseIcon aria-hidden className="size-full fill-current" />
 			</button>
-			<div className="relative max-h-[60vh] w-full overflow-auto pb-4 wide:max-h-full wide:px-4">
+			<div className="relative flex max-h-[60vh] w-full flex-col overflow-auto pb-4 wide:h-full wide:max-h-full wide:px-4">
 				<h2 className="text-2xl font-bold">Background Switcher</h2>
 				<div className="mt-2 flex flex-wrap gap-2">
 					<button
@@ -182,7 +182,9 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 						</a>
 					</li>
 				</ul>
-				<p className="mt-8 text-sm">This is an independent fan project and is not affiliated with Hololive.</p>
+				<p className="mt-auto pt-8 text-sm">
+					This is an independent fan project and is not affiliated with Hololive.
+				</p>
 			</div>
 			<div
 				aria-hidden
