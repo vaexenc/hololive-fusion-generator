@@ -7,9 +7,9 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 | hololive Japan | 35 | 8 | 21 |
 | hololive Indonesia | 9 | 0 | 5 |
 | hololive English | 16 | 4 | 8 |
-| hololive DEV_IS | 9 | 1 | 0 |
+| hololive DEV_IS | 9 | 1 | 1 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **34** |
+| **Total** | **69** | **19** | **35** |
 
 ## hololive Japan
 
@@ -185,7 +185,7 @@ IRyS and the remaining Council members now form the unit Promise.
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
 | Hiodoshi Ao | 2023-09-09 | Graduated 2025-10-03 |  |
-| Otonose Kanade | 2023-09-09 | Active |  |
+| Otonose Kanade | 2023-09-09 | Active | ✅ |
 | Ichijou Ririka | 2023-09-09 | Active |  |
 | Juufuutei Raden | 2023-09-10 | Active |  |
 | Todoroki Hajime | 2023-09-10 | Active |  |

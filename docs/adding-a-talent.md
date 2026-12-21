@@ -28,7 +28,7 @@ The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven light
 
 The generated WebPs are included. To rebuild them with ImageMagick 7, put the original `gura-base-new.png`, `ollie-base-new.png`, `towa.png`, `botan.png` and `7188.png` (Suisei) in `_ignore/` and run `node scripts/prepare-tonal.js`. To rebuild only Towa, run `node scripts/prepare-tonal.js towa`. The script uses the existing clean bases for the facial patches.
 
-For a body with independently shaded grayscale masks, set `second.maskShading` to `true` and measure `levels` on those masks. Botan, Polka, Nene, Reine, Lamy, Aqua, Mio, Kanata, Fauna, La+, Moona, Matsuri, Iroha, Lui, Flare, Iofi, Sana, and IRyS use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
+For a body with independently shaded grayscale masks, set `second.maskShading` to `true` and measure `levels` on those masks. Botan, Polka, Nene, Reine, Lamy, Aqua, Mio, Kanata, Fauna, La+, Moona, Matsuri, Iroha, Lui, Flare, Iofi, Sana, IRyS, and Kanade use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
 
 ## Checklist
 
@@ -94,7 +94,7 @@ After cropping, subtract the left and top offsets from the original anchor in pi
 
 Entries are TypeScript object literals, formatted with oxfmt like the rest of the code. Comments are allowed, for example to explain a tuned value.
 
-Where the entry sits in `talents.ts` sets its place in the dropdown and in up/down cycling. The current order is roughly by branch and generation: sora, suisei, fubuki, matsuri, haato, aqua, mio, okayu, korone, pekora, flare, kanata, coco, towa, botan, polka, nene, lamy, laplus, lui, iroha, moona, iofi, ollie, anya, reine, calli, kiara, ina, gura, ame, irys, sana, fauna.
+Where the entry sits in `talents.ts` sets its place in the dropdown and in up/down cycling. The current order is roughly by branch and generation: sora, suisei, fubuki, matsuri, haato, aqua, mio, okayu, korone, pekora, flare, kanata, coco, towa, botan, polka, nene, lamy, laplus, lui, iroha, moona, iofi, ollie, anya, reine, calli, kiara, ina, gura, ame, irys, sana, fauna, kanade.
 
 `enabled: false` keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator still checks disabled talents, so it reports their missing images.
 
