@@ -217,12 +217,14 @@ hololive writes these talents' names given name first. Swap them when adding the
 | Gigi Murin | murin | gigi |
 | Cecilia Immergreen | immergreen | cecilia |
 | Raora Panthera | panthera | raora |
+| Elizabeth Rose Bloodflame | bloodflame | elizabeth |
 
 All other talents not yet added are already written family name first. The ASOBI★MAWARI-TAI! names are assumed to be too, because they are Japanese-style; this hasn't been checked.
 
+Elizabeth Rose Bloodflame drops "Rose" completely, in her own name and in fusions, so the app shows her as "Bloodflame Elizabeth".
+
 ### Open name questions
 
-- TODO: names with three parts. Elizabeth Rose Bloodflame's `last` is "bloodflame"; undecided whether `first` is "elizabeth" or "elizabeth rose".
 - TODO: Fuwawa and Mococo share the surname Abyssgard, so fusing the two rebuilds "abyssgard" and rule 2 doubles it: "Abyssabyssgard". Undecided how to handle it, possibly with `customNames.ts` entries for both orders, such as "Abyssgard Fuwamoco" and "Abyssgard Mocofuwa" after their duo name FUWAMOCO.
 
 ## Verifying

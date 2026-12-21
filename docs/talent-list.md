@@ -173,7 +173,7 @@ IRyS and the remaining Council members now form the unit Promise.
 
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
-| Elizabeth Rose Bloodflame | 2024-06-21 | Active |  |
+| Bloodflame Elizabeth | 2024-06-21 | Active |  |
 | Murin Gigi | 2024-06-21 | Active |  |
 | Immergreen Cecilia | 2024-06-22 | Active |  |
 | Panthera Raora | 2024-06-22 | Active |  |
