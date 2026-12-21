@@ -4,7 +4,7 @@ import CloseIcon from "@material-design-icons/svg/outlined/close.svg?react";
 import CollapseIcon from "@material-design-icons/svg/outlined/expand_less.svg?react";
 import ExpandIcon from "@material-design-icons/svg/outlined/expand_more.svg?react";
 import UndoIcon from "@material-design-icons/svg/outlined/undo.svg?react";
-import {useState, useSyncExternalStore} from "react";
+import {useRef, useState, useSyncExternalStore, type PointerEvent} from "react";
 import {forgetFusions, getFusion} from "../lib/draw.ts";
 import type {TalentPair} from "../lib/selection.ts";
 import {
@@ -57,12 +57,50 @@ function redraw(pair: TalentPair, onRedraw: () => void): void {
 	onRedraw();
 }
 
+interface Position {
+	x: number;
+	y: number;
+}
+
+interface PanelState {
+	isOpen: boolean;
+	/** Where the panel's top-left corner was dragged to, in px, or null for its place at the top right. */
+	position: Position | null;
+}
+
+const panelStorageKey = "talent-editor-panel";
+
+function loadPanelState(): PanelState {
+	const state: PanelState = {isOpen: true, position: null};
+	try {
+		const stored = JSON.parse(localStorage.getItem(panelStorageKey) ?? "{}");
+		if (typeof stored.isOpen === "boolean") state.isOpen = stored.isOpen;
+		const {x, y} = stored.position ?? {};
+		if (Number.isFinite(x) && Number.isFinite(y)) state.position = {x, y};
+	} catch {
+		// Unreadable state falls back to the defaults.
+	}
+	return state;
+}
+
+function clamp(value: number, min: number, max: number): number {
+	return Math.max(min, Math.min(value, max));
+}
+
+/** How far the pointer moves before pressing the header drags the panel rather than toggling it. */
+const dragThreshold = 4;
+
 const buttonClasses =
 	"cursor-pointer rounded bg-neutral-800 px-2 py-1 text-white disabled:cursor-default disabled:opacity-40";
 
 export default function TalentEditor({pair, onRedraw}: TalentEditorProps) {
 	const edits = useSyncExternalStore(subscribe, getEdits);
-	const [isOpen, setIsOpen] = useState(true);
+	const [panel, setPanel] = useState(loadPanelState);
+	const panelRef = useRef<HTMLElement>(null);
+	/** The pointer and panel where a press on the header started, until the pointer is let go. */
+	const dragStart = useRef<{x: number; y: number; rect: DOMRect} | null>(null);
+	/** Set by a drag so the click that ends it doesn't toggle the panel. */
+	const wasDragged = useRef(false);
 	const [isCopied, setIsCopied] = useState(false);
 	const [fallbackText, setFallbackText] = useState("");
 	const [id1, id2] = pair;
@@ -82,6 +120,44 @@ export default function TalentEditor({pair, onRedraw}: TalentEditorProps) {
 		redraw(pair, onRedraw);
 	}
 
+	function updatePanel(changes: Partial<PanelState>) {
+		const next = {...panel, ...changes};
+		setPanel(next);
+		localStorage.setItem(panelStorageKey, JSON.stringify(next));
+	}
+
+	function startDrag(event: PointerEvent<HTMLButtonElement>) {
+		if (event.button !== 0) return;
+		event.currentTarget.setPointerCapture(event.pointerId);
+		dragStart.current = {x: event.clientX, y: event.clientY, rect: panelRef.current!.getBoundingClientRect()};
+		wasDragged.current = false;
+	}
+
+	function drag(event: PointerEvent<HTMLButtonElement>) {
+		const start = dragStart.current;
+		if (!start) return;
+		const dx = event.clientX - start.x;
+		const dy = event.clientY - start.y;
+		if (!wasDragged.current && Math.hypot(dx, dy) < dragThreshold) return;
+		wasDragged.current = true;
+		// The whole panel stays in the window, like the style below keeps it when the window shrinks.
+		const {clientWidth, clientHeight} = document.documentElement;
+		updatePanel({
+			position: {
+				x: Math.round(clamp(start.rect.left + dx, 0, clientWidth - start.rect.width)),
+				y: Math.round(clamp(start.rect.top + dy, 0, clientHeight - start.rect.height)),
+			},
+		});
+	}
+
+	function toggle() {
+		if (wasDragged.current) {
+			wasDragged.current = false;
+			return;
+		}
+		updatePanel({isOpen: !panel.isOpen});
+	}
+
 	async function copy() {
 		const text = formatChanges(edits);
 		try {
@@ -95,31 +171,52 @@ export default function TalentEditor({pair, onRedraw}: TalentEditorProps) {
 		}
 	}
 
+	const {isOpen, position} = panel;
+
 	return (
-		<aside className="fixed top-16 right-2 z-50 flex max-h-[calc(100dvh-4.5rem)] w-md max-w-[calc(100vw-1rem)] flex-col rounded-lg bg-white/95 text-sm text-neutral-900 shadow-lg">
-			<header className="flex items-center gap-2 p-2">
-				<h2 className="grow font-semibold">Talent editor</h2>
-				<button type="button" disabled={!changeCount} onClick={copy} className={buttonClasses}>
-					{isCopied ? "Copied" : `Copy ${changeCount} ${changeCount === 1 ? "change" : "changes"}`}
-				</button>
-				<button type="button" disabled={!changeCount} onClick={resetAll} className={buttonClasses}>
-					Reset all
-				</button>
+		<aside
+			ref={panelRef}
+			// A dragged panel is moved back into a window that has shrunk since, without losing its place.
+			style={
+				position
+					? {
+							translate: `clamp(0px, ${position.x}px, 100vw - 100%) clamp(0px, ${position.y}px, 100dvh - 100%)`,
+						}
+					: undefined
+			}
+			className={`fixed z-50 flex w-md max-w-[calc(100vw-1rem)] flex-col rounded-lg bg-white/95 text-sm text-neutral-900 shadow-lg ${position ? "top-0 left-0 max-h-[calc(100dvh-1rem)]" : "top-16 right-2 max-h-[calc(100dvh-4.5rem)]"}`}
+		>
+			<h2>
 				<button
 					type="button"
-					title={isOpen ? "Collapse" : "Expand"}
-					onClick={() => setIsOpen(!isOpen)}
-					className="size-6 cursor-pointer"
+					aria-expanded={isOpen}
+					title="Click to collapse or expand, drag to move"
+					onPointerDown={startDrag}
+					onPointerMove={drag}
+					onLostPointerCapture={() => (dragStart.current = null)}
+					onClick={toggle}
+					className="flex w-full cursor-move touch-none items-center gap-2 p-2 font-semibold select-none"
 				>
+					<span className="grow text-left">Talent editor</span>
 					{isOpen ? (
-						<CollapseIcon aria-hidden className="size-full fill-current" />
+						<CollapseIcon aria-hidden className="size-6 fill-current" />
 					) : (
-						<ExpandIcon aria-hidden className="size-full fill-current" />
+						<ExpandIcon aria-hidden className="size-6 fill-current" />
 					)}
 				</button>
-			</header>
-			{fallbackText && (
-				<div className="px-2 pb-2">
+			</h2>
+			{isOpen && (
+				<div className="flex gap-2 px-2">
+					<button type="button" disabled={!changeCount} onClick={copy} className={buttonClasses}>
+						{isCopied ? "Copied" : `Copy ${changeCount} ${changeCount === 1 ? "change" : "changes"}`}
+					</button>
+					<button type="button" disabled={!changeCount} onClick={resetAll} className={buttonClasses}>
+						Reset all
+					</button>
+				</div>
+			)}
+			{isOpen && fallbackText && (
+				<div className="px-2 pt-2">
 					<div className="flex items-center justify-between">
 						<p>The clipboard isn't available here. Copy from this box:</p>
 						<button
