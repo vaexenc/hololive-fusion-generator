@@ -40,8 +40,7 @@ export function randomizeOne(pair: TalentPair, side: Side): TalentPair {
 export function randomizeBoth([oldId1, oldId2]: TalentPair): TalentPair {
 	if (talentIds.length <= 1) return [oldId1, oldId2];
 	const newId1 = getRandomTalentExcept([oldId1]);
-	const newId2 =
-		talentIds.length === 2 ? stepTalent(newId1, 1) : getRandomTalentExcept([oldId2, newId1]);
+	const newId2 = talentIds.length === 2 ? stepTalent(newId1, 1) : getRandomTalentExcept([oldId2, newId1]);
 	return [newId1, newId2];
 }
 

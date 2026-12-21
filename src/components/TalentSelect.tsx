@@ -1,6 +1,6 @@
+import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
 import DownIcon from "@material-design-icons/svg/outlined/keyboard_arrow_down.svg?react";
 import UpIcon from "@material-design-icons/svg/outlined/keyboard_arrow_up.svg?react";
-import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
 import {useEffect, useRef, useState, type MouseEvent} from "react";
 import {getFullNameStringById} from "../lib/name.ts";
 import type {Side} from "../lib/selection.ts";
@@ -62,9 +62,7 @@ export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: Talen
 		<section
 			className={`basis-[46%] tall:basis-[48%] wide:m-auto wide:grow wide:basis-[60%] wide:perspective-[max(calc(900px_-_60vw),200px)] ${sideClasses.container[side]}`}
 		>
-			<div
-				className={`m-1 p-1 text-white text-shadow-box wide:m-0 wide:p-0 ${sideClasses.box[side]}`}
-			>
+			<div className={`m-1 p-1 text-white text-shadow-box wide:m-0 wide:p-0 ${sideClasses.box[side]}`}>
 				<div className="flex size-full flex-col items-center">
 					<button
 						type="button"

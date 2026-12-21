@@ -1,9 +1,9 @@
-import fs from "node:fs";
 import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import react, {reactCompilerPreset} from "@vitejs/plugin-react";
-import svgr from "vite-plugin-svgr";
+import fs from "node:fs";
 import {defineConfig, type Plugin} from "vite";
+import svgr from "vite-plugin-svgr";
 
 // Lists static/images/backgrounds/ at build time as `virtual:background-images`.
 function backgroundImages(): Plugin {

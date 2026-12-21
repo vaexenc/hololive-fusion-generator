@@ -71,14 +71,8 @@ export const talents: Record<string, Talent> = {
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 31, 51, 84, 118, 155, 255]}],
-				body: [
-					{levels: [0, 75, 119, 173, 190, 210, 255]},
-					{levels: [0, 114, 196, 240, 248, 253, 255]}
-				],
-				etc: [
-					{levels: [0, 80, 121, 151, 176, 225, 255]},
-					{levels: [0, 90, 155, 201, 219, 238, 255]}
-				]
+				body: [{levels: [0, 75, 119, 173, 190, 210, 255]}, {levels: [0, 114, 196, 240, 248, 253, 255]}],
+				etc: [{levels: [0, 80, 121, 151, 176, 225, 255]}, {levels: [0, 90, 155, 201, 219, 238, 255]}]
 			}
 		}
 	},
@@ -113,9 +107,7 @@ export const talents: Record<string, Talent> = {
 				y: 0.5294117647058824
 			},
 			palettes: {
-				hair: [
-					["#0a1126", "#193263", "#4c70af", "#88b6ec", "#a8dbff", "#e0faff", "#ffffff"]
-				],
+				hair: [["#0a1126", "#193263", "#4c70af", "#88b6ec", "#a8dbff", "#e0faff", "#ffffff"]],
 				body: [
 					["#0a0a11", "#22212d", "#474651", "#72737a", "#a2a4aa", "#d3d6e0", "#ffffff"],
 					["#08071c", "#151437", "#202058", "#2a2971", "#454695", "#8e9aca", "#f3f7ff"],
@@ -148,10 +140,7 @@ export const talents: Record<string, Talent> = {
 			},
 			masks: {
 				hair: [{levels: [0, 68, 139, 185, 202, 225, 255]}],
-				body: [
-					{levels: [0, 40, 77, 112, 157, 205, 255]},
-					{levels: [0, 29, 55, 75, 91, 127, 255]}
-				],
+				body: [{levels: [0, 40, 77, 112, 157, 205, 255]}, {levels: [0, 29, 55, 75, 91, 127, 255]}],
 				etc: [
 					{levels: [0, 43, 118, 176, 211, 236, 255]},
 					{levels: [0, 35, 62, 94, 133, 189, 255]},
@@ -388,18 +377,9 @@ export const talents: Record<string, Talent> = {
 			},
 			reuseBase: true,
 			masks: {
-				hair: [
-					{levels: [0, 83, 152, 209, 225, 243, 255]},
-					{levels: [0, 60, 101, 136, 164, 203, 255]}
-				],
-				body: [
-					{levels: [0, 55, 90, 120, 135, 183, 255]},
-					{levels: [0, 54, 88, 136, 165, 205, 255]}
-				],
-				etc: [
-					{levels: [0, 48, 89, 136, 165, 205, 255]},
-					{levels: [0, 63, 107, 154, 191, 220, 255]}
-				]
+				hair: [{levels: [0, 83, 152, 209, 225, 243, 255]}, {levels: [0, 60, 101, 136, 164, 203, 255]}],
+				body: [{levels: [0, 55, 90, 120, 135, 183, 255]}, {levels: [0, 54, 88, 136, 165, 205, 255]}],
+				etc: [{levels: [0, 48, 89, 136, 165, 205, 255]}, {levels: [0, 63, 107, 154, 191, 220, 255]}]
 			}
 		}
 	},
@@ -636,10 +616,7 @@ export const talents: Record<string, Talent> = {
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 96, 181, 237, 247, 253, 255]}],
-				body: [
-					{levels: [0, 52, 95, 125, 153, 193, 255]},
-					{levels: [0, 81, 130, 173, 190, 216, 255]}
-				],
+				body: [{levels: [0, 52, 95, 125, 153, 193, 255]}, {levels: [0, 81, 130, 173, 190, 216, 255]}],
 				etc: [{levels: [0, 84, 127, 163, 186, 219, 255]}]
 			}
 		}
@@ -713,10 +690,7 @@ export const talents: Record<string, Talent> = {
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 53, 99, 138, 172, 215, 255]}],
-				body: [
-					{levels: [0, 90, 161, 198, 220, 240, 255]},
-					{levels: [0, 114, 185, 231, 244, 251, 255]}
-				],
+				body: [{levels: [0, 90, 161, 198, 220, 240, 255]}, {levels: [0, 114, 185, 231, 244, 251, 255]}],
 				etc: [
 					{levels: [0, 71, 116, 159, 181, 217, 255]},
 					{levels: [0, 80, 125, 165, 185, 221, 255]},
@@ -1137,18 +1111,12 @@ export const talents: Record<string, Talent> = {
 				downPadding: 0.04
 			},
 			masks: {
-				hair: [
-					{levels: [0, 83, 129, 158, 180, 205, 255]},
-					{levels: [0, 103, 167, 199, 215, 232, 255]}
-				],
+				hair: [{levels: [0, 83, 129, 158, 180, 205, 255]}, {levels: [0, 103, 167, 199, 215, 232, 255]}],
 				body: [
 					{levels: [0, 96, 188, 240, 245, 251, 255], highlightLimit: 0.35},
 					{levels: [0, 20, 43, 60, 75, 120, 255]}
 				],
-				etc: [
-					{levels: [0, 65, 123, 151, 174, 211, 255]},
-					{levels: [0, 75, 131, 152, 166, 210, 255]}
-				]
+				etc: [{levels: [0, 65, 123, 151, 174, 211, 255]}, {levels: [0, 75, 131, 152, 166, 210, 255]}]
 			}
 		}
 	},
@@ -1184,9 +1152,7 @@ export const talents: Record<string, Talent> = {
 				y: 0.3864474576271188
 			},
 			palettes: {
-				hair: [
-					["#271c24", "#634d58", "#ac9496", "#e6dedc", "#f2eae8", "#fff7f6", "#ffffff"]
-				],
+				hair: [["#271c24", "#634d58", "#ac9496", "#e6dedc", "#f2eae8", "#fff7f6", "#ffffff"]],
 				body: [
 					["#080710", "#1a1721", "#272432", "#393745", "#56505b", "#99868a", "#f7edef"],
 					["#342531", "#736c7b", "#c4b8b2", "#efece7", "#faf5ef", "#fffcfa", "#ffffff"],
@@ -1654,10 +1620,7 @@ export const talents: Record<string, Talent> = {
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
 					{levels: [0, 45, 91, 128, 166, 210, 255]}
 				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]}
-				]
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}]
 			}
 		}
 	},
@@ -1693,9 +1656,7 @@ export const talents: Record<string, Talent> = {
 				y: 0.543859649122807
 			},
 			palettes: {
-				hair: [
-					["#412527", "#855744", "#daa989", "#f7d9bb", "#ffedda", "#fff8ed", "#ffffff"]
-				],
+				hair: [["#412527", "#855744", "#daa989", "#f7d9bb", "#ffedda", "#fff8ed", "#ffffff"]],
 				body: [
 					["#10202a", "#213e4d", "#498397", "#8ccedd", "#abe4ed", "#d0f2f6", "#ffffff"],
 					["#473131", "#876356", "#d9b8a2", "#f2dfcf", "#feefdc", "#fffaf4", "#ffffff"],
@@ -1736,10 +1697,7 @@ export const talents: Record<string, Talent> = {
 					{levels: [0, 45, 91, 128, 166, 210, 255]},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8}
 				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]}
-				]
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}]
 			}
 		}
 	},
@@ -1980,10 +1938,7 @@ export const talents: Record<string, Talent> = {
 					{levels: [0, 74, 142, 204, 218, 235, 255]},
 					{levels: [0, 80, 138, 212, 226, 242, 255]}
 				],
-				body: [
-					{levels: [0, 25, 39, 86, 128, 196, 255]},
-					{levels: [0, 50, 94, 130, 158, 204, 255]}
-				],
+				body: [{levels: [0, 25, 39, 86, 128, 196, 255]}, {levels: [0, 50, 94, 130, 158, 204, 255]}],
 				etc: [{levels: [0, 45, 80, 116, 160, 208, 255]}]
 			}
 		}
@@ -2057,14 +2012,8 @@ export const talents: Record<string, Talent> = {
 			},
 			reuseBase: true,
 			masks: {
-				hair: [
-					{levels: [0, 53, 99, 138, 171, 218, 255]},
-					{levels: [0, 78, 135, 182, 212, 237, 255]}
-				],
-				body: [
-					{levels: [0, 45, 81, 110, 155, 219, 255]},
-					{levels: [0, 68, 134, 194, 218, 240, 255]}
-				],
+				hair: [{levels: [0, 53, 99, 138, 171, 218, 255]}, {levels: [0, 78, 135, 182, 212, 237, 255]}],
+				body: [{levels: [0, 45, 81, 110, 155, 219, 255]}, {levels: [0, 68, 134, 194, 218, 240, 255]}],
 				etc: [{levels: [0, 67, 131, 186, 219, 244, 255]}]
 			}
 		}
@@ -2219,10 +2168,7 @@ export const talents: Record<string, Talent> = {
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 96, 162, 215, 231, 244, 255]}],
-				body: [
-					{levels: [0, 20, 38, 59, 90, 140, 255]},
-					{levels: [0, 49, 83, 118, 150, 194, 255]}
-				],
+				body: [{levels: [0, 20, 38, 59, 90, 140, 255]}, {levels: [0, 49, 83, 118, 150, 194, 255]}],
 				etc: [{levels: [0, 39, 74, 105, 130, 171, 255]}]
 			}
 		}
@@ -2464,10 +2410,7 @@ export const talents: Record<string, Talent> = {
 					{levels: [0, 100, 173, 225, 245, 251, 255]},
 					{levels: [0, 75, 120, 156, 183, 222, 255], file: "tonal-hair-1"}
 				],
-				body: [
-					{levels: [0, 40, 75, 104, 133, 186, 255]},
-					{levels: [0, 70, 129, 179, 205, 230, 255]}
-				]
+				body: [{levels: [0, 40, 75, 104, 133, 186, 255]}, {levels: [0, 70, 129, 179, 205, 230, 255]}]
 			}
 		}
 	},
@@ -2538,14 +2481,8 @@ export const talents: Record<string, Talent> = {
 			},
 			reuseBase: true,
 			masks: {
-				hair: [
-					{levels: [0, 98, 163, 213, 233, 247, 255]},
-					{levels: [0, 89, 139, 172, 202, 232, 255]}
-				],
-				body: [
-					{levels: [0, 95, 166, 221, 236, 248, 255]},
-					{levels: [0, 66, 103, 129, 174, 222, 255]}
-				],
+				hair: [{levels: [0, 98, 163, 213, 233, 247, 255]}, {levels: [0, 89, 139, 172, 202, 232, 255]}],
+				body: [{levels: [0, 95, 166, 221, 236, 248, 255]}, {levels: [0, 66, 103, 129, 174, 222, 255]}],
 				etc: [{levels: [0, 77, 126, 156, 194, 228, 255]}]
 			}
 		}
@@ -2582,9 +2519,7 @@ export const talents: Record<string, Talent> = {
 				y: 0.5046728971962616
 			},
 			palettes: {
-				hair: [
-					["#322329", "#8a6b6a", "#cf9e8e", "#efd0b9", "#f0d9c6", "#e3f1ea", "#ffffff"]
-				],
+				hair: [["#322329", "#8a6b6a", "#cf9e8e", "#efd0b9", "#f0d9c6", "#e3f1ea", "#ffffff"]],
 				body: [
 					["#301822", "#87605a", "#c38c77", "#e7c7b1", "#ede1d3", "#eff6f2", "#ffffff"],
 					["#020104", "#070b23", "#101540", "#121e70", "#293593", "#555cce", "#eeefff"],

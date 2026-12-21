@@ -5,7 +5,12 @@ type Pixels = ArrayLike<number> & {[index: number]: number};
 export function createRamp(stops: number[], colors: string[], highlightLimit = 1): Uint8ClampedArray {
 	if (colors.length !== stops.length) throw new Error("Invalid tonal palette");
 	const ramp = new Uint8ClampedArray(256 * 3);
-	const rgb = colors.map((hex) => hex.slice(1).match(/../g)!.map((n) => parseInt(n, 16)));
+	const rgb = colors.map((hex) =>
+		hex
+			.slice(1)
+			.match(/../g)!
+			.map((n) => parseInt(n, 16))
+	);
 	for (let i = 1; i < stops.length; i++) {
 		for (let shade = stops[i - 1]; shade <= stops[i]; shade++) {
 			const t = (shade - stops[i - 1]) / (stops[i] - stops[i - 1]);

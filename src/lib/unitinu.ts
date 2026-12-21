@@ -3,9 +3,7 @@
 export type UnitinuAngled = "none" | "up" | "down";
 
 /** Which half gets mirrored, and how the cut tilts. Without a mirror there is no tilt. */
-export type UnitinuType =
-	| {side: "none"; angled: "none"}
-	| {side: "left" | "right"; angled: UnitinuAngled};
+export type UnitinuType = {side: "none"; angled: "none"} | {side: "left" | "right"; angled: UnitinuAngled};
 
 export type MirroredUnitinuType = Exclude<UnitinuType, {side: "none"}>;
 

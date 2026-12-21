@@ -1,6 +1,6 @@
-import SwapIcon from "@material-design-icons/svg/outlined/swap_horiz.svg?react";
 import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
 import MirrorIcon from "@material-design-icons/svg/outlined/flip.svg?react";
+import SwapIcon from "@material-design-icons/svg/outlined/swap_horiz.svg?react";
 import {useEffect, useRef, useState} from "react";
 import {drawFusion, prefetchFusions} from "../lib/draw.ts";
 import {getFusionStringByIds} from "../lib/name.ts";
@@ -19,7 +19,11 @@ interface ResultProps {
 const mirrorButtonAngle = 13;
 
 function getMirrorButtonTransform({side, angled}: UnitinuType): string | undefined {
-	const rotation = {none: "", up: `rotateZ(${-mirrorButtonAngle}deg)`, down: `rotateZ(${mirrorButtonAngle}deg)`};
+	const rotation = {
+		none: "",
+		up: `rotateZ(${-mirrorButtonAngle}deg)`,
+		down: `rotateZ(${mirrorButtonAngle}deg)`
+	};
 	const transform = [side === "right" ? "scaleX(-1)" : "", side === "none" ? "" : rotation[angled]];
 	return transform.join(" ").trim() || undefined;
 }
@@ -70,9 +74,7 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror}: ResultPr
 			<div
 				className={`relative min-h-16 w-full text-center text-2xl font-semibold tracking-tight wide:mt-1 wide:min-h-24 wide:text-4xl ${side === "none" ? "" : "[word-spacing:100vw] select-none"}`}
 			>
-				<div
-					className={`${nameClasses} ${mirrorClasses} tall:mt-1 ${side === "right" ? "-scale-x-100" : ""}`}
-				>
+				<div className={`${nameClasses} ${mirrorClasses} tall:mt-1 ${side === "right" ? "-scale-x-100" : ""}`}>
 					{fusionName}
 				</div>
 				{side !== "none" && (
@@ -86,13 +88,7 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror}: ResultPr
 			</div>
 			<div className="relative flex w-full items-center justify-center">
 				<IconButton Icon={SwapIcon} title="Swap" onClick={onSwap} className="size-12" />
-				<IconButton
-					Icon={RandomIcon}
-					title="Random"
-					onClick={onRandom}
-					className="size-12"
-					lightShadow
-				/>
+				<IconButton Icon={RandomIcon} title="Random" onClick={onRandom} className="size-12" lightShadow />
 				<div
 					className={side === "none" ? "opacity-35 hover:opacity-45" : ""}
 					style={{transform: getMirrorButtonTransform(unitinuType)}}
