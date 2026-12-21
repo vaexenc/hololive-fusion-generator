@@ -1778,6 +1778,87 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	kanade: {
+		enabled: true,
+		name: {
+			last: "otonose",
+			first: "kanade",
+			lastBefore: "oto",
+			lastAfter: "nose",
+			firstBefore: "kana",
+			firstAfter: "nade",
+		},
+		first: {
+			nose: {
+				x: 0.38461538461538464,
+				y: 0.765625,
+				hasSub: true,
+				hasAdd: false,
+			},
+			mouth: {
+				x: 0.4864864864864865,
+				y: 0.8,
+				width: 0.9405405405405406,
+				hasSub: true,
+				hasAdd: false,
+			},
+			eyes: {
+				areDifferent: true,
+				xLeft: 0.12091503267973856,
+				xRight: 0.9705882352941176,
+				y: 0.49387755102040815,
+			},
+			palettes: {
+				hair: [
+					["#382020", "#99534a", "#f5ac80", "#ffe5ae", "#fff1cc", "#fff9e2", "#fffef8"],
+					["#51132c", "#bb4049", "#ef5d65", "#ff8981", "#ffae96", "#ffdebf", "#fff8e6"],
+				],
+				body: [
+					["#29171a", "#987464", "#d2b29d", "#f0dfd4", "#f6eae2", "#fff7ed", "#ffffff"],
+					["#150915", "#311a17", "#523122", "#774b39", "#976853", "#dfb692", "#fffce6"],
+					["#241520", "#71626f", "#b9aabb", "#eae5ee", "#fbf8fa", "#fffefe", "#ffffff"],
+				],
+				etc: [
+					["#250914", "#640d19", "#94101c", "#bc2534", "#d53a4c", "#ff8880", "#ffefe2"],
+					["#2d1514", "#573229", "#936850", "#cca889", "#eed3a5", "#fff1d2", "#fffdf7"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.49375,
+				width: 0.05390625,
+			},
+			nose: {
+				y: 0.45,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.04375,
+				width: 0.07890625,
+				y: 0.390625,
+			},
+			unitinu: {
+				faceChinY: 0.5625,
+				downPadding: 0.068,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+				],
+				body: [
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.67},
+				],
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+			},
+		},
+	},
+
 	risu: {
 		enabled: true,
 		name: {
@@ -2890,86 +2971,6 @@ export const talents: Record<string, Talent> = {
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.86},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68},
 				],
-			},
-		},
-	},
-	kanade: {
-		enabled: true,
-		name: {
-			last: "otonose",
-			first: "kanade",
-			lastBefore: "oto",
-			lastAfter: "nose",
-			firstBefore: "kana",
-			firstAfter: "nade",
-		},
-		first: {
-			nose: {
-				x: 0.38461538461538464,
-				y: 0.765625,
-				hasSub: true,
-				hasAdd: false,
-			},
-			mouth: {
-				x: 0.4864864864864865,
-				y: 0.8,
-				width: 0.9405405405405406,
-				hasSub: true,
-				hasAdd: false,
-			},
-			eyes: {
-				areDifferent: true,
-				xLeft: 0.12091503267973856,
-				xRight: 0.9705882352941176,
-				y: 0.49387755102040815,
-			},
-			palettes: {
-				hair: [
-					["#382020", "#99534a", "#f5ac80", "#ffe5ae", "#fff1cc", "#fff9e2", "#fffef8"],
-					["#51132c", "#bb4049", "#ef5d65", "#ff8981", "#ffae96", "#ffdebf", "#fff8e6"],
-				],
-				body: [
-					["#29171a", "#987464", "#d2b29d", "#f0dfd4", "#f6eae2", "#fff7ed", "#ffffff"],
-					["#150915", "#311a17", "#523122", "#774b39", "#976853", "#dfb692", "#fffce6"],
-					["#241520", "#71626f", "#b9aabb", "#eae5ee", "#fbf8fa", "#fffefe", "#ffffff"],
-				],
-				etc: [
-					["#250914", "#640d19", "#94101c", "#bc2534", "#d53a4c", "#ff8880", "#ffefe2"],
-					["#2d1514", "#573229", "#936850", "#cca889", "#eed3a5", "#fff1d2", "#fffdf7"],
-				],
-			},
-		},
-		second: {
-			faceCenterX: 0.5,
-			mouth: {
-				y: 0.49375,
-				width: 0.05390625,
-			},
-			nose: {
-				y: 0.45,
-			},
-			eyes: {
-				sides: "both",
-				faceCenterXToEyeDistance: 0.04375,
-				width: 0.07890625,
-				y: 0.390625,
-			},
-			unitinu: {
-				faceChinY: 0.5625,
-				downPadding: 0.068,
-			},
-			maskShading: true,
-			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.67},
-				],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
 			},
 		},
 	},

@@ -5,9 +5,9 @@ HOLOSTARS excluded for now. Names are family name first, as the app shows them, 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
 | hololive Japan | 35 | 8 | 22 |
+| hololive DEV_IS | 9 | 1 | 1 |
 | hololive Indonesia | 9 | 0 | 6 |
 | hololive English | 16 | 4 | 8 |
-| hololive DEV_IS | 9 | 1 | 1 |
 | hololive China (closed) | 0 | 6 | 0 |
 | **Total** | **69** | **19** | **37** |
 
@@ -103,6 +103,28 @@ Shirakami Fubuki (Gen 1) is also a member.
 | Suzuna Tsuzuri | 2026-09-25 | Active |  |
 | Hyakuto Kyoko | 2026-09-25 | Active |  |
 
+## hololive DEV_IS
+
+### ReGLOSS
+
+| Talent | Debut | Status | In project |
+| --- | --- | --- | --- |
+| Hiodoshi Ao | 2023-09-09 | Graduated 2025-10-03 |  |
+| Otonose Kanade | 2023-09-09 | Active | ✅ |
+| Ichijou Ririka | 2023-09-09 | Active |  |
+| Juufuutei Raden | 2023-09-10 | Active |  |
+| Todoroki Hajime | 2023-09-10 | Active |  |
+
+### FLOW GLOW
+
+| Talent | Debut | Status | In project |
+| --- | --- | --- | --- |
+| Isaki Riona | 2024-11-09 | Active |  |
+| Koganei Niko | 2024-11-09 | Active |  |
+| Mizumiya Su | 2024-11-09 | Active |  |
+| Rindo Chihaya | 2024-11-09 | Active |  |
+| Kikirara Vivi | 2024-11-09 | Active |  |
+
 ## hololive Indonesia
 
 ### Gen 1 (AREA 15)
@@ -177,28 +199,6 @@ IRyS and the remaining Council members now form the unit Promise.
 | Murin Gigi | 2024-06-21 | Active |  |
 | Immergreen Cecilia | 2024-06-22 | Active |  |
 | Panthera Raora | 2024-06-22 | Active |  |
-
-## hololive DEV_IS
-
-### ReGLOSS
-
-| Talent | Debut | Status | In project |
-| --- | --- | --- | --- |
-| Hiodoshi Ao | 2023-09-09 | Graduated 2025-10-03 |  |
-| Otonose Kanade | 2023-09-09 | Active | ✅ |
-| Ichijou Ririka | 2023-09-09 | Active |  |
-| Juufuutei Raden | 2023-09-10 | Active |  |
-| Todoroki Hajime | 2023-09-10 | Active |  |
-
-### FLOW GLOW
-
-| Talent | Debut | Status | In project |
-| --- | --- | --- | --- |
-| Isaki Riona | 2024-11-09 | Active |  |
-| Koganei Niko | 2024-11-09 | Active |  |
-| Mizumiya Su | 2024-11-09 | Active |  |
-| Rindo Chihaya | 2024-11-09 | Active |  |
-| Kikirara Vivi | 2024-11-09 | Active |  |
 
 ## hololive China
 
