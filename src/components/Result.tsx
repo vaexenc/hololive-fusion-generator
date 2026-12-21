@@ -98,15 +98,13 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}
 			<div className="relative flex w-full items-center justify-center">
 				<IconButton Icon={SwapIcon} title="Swap talents" onClick={onSwap} className="size-12" />
 				<IconButton Icon={RandomIcon} title="Random pair" onClick={onRandom} className="size-12" lightShadow />
-				<div
-					className={side === "none" ? "opacity-35 hover:opacity-45" : ""}
-					style={{transform: getMirrorButtonTransform(unitinuType)}}
-				>
+				<div style={{transform: getMirrorButtonTransform(unitinuType)}}>
 					<IconButton
 						Icon={MirrorIcon}
 						title={getMirrorButtonLabel(unitinuType)}
 						onClick={onMirror}
-						className="size-12"
+						className="group size-12"
+						iconClassName={side === "none" ? "opacity-35 group-hover:opacity-45" : ""}
 					/>
 				</div>
 			</div>
