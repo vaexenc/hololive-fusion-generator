@@ -1,15 +1,12 @@
-import customNamesJson from "../data/customNames.json" with {type: "json"};
+import {customNames} from "../data/customNames.ts";
 import {getTalentById, type Talent} from "./talent.ts";
 
-interface FullName {
+export interface FullName {
 	last: string;
 	first: string;
 }
 
 type NamePart = keyof FullName;
-
-/** Overrides for specific pairs, keyed `"<idA> <idB>"`. */
-const customNames: Record<string, FullName> = customNamesJson;
 
 function capitalize(text: string): string {
 	return text[0].toUpperCase() + text.slice(1);

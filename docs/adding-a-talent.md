@@ -37,7 +37,7 @@ A typical commit (see `git show 1b160bc`, "create fubuki") contains:
 - [ ] Images in `static/images/talents/<id>/` (see [Images](#images))
 - [ ] An entry in `src/data/talents.ts` (see [Data entry](#data-entry))
 - [ ] The count in `README.md` and the counts and checkmark in `docs/talent-list.md`
-- [ ] Optional: name overrides in `src/data/customNames.json` (see [Names](#names))
+- [ ] Optional: name overrides in `src/data/customNames.ts` (see [Names](#names))
 - [ ] Optional: a credit in `src/components/InfoPanel.tsx` if the art needs one (Okayu's sprite has one)
 - [ ] Optional: a name test in `test/name.test.ts`
 
@@ -180,7 +180,7 @@ Code: [src/lib/name.ts](../src/lib/name.ts). For A + B, each part (last, first) 
 
 1. Join A's `Before` with B's `After`. If A's piece ends with the letter B's piece starts with, drop one copy: Ina + Kiara: "ina" + "ara" gives "inara".
 2. If the result equals either talent's original name, use A's `Before` plus B's full name instead: Pekora + Gura: "peko" + "ra" = "pekora", so "peko" + "gura" = "pekogura".
-3. An entry in `customNames.json`, keyed by `"<idA> <idB>"`, replaces both parts for that pair and order (`"calli kiara": {"last": "morinashi", "first": "clara"}`).
+3. An entry in `customNames.ts`, keyed by `"<idA> <idB>"`, replaces both parts for that pair and order (`"calli kiara": {last: "morinashi", first: "clara"}`). A test checks that both ids exist, since a misspelled one would silently never apply.
 
 To preview every name a new talent makes, in both orders (replace `gura`):
 

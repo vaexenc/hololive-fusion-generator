@@ -18,7 +18,7 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 ## Layout
 
 - `src/data/talents.ts`: every talent's name parts and drawing data, as a TypeScript object literal. Entry order is the dropdown order. The `Talent` type in `src/lib/talent.ts` describes it, and `tsc` checks every entry against it, including misspelled fields.
-- `src/data/customNames.json`: name overrides for specific pairs, keyed `"<idA> <idB>"`.
+- `src/data/customNames.ts`: name overrides for specific pairs, keyed `"<idA> <idB>"`.
 - `src/lib/draw.ts`: canvas drawing (layering, blending, mirror mode). Keeps the last few fusions and prefetches the layers of the pairs one arrow press away.
 - `src/lib/`: plain TypeScript with no React (names, talents, selection logic, backgrounds). Node 24 can import these directly, e.g. `node -e "import('./src/lib/name.ts').then(...)"`.
 - `src/App.tsx`, `src/components/`: the React UI. `App` holds the state (both picks, mirror mode, background, info panel); `main.tsx` reads the URL parameters (`?f=<id>&s=<id>`).
