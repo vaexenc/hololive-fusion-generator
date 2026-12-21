@@ -98,7 +98,7 @@ export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: Talen
 							tabIndex={-1}
 							aria-hidden
 							onClick={openDropdown}
-							className="block cursor-pointer [word-break:break-word] tall:mt-1"
+							className="block cursor-pointer [text-shadow:inherit] [word-break:break-word] tall:mt-1"
 						>
 							{talentName}
 						</button>
