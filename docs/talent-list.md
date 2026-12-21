@@ -1,6 +1,6 @@
 # hololive talents
 
-HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive Fan Wiki](https://hololive.wiki/wiki/Members), and the roster from the [official talent page](https://hololive.hololivepro.com/en/talents/).
+HOLOSTARS excluded for now. Names are family name first, as the app shows them, even where hololive writes the given name first. As of 2026-12-19. Debut dates are from the [Hololive Fan Wiki](https://hololive.wiki/wiki/Members), and the roster from the [official talent page](https://hololive.hololivepro.com/en/talents/).
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
@@ -30,7 +30,7 @@ HOLOSTARS excluded for now. As of 2026-12-19. Debut dates are from the [Hololive
 | Yozora Mel | 2018-05-13 | Contract terminated 2024-01-16 |  |
 | Shirakami Fubuki | 2018-06-01 | Active | ✅ |
 | Natsuiro Matsuri | 2018-06-01 | Active | ✅ |
-| Aki Rosenthal | 2018-06-01 | Active | ✅ |
+| Rosenthal Aki | 2018-06-01 | Active | ✅ |
 | Akai Haato | 2018-06-02 | Active | ✅ |
 | Hitomi Chris | 2018-06-03 | Contract terminated 2018-06-26 |  |
 
@@ -110,7 +110,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
 | Ayunda Risu | 2020-04-10 | Active | ✅ |
-| Moona Hoshinova | 2020-04-11 | Active | ✅ |
+| Hoshinova Moona | 2020-04-11 | Active | ✅ |
 | Airani Iofifteen | 2020-04-12 | Active | ✅ |
 
 ### Gen 2 (holoro)
@@ -118,7 +118,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
 | Kureiji Ollie | 2020-12-04 | Active | ✅ |
-| Anya Melfissa | 2020-12-05 | Active | ✅ |
+| Melfissa Anya | 2020-12-05 | Active | ✅ |
 | Pavolia Reine | 2020-12-06 | Active | ✅ |
 
 ### Gen 3 (holoh3ro)
@@ -126,8 +126,8 @@ Shirakami Fubuki (Gen 1) is also a member.
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
 | Vestia Zeta | 2022-03-25 | Active |  |
-| Kaela Kovalskia | 2022-03-26 | Active |  |
-| Kobo Kanaeru | 2022-03-27 | Active |  |
+| Kovalskia Kaela | 2022-03-26 | Active |  |
+| Kanaeru Kobo | 2022-03-27 | Active |  |
 
 ## hololive English
 
@@ -163,20 +163,20 @@ IRyS and the remaining Council members now form the unit Promise.
 
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
-| Shiori Novella | 2023-07-29 | Active |  |
+| Novella Shiori | 2023-07-29 | Active |  |
 | Koseki Bijou | 2023-07-29 | Active |  |
-| Nerissa Ravencroft | 2023-07-30 | Active |  |
-| Fuwawa Abyssgard | 2023-07-30 | Active |  |
-| Mococo Abyssgard | 2023-07-30 | Active |  |
+| Ravencroft Nerissa | 2023-07-30 | Active |  |
+| Abyssgard Fuwawa | 2023-07-30 | Active |  |
+| Abyssgard Mococo | 2023-07-30 | Active |  |
 
 ### Justice
 
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
 | Elizabeth Rose Bloodflame | 2024-06-21 | Active |  |
-| Gigi Murin | 2024-06-21 | Active |  |
-| Cecilia Immergreen | 2024-06-22 | Active |  |
-| Raora Panthera | 2024-06-22 | Active |  |
+| Murin Gigi | 2024-06-21 | Active |  |
+| Immergreen Cecilia | 2024-06-22 | Active |  |
+| Panthera Raora | 2024-06-22 | Active |  |
 
 ## hololive DEV_IS
 

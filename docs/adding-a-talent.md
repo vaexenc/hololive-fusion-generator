@@ -113,6 +113,8 @@ name: {
 },
 ```
 
+`last` is the family name and `first` the given name. The app always shows the family name first, even where hololive writes the given name first: Moona Hoshinova is `last: "hoshinova"`, `first: "moona"` and shows as "Hoshinova Moona". [Name order](#name-order) lists the talents not yet added whose order needs swapping.
+
 The app capitalizes the first letter of each part for display. Use lowercase for fusion pieces and preserve internal capitals in full names, as in `first: "iRyS"`. For a talent with a single name, set `last`, `lastBefore` and `lastAfter` to `""`. Fusions keep the other talent's surname. See [Names](#names) for how the parts combine.
 
 ### `first`: this talent as the donor (A)
@@ -188,7 +190,32 @@ To preview every name a new talent makes, in both orders (replace `gura`):
 node scripts/print-names.ts gura
 ```
 
-This needs Node 24 or later, which runs TypeScript directly. Without an id it prints every pair.
+This needs Node 24 or later, which runs TypeScript directly. Without an id it prints every pair. Look for doubled pieces: two surnames that start the same way trigger rule 2 and repeat it, as in Hoshinova Moona + Hoshimachi Suisei = "Hoshihoshimachi Moosei".
+
+### Name order
+
+hololive writes these talents' names given name first. Swap them when adding the talent:
+
+| Talent | `last` | `first` |
+| --- | --- | --- |
+| Kaela Kovalskia | kovalskia | kaela |
+| Kobo Kanaeru | kanaeru | kobo |
+| Shiori Novella | novella | shiori |
+| Nerissa Ravencroft | ravencroft | nerissa |
+| Fuwawa Abyssgard | abyssgard | fuwawa |
+| Mococo Abyssgard | abyssgard | mococo |
+| Gigi Murin | murin | gigi |
+| Cecilia Immergreen | immergreen | cecilia |
+| Raora Panthera | panthera | raora |
+
+All other talents not yet added are already written family name first. The ASOBI★MAWARI-TAI! names are assumed to be too, because they are Japanese-style; this hasn't been checked.
+
+### Open name questions
+
+- TODO: names with three parts. Elizabeth Rose Bloodflame's `last` is "bloodflame"; undecided whether `first` is "elizabeth" or "elizabeth rose".
+- TODO: Fuwawa and Mococo share the surname Abyssgard, so fusing the two rebuilds "abyssgard" and rule 2 doubles it. Undecided how to handle it, possibly with `customNames.ts` entries for both orders.
+- TODO: single names (IRyS, and later Roboco and AZKi). The current behavior stays: an empty `last`, so fusions keep the other talent's surname. Still to be decided whether that's final.
+- TODO: Moona + Suisei and Suisei + Moona give "Hoshihoshimachi Moosei" and "Hoshihoshinova Suina". Undecided whether to add `customNames.ts` entries.
 
 ## Verifying
 
