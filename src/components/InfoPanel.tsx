@@ -71,7 +71,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 				pressedOnBackdrop.current = isOnBackdrop(event);
 			}}
 			onClick={(event) => pressedOnBackdrop.current && isOnBackdrop(event) && onClose()}
-			className={`fixed top-1/2 left-1/2 w-[80vw] rounded-[10px] bg-[whitesmoke] p-2.5 pt-9 text-[rgb(10%,10%,10%)] shadow-[0_0_7vmin_rgba(0,0,0,0.9)] [transform:translate(-50%,-50%)_scale(1)] backdrop:bg-transparent wide:max-w-[60ch] ${stateClasses[state]}`}
+			className={`fixed top-1/2 left-1/2 w-[80vw] rounded-[10px] bg-[whitesmoke] p-2.5 pt-9 text-[rgb(10%,10%,10%)] shadow-[0_0_7vmin_rgba(0,0,0,0.9)] [transform:translate(-50%,-50%)_scale(1)] backdrop:bg-transparent wide:h-[min(40rem,90vh)] wide:max-w-[60ch] ${stateClasses[state]}`}
 		>
 			<div
 				aria-hidden
@@ -85,7 +85,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 			>
 				<CloseIcon aria-hidden className="size-full fill-current" />
 			</button>
-			<div className="relative max-h-[60vh] w-full overflow-auto pb-4 wide:px-4">
+			<div className="relative max-h-[60vh] w-full overflow-auto pb-4 wide:max-h-full wide:px-4">
 				<h2 className="text-2xl font-bold">Background Switcher</h2>
 				<div className="mt-2 flex flex-wrap gap-2">
 					<button
