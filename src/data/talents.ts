@@ -667,7 +667,7 @@ export const talents: Record<string, Talent> = {
 			mouth: {
 				x: 0.4965986394557823,
 				y: 0.4189189189189189,
-				width: 0.85,
+				width: 0.773,
 				hasSub: true,
 				hasCutout: true,
 			},
@@ -1083,7 +1083,7 @@ export const talents: Record<string, Talent> = {
 			},
 			nose: {
 				x: 0.5096153846153846,
-				y: 0.6,
+				y: 0.82,
 				hasSub: true,
 				hasAdd: true,
 			},
@@ -1116,7 +1116,7 @@ export const talents: Record<string, Talent> = {
 				width: 0.068,
 			},
 			nose: {
-				y: 0.4835,
+				y: 0.48,
 			},
 			eyes: {
 				sides: "both",
@@ -1530,7 +1530,7 @@ export const talents: Record<string, Talent> = {
 		second: {
 			faceCenterX: 0.5,
 			mouth: {
-				y: 0.63,
+				y: 0.642,
 				width: 0.066,
 			},
 			nose: {
@@ -1672,7 +1672,7 @@ export const talents: Record<string, Talent> = {
 			},
 			nose: {
 				x: 0.45121951219512196,
-				y: 0.5365853658536586,
+				y: 0.668,
 				hasSub: true,
 				hasAdd: true,
 			},
@@ -1842,7 +1842,7 @@ export const talents: Record<string, Talent> = {
 			},
 			nose: {
 				x: 0.525,
-				y: 0.4782608695652174,
+				y: 0.725,
 				hasSub: true,
 				hasAdd: false,
 			},
@@ -1876,7 +1876,7 @@ export const talents: Record<string, Talent> = {
 				width: 0.062,
 			},
 			nose: {
-				y: 0.363,
+				y: 0.368,
 			},
 			eyes: {
 				sides: "both",
@@ -2299,7 +2299,7 @@ export const talents: Record<string, Talent> = {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.561,
-				width: 0.043,
+				width: 0.0516,
 			},
 			nose: {
 				y: 0.498,
@@ -3304,7 +3304,7 @@ export const talents: Record<string, Talent> = {
 			},
 			nose: {
 				x: 0.5,
-				y: 0.4,
+				y: 0.78,
 				hasSub: true,
 				hasAdd: false,
 			},
@@ -3341,7 +3341,7 @@ export const talents: Record<string, Talent> = {
 				width: 0.048,
 			},
 			nose: {
-				y: 0.362,
+				y: 0.3695,
 			},
 			eyes: {
 				sides: "both",
