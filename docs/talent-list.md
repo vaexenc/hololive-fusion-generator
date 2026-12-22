@@ -6,10 +6,10 @@ HOLOSTARS excluded for now. Names are family name first, as the app shows them, 
 | --- | ---: | ---: | ---: |
 | hololive Japan | 35 | 8 | 30 |
 | hololive DEV_IS | 9 | 1 | 1 |
-| hololive Indonesia | 9 | 0 | 7 |
+| hololive Indonesia | 9 | 0 | 8 |
 | hololive English | 16 | 4 | 9 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **47** |
+| **Total** | **69** | **19** | **48** |
 
 ## hololive Japan
 
@@ -148,7 +148,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
 | Vestia Zeta | 2022-03-25 | Active | ✅ |
-| Kovalskia Kaela | 2022-03-26 | Active |  |
+| Kovalskia Kaela | 2022-03-26 | Active | ✅ |
 | Kanaeru Kobo | 2022-03-27 | Active |  |
 
 ## hololive English

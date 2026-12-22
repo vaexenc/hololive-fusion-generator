@@ -28,7 +28,7 @@ The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven light
 
 The generated WebPs are included. To rebuild them with ImageMagick 7, put the original `gura-base-new.png`, `ollie-base-new.png`, `towa.png`, `botan.png` and `7188.png` (Suisei) in `_ignore/` and run `node scripts/prepare-tonal.js`. To rebuild only Towa, run `node scripts/prepare-tonal.js towa`. The script uses the existing clean bases for the facial patches.
 
-For a body with independently shaded grayscale masks, set `second.maskShading` to `true` and measure `levels` on those masks. Botan, Polka, Nene, Reine, Lamy, Aqua, Mio, Kanata, Fauna, La+, Moona, Matsuri, Iroha, Lui, Flare, Iofi, Sana, IRyS, Kanade, Risu, Aki, Bae, Chloe, Ayame, Shion, Luna, Watame, Noel, Subaru, Marine, and Zeta use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
+For a body with independently shaded grayscale masks, set `second.maskShading` to `true` and measure `levels` on those masks. Botan, Polka, Nene, Reine, Lamy, Aqua, Mio, Kanata, Fauna, La+, Moona, Matsuri, Iroha, Lui, Flare, Iofi, Sana, IRyS, Kanade, Risu, Aki, Bae, Chloe, Ayame, Shion, Luna, Watame, Noel, Subaru, Marine, Zeta, and Kaela use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
 
 ## Checklist
 
@@ -94,7 +94,7 @@ After cropping, subtract the left and top offsets from the original anchor in pi
 
 Entries are TypeScript object literals, formatted with oxfmt like the rest of the code. Comments are allowed, for example to explain a tuned value.
 
-Where the entry sits in `talents.ts` sets its place in the dropdown and in up/down cycling. The current order is by branch (Japan, DEV_IS, Indonesia, English), then roughly by generation: sora, suisei, fubuki, matsuri, aki, haato, aqua, shion, ayame, subaru, mio, okayu, korone, pekora, flare, noel, marine, kanata, coco, watame, towa, luna, botan, polka, nene, lamy, laplus, lui, chloe, iroha, kanade, risu, moona, iofi, ollie, anya, reine, zeta, calli, kiara, ina, gura, ame, irys, sana, fauna, bae.
+Where the entry sits in `talents.ts` sets its place in the dropdown and in up/down cycling. The current order is by branch (Japan, DEV_IS, Indonesia, English), then roughly by generation: sora, suisei, fubuki, matsuri, aki, haato, aqua, shion, ayame, subaru, mio, okayu, korone, pekora, flare, noel, marine, kanata, coco, watame, towa, luna, botan, polka, nene, lamy, laplus, lui, chloe, iroha, kanade, risu, moona, iofi, ollie, anya, reine, zeta, kaela, calli, kiara, ina, gura, ame, irys, sana, fauna, bae.
 
 `enabled: false` keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator still checks disabled talents, so it reports their missing images.
 
@@ -208,7 +208,6 @@ hololive writes these talents' names given name first. Swap them when adding the
 
 | Talent | `last` | `first` |
 | --- | --- | --- |
-| Kaela Kovalskia | kovalskia | kaela |
 | Kobo Kanaeru | kanaeru | kobo |
 | Shiori Novella | novella | shiori |
 | Nerissa Ravencroft | ravencroft | nerissa |
