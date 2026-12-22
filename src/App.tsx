@@ -1,10 +1,17 @@
-import {lazy, Suspense, useState} from "react";
+import {lazy, Suspense, useEffect, useState} from "react";
 import {Background} from "./components/Background.tsx";
 import {Header} from "./components/Header.tsx";
 import {InfoPanel, type InfoState} from "./components/InfoPanel.tsx";
 import {Result} from "./components/Result.tsx";
 import {TalentSelect} from "./components/TalentSelect.tsx";
-import {randomizeBoth, randomizeOne, stepTalent, type Side, type TalentPair} from "./lib/selection.ts";
+import {
+	randomizeBoth,
+	randomizeOne,
+	stepTalent,
+	updatePairParams,
+	type Side,
+	type TalentPair,
+} from "./lib/selection.ts";
 import {unitinuTypes} from "./lib/unitinu.ts";
 
 // The build leaves the editor out.
@@ -24,6 +31,17 @@ export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) 
 	const [unitinuIndex, setUnitinuIndex] = useState(0);
 	const [backgroundIndex, setBackgroundIndex] = useState(initialBackgroundIndex);
 	const [infoState, setInfoState] = useState<InfoState>("hidden");
+
+	// Keeps the `f` and `s` URL parameters on the current picks. Browsers throw when the URL changes too often
+	// (Safari: 100 times in 30 seconds), so this waits until the picks settle.
+	useEffect(() => {
+		const timeout = setTimeout(() => {
+			const {pathname, search, hash} = window.location;
+			const updated = updatePairParams(search, pair);
+			if (updated !== search) window.history.replaceState(null, "", pathname + updated + hash);
+		}, 300);
+		return () => clearTimeout(timeout);
+	}, [pair]);
 
 	function setTalent(side: Side, id: string) {
 		setPair(([first, second]) => (side === 0 ? [id, second] : [first, id]));

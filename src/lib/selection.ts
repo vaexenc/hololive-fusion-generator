@@ -56,3 +56,12 @@ export function getInitialPair(search: string): TalentPair {
 	const params = new URLSearchParams(search);
 	return [getTalentParam(params, "f") ?? random1, getTalentParam(params, "s") ?? random2];
 }
+
+/** `search` with `f` and `s` set to the picked talents, or unchanged if it has neither parameter. */
+export function updatePairParams(search: string, [first, second]: TalentPair): string {
+	const params = new URLSearchParams(search);
+	if (!params.has("f") && !params.has("s")) return search;
+	params.set("f", first);
+	params.set("s", second);
+	return `?${params}`;
+}

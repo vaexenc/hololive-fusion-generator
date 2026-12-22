@@ -66,3 +66,28 @@ describe("getInitialPair()", () => {
 		}
 	});
 });
+
+describe("updatePairParams()", () => {
+	it("sets both parameters to the picked talents", () => {
+		expect(selection.updatePairParams("?f=gura&s=kiara", ["ina", "ame"])).toBe("?f=ina&s=ame");
+	});
+
+	it("fills in empty parameters", () => {
+		expect(selection.updatePairParams("?f=&s", ["ina", "ame"])).toBe("?f=ina&s=ame");
+	});
+
+	it("adds the other parameter if only one is there", () => {
+		expect(selection.updatePairParams("?f=gura", ["ina", "ame"])).toBe("?f=ina&s=ame");
+		expect(selection.updatePairParams("?s", ["ina", "ame"])).toBe("?s=ame&f=ina");
+	});
+
+	it("leaves the URL alone if neither is there", () => {
+		expect(selection.updatePairParams("", ["ina", "ame"])).toBe("");
+		expect(selection.updatePairParams("?edit", ["ina", "ame"])).toBe("?edit");
+	});
+
+	it("keeps other parameters", () => {
+		const params = new URLSearchParams(selection.updatePairParams("?f=gura&edit", ["ina", "ame"]));
+		expect([...params.keys()]).toEqual(["f", "edit", "s"]);
+	});
+});

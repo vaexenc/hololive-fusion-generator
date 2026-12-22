@@ -22,7 +22,7 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 - `src/lib/draw.ts`: canvas drawing (layering, blending, mirror mode). Keeps the last few fusions and prefetches the layers of the pairs one arrow press away.
 - `src/lib/`: plain TypeScript with no React (names, talents, selection logic, backgrounds). Node 24 can import these directly, e.g. `node -e "import('./src/lib/name.ts').then(...)"`.
 - `src/dev/`: the talent editor, dev only (`?edit`; the build leaves it out). Sliders for the positions of the talents on screen, which change the talent objects in place and redraw. The changes stay in localStorage and are copied as `<id>.<path>: old -> new` lines for `talents.ts`. [docs/adding-a-talent.md](docs/adding-a-talent.md#measuring) explains its use.
-- `src/App.tsx`, `src/components/`: the React UI. `App` holds the state (both picks, mirror mode, background, info panel); `main.tsx` reads the URL parameters (`?f=<id>&s=<id>`, and `edit` in dev).
+- `src/App.tsx`, `src/components/`: the React UI. `App` holds the state (both picks, mirror mode, background, info panel); `main.tsx` reads the URL parameters (`?f=<id>&s=<id>`, and `edit` in dev). If the URL has `f` or `s`, `App` keeps both on the current picks.
 - `src/index.css`: Tailwind setup: fonts, the `tall`/`wide` layout variants, keyframes, and the few rules that don't fit utility classes.
 - `vite.config.ts`: also defines `virtual:background-images`, the build-time list of `static/images/backgrounds/`.
 - `static/`: Vite's public folder, copied as-is into the build. Talent images are `static/images/talents/<id>/<layer>.webp`; `getTalentImageUrl` in `src/lib/talent.ts` builds their URLs.
