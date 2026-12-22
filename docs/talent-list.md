@@ -202,7 +202,7 @@ IRyS and the remaining Council members now form the unit Promise.
 
 ## hololive China
 
-The branch closed in late 2020.
+The branch closed in late 2020. Its talents won't be added to the generator.
 
 ### Gen 1
 
