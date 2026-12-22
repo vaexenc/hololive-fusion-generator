@@ -336,9 +336,9 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.06097560975609756,
-				xRight: 0.9024390243902439,
-				y: 0.546875,
+				xLeft: 0.0533,
+				xRight: 0.9176,
+				y: 0.5472,
 			},
 			palettes: {
 				hair: [["#30061f", "#68303e", "#ba715d", "#eead86", "#f8dcae", "#fff1c8", "#ffffff"]],
