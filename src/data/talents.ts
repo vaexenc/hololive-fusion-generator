@@ -1346,6 +1346,108 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	marine: {
+		enabled: true,
+		name: {
+			last: "houshou",
+			first: "marine",
+			lastBefore: "hou",
+			lastAfter: "shou",
+			firstBefore: "mari",
+			firstAfter: "rine",
+		},
+		first: {
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.10975609756097561,
+				xRight: 0.926829268292683,
+				y: 0.6645569620253164,
+			},
+			nose: {
+				x: 0.5138888888888888,
+				y: 0.5,
+				hasSub: true,
+				hasAdd: true,
+			},
+			mouth: {
+				x: 0.4971590909090909,
+				y: 0.4791666666666667,
+				width: 0.9318181818181818,
+				hasSub: true,
+				hasAdd: true,
+				hasCutout: true,
+			},
+			palettes: {
+				hair: [["#140206", "#3d0d18", "#6f2334", "#a34458", "#bf6275", "#dc8e97", "#fff0f0"]],
+				body: [
+					["#0e0102", "#32060c", "#641826", "#96343a", "#b34d4a", "#d8807a", "#ffe9e2"],
+					["#040304", "#121013", "#242327", "#37363b", "#48474a", "#7a7874", "#f6f1ea"],
+					["#0b080e", "#372d3c", "#7a7390", "#aeaacb", "#d9d5ee", "#f0eefb", "#ffffff"],
+				],
+				etc: [
+					["#0b0002", "#2b0309", "#560a19", "#85142a", "#a82f45", "#dc6a7e", "#ffeef0"],
+					["#140803", "#4a2a13", "#8a6234", "#c99a58", "#edcf83", "#fff3b0", "#fffff0"],
+					["#0e0504", "#47241c", "#85563f", "#b8957a", "#d8c1a4", "#f2e4ca", "#fffcf2"],
+					["#02060d", "#0d2f4c", "#1a7b9b", "#39c3d8", "#5be6fc", "#a4fdfc", "#f8fef6"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.4984,
+			mouth: {
+				y: 0.6036,
+				width: 0.0656,
+			},
+			nose: {
+				y: 0.5552,
+			},
+			eyes: {
+				sides: "right",
+				faceCenterXToEyeDistance: 0.0496,
+				width: 0.0804,
+				y: 0.4984,
+			},
+			unitinu: {
+				faceChinY: 0.664,
+				upAngle: 4,
+				downPadding: 0.05,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				etc: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+			},
+		},
+	},
+
 	kanata: {
 		enabled: true,
 		name: {
