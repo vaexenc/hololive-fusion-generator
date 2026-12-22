@@ -1680,8 +1680,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.0404,
-				width: 0.0896,
+				faceCenterXToEyeDistance: 0.0462,
+				width: 0.078,
 				y: 0.3908,
 			},
 			unitinu: {
@@ -1708,9 +1708,6 @@ export const talents: Record<string, Talent> = {
 					},
 				],
 				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
 					{
 						levels: [0, 45, 91, 128, 166, 210, 255],
 					},
