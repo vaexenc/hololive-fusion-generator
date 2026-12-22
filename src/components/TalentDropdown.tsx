@@ -1,6 +1,9 @@
-import {useEffect, useRef, type KeyboardEvent, type MouseEvent} from "react";
+import ClearIcon from "@material-design-icons/svg/outlined/close.svg?react";
+import SearchIcon from "@material-design-icons/svg/outlined/search.svg?react";
+import {useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent} from "react";
 import {getFullNameStringById} from "../lib/name.ts";
-import {talentIds} from "../lib/selection.ts";
+import {searchTalents} from "../lib/search.ts";
+import {stepTalent} from "../lib/selection.ts";
 import {getTalentImageUrl} from "../lib/talent.ts";
 
 interface TalentDropdownProps {
@@ -12,25 +15,37 @@ interface TalentDropdownProps {
 	talentId: string;
 	/** Picks a talent and leaves the list open. */
 	onPick: (talentId: string) => void;
-	onStep: (step: 1 | -1) => void;
 	onClose: () => void;
 }
 
-export function TalentDropdown({id, label, isOpen, talentId, onPick, onStep, onClose}: TalentDropdownProps) {
+export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: TalentDropdownProps) {
+	const [query, setQuery] = useState("");
+	const [hasSteppedSinceSearch, setHasSteppedSinceSearch] = useState(false);
+	const searchRef = useRef<HTMLInputElement>(null);
 	const entriesRef = useRef<HTMLDivElement>(null);
 	const highlightedRef = useRef<HTMLDivElement>(null);
 
-	// Center the current talent in the list, also while the list is hidden.
+	// Each opening starts with the full list.
+	if (!isOpen && query) setQuery("");
+
+	const matches = searchTalents(query);
+	// Typing highlights the best match without picking it. The arrow keys pick as they go.
+	const highlightedId = query.trim() && !hasSteppedSinceSearch ? matches[0] : talentId;
+
+	// Center the highlighted talent in the list, also while the list is hidden.
 	useEffect(() => {
 		const entries = entriesRef.current;
 		const entry = highlightedRef.current;
 		if (!entries || !entry) return;
 		entries.scrollTop = entry.offsetTop - entries.offsetHeight / 2 + entry.offsetHeight / 2;
-	}, [talentId, isOpen]);
+	}, [highlightedId, query, isOpen]);
 
-	// The open list holds focus, so arrow keys reach it and screen readers follow the current talent.
+	// The open dropdown holds focus, so keys reach it and screen readers follow the highlighted talent. On touch
+	// screens that's the list, as focus in the search field would bring up the keyboard.
 	useEffect(() => {
-		if (isOpen) entriesRef.current!.focus({preventScroll: true});
+		if (!isOpen) return;
+		const isTouch = window.matchMedia("(pointer: coarse)").matches;
+		(isTouch ? entriesRef : searchRef).current!.focus({preventScroll: true});
 	}, [isOpen]);
 
 	function getOptionId(entryId: string): string {
@@ -43,34 +58,113 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onStep, onC
 		onClose();
 	}
 
+	function onQueryChange(newQuery: string) {
+		setQuery(newQuery);
+		setHasSteppedSinceSearch(false);
+	}
+
+	function clearSearch() {
+		onQueryChange("");
+		searchRef.current!.focus({preventScroll: true});
+	}
+
 	// Selection follows the arrow keys, as the fusion updates live.
+	function pickAndStay(entryId: string) {
+		onPick(entryId);
+		setHasSteppedSinceSearch(true);
+	}
+
 	function onKeyDown(event: KeyboardEvent) {
-		if (event.key === "ArrowUp") onStep(-1);
-		else if (event.key === "ArrowDown") onStep(1);
-		else if (event.key === "Home") onPick(talentIds[0]);
-		else if (event.key === "End") onPick(talentIds[talentIds.length - 1]);
-		else if (event.key === "Enter" || event.key === "Escape") onClose();
-		else return;
+		// Enter also confirms text in Japanese keyboards.
+		if (event.nativeEvent.isComposing) return;
+		if (event.key === "Escape") {
+			onClose();
+		} else if (event.key === "Enter") {
+			if (highlightedId) {
+				onPick(highlightedId);
+				onClose();
+			}
+		} else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+			if (highlightedId) pickAndStay(stepTalent(highlightedId, event.key === "ArrowUp" ? -1 : 1, matches));
+		} else if ((event.key === "Home" || event.key === "End") && !query) {
+			// With text in the search field, these move the cursor.
+			pickAndStay(matches[event.key === "Home" ? 0 : matches.length - 1]);
+		} else {
+			return;
+		}
 		event.preventDefault();
 	}
 
+	// Tab, or a press outside, takes focus away.
+	function onBlur(event: FocusEvent) {
+		if (!event.currentTarget.contains(event.relatedTarget)) onClose();
+	}
+
+	const highlightedOptionId = highlightedId && getOptionId(highlightedId);
+
 	return (
-		<div className={`relative z-500 w-full self-start ${isOpen ? "visible" : "invisible"}`}>
-			<div className="absolute z-100 w-full rounded-b-lg bg-[linear-gradient(rgba(95%,95%,95%,0.9),rgba(85%,85%,85%,0.85))] wide:bg-[linear-gradient(rgba(100%,100%,100%,0.5),rgba(90%,90%,90%,0.05))]">
+		<div
+			onKeyDown={onKeyDown}
+			onBlur={onBlur}
+			// Clicks that reach the document close the dropdown.
+			onClick={(event) => event.stopPropagation()}
+			className={`relative z-500 w-full self-start ${isOpen ? "visible" : "invisible"}`}
+		>
+			<div className="absolute z-100 w-full rounded-b-lg bg-[linear-gradient(rgba(95%,95%,95%,0.9),rgba(85%,85%,85%,0.85))] pb-2 wide:bg-[linear-gradient(rgba(100%,100%,100%,0.5),rgba(90%,90%,90%,0.05))]">
+				<div className="relative mb-1">
+					<SearchIcon
+						aria-hidden
+						className="pointer-events-none absolute inset-y-0 left-2.5 my-auto size-6 fill-current drop-shadow-icon wide:left-4"
+					/>
+					<input
+						ref={searchRef}
+						type="text"
+						role="combobox"
+						aria-label="Search talents"
+						aria-expanded={isOpen}
+						aria-controls={id}
+						aria-autocomplete="list"
+						aria-activedescendant={highlightedOptionId}
+						placeholder="Search"
+						autoComplete="off"
+						autoCorrect="off"
+						autoCapitalize="none"
+						spellCheck={false}
+						enterKeyHint="done"
+						value={query}
+						onChange={(event) => onQueryChange(event.target.value)}
+						// The line below stands in for the focus ring. The indent leaves room for the text shadow.
+						className="h-10 w-full border-b border-white/40 pr-10 pl-11 indent-2 text-shadow-box placeholder:text-white/80 focus:border-white focus:shadow-none focus:outline-none"
+					/>
+					{query && (
+						<button
+							type="button"
+							title="Clear search"
+							aria-label="Clear search"
+							// Tab leaves the dropdown, also with text in the field.
+							tabIndex={-1}
+							// Keeps focus in the field, so a phone's keyboard stays up.
+							onMouseDown={(event) => event.preventDefault()}
+							onClick={clearSearch}
+							className="absolute top-0 right-0 size-10 cursor-pointer p-2 wide:hover:scale-120 wide:active:scale-90"
+						>
+							<ClearIcon aria-hidden className="size-full fill-current drop-shadow-icon" />
+						</button>
+					)}
+				</div>
 				<div
 					ref={entriesRef}
 					id={id}
 					role="listbox"
 					tabIndex={-1}
 					aria-label={label}
-					aria-activedescendant={getOptionId(talentId)}
-					onKeyDown={onKeyDown}
-					// Tab, or a press outside, takes focus away.
-					onBlur={onClose}
-					className="relative my-2 max-h-96 overflow-y-auto wide:max-h-60 wide:scrollbar-light"
+					aria-activedescendant={highlightedOptionId}
+					// Keeps focus in the search field, so that typing works after scrolling with the scrollbar.
+					onMouseDown={(event) => event.button === 0 && event.preventDefault()}
+					className="relative max-h-80 overflow-y-auto wide:max-h-52 wide:scrollbar-light"
 				>
-					{talentIds.map((entryId) => {
-						const isHighlighted = entryId === talentId;
+					{matches.map((entryId) => {
+						const isHighlighted = entryId === highlightedId;
 						return (
 							<div
 								key={entryId}
@@ -100,6 +194,9 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onStep, onC
 						);
 					})}
 				</div>
+				<p role="status" className="px-3 py-1 text-center empty:p-0">
+					{matches.length === 0 && "No results"}
+				</p>
 			</div>
 		</div>
 	);

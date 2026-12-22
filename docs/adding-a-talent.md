@@ -2,7 +2,7 @@
 
 How fusions are drawn, what files and data a new talent needs, and how to check the result.
 
-The project calls characters "talents". A talent's id is a short lowercase name (`gura`, `calli`) used as the key in `talents.ts`, as the image folder name and in URL parameters (`?f=gura&s=calli`).
+The project calls characters "talents". A talent's id is a short lowercase name (`gura`, `calli`) used as the key in `talents.ts`, as the image folder name and in URL parameters (`?f=gura&s=calli`). The talent search in the dropdown also finds talents by id.
 
 ## How a fusion is drawn
 

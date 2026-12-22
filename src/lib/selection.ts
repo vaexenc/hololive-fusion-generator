@@ -8,9 +8,9 @@ export const talentIds = getTalentIdsEnabled();
 export type TalentPair = readonly [string, string];
 export type Side = 0 | 1;
 
-/** The talent `step` places away from `id` in dropdown order, wrapping around. */
-export function stepTalent(id: string, step: number): string {
-	return talentIds[mod(talentIds.indexOf(id) + step, talentIds.length)];
+/** The talent `step` places away from `id` in `ids` (by default the dropdown order), wrapping around. */
+export function stepTalent(id: string, step: number, ids: readonly string[] = talentIds): string {
+	return ids[mod(ids.indexOf(id) + step, ids.length)];
 }
 
 /** The pairs one arrow press away, on either side. */

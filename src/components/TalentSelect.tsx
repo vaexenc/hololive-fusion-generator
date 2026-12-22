@@ -86,7 +86,6 @@ export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: Talen
 						isOpen={isOpen}
 						talentId={talentId}
 						onPick={onSelect}
-						onStep={onStep}
 						onClose={closeDropdown}
 					/>
 					<div
