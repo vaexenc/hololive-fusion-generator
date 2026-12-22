@@ -28,7 +28,7 @@ The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven light
 
 The generated WebPs are included. To rebuild them with ImageMagick 7, put the original `gura-base-new.png`, `ollie-base-new.png`, `towa.png`, `botan.png` and `7188.png` (Suisei) in `_ignore/` and run `node scripts/prepare-tonal.js`. To rebuild only Towa, run `node scripts/prepare-tonal.js towa`. The script uses the existing clean bases for the facial patches. Ollie's `tonal-base.webp` was repaired by hand after that, so rebuilding Ollie undoes the repair.
 
-For a body with independently shaded grayscale masks, set `second.maskShading` to `true` and measure `levels` on those masks. Botan, Polka, Nene, Reine, Lamy, Aqua, Mio, Kanata, Fauna, La+, Moona, Matsuri, Iroha, Lui, Flare, Iofi, Sana, IRyS, Kanade, Risu, Aki, Bae, Chloe, Ayame, Shion, Luna, Watame, Noel, Subaru, Marine, Zeta, Kaela, Kobo, and Ollie use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
+For a body with independently shaded grayscale masks, set `second.maskShading` to `true` and measure `levels` on those masks. Botan, Polka, Nene, Reine, Lamy, Aqua, Mio, Kanata, Fauna, La+, Moona, Matsuri, Iroha, Lui, Flare, Iofi, Sana, IRyS, Kanade, Risu, Aki, Bae, Chloe, Ayame, Shion, Luna, Watame, Noel, Subaru, Marine, Zeta, Kaela, Kobo, Ollie, and Ame use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
 
 ## Checklist
 
@@ -54,13 +54,13 @@ Each talent's images go in its own folder, `static/images/talents/<id>/`, named 
 | `original.webp` | same as base | RGB | The untouched portrait. |
 | `base.webp` | 1000×1000 | RGB | The portrait with eyes, mouth and nose painted out. Keep the blush. |
 | `medium.webp` | 500×500 | RGB | Picker thumbnail. A resize of `original`. |
-| `small.webp` | 100×100 | RGB | Dropdown thumbnail. Usually a resize of `original`; Ame's is a tighter crop. |
+| `small.webp` | 100×100 | RGB | Dropdown thumbnail. Usually a resize of `original`; Ame's is a chibi drawing. |
 | `hair-N.webp`, `body-N`, `etc-N` | same as base | RGBA | Grayscale recolor masks (see below). N counts from 0. |
 | `eye-left.webp` | any | RGBA | The viewer's-left eye, cropped, transparent outside. Keep lashes and eye decorations. Exclude eyebrows and separate eyelid crease lines. |
 | `eye-right.webp` | same as eye-left | RGBA | Only when the eyes clearly differ: a different shape or color (Ollie, IRyS), different markings (Polka), or distinct highlight shapes such as stars on opposite sides (Suisei, Iofi). Ordinary highlight dots or glints on opposite sides and small differences at the edges don't count; leave the file out and the app mirrors `eye-left`. Save it already mirrored, so it looks like a left eye. Check both cutouts against a skin-colored background for stray lines above the lashes. |
 | `mouth-blend-sub.webp` | any | RGB | Dark parts of the mouth, on black. Drawn with "difference" blending. |
 | `mouth-blend-add.webp` | same as sub | RGB | Light parts of the mouth, on black. Drawn with additive blending. |
-| `mouth-cutout.webp` | same as sub | RGBA | An opaque open mouth, drawn normally (Ame, Okayu, Ollie, Pekora). |
+| `mouth-cutout.webp` | same as sub | RGBA | An opaque open mouth, drawn normally (Okayu, Ollie, Pekora). |
 | `nose-sub.webp` | any | RGB | Dark parts of the nose, on black. |
 | `nose-add.webp` | same as nose-sub | RGB | Light parts of the nose, on black. |
 
