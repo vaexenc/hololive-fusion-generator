@@ -3156,6 +3156,101 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	zeta: {
+		enabled: true,
+		name: {
+			last: "vestia",
+			first: "zeta",
+			lastBefore: "ves",
+			lastAfter: "tia",
+			firstBefore: "ze",
+			firstAfter: "ta",
+		},
+		first: {
+			mouth: {
+				x: 0.4953,
+				y: 0.4615,
+				width: 0.9813,
+				hasCutout: true,
+			},
+			nose: {
+				x: 0.4375,
+				y: 0.5714,
+				hasSub: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.1992,
+				xRight: 0.8789,
+				y: 0.6503,
+			},
+			palettes: {
+				hair: [["#100a0f", "#3f343b", "#65616c", "#9b97a3", "#bbb7c2", "#e7e3ea", "#ffffff"]],
+				body: [
+					["#140709", "#6c5e61", "#aaa5a7", "#d6d1d3", "#f3f0f0", "#fcfafa", "#ffffff"],
+					["#060203", "#130e0f", "#241e20", "#393135", "#4a4247", "#625b60", "#f2eef0"],
+					["#150604", "#4a3932", "#867a71", "#a99886", "#baab9a", "#d3c7b4", "#fffaee"],
+				],
+				etc: [
+					["#120c14", "#43455b", "#5b668f", "#6f82c8", "#859ae5", "#a8b7fa", "#f6f8ff"],
+					["#120605", "#33201e", "#4d3a36", "#66504a", "#7e655c", "#b5a095", "#f6ebe2"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.5005,
+			mouth: {
+				y: 0.5065,
+				width: 0.0525,
+			},
+			nose: {
+				y: 0.463,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0495,
+				width: 0.087,
+				y: 0.4025,
+			},
+			unitinu: {
+				faceChinY: 0.565,
+				upAngle: 4,
+				downPadding: 0.04,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+						highlightLimit: 0.8,
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+						highlightLimit: 0.42,
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+						highlightLimit: 0.8,
+					},
+				],
+				etc: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+						highlightLimit: 0.85,
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+			},
+		},
+	},
+
 	calli: {
 		enabled: true,
 		name: {
