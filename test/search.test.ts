@@ -42,4 +42,28 @@ describe("searchTalents()", () => {
 	it("reads full-width letters", () => {
 		expect(searchTalents("ｓｏｒａ")).toEqual(["sora"]);
 	});
+
+	it("allows typos if nothing matches exactly", () => {
+		expect(searchTalents("fubki")).toEqual(["fubuki"]);
+		expect(searchTalents("korrone")).toEqual(["korone"]);
+		expect(searchTalents("pekola")).toEqual(["pekora"]);
+		expect(searchTalents("suisie")).toEqual(["suisei"]);
+		expect(searchTalents("amelai watson")).toEqual(["ame"]);
+	});
+
+	it("allows typos in unfinished names", () => {
+		expect(searchTalents("takanasi")).toEqual(["kiara"]);
+		expect(searchTalents("hosho")[0]).toBe("marine");
+	});
+
+	it("puts the closest name first and leaves out names with more typos", () => {
+		expect(searchTalents("hato")).toEqual(["haato", "bae"]);
+		expect(searchTalents("kanada")).toEqual(["kanata", "kanade"]);
+	});
+
+	it("allows no typos in very short words and only one in short ones", () => {
+		expect(searchTalents("xo")).toEqual([]);
+		expect(searchTalents("zzz")).toEqual([]);
+		expect(searchTalents("gxxa")).toEqual([]);
+	});
 });
