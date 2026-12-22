@@ -1162,7 +1162,7 @@ export const talents: Record<string, Talent> = {
 			mouth: {
 				x: 0.5,
 				y: 0.47619047619047616,
-				width: 0.8048780487804879,
+				width: 1.6097560975609757,
 				hasSub: true,
 				hasAdd: true,
 			},
