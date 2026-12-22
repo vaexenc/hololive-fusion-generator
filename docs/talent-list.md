@@ -7,9 +7,9 @@ HOLOSTARS excluded for now. Names are family name first, as the app shows them, 
 | hololive Japan | 35 | 8 | 30 |
 | hololive DEV_IS | 9 | 1 | 1 |
 | hololive Indonesia | 9 | 0 | 9 |
-| hololive English | 16 | 4 | 11 |
+| hololive English | 16 | 4 | 12 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **51** |
+| **Total** | **69** | **19** | **52** |
 
 ## hololive Japan
 
@@ -178,7 +178,7 @@ IRyS and the remaining Council members now form the unit Promise.
 | Tsukumo Sana | 2021-08-22 | Graduated 2022-07-31 | ✅ |
 | Ceres Fauna | 2021-08-22 | Graduated 2025-01-04 | ✅ |
 | Ouro Kronii | 2021-08-22 | Active, now in Promise |  |
-| Nanashi Mumei | 2021-08-22 | Graduated 2025-04-28 |  |
+| Nanashi Mumei | 2021-08-22 | Graduated 2025-04-28 | ✅ |
 | Hakos Baelz | 2021-08-22 | Active, now in Promise | ✅ |
 
 ### Advent
