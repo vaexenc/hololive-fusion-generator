@@ -4,12 +4,12 @@ HOLOSTARS excluded for now. Names are family name first, as the app shows them, 
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
-| hololive Japan | 35 | 8 | 25 |
+| hololive Japan | 35 | 8 | 26 |
 | hololive DEV_IS | 9 | 1 | 1 |
 | hololive Indonesia | 9 | 0 | 6 |
 | hololive English | 16 | 4 | 9 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **41** |
+| **Total** | **69** | **19** | **42** |
 
 ## hololive Japan
 
@@ -72,7 +72,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 | Kiryu Coco | 2019-12-28 | Graduated 2021-07-01 | ✅ |
 | Tsunomaki Watame | 2019-12-29 | Active |  |
 | Tokoyami Towa | 2020-01-03 | Active | ✅ |
-| Himemori Luna | 2020-01-04 | Active |  |
+| Himemori Luna | 2020-01-04 | Active | ✅ |
 
 ### Gen 5 (NePoLaBo)
 

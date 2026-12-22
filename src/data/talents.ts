@@ -1401,6 +1401,108 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	luna: {
+		enabled: true,
+		name: {
+			last: "himemori",
+			first: "luna",
+			lastBefore: "hime",
+			lastAfter: "mori",
+			firstBefore: "lu",
+			firstAfter: "na",
+		},
+		first: {
+			eyes: {
+				areDifferent: true,
+				xLeft: 0.023,
+				xRight: 0.9713,
+				y: 0.5648,
+			},
+			nose: {
+				x: 0.6,
+				y: 0.45,
+				hasSub: true,
+			},
+			mouth: {
+				x: 0.5062,
+				y: 0.5,
+				width: 0.875,
+				hasSub: true,
+			},
+			palettes: {
+				hair: [
+					["#1c0a1a", "#672f5c", "#bb74ae", "#f19dce", "#fdb8dc", "#fdd9ea", "#fff6fa"],
+					["#150f22", "#443356", "#7f71a0", "#a9a8dc", "#bdcaf0", "#dde4fb", "#fafcff"],
+				],
+				body: [
+					["#1f0b18", "#5c2a48", "#a5708f", "#ecbfe0", "#ffdcef", "#fff0f8", "#ffffff"],
+					["#150e1c", "#463450", "#7f7596", "#b8bddf", "#ebe8f6", "#fdfafd", "#ffffff"],
+					["#240410", "#6a1636", "#9c3560", "#c4538c", "#dd74ac", "#f0a8cc", "#fff0f6"],
+				],
+				etc: [
+					["#280a1c", "#6a1c40", "#ae4470", "#f3769e", "#fd9ab4", "#ffd3e2", "#fffafc"],
+					["#2a0d10", "#6e3026", "#b0684a", "#eda273", "#fcd98a", "#fff0b8", "#fffdf2"],
+					["#151028", "#40305a", "#756a9e", "#a79cd6", "#d3c9ee", "#f6f2fc", "#ffffff"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.499,
+			mouth: {
+				y: 0.555,
+				width: 0.0555,
+			},
+			nose: {
+				y: 0.508,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0427,
+				width: 0.0725,
+				y: 0.4635,
+			},
+			unitinu: {
+				faceChinY: 0.621,
+				upAngle: 4,
+				downPadding: 0.05,
+				rightTrimTop: 0.026,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				etc: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+			},
+		},
+	},
+
 	botan: {
 		enabled: true,
 		name: {
