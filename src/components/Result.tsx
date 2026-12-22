@@ -1,8 +1,10 @@
 import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
+import SaveIcon from "@material-design-icons/svg/outlined/file_download.svg?react";
 import MirrorIcon from "@material-design-icons/svg/outlined/flip.svg?react";
 import SwapIcon from "@material-design-icons/svg/outlined/swap_horiz.svg?react";
 import {useEffect, useRef, useState} from "react";
-import {drawFusion, portraitSize, prefetchFusions} from "../lib/draw.ts";
+import {downloadFile} from "../lib/download.ts";
+import {createFusionPng, drawFusion, portraitSize, prefetchFusions} from "../lib/draw.ts";
 import {getFullNameStringById, getFusionStringByIds} from "../lib/name.ts";
 import {getNeighborPairs, type TalentPair} from "../lib/selection.ts";
 import type {UnitinuType} from "../lib/unitinu.ts";
@@ -77,6 +79,12 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}
 			.catch((error: unknown) => console.error("Could not render fusion", error));
 	}, [id1, id2, unitinuType, canvasSize, revision]);
 
+	function save() {
+		createFusionPng(id1, id2, unitinuType)
+			.then((png) => downloadFile(png, `${fusionName}.png`))
+			.catch((error: unknown) => console.error("Could not save fusion", error));
+	}
+
 	// In mirror mode a flipped copy of the name is clipped to the other half.
 	const nameClasses = "absolute top-0 w-full [word-break:break-word]";
 	const mirrorClasses = {
@@ -88,7 +96,7 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}
 	return (
 		<section className="order-3 m-1 flex basis-[70%] flex-col items-center p-1 text-white text-shadow-box tall:mt-4 tall:basis-[80%] wide:order-2 wide:mx-8 wide:my-auto wide:grow wide:basis-full wide:p-0">
 			<h2 className="sr-only">Fusion</h2>
-			<div className="relative w-full">
+			<div className="group relative w-full">
 				<canvas
 					ref={canvasRef}
 					width={portraitSize}
@@ -107,6 +115,14 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}
 				<div
 					aria-hidden
 					className={`pointer-events-none absolute inset-0 bg-[url(/images/loading-indicator.webp)] bg-size-[40%] bg-center bg-no-repeat ${isLoading ? "opacity-100 transition-opacity delay-200 starting:opacity-0" : "opacity-0"}`}
+				/>
+				{/* Shows while the pointer is on the portrait. Touchscreens can't hover, so there it's always visible. */}
+				<IconButton
+					Icon={SaveIcon}
+					title="Save image"
+					onClick={save}
+					className="absolute top-1 right-0 size-10 p-1"
+					iconClassName="opacity-0 transition-opacity group-hover:opacity-100 group-has-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
 				/>
 			</div>
 			<div

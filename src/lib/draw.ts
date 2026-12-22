@@ -803,3 +803,12 @@ export async function drawFusion(
 	paintPortrait(canvasDOM, getPortrait(fusion, id2, unitinuType), size);
 	return true;
 }
+
+/** The fusion as a full-size PNG, however small the page shows it. */
+export async function createFusionPng(id1: string, id2: string, unitinuType: UnitinuType): Promise<Blob> {
+	const canvas = document.createElement("canvas");
+	paintPortrait(canvas, getPortrait(await getFusion(id1, id2), id2, unitinuType), portraitSize);
+	return new Promise((resolve, reject) => {
+		canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("The canvas gave no image"))));
+	});
+}
