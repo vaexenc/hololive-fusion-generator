@@ -4,12 +4,12 @@ HOLOSTARS excluded for now. Names are family name first, as the app shows them, 
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
-| hololive Japan | 35 | 8 | 27 |
+| hololive Japan | 35 | 8 | 28 |
 | hololive DEV_IS | 9 | 1 | 1 |
 | hololive Indonesia | 9 | 0 | 6 |
 | hololive English | 16 | 4 | 9 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **43** |
+| **Total** | **69** | **19** | **44** |
 
 ## hololive Japan
 
@@ -61,7 +61,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 | Usada Pekora | 2019-07-17 | Active | ✅ |
 | Uruha Rushia | 2019-07-18 | Contract terminated 2022-02-24 |  |
 | Shiranui Flare | 2019-08-07 | Active | ✅ |
-| Shirogane Noel | 2019-08-08 | Active |  |
+| Shirogane Noel | 2019-08-08 | Active | ✅ |
 | Houshou Marine | 2019-08-11 | Active |  |
 
 ### Gen 4 (holoForce)
