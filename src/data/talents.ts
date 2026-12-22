@@ -1326,6 +1326,109 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	watame: {
+		enabled: true,
+		name: {
+			last: "tsunomaki",
+			first: "watame",
+			lastBefore: "tsuno",
+			lastAfter: "maki",
+			firstBefore: "wata",
+			firstAfter: "tame",
+		},
+		first: {
+			mouth: {
+				x: 0.5070422535211268,
+				y: 0.6071428571428571,
+				width: 0.971830985915493,
+				hasSub: true,
+			},
+			nose: {
+				x: 0.5,
+				y: 0.7857142857142857,
+				hasSub: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.09671532846715329,
+				xRight: 0.9142335766423357,
+				y: 0.6009389671361502,
+			},
+			palettes: {
+				hair: [["#2e2012", "#8a6f42", "#dcca94", "#fbf1bf", "#fef7d2", "#fffce8", "#ffffff"]],
+				body: [
+					["#1d1518", "#7b6a70", "#c6bac4", "#f4eff0", "#fffbfa", "#ffffff", "#ffffff"],
+					["#060405", "#191514", "#2f2a28", "#453d3b", "#6b5f5e", "#a2989a", "#fbf6f4"],
+					["#221814", "#86736a", "#cdc0b8", "#f6f0ec", "#fffdfb", "#ffffff", "#ffffff"],
+				],
+				etc: [
+					["#160104", "#4f0a0e", "#8a1519", "#c02a2e", "#e2504b", "#ff9482", "#fff0e8"],
+					["#2a0f10", "#7a3936", "#c9747a", "#fb9c98", "#ffb9b2", "#ffd9d3", "#fff8f4"],
+					["#0b0806", "#27221b", "#453f35", "#645d51", "#8d8475", "#cfc6a8", "#fffbea"],
+					["#2b1a14", "#7d6154", "#c4ab9a", "#f1e1d4", "#fbf1e6", "#fffaf0", "#ffffff"],
+					["#1d0f08", "#5e4526", "#a8935a", "#e3d595", "#f7efc0", "#fffce0", "#ffffff"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.4588,
+			mouth: {
+				y: 0.496,
+				width: 0.055,
+			},
+			nose: {
+				y: 0.434,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0404,
+				width: 0.0896,
+				y: 0.3908,
+			},
+			unitinu: {
+				faceChinY: 0.5505,
+				upAngle: 4.9,
+				downPadding: 0.04,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				etc: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+			},
+		},
+	},
+
 	towa: {
 		enabled: true,
 		name: {
