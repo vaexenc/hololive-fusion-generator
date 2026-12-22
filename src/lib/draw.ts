@@ -744,26 +744,62 @@ export function prefetchFusions(pairs: readonly TalentPair[]): void {
 	}
 }
 
+/** The width and height of a full-size portrait. */
+export const portraitSize = 1000;
+
+/** The fusion or, in mirror mode, its mirrored version, which can have another size. */
+function getPortrait(fusion: HTMLCanvasElement, id2: string, unitinuType: UnitinuType): HTMLCanvasElement {
+	return unitinuType.side === "none" ? fusion : createUnitinu(fusion, unitinuType, getTalentById(id2).second);
+}
+
+/**
+ * Shrinks a picture in steps that end at twice the target size or less, for the caller to do the last one.
+ * Browsers that ignore imageSmoothingQuality (Firefox) skip pixels when they shrink a picture further at
+ * once. All steps after the first are exact halves, which keeps small sizes sharp.
+ */
+function shrinkInSteps(picture: HTMLCanvasElement, targetWidth: number, targetHeight: number): HTMLCanvasElement {
+	let scale = 1;
+	while (targetWidth * scale * 2 < picture.width) scale *= 2;
+	for (; scale > 1; scale /= 2) {
+		const step = document.createElement("canvas");
+		step.width = Math.round(targetWidth * scale);
+		step.height = Math.round(targetHeight * scale);
+		const ctx = get2d(step);
+		ctx.imageSmoothingQuality = "high";
+		ctx.drawImage(picture, 0, 0, step.width, step.height);
+		picture = step;
+	}
+	return picture;
+}
+
+/** Resizes the canvas to a square and fits the portrait into it, on white. */
+function paintPortrait(canvas: HTMLCanvasElement, portrait: HTMLCanvasElement, size: number): void {
+	canvas.width = size;
+	canvas.height = size;
+	drawBg(canvas);
+	const ctx = get2d(canvas);
+	ctx.imageSmoothingQuality = "high";
+	const {width: w, height: h} = resizeToContain(size, size, portrait.width, portrait.height);
+	ctx.drawImage(shrinkInSteps(portrait, w, h), getAlignPos(size, w, 0.5), getAlignPos(size, h, 1), w, h);
+}
+
 let currentDrawId = 0;
 
 /**
  * Draws the fusion of id1's features onto id2's body into canvasDOM, and resolves to whether it
- * did: a call that a newer one overtakes while loading gives up without drawing.
+ * did: a call that a newer one overtakes while loading gives up without drawing. The canvas becomes
+ * `size` pixels wide and high just before the draw, as resizing clears it.
  */
 export async function drawFusion(
 	canvasDOM: HTMLCanvasElement,
 	id1: string,
 	id2: string,
 	unitinuType: UnitinuType,
+	size = canvasDOM.width,
 ): Promise<boolean> {
 	const drawId = ++currentDrawId;
-	const ctx = get2d(canvasDOM);
 	const fusion = await getFusion(id1, id2);
 	if (currentDrawId !== drawId) return false;
-	const drawSecond = getTalentById(id2).second;
-	const portrait = unitinuType.side === "none" ? fusion : createUnitinu(fusion, unitinuType, drawSecond);
-	drawBg(canvasDOM);
-	const {width: w, height: h} = resizeToContain(canvasDOM.width, canvasDOM.height, portrait.width, portrait.height);
-	ctx.drawImage(portrait, getAlignPos(canvasDOM.width, w, 0.5), getAlignPos(canvasDOM.height, h, 1), w, h);
+	paintPortrait(canvasDOM, getPortrait(fusion, id2, unitinuType), size);
 	return true;
 }

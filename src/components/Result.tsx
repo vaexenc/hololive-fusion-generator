@@ -2,7 +2,7 @@ import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
 import MirrorIcon from "@material-design-icons/svg/outlined/flip.svg?react";
 import SwapIcon from "@material-design-icons/svg/outlined/swap_horiz.svg?react";
 import {useEffect, useRef, useState} from "react";
-import {drawFusion, prefetchFusions} from "../lib/draw.ts";
+import {drawFusion, portraitSize, prefetchFusions} from "../lib/draw.ts";
 import {getFullNameStringById, getFusionStringByIds} from "../lib/name.ts";
 import {getNeighborPairs, type TalentPair} from "../lib/selection.ts";
 import type {UnitinuType} from "../lib/unitinu.ts";
@@ -40,21 +40,42 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	// The pair the canvas shows. It lags behind while a new pair's images load.
 	const [drawnPairKey, setDrawnPairKey] = useState("");
+	const [canvasSize, setCanvasSize] = useState(portraitSize);
 	const [id1, id2] = pair;
 	const isLoading = drawnPairKey !== id1 + " " + id2;
 	const fusionName = getFusionStringByIds(id1, id2);
 	const {side} = unitinuType;
 
+	// The canvas gets one pixel per screen pixel it covers. Leaving the scaling to the browser makes thin lines jagged.
+	useEffect(() => {
+		const canvas = canvasRef.current!;
+		let pixelRatio: MediaQueryList | undefined;
+		const measure = () => {
+			// Zooming, or moving the window to another monitor, can change the pixel ratio alone.
+			pixelRatio?.removeEventListener("change", measure);
+			pixelRatio = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+			pixelRatio.addEventListener("change", measure);
+			const screenPixels = Math.round(canvas.getBoundingClientRect().width * window.devicePixelRatio);
+			setCanvasSize(Math.min(screenPixels, portraitSize));
+		};
+		const observer = new ResizeObserver(measure);
+		observer.observe(canvas);
+		return () => {
+			observer.disconnect();
+			pixelRatio?.removeEventListener("change", measure);
+		};
+	}, []);
+
 	// drawFusion drops a draw that a newer one has overtaken, so quick clicks are safe.
 	useEffect(() => {
-		drawFusion(canvasRef.current!, id1, id2, unitinuType)
+		drawFusion(canvasRef.current!, id1, id2, unitinuType, canvasSize)
 			.then((drawn) => {
 				if (!drawn) return;
 				setDrawnPairKey(id1 + " " + id2);
 				prefetchFusions(getNeighborPairs([id1, id2]));
 			})
 			.catch((error: unknown) => console.error("Could not render fusion", error));
-	}, [id1, id2, unitinuType, revision]);
+	}, [id1, id2, unitinuType, canvasSize, revision]);
 
 	// In mirror mode a flipped copy of the name is clipped to the other half.
 	const nameClasses = "absolute top-0 w-full [word-break:break-word]";
@@ -70,8 +91,8 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}
 			<div className="relative w-full">
 				<canvas
 					ref={canvasRef}
-					width={1000}
-					height={1000}
+					width={portraitSize}
+					height={portraitSize}
 					role="img"
 					aria-label={`Fusion of ${getFullNameStringById(id1)} and ${getFullNameStringById(id2)}`}
 					aria-busy={isLoading}
