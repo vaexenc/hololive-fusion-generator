@@ -4272,6 +4272,82 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	shiori: {
+		enabled: true,
+		name: {
+			last: "novella",
+			first: "shiori",
+			lastBefore: "nove",
+			lastAfter: "vella",
+			firstBefore: "shio",
+			firstAfter: "ori",
+		},
+		first: {
+			mouth: {
+				x: 0.4942,
+				y: 0.4474,
+				width: 0.78,
+				hasCutout: true,
+			},
+			nose: {
+				x: 0.46,
+				y: 0.4706,
+				hasSub: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.2361,
+				xRight: 0.9485,
+				y: 0.4884,
+			},
+			palettes: {
+				hair: [
+					["#1c1220", "#66536b", "#a591a8", "#d2c2d4", "#ebdfeb", "#f9f2f9", "#ffffff"],
+					["#07060b", "#17161e", "#272631", "#3a3843", "#57545f", "#8d8893", "#e4dfe8"],
+				],
+				body: [
+					["#0b090c", "#262127", "#413b42", "#5c545d", "#7e747d", "#a99fa8", "#efe9ee"],
+					["#120c22", "#33264f", "#513f78", "#6f5a9c", "#9283b6", "#b9addb", "#efeafa"],
+					["#050509", "#14131a", "#24222c", "#3a3743", "#63606c", "#96929e", "#eceaf0"],
+				],
+				etc: [
+					["#261c23", "#83727e", "#c5b6c0", "#ece3e8", "#f8f3f6", "#fefcfd", "#ffffff"],
+					["#1d0705", "#6b2a14", "#ad5527", "#e0934a", "#f3b76c", "#fbdba3", "#fff6e6"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.5005,
+			mouth: {
+				y: 0.4925,
+				width: 0.062,
+			},
+			nose: {
+				y: 0.448,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0415,
+				width: 0.083,
+				y: 0.384,
+			},
+			unitinu: {
+				faceChinY: 0.5575,
+				downPadding: 0.04,
+			},
+			maskShading: true,
+			masks: {
+				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				body: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.5},
+				],
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+			},
+		},
+	},
+
 	bijou: {
 		enabled: true,
 		name: {
