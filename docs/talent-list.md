@@ -7,9 +7,9 @@ HOLOSTARS excluded for now. Names are family name first, as the app shows them, 
 | hololive Japan | 35 | 8 | 30 |
 | hololive DEV_IS | 9 | 1 | 1 |
 | hololive Indonesia | 9 | 0 | 9 |
-| hololive English | 16 | 4 | 10 |
+| hololive English | 16 | 4 | 11 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **50** |
+| **Total** | **69** | **19** | **51** |
 
 ## hololive Japan
 
@@ -186,7 +186,7 @@ IRyS and the remaining Council members now form the unit Promise.
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
 | Novella Shiori | 2023-07-29 | Active |  |
-| Koseki Bijou | 2023-07-29 | Active |  |
+| Koseki Bijou | 2023-07-29 | Active | ✅ |
 | Ravencroft Nerissa | 2023-07-30 | Active | ✅ |
 | Abyssgard Fuwawa | 2023-07-30 | Active |  |
 | Abyssgard Mococo | 2023-07-30 | Active |  |

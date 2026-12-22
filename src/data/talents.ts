@@ -4169,6 +4169,98 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	bijou: {
+		enabled: true,
+		name: {
+			last: "koseki",
+			first: "bijou",
+			lastBefore: "kose",
+			lastAfter: "seki",
+			firstBefore: "bi",
+			firstAfter: "jou",
+		},
+		first: {
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.1346,
+				xRight: 0.9615,
+				y: 0.5833,
+			},
+			nose: {
+				x: 0.48,
+				y: 0.4667,
+				hasSub: true,
+			},
+			mouth: {
+				x: 0.5,
+				y: 0.55,
+				width: 1.33,
+				hasCutout: true,
+			},
+			palettes: {
+				hair: [
+					["#0d0a12", "#4c465a", "#9389a0", "#c5b8cb", "#dcd1e1", "#f1eaf5", "#ffffff"],
+					["#1c0614", "#6b2450", "#b2588f", "#e386b8", "#fba6cc", "#fdc9e2", "#fff3fa"],
+				],
+				body: [
+					["#1a0d14", "#6c5a66", "#bba9b6", "#e9dfe5", "#f6eff2", "#fdf9f9", "#ffffff"],
+					["#050308", "#17101a", "#291c26", "#3b2a33", "#5a4550", "#97818c", "#f3e9ee"],
+				],
+				etc: [
+					["#16040c", "#570f2c", "#95214e", "#c93a6c", "#ea6390", "#fba4bd", "#fff0f4"],
+					["#0c0920", "#2b2667", "#4f45a8", "#7667d8", "#9c92f0", "#c9c4fb", "#f7f6ff"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.4676,
+				width: 0.04,
+			},
+			nose: {
+				y: 0.4269,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0415,
+				width: 0.079,
+				y: 0.3756,
+			},
+			unitinu: {
+				faceChinY: 0.523,
+				downPadding: 0.045,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				etc: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+			},
+		},
+	},
+
 	nerissa: {
 		enabled: true,
 		name: {
