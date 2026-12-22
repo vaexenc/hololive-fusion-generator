@@ -3734,10 +3734,17 @@ export const talents: Record<string, Talent> = {
 					["#0c1935", "#254566", "#649dbe", "#a3dfee", "#c6f4f6", "#eeffff", "#ffffff"],
 				],
 				body: [
-					["#060d20", "#102442", "#1a456e", "#347ead", "#59b4da", "#b2edff", "#ffffff"],
-					["#0d1d39", "#1c527e", "#479ac9", "#91e1f4", "#c5f5ff", "#f6ffff", "#ffffff"],
+					["#070e18", "#14283f", "#1f4e73", "#34749e", "#5f9fc6", "#aed4e8", "#f6fcff"],
+					["#161b28", "#576072", "#adb4c1", "#e8eaee", "#f5f6f8", "#fefefe", "#ffffff"],
+					["#13161f", "#3f4554", "#747b8b", "#a5abb8", "#bec3cd", "#dde1e8", "#ffffff"],
+					["#0e1c33", "#25527a", "#4f97c2", "#8dcdea", "#b7e4f4", "#e2f6fc", "#ffffff"],
 				],
-				etc: [["#0d193a", "#18416a", "#2083b7", "#47c2ee", "#74e4ff", "#bafaff", "#ffffff"]],
+				etc: [
+					["#060a11", "#101b2b", "#1c2f46", "#2c4a69", "#54789b", "#a3c0d8", "#f2f8fc"],
+					["#0d193a", "#18416a", "#2083b7", "#47c2ee", "#74e4ff", "#bafaff", "#ffffff"],
+					["#0e1c33", "#25527a", "#4f97c2", "#8dcdea", "#b7e4f4", "#e2f6fc", "#ffffff"],
+					["#13161f", "#3f4554", "#747b8b", "#a5abb8", "#bec3cd", "#dde1e8", "#ffffff"],
+				],
 			},
 		},
 		second: {
