@@ -1,6 +1,5 @@
 import type {Talent} from "../lib/talent.ts";
 
-// Entry order is the dropdown order. docs/adding-a-talent.md explains every field.
 export const talents: Record<string, Talent> = {
 	sora: {
 		enabled: true,
