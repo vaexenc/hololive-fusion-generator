@@ -1262,9 +1262,9 @@ export const talents: Record<string, Talent> = {
 		first: {
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.069,
-				xRight: 0.881,
-				y: 0.5949,
+				xLeft: 0.0324,
+				xRight: 0.845,
+				y: 0.5727,
 			},
 			nose: {
 				x: 0.3089,
