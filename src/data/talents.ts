@@ -102,8 +102,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: true,
-				xLeft: 0.0603448275862069,
-				xRight: 0.978448275862069,
+				xLeft: 0.12,
+				xRight: 0.92,
 				y: 0.5294117647058824,
 			},
 			palettes: {
@@ -131,8 +131,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.03195488721804511,
-				width: 0.08007518796992481,
+				faceCenterXToEyeDistance: 0.037,
+				width: 0.069,
 				y: 0.39924812030075185,
 			},
 			unitinu: {
@@ -250,8 +250,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.11637931034482758,
-				xRight: 0.8663793103448276,
+				xLeft: 0.07,
+				xRight: 0.9,
 				y: 0.5355191256830601,
 			},
 			palettes: {
@@ -556,8 +556,8 @@ export const talents: Record<string, Talent> = {
 		first: {
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.10747663551401869,
-				xRight: 0.8738317757009346,
+				xLeft: 0.165,
+				xRight: 0.931,
 				y: 0.5827814569536424,
 			},
 			nose: {
@@ -568,7 +568,7 @@ export const talents: Record<string, Talent> = {
 			mouth: {
 				x: 0.4793814432989691,
 				y: 0.5517241379310345,
-				width: 0.9484536082474226,
+				width: 1.15,
 				hasSub: true,
 			},
 			palettes: {
@@ -655,8 +655,8 @@ export const talents: Record<string, Talent> = {
 		first: {
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.057692307692307696,
-				xRight: 0.9759615384615384,
+				xLeft: 0.07,
+				xRight: 0.89,
 				y: 0.4858757062146893,
 			},
 			nose: {
@@ -667,7 +667,7 @@ export const talents: Record<string, Talent> = {
 			mouth: {
 				x: 0.4965986394557823,
 				y: 0.4189189189189189,
-				width: 0.9455782312925171,
+				width: 0.85,
 				hasSub: true,
 				hasCutout: true,
 			},
@@ -772,8 +772,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.10894941634241245,
-				xRight: 0.9610894941634242,
+				xLeft: 0.15,
+				xRight: 0.91,
 				y: 0.5251396648044693,
 			},
 			palettes: {
@@ -803,8 +803,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.034,
-				width: 0.073,
+				faceCenterXToEyeDistance: 0.038,
+				width: 0.064,
 				y: 0.437,
 			},
 			unitinu: {
@@ -1089,8 +1089,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.18974358974358974,
-				xRight: 0.9179487179487179,
+				xLeft: 0.13,
+				xRight: 0.95,
 				y: 0.48872180451127817,
 			},
 			palettes: {
@@ -1120,8 +1120,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.046,
-				width: 0.071,
+				faceCenterXToEyeDistance: 0.043,
+				width: 0.078,
 				y: 0.421,
 			},
 			unitinu: {
@@ -1174,8 +1174,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.0641399416909621,
-				xRight: 0.9475218658892128,
+				xLeft: 0.11,
+				xRight: 0.89,
 				y: 0.4954954954954955,
 			},
 			palettes: {
@@ -1199,16 +1199,16 @@ export const talents: Record<string, Talent> = {
 		second: {
 			faceCenterX: 0.499,
 			mouth: {
-				y: 0.528,
-				width: 0.025,
+				y: 0.526,
+				width: 0.044,
 			},
 			nose: {
 				y: 0.482,
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.038,
-				width: 0.101,
+				faceCenterXToEyeDistance: 0.044,
+				width: 0.084,
 				y: 0.426,
 			},
 			unitinu: {
@@ -1593,8 +1593,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.0648854961832061,
-				xRight: 0.9694656488549618,
+				xLeft: 0.08,
+				xRight: 0.91,
 				y: 0.5531914893617021,
 			},
 			palettes: {
@@ -1624,8 +1624,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.036,
-				width: 0.079,
+				faceCenterXToEyeDistance: 0.039,
+				width: 0.071,
 				y: 0.298,
 			},
 			unitinu: {
@@ -1702,7 +1702,7 @@ export const talents: Record<string, Talent> = {
 			faceCenterX: 0.518,
 			mouth: {
 				y: 0.541,
-				width: 0.026,
+				width: 0.04,
 			},
 			nose: {
 				y: 0.501,
@@ -1710,7 +1710,7 @@ export const talents: Record<string, Talent> = {
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.036,
-				width: 0.065,
+				width: 0.07,
 				y: 0.454,
 			},
 			unitinu: {
@@ -1751,7 +1751,7 @@ export const talents: Record<string, Talent> = {
 			mouth: {
 				x: 0.48,
 				y: 0.3,
-				width: 0.94,
+				width: 1.6,
 				hasSub: true,
 				hasAdd: false,
 			},
@@ -1763,8 +1763,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.03896103896103896,
-				xRight: 0.948051948051948,
+				xLeft: 0.11,
+				xRight: 0.89,
 				y: 0.5064935064935064,
 			},
 			palettes: {
@@ -1794,8 +1794,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.03,
-				width: 0.07,
+				faceCenterXToEyeDistance: 0.036,
+				width: 0.061,
 				y: 0.488,
 			},
 			unitinu: {
@@ -1848,8 +1848,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.2033898305084746,
-				xRight: 0.96045197740113,
+				xLeft: 0.22,
+				xRight: 0.92,
 				y: 0.5357142857142857,
 			},
 			palettes: {
@@ -1880,8 +1880,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.044,
-				width: 0.07,
+				faceCenterXToEyeDistance: 0.043,
+				width: 0.078,
 				y: 0.314,
 			},
 			unitinu: {
@@ -1918,8 +1918,8 @@ export const talents: Record<string, Talent> = {
 		first: {
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.012987012987012988,
-				xRight: 0.9253246753246753,
+				xLeft: 0.14,
+				xRight: 0.915,
 				y: 0.6,
 			},
 			nose: {
@@ -1931,7 +1931,7 @@ export const talents: Record<string, Talent> = {
 			mouth: {
 				x: 0.52,
 				y: 0.34615384615384615,
-				width: 1,
+				width: 1.8,
 				hasSub: true,
 				hasAdd: true,
 			},
@@ -1963,8 +1963,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.032,
-				width: 0.08,
+				faceCenterXToEyeDistance: 0.037,
+				width: 0.067,
 				y: 0.344,
 			},
 			unitinu: {
@@ -2112,8 +2112,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.12091503267973856,
-				xRight: 0.9705882352941176,
+				xLeft: 0.085,
+				xRight: 0.93,
 				y: 0.49387755102040815,
 			},
 			palettes: {
@@ -2193,8 +2193,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.1527777777777778,
-				xRight: 0.9305555555555556,
+				xLeft: 0.065,
+				xRight: 0.99,
 				y: 0.5079365079365079,
 			},
 			palettes: {
@@ -2223,8 +2223,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.042,
-				width: 0.056,
+				faceCenterXToEyeDistance: 0.038,
+				width: 0.068,
 				y: 0.296,
 			},
 			unitinu: {
@@ -2248,6 +2248,7 @@ export const talents: Record<string, Talent> = {
 			},
 		},
 	},
+
 	moona: {
 		enabled: true,
 		name: {
@@ -2262,7 +2263,7 @@ export const talents: Record<string, Talent> = {
 			mouth: {
 				x: 0.5,
 				y: 0.3333333333333333,
-				width: 0.8571428571428571,
+				width: 1.7,
 				hasSub: true,
 				hasAdd: true,
 			},
@@ -2274,7 +2275,7 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.09811320754716982,
+				xLeft: 0.15,
 				xRight: 0.8339622641509434,
 				y: 0.5194805194805194,
 			},
@@ -2358,8 +2359,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: true,
-				xLeft: 0.075,
-				xRight: 0.955,
+				xLeft: 0.13,
+				xRight: 0.9,
 				y: 0.5328467153284672,
 			},
 			palettes: {
@@ -2591,8 +2592,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.18,
-				xRight: 0.93,
+				xLeft: 0.22,
+				xRight: 0.88,
 				y: 0.4857142857142857,
 			},
 			palettes: {
@@ -3090,8 +3091,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.038461538461538464,
-				width: 0.06057692307692308,
+				faceCenterXToEyeDistance: 0.038,
+				width: 0.07,
 				y: 0.3875,
 			},
 			unitinu: {
@@ -3115,6 +3116,7 @@ export const talents: Record<string, Talent> = {
 			},
 		},
 	},
+
 	sana: {
 		enabled: true,
 		name: {
@@ -3172,8 +3174,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.04,
-				width: 0.0555,
+				faceCenterXToEyeDistance: 0.038,
+				width: 0.066,
 				y: 0.3245,
 			},
 			unitinu: {
@@ -3226,8 +3228,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.21863799283154123,
-				xRight: 0.956989247311828,
+				xLeft: 0.24,
+				xRight: 0.875,
 				y: 0.5714285714285714,
 			},
 			palettes: {
@@ -3256,8 +3258,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.045,
-				width: 0.101,
+				faceCenterXToEyeDistance: 0.049,
+				width: 0.09,
 				y: 0.424,
 			},
 			unitinu: {
@@ -3296,8 +3298,8 @@ export const talents: Record<string, Talent> = {
 		first: {
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.03076923076923077,
-				xRight: 0.9846153846153847,
+				xLeft: 0.1,
+				xRight: 0.9,
 				y: 0.4897959183673469,
 			},
 			nose: {
@@ -3343,8 +3345,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.023,
-				width: 0.062,
+				faceCenterXToEyeDistance: 0.029,
+				width: 0.053,
 				y: 0.334,
 			},
 			unitinu: {
