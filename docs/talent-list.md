@@ -4,12 +4,12 @@ HOLOSTARS excluded for now. Names are family name first, as the app shows them, 
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
-| hololive Japan | 35 | 8 | 28 |
+| hololive Japan | 35 | 8 | 29 |
 | hololive DEV_IS | 9 | 1 | 1 |
 | hololive Indonesia | 9 | 0 | 6 |
 | hololive English | 16 | 4 | 9 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **44** |
+| **Total** | **69** | **19** | **45** |
 
 ## hololive Japan
 
@@ -42,7 +42,7 @@ HOLOSTARS excluded for now. Names are family name first, as the app shows them, 
 | Murasaki Shion | 2018-08-17 | Graduated 2025-04-26 | ✅ |
 | Nakiri Ayame | 2018-09-03 | Active | ✅ |
 | Yuzuki Choco | 2018-09-04 | Active |  |
-| Oozora Subaru | 2018-09-16 | Active |  |
+| Oozora Subaru | 2018-09-16 | Active | ✅ |
 
 ### hololive GAMERS
 

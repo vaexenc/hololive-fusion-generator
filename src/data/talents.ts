@@ -747,6 +747,108 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	subaru: {
+		enabled: true,
+		name: {
+			last: "oozora",
+			first: "subaru",
+			lastBefore: "oozo",
+			lastAfter: "zora",
+			firstBefore: "suba",
+			firstAfter: "baru",
+		},
+		first: {
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.1661,
+				xRight: 0.972,
+				y: 0.5743,
+			},
+			nose: {
+				x: 0.3268,
+				y: 0.9217,
+				hasSub: true,
+				hasAdd: true,
+			},
+			mouth: {
+				x: 0.4908,
+				y: 0.4949,
+				width: 0.9564,
+				hasSub: true,
+			},
+			palettes: {
+				hair: [["#0a0708", "#231b1e", "#3a3031", "#564a49", "#72655f", "#a3969b", "#f3ecee"]],
+				body: [
+					["#1d1a08", "#5e5a1c", "#a4a23f", "#dde066", "#eaef74", "#f6f59a", "#fffff0"],
+					["#1a1417", "#5f5254", "#bdaeb1", "#f2e8e5", "#fdf4ee", "#fffaf6", "#ffffff"],
+					["#1c0503", "#6b0d06", "#b0230f", "#e94a1a", "#fb6a35", "#ff9a70", "#fff1e8"],
+				],
+				etc: [
+					["#04161f", "#164a66", "#36809f", "#45c4dc", "#62e0ef", "#a5f5fb", "#f4ffff"],
+					["#1a0403", "#5a0a07", "#8f150d", "#b8261a", "#d9482f", "#ee8a78", "#fff0ec"],
+					["#2a1503", "#7a4a0c", "#c98a1c", "#f8c831", "#fee64d", "#fff39a", "#fffff0"],
+					["#04050f", "#0f1a3f", "#1f326e", "#3350a0", "#5a7ad0", "#98b2f5", "#f2f6ff"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.499,
+			mouth: {
+				y: 0.452,
+				width: 0.0605,
+			},
+			nose: {
+				y: 0.415,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0455,
+				width: 0.0815,
+				y: 0.3565,
+			},
+			unitinu: {
+				faceChinY: 0.517,
+				downPadding: 0.04,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				etc: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+			},
+		},
+	},
+
 	mio: {
 		enabled: true,
 		name: {
