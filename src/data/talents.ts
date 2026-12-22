@@ -4177,4 +4177,97 @@ export const talents: Record<string, Talent> = {
 			},
 		},
 	},
+
+	nerissa: {
+		enabled: true,
+		name: {
+			last: "ravencroft",
+			first: "nerissa",
+			lastBefore: "raven",
+			lastAfter: "croft",
+			firstBefore: "neri",
+			firstAfter: "rissa",
+		},
+		first: {
+			mouth: {
+				x: 0.505,
+				y: 0.14,
+				width: 1.0,
+				hasCutout: true,
+			},
+			nose: {
+				x: 0.4902,
+				y: 0.8118,
+				hasSub: true,
+				hasAdd: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.1104,
+				xRight: 0.8528,
+				y: 0.5766,
+			},
+			palettes: {
+				hair: [
+					["#070507", "#141114", "#211d20", "#322d30", "#4a444a", "#777580", "#dbe9ec"],
+					["#070626", "#141a4f", "#232d78", "#3140aa", "#4354d6", "#7089f5", "#e6ecff"],
+				],
+				body: [
+					["#140c14", "#5f555f", "#a49ba4", "#d9d3da", "#f4f0f3", "#fdfbfd", "#ffffff"],
+					["#050304", "#121012", "#1f1c1d", "#302b2c", "#484343", "#777473", "#ebe9e6"],
+				],
+				etc: [
+					["#060a1e", "#0f2350", "#1b418c", "#2a62c4", "#3f8be6", "#7cc6fb", "#eefaff"],
+					["#1d1305", "#5b4415", "#9b7c2b", "#cfae4a", "#ecd683", "#faf0bd", "#fffdf0"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.4985,
+			mouth: {
+				y: 0.644,
+				width: 0.05,
+			},
+			nose: {
+				y: 0.608,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0475,
+				width: 0.072,
+				y: 0.5385,
+			},
+			unitinu: {
+				faceChinY: 0.7065,
+				downPadding: 0.045,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				etc: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+			},
+		},
+	},
 };
