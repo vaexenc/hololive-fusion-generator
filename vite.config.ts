@@ -59,7 +59,11 @@ function preloadFonts(): Plugin {
 
 export default defineConfig({
 	publicDir: "static",
-	server: {host: true},
+	server: {
+		host: true,
+		// Added to Vite's defaults (.git, node_modules, dist). `_ignore/` alone has tens of thousands of files.
+		watch: {ignored: ["**/_ignore/**", "**/.playwright-mcp/**", "**/coverage/**"]},
+	},
 	plugins: [
 		react(),
 		babel({presets: [reactCompilerPreset()]}),
