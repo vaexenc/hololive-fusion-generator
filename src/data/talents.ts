@@ -1709,8 +1709,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				sides: "both",
-				faceCenterXToEyeDistance: 0.029,
-				width: 0.078,
+				faceCenterXToEyeDistance: 0.036,
+				width: 0.065,
 				y: 0.454,
 			},
 			unitinu: {
