@@ -161,21 +161,21 @@ export const talents: Record<string, Talent> = {
 		},
 		first: {
 			mouth: {
-				x: 0.4908256880733945,
-				y: 0.8124125,
-				width: 0.9368807339449542,
+				x: 0.4969,
+				y: 0.8609,
+				width: 1.011,
 				hasSub: true,
 			},
 			nose: {
-				x: 0.45454545454545453,
-				y: 0.8433734939759037,
+				x: 0.4898,
+				y: 0.7534,
 				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.155,
+				xLeft: 0.1906,
 				xRight: 0.92,
-				y: 0.5,
+				y: 0.5242,
 			},
 			palettes: {
 				hair: [
@@ -209,17 +209,11 @@ export const talents: Record<string, Talent> = {
 			unitinu: {
 				faceChinY: 0.5010211027910143,
 			},
-			reuseBase: true,
+			maskShading: true,
 			masks: {
-				hair: [
-					{levels: [0, 86, 172, 245, 253, 254, 255], highlightLimit: 0.2},
-					{levels: [0, 98, 177, 235, 249, 254, 255], highlightLimit: 0.35},
-				],
-				body: [
-					{levels: [0, 52, 171, 245, 253, 254, 255], highlightLimit: 0.2},
-					{levels: [0, 89, 153, 202, 211, 229, 255]},
-				],
-				etc: [{levels: [0, 79, 133, 182, 197, 224, 255]}],
+				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
 			},
 		},
 	},

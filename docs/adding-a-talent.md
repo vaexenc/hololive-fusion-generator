@@ -28,7 +28,7 @@ The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven light
 
 The generated WebPs are included. To rebuild them with ImageMagick 7, put the original `gura-base-new.png`, `ollie-base-new.png`, `towa.png`, `botan.png` and `7188.png` (Suisei) in `_ignore/` and run `node scripts/prepare-tonal.js`. To rebuild only Towa, run `node scripts/prepare-tonal.js towa`. The script uses the existing clean bases for the facial patches. Ollie's `tonal-base.webp` was repaired by hand after that, so rebuilding Ollie undoes the repair.
 
-For a body with independently shaded grayscale masks, set `second.maskShading` to `true` and measure `levels` on those masks. Botan, Polka, Nene, Reine, Lamy, Aqua, Mio, Kanata, Fauna, La+, Moona, Matsuri, Iroha, Lui, Flare, Iofi, Sana, IRyS, Kanade, Risu, Aki, Bae, Chloe, Ayame, Shion, Luna, Watame, Noel, Subaru, Marine, Zeta, Kaela, Kobo, Ollie, Ame, and Nerissa use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
+For a body with independently shaded grayscale masks, set `second.maskShading` to `true` and measure `levels` on those masks. Botan, Polka, Nene, Reine, Lamy, Aqua, Mio, Kanata, Fauna, La+, Moona, Matsuri, Iroha, Lui, Flare, Iofi, Sana, IRyS, Kanade, Risu, Aki, Bae, Chloe, Ayame, Shion, Luna, Watame, Noel, Subaru, Marine, Zeta, Kaela, Kobo, Ollie, Ame, Fubuki, and Nerissa use this to keep a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
 
 ## Checklist
 
@@ -84,7 +84,7 @@ A starting point for `sub` is `|original − base|` cropped around the feature, 
 magick original.webp base.webp -compose difference -composite -crop WxH+X+Y +repage mouth-blend-sub.webp
 ```
 
-This is close to, but not exactly, what the existing files contain (tested on Gura and Fubuki: average error 8–19 out of 255), so the author probably touched them up by hand.
+This is close to, but not exactly, what the existing files contain (tested on Gura and Fubuki's first version: average error 8–19 out of 255), so the author probably touched them up by hand.
 
 Crop the mouth and nose separately. Within each feature, apply the same crop to all layers. Keep the smallest rectangle enclosing every pixel where any blend RGB channel or cutout alpha exceeds 3 out of 255. The validator warns about leftover margins.
 
