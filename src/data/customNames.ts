@@ -1,7 +1,5 @@
 import type {FullName} from "../lib/name.ts";
 
-// Names for specific pairs, keyed "<idA> <idB>" (A first), replacing the generated name.
-// test/name.test.ts checks that both ids exist. docs/adding-a-talent.md#names explains the rules.
 export const customNames: Record<string, FullName> = {
 	"calli kiara": {last: "morinashi", first: "clara"},
 	"kiara calli": {last: "takamori", first: "killiope"},
@@ -10,4 +8,7 @@ export const customNames: Record<string, FullName> = {
 	"gura ame": {last: "gawrtson", first: "gurame"},
 	"suisei moona": {last: "machinova", first: "suina"},
 	"moona suisei": {last: "novamachi", first: "moosei"},
+	"luna moona": {last: "himenova", first: "loona"},
+	"moona luna": {last: "hoshimori", first: "moonanora"},
+	"ina luna": {last: "ninomori", first: "inanora"},
 };
