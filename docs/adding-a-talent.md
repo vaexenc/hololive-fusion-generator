@@ -226,14 +226,14 @@ La+ Darknesss is the exception. Her entry has the parts swapped too (`last: "dar
 
 ### Fuwawa and Mococo
 
-The twins share the surname Abyssgard, so their generated fusions double it: "Abyssabyssgard". Once both are added, override both orders in `customNames.ts` with their duo name, in capitals and without a surname:
+The twins share the surname Abyssgard, so their generated fusions double it: "Abyssabyssgard". `customNames.ts` has overrides for both orders with their duo name, in capitals and without a surname, but they are commented out:
 
 ```ts
 "fuwawa mococo": {last: "", first: "FUWAMOCO"},
 "mococo fuwawa": {last: "", first: "MOCOFUWA"},
 ```
 
-Add the entries only after both talents exist, because a test fails on custom names for unknown ids.
+Uncomment the entries only after both talents exist, because a test fails on custom names for unknown ids.
 
 ## Verifying
 
