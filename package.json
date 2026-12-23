@@ -24,7 +24,8 @@
 		"@material-design-icons/svg": "^0.14.15",
 		"no-darkreader": "^1.0.3",
 		"react": "^19.3.1",
-		"react-dom": "^19.3.1"
+		"react-dom": "^19.3.1",
+		"simple-icons": "^16.41.0"
 	},
 	"devDependencies": {
 		"@babel/core": "^7.29.21",

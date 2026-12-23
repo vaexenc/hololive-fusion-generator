@@ -33,7 +33,7 @@ Formatted with oxfmt (`.oxfmtrc.json`): tabs, double quotes, 120 columns, no spa
 
 React: the React Compiler memoizes components, so don't add `useMemo`, `useCallback` or `memo`. Keep render pure.
 
-Tailwind: text sizes, icon sizes and spacing use only Tailwind's default scale (`text-*`, `size-*`, the classic spacing steps), picking the nearest step rather than arbitrary values. Viewport and percentage values, colors, radii and shadows may stay arbitrary. Icons are Material Icons (Outlined) from `@material-design-icons/svg`, imported through SVGR as `...svg?react`. Fonts are self-hosted from `@fontsource`.
+Tailwind: text sizes, icon sizes and spacing use only Tailwind's default scale (`text-*`, `size-*`, the classic spacing steps), picking the nearest step rather than arbitrary values. Viewport and percentage values, colors, radii and shadows may stay arbitrary. Icons are Material Icons (Outlined) from `@material-design-icons/svg`, imported through SVGR as `...svg?react`. Brand logos (GitHub, X) come from `simple-icons` the same way. Fonts are self-hosted from `@fontsource`.
 
 ## Adding a talent
 

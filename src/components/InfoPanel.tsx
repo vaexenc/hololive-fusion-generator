@@ -3,6 +3,8 @@ import PrevIcon from "@material-design-icons/svg/outlined/chevron_left.svg?react
 import NextIcon from "@material-design-icons/svg/outlined/chevron_right.svg?react";
 import CloseIcon from "@material-design-icons/svg/outlined/close.svg?react";
 import {useEffect, useRef, type ComponentProps, type MouseEvent} from "react";
+import GitHubIcon from "simple-icons/icons/github.svg?react";
+import XIcon from "simple-icons/icons/x.svg?react";
 import {cycleBackground, getRandomDifferentBackgroundIndex} from "../lib/background.ts";
 import {calculateTalentVariationsEnabled, getTalentCountEnabled} from "../lib/talent.ts";
 
@@ -24,7 +26,7 @@ const stateClasses: Record<InfoState, string> = {
 
 const backgroundButtonClasses =
 	"inline-flex h-10 cursor-pointer items-center gap-1 rounded-full bg-white text-sm font-bold shadow-sm ring-1 ring-black/10 transition hover:bg-neutral-100 active:scale-95 active:bg-neutral-200";
-const backgroundIconClasses = "size-5 fill-current";
+const iconClasses = "size-5 fill-current";
 const listClasses = "info-list mt-2 list-disc space-y-1.5 pl-5 wide:pl-7";
 const nestedListClasses = "mt-1.5 list-disc space-y-1.5 pl-4 wide:pl-6";
 
@@ -97,7 +99,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 						onClick={() => onBackgroundChange(cycleBackground(backgroundIndex, -1))}
 						className={`${backgroundButtonClasses} pr-3 pl-2`}
 					>
-						<PrevIcon aria-hidden className={backgroundIconClasses} />
+						<PrevIcon aria-hidden className={iconClasses} />
 						Prev
 					</button>
 					<button
@@ -106,14 +108,14 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 						className={`${backgroundButtonClasses} pr-2 pl-3`}
 					>
 						Next
-						<NextIcon aria-hidden className={backgroundIconClasses} />
+						<NextIcon aria-hidden className={iconClasses} />
 					</button>
 					<button
 						type="button"
 						onClick={() => onBackgroundChange(getRandomDifferentBackgroundIndex(backgroundIndex))}
 						className={`${backgroundButtonClasses} pr-3 pl-2.5`}
 					>
-						<RandomIcon aria-hidden className={backgroundIconClasses} />
+						<RandomIcon aria-hidden className={iconClasses} />
 						Random
 					</button>
 				</div>
@@ -128,12 +130,21 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 				<h2 className="mt-5 text-2xl font-bold">Credits</h2>
 				<ul className={listClasses}>
 					<li>
-						Made by vaexenc (
-						<Link href="https://github.com/vaexenc/hololive-fusion-generator">Repository</Link>,{" "}
-						<Link href="https://twitter.com/vaexenc">Twitter</Link>)
+						Made by vaexenc{" "}
+						<span className="ml-1 inline-flex gap-2 align-text-bottom">
+							<Link
+								href="https://github.com/vaexenc/hololive-fusion-generator"
+								aria-label="GitHub repository"
+							>
+								<GitHubIcon aria-hidden className={iconClasses} />
+							</Link>
+							<Link href="https://x.com/vaexenc" aria-label="X / Twitter">
+								<XIcon aria-hidden className={iconClasses} />
+							</Link>
+						</span>
 					</li>
 					<li>
-						smol ame graphics by <Link href="https://twitter.com/walfieee">Walfie</Link>
+						smol ame graphics by <Link href="https://x.com/walfieee">Walfie</Link>
 					</li>
 					<li>
 						Okayu sprite from{" "}
