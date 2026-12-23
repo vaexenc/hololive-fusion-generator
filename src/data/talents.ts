@@ -64,9 +64,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.091,
 				y: 0.48,
 			},
-			unitinu: {
-				faceChinY: 0.63,
-			},
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 31, 51, 84, 118, 155, 255]}],
@@ -133,9 +130,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.037,
 				width: 0.069,
 				y: 0.39924812030075185,
-			},
-			unitinu: {
-				faceChinY: 0.5545112781954887,
 			},
 			masks: {
 				hair: [{levels: [0, 68, 139, 185, 202, 225, 255]}],
@@ -206,9 +200,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.068,
 				y: 0.3573859768550034,
 			},
-			unitinu: {
-				faceChinY: 0.5010211027910143,
-			},
 			maskShading: true,
 			masks: {
 				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
@@ -277,12 +268,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.05,
 				width: 0.087,
 				y: 0.482,
-			},
-			unitinu: {
-				faceChinY: 0.656,
-				upAngle: 2.5,
-				downPadding: 0.06,
-				rightTrimTop: 0.065,
 			},
 			maskShading: true,
 			masks: {
@@ -362,10 +347,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.069,
 				y: 0.307,
 			},
-			unitinu: {
-				faceChinY: 0.462,
-				downPadding: 0.045,
-			},
 			maskShading: true,
 			masks: {
 				hair: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88}],
@@ -441,9 +422,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.077,
 				y: 0.29,
 			},
-			unitinu: {
-				faceChinY: 0.47,
-			},
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 83, 152, 209, 225, 243, 255]}, {levels: [0, 60, 101, 136, 164, 203, 255]}],
@@ -512,11 +490,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.046,
 				width: 0.082,
 				y: 0.439,
-			},
-			unitinu: {
-				faceChinY: 0.588,
-				upAngle: 9,
-				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
@@ -593,11 +566,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.0422,
 				width: 0.0732,
 				y: 0.5442,
-			},
-			unitinu: {
-				faceChinY: 0.6775,
-				upAngle: 4,
-				downPadding: 0.03,
 			},
 			maskShading: true,
 			masks: {
@@ -697,11 +665,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.071,
 				y: 0.491,
 			},
-			unitinu: {
-				faceChinY: 0.633,
-				upAngle: 7.5,
-				downPadding: 0.04,
-			},
 			maskShading: true,
 			masks: {
 				hair: [
@@ -798,10 +761,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.0455,
 				width: 0.0815,
 				y: 0.3565,
-			},
-			unitinu: {
-				faceChinY: 0.517,
-				downPadding: 0.04,
 			},
 			maskShading: true,
 			masks: {
@@ -902,11 +861,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.064,
 				y: 0.437,
 			},
-			unitinu: {
-				faceChinY: 0.57,
-				upAngle: 6,
-				downPadding: 0.045,
-			},
 			maskShading: true,
 			masks: {
 				hair: [
@@ -985,9 +939,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.087,
 				y: 0.356,
 			},
-			unitinu: {
-				faceChinY: 0.5121951219512195,
-			},
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 96, 181, 237, 247, 253, 255]}],
@@ -1058,9 +1009,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.038,
 				width: 0.065,
 				y: 0.283,
-			},
-			unitinu: {
-				faceChinY: 0.431,
 			},
 			reuseBase: true,
 			masks: {
@@ -1140,9 +1088,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.055,
 				y: 0.44666666666666666,
 			},
-			unitinu: {
-				faceChinY: 0.5633333333333334,
-			},
 			maskShading: true,
 			masks: {
 				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
@@ -1215,11 +1160,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.043,
 				width: 0.078,
 				y: 0.421,
-			},
-			unitinu: {
-				faceChinY: 0.569,
-				upAngle: 2.5,
-				downPadding: 0.025,
 			},
 			maskShading: true,
 			masks: {
@@ -1297,11 +1237,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.0467,
 				width: 0.0775,
 				y: 0.3665,
-			},
-			unitinu: {
-				faceChinY: 0.546,
-				upAngle: 4,
-				downPadding: 0.04,
 			},
 			maskShading: true,
 			masks: {
@@ -1396,11 +1331,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.0496,
 				width: 0.0804,
 				y: 0.4984,
-			},
-			unitinu: {
-				faceChinY: 0.664,
-				upAngle: 4,
-				downPadding: 0.05,
 			},
 			maskShading: true,
 			masks: {
@@ -1501,11 +1431,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.084,
 				y: 0.426,
 			},
-			unitinu: {
-				faceChinY: 0.568,
-				upAngle: 6,
-				downPadding: 0.05,
-			},
 			maskShading: true,
 			masks: {
 				hair: [
@@ -1592,9 +1517,6 @@ export const talents: Record<string, Talent> = {
 				y: 0.287,
 			},
 			areEyesOnTop: true,
-			unitinu: {
-				faceChinY: 0.4145,
-			},
 			reuseBase: true,
 			masks: {
 				hair: [
@@ -1674,11 +1596,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.0462,
 				width: 0.078,
 				y: 0.3908,
-			},
-			unitinu: {
-				faceChinY: 0.5505,
-				upAngle: 4.9,
-				downPadding: 0.04,
 			},
 			maskShading: true,
 			masks: {
@@ -1776,10 +1693,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.08173,
 				y: 0.37531,
 			},
-			unitinu: {
-				faceChinY: 0.53887,
-				downPadding: 0.04,
-			},
 			masks: {
 				hair: [{levels: [0, 83, 129, 158, 180, 205, 255]}, {levels: [0, 103, 167, 199, 215, 232, 255]}],
 				body: [
@@ -1850,12 +1763,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.047,
 				width: 0.069,
 				y: 0.4635,
-			},
-			unitinu: {
-				faceChinY: 0.621,
-				upAngle: 4,
-				downPadding: 0.05,
-				rightTrimTop: 0.026,
 			},
 			maskShading: true,
 			masks: {
@@ -1951,11 +1858,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.071,
 				y: 0.33,
 			},
-			unitinu: {
-				faceChinY: 0.477,
-				upAngle: 8,
-				downPadding: 0.04,
-			},
 			maskShading: true,
 			masks: {
 				hair: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.42}],
@@ -2029,11 +1931,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.036,
 				width: 0.083,
 				y: 0.546,
-			},
-			unitinu: {
-				faceChinY: 0.694,
-				upAngle: 9,
-				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
@@ -2116,11 +2013,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.071,
 				y: 0.298,
 			},
-			unitinu: {
-				faceChinY: 0.442,
-				upAngle: 7,
-				downPadding: 0.045,
-			},
 			maskShading: true,
 			masks: {
 				hair: [
@@ -2200,11 +2092,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.036,
 				width: 0.07,
 				y: 0.454,
-			},
-			unitinu: {
-				faceChinY: 0.582,
-				upAngle: 8,
-				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
@@ -2287,11 +2174,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.061,
 				y: 0.488,
 			},
-			unitinu: {
-				faceChinY: 0.604,
-				upAngle: 2.1,
-				downPadding: 0.055,
-			},
 			maskShading: true,
 			masks: {
 				hair: [
@@ -2373,10 +2255,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.078,
 				y: 0.314,
 			},
-			unitinu: {
-				faceChinY: 0.489,
-				downPadding: 0.022,
-			},
 			maskShading: true,
 			masks: {
 				hair: [
@@ -2455,10 +2333,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.037,
 				width: 0.067,
 				y: 0.344,
-			},
-			unitinu: {
-				faceChinY: 0.475,
-				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
@@ -2551,10 +2425,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.066,
 				y: 0.342,
 			},
-			unitinu: {
-				faceChinY: 0.489,
-				downPadding: 0.035,
-			},
 			maskShading: true,
 			masks: {
 				hair: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78}],
@@ -2629,10 +2499,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.04375,
 				width: 0.07890625,
 				y: 0.390625,
-			},
-			unitinu: {
-				faceChinY: 0.5625,
-				downPadding: 0.068,
 			},
 			maskShading: true,
 			masks: {
@@ -2709,10 +2575,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.038,
 				width: 0.068,
 				y: 0.296,
-			},
-			unitinu: {
-				faceChinY: 0.438,
-				downPadding: 0.042,
 			},
 			maskShading: true,
 			masks: {
@@ -2792,10 +2654,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.059,
 				width: 0.102,
 				y: 0.443,
-			},
-			unitinu: {
-				faceChinY: 0.63,
-				downPadding: 0.01,
 			},
 			maskShading: true,
 			masks: {
@@ -2878,10 +2736,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.046,
 				width: 0.077,
 				y: 0.419,
-			},
-			unitinu: {
-				faceChinY: 0.573,
-				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
@@ -2966,9 +2820,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.089,
 				y: 0.471,
 			},
-			unitinu: {
-				faceChinY: 0.6611265004616805,
-			},
 			maskShading: true,
 			masks: {
 				hair: [
@@ -3045,9 +2896,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.109,
 				y: 0.43766696349065004,
 			},
-			unitinu: {
-				faceChinY: 0.6148708815672307,
-			},
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 53, 99, 138, 171, 218, 255]}, {levels: [0, 78, 135, 182, 212, 237, 255]}],
@@ -3117,11 +2965,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.033,
 				width: 0.067,
 				y: 0.283,
-			},
-			unitinu: {
-				faceChinY: 0.437,
-				upAngle: 7,
-				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
@@ -3197,11 +3040,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.0495,
 				width: 0.087,
 				y: 0.4025,
-			},
-			unitinu: {
-				faceChinY: 0.565,
-				upAngle: 4,
-				downPadding: 0.04,
 			},
 			maskShading: true,
 			masks: {
@@ -3297,11 +3135,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.0495,
 				width: 0.093,
 				y: 0.411,
-			},
-			unitinu: {
-				faceChinY: 0.587,
-				upAngle: 4,
-				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
@@ -3400,10 +3233,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.0806,
 				y: 0.4765,
 			},
-			unitinu: {
-				faceChinY: 0.6365,
-				downPadding: 0.05,
-			},
 			maskShading: true,
 			masks: {
 				hair: [
@@ -3498,9 +3327,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.0925,
 				y: 0.4247856586126267,
 			},
-			unitinu: {
-				faceChinY: 0.6137957911145752,
-			},
 			reuseBase: true,
 			masks: {
 				hair: [{levels: [0, 96, 162, 215, 231, 244, 255]}],
@@ -3573,9 +3399,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.051964512040557666,
 				width: 0.084,
 				y: 0.4224757076468103,
-			},
-			unitinu: {
-				faceChinY: 0.6037177862272919,
 			},
 			reuseBase: true,
 			masks: {
@@ -3662,9 +3485,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.062,
 				y: 0.48525469168900803,
 			},
-			unitinu: {
-				faceChinY: 0.6065683646112601,
-			},
 			reuseBase: true,
 			masks: {
 				hair: [
@@ -3745,9 +3565,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.09861932938856016,
 				y: 0.44260355029585796,
 			},
-			unitinu: {
-				faceChinY: 0.6378698224852071,
-			},
 			masks: {
 				hair: [
 					{levels: [0, 100, 173, 225, 245, 251, 255]},
@@ -3818,9 +3635,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.105,
 				y: 0.42572283150548357,
 			},
-			unitinu: {
-				faceChinY: 0.638085742771685,
-			},
 			maskShading: true,
 			masks: {
 				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
@@ -3889,10 +3703,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.038,
 				width: 0.07,
 				y: 0.3875,
-			},
-			unitinu: {
-				faceChinY: 0.5403846153846154,
-				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
@@ -3973,11 +3783,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.066,
 				y: 0.3245,
 			},
-			unitinu: {
-				faceChinY: 0.475,
-				upAngle: 3,
-				downPadding: 0.045,
-			},
 			maskShading: true,
 			masks: {
 				hair: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88}],
@@ -4057,11 +3862,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.09,
 				y: 0.424,
 			},
-			unitinu: {
-				faceChinY: 0.628,
-				upAngle: 3.5,
-				downPadding: 0.045,
-			},
 			maskShading: true,
 			masks: {
 				hair: [
@@ -4139,11 +3939,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.0445,
 				width: 0.0905,
 				y: 0.538,
-			},
-			unitinu: {
-				faceChinY: 0.6985,
-				upAngle: 3.5,
-				downPadding: 0.05,
 			},
 			maskShading: true,
 			masks: {
@@ -4247,10 +4042,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.053,
 				y: 0.334,
 			},
-			unitinu: {
-				faceChinY: 0.446,
-				downPadding: 0.035,
-			},
 			maskShading: true,
 			masks: {
 				hair: [
@@ -4332,10 +4123,6 @@ export const talents: Record<string, Talent> = {
 				width: 0.083,
 				y: 0.384,
 			},
-			unitinu: {
-				faceChinY: 0.5575,
-				downPadding: 0.04,
-			},
 			maskShading: true,
 			masks: {
 				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
@@ -4406,10 +4193,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.0415,
 				width: 0.079,
 				y: 0.3756,
-			},
-			unitinu: {
-				faceChinY: 0.523,
-				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {
@@ -4499,10 +4282,6 @@ export const talents: Record<string, Talent> = {
 				faceCenterXToEyeDistance: 0.041,
 				width: 0.072,
 				y: 0.5385,
-			},
-			unitinu: {
-				faceChinY: 0.7065,
-				downPadding: 0.045,
 			},
 			maskShading: true,
 			masks: {

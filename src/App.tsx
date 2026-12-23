@@ -12,7 +12,6 @@ import {
 	type Side,
 	type TalentPair,
 } from "./lib/selection.ts";
-import {unitinuTypes} from "./lib/unitinu.ts";
 
 // The build leaves the editor out.
 const TalentEditor = import.meta.env.DEV ? lazy(() => import("./dev/TalentEditor.tsx")) : undefined;
@@ -28,7 +27,6 @@ export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) 
 	const [pair, setPair] = useState(initialPair);
 	// Counts the talent editor's redraws.
 	const [revision, setRevision] = useState(0);
-	const [unitinuIndex, setUnitinuIndex] = useState(0);
 	const [backgroundIndex, setBackgroundIndex] = useState(initialBackgroundIndex);
 	const [infoState, setInfoState] = useState<InfoState>("hidden");
 
@@ -67,10 +65,8 @@ export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) 
 				{renderTalentSelect(0)}
 				<Result
 					pair={pair}
-					unitinuType={unitinuTypes[unitinuIndex]}
 					onSwap={() => setPair(([first, second]) => [second, first])}
 					onRandom={() => setPair(randomizeBoth)}
-					onMirror={() => setUnitinuIndex((index) => (index + 1) % unitinuTypes.length)}
 					revision={revision}
 				/>
 				{renderTalentSelect(1)}

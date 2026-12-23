@@ -60,7 +60,6 @@ export interface DrawSecond {
 	};
 	mouth: {width: number; y: number};
 	nose: {y: number};
-	unitinu: {faceChinY: number; upAngle?: number; downPadding?: number; rightTrimTop?: number};
 	/** Starts from `base` instead of `tonal-base`, desaturated under the masks. */
 	reuseBase?: boolean;
 	/** Takes each mask's shading from its own gray values instead of the clean portrait. */

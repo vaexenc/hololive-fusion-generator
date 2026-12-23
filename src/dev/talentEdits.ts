@@ -39,7 +39,7 @@ export const firstFields: readonly Field[] = [
 	{path: "first.eyes.y", ...fraction, span: 0.1},
 ];
 
-/** The second talent's face layout and mirror cut. */
+/** The second talent's face layout. */
 export const secondFields: readonly Field[] = [
 	{path: "second.faceCenterX", ...fraction, span: 0.05},
 	{path: "second.rotation", step: 0.01, span: 5, default: 0},
@@ -49,19 +49,9 @@ export const secondFields: readonly Field[] = [
 	{path: "second.eyes.y", ...fraction, span: 0.05},
 	{path: "second.eyes.width", ...fraction, span: 0.03},
 	{path: "second.eyes.faceCenterXToEyeDistance", ...fraction, span: 0.03},
-	{path: "second.unitinu.faceChinY", ...fraction, span: 0.05},
-	// 0 would mean the default, because draw.ts treats a missing and a zero upAngle alike.
-	{path: "second.unitinu.upAngle", step: 0.1, span: 5, min: 0.1, default: 6},
-	{path: "second.unitinu.downPadding", ...fraction, span: 0.05, default: 0},
-	{path: "second.unitinu.rightTrimTop", ...fraction, span: 0.1, default: 0},
 ];
 
 const fields = [...firstFields, ...secondFields];
-
-/** Mirror fields only change the cut, so the fusion itself needs no redraw. */
-export function isMirrorField(field: Field): boolean {
-	return field.path.startsWith("second.unitinu.");
-}
 
 /** Edited values by "<id>.<path>", such as "gura.second.mouth.y". Replaced on every change. */
 export type Edits = Readonly<Record<string, number>>;

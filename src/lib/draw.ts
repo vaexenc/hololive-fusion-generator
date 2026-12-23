@@ -8,29 +8,6 @@ import {
 	type PaletteType,
 } from "./talent.ts";
 import {applyMask, createRamp} from "./tonal.ts";
-import type {MirroredUnitinuType, UnitinuType} from "./unitinu.ts";
-
-const rectPointTypes = ["topLeft", "topRight", "bottomLeft", "bottomRight"] as const;
-const unitinuAngle = degToRad(6);
-
-interface Point {
-	x: number;
-	y: number;
-}
-
-type Rect = Record<(typeof rectPointTypes)[number], Point>;
-
-interface Line {
-	x1: number;
-	y1: number;
-	x2: number;
-	y2: number;
-}
-
-interface Intersection {
-	intersectionX: number;
-	intersectionY: number;
-}
 
 interface Size {
 	width: number;
@@ -263,291 +240,6 @@ function drawEyes(
 	}
 }
 
-function createHorizontalFlip(canvas: HTMLCanvasElement): HTMLCanvasElement {
-	const flipped = createCanvasSameSize(canvas);
-	const ctx = get2d(flipped);
-	ctx.translate(canvas.width, 0);
-	ctx.scale(-1, 1);
-	ctx.drawImage(canvas, 0, 0);
-	return flipped;
-}
-
-function getDistance(x1: number, y1: number, x2: number, y2: number): number {
-	return Math.sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2);
-}
-
-function getAngle(x1: number, y1: number, x2: number, y2: number): number {
-	return Math.atan2(y2 - y1, x2 - x1);
-}
-
-function getPoint(x: number, y: number, angleRad: number, distance: number): Point {
-	const newX = distance * Math.cos(angleRad) + x;
-	const newY = distance * Math.sin(angleRad) + y;
-	return {x: newX, y: newY};
-}
-
-function getBoundingBoxRect(rect: Rect) {
-	let left = Infinity,
-		right = -Infinity,
-		top = Infinity,
-		bottom = -Infinity;
-
-	for (const point of rectPointTypes) {
-		left = Math.min(left, rect[point].x);
-		right = Math.max(right, rect[point].x);
-		top = Math.min(top, rect[point].y);
-		bottom = Math.max(bottom, rect[point].y);
-	}
-
-	return {
-		left: left,
-		right: right,
-		top: top,
-		bottom: bottom,
-		width: right - left,
-		height: bottom - top,
-	};
-}
-
-function getRectAngle(rect: Rect): number {
-	return getAngle(rect.topLeft.x, rect.topLeft.y, rect.topRight.x, rect.topRight.y);
-}
-
-function translateRect(rect: Rect, x: number, y?: number): void {
-	for (const rectPointType of rectPointTypes) {
-		if (x) rect[rectPointType].x += x;
-		if (y) rect[rectPointType].y += y;
-	}
-}
-
-function getRectFittingIntoHeight(rect: Rect, height: number): Rect {
-	const heightRatio = height / getBoundingBoxRect(rect).height;
-	const angle = getRectAngle(rect);
-
-	const rectWidth = getDistance(rect.topLeft.x, rect.topLeft.y, rect.topRight.x, rect.topRight.y);
-	const rectHeight = getDistance(rect.topLeft.x, rect.topLeft.y, rect.bottomLeft.x, rect.bottomLeft.y);
-
-	const topLeft = {x: 0, y: 0};
-	const topRight = getPoint(topLeft.x, topLeft.y, angle, rectWidth * heightRatio);
-	const bottomLeft = getPoint(topLeft.x, topLeft.y, angle + Math.PI / 2, rectHeight * heightRatio);
-	const bottomRight = getPoint(topRight.x, topRight.y, angle + Math.PI / 2, rectHeight * heightRatio);
-
-	const newRect = {
-		topLeft: topLeft,
-		topRight: topRight,
-		bottomLeft: bottomLeft,
-		bottomRight: bottomRight,
-	};
-
-	translateRect(newRect, 0, -getBoundingBoxRect(newRect).top);
-
-	return newRect;
-}
-
-function collisionLineLine(line1: Line, line2: Line): Intersection | null {
-	const uA =
-		((line2.x2 - line2.x1) * (line1.y1 - line2.y1) - (line2.y2 - line2.y1) * (line1.x1 - line2.x1)) /
-		((line2.y2 - line2.y1) * (line1.x2 - line1.x1) - (line2.x2 - line2.x1) * (line1.y2 - line1.y1));
-	const uB =
-		((line1.x2 - line1.x1) * (line1.y1 - line2.y1) - (line1.y2 - line1.y1) * (line1.x1 - line2.x1)) /
-		((line2.y2 - line2.y1) * (line1.x2 - line1.x1) - (line2.x2 - line2.x1) * (line1.y2 - line1.y1));
-
-	if (uA >= 0 && uA <= 1 && uB >= 0 && uB <= 1) {
-		return {
-			intersectionX: line1.x1 + uA * (line1.x2 - line1.x1),
-			intersectionY: line1.y1 + uA * (line1.y2 - line1.y1),
-		};
-	}
-
-	return null;
-}
-
-function collisionLineRect(line: Line, rect: Rect): Intersection[] {
-	const intersections = [];
-
-	intersections.push(
-		collisionLineLine(line, {
-			x1: rect.topLeft.x,
-			y1: rect.topLeft.y,
-			x2: rect.topRight.x,
-			y2: rect.topRight.y,
-		}),
-	);
-
-	intersections.push(
-		collisionLineLine(line, {
-			x1: rect.topRight.x,
-			y1: rect.topRight.y,
-			x2: rect.bottomRight.x,
-			y2: rect.bottomRight.y,
-		}),
-	);
-
-	intersections.push(
-		collisionLineLine(line, {
-			x1: rect.bottomRight.x,
-			y1: rect.bottomRight.y,
-			x2: rect.bottomLeft.x,
-			y2: rect.bottomLeft.y,
-		}),
-	);
-
-	intersections.push(
-		collisionLineLine(line, {
-			x1: rect.bottomLeft.x,
-			y1: rect.bottomLeft.y,
-			x2: rect.topLeft.x,
-			y2: rect.topLeft.y,
-		}),
-	);
-
-	return intersections.filter((v) => v !== null);
-}
-
-function getRotatedPoint(point: Point, origin: Point, angle: number): Point {
-	return getPoint(
-		origin.x,
-		origin.y,
-		getAngle(origin.x, origin.y, point.x, point.y) + angle,
-		getDistance(origin.x, origin.y, point.x, point.y),
-	);
-}
-
-function createHalfFromLeftSide(
-	canvas: HTMLCanvasElement,
-	chinX: number,
-	chinY: number,
-	cutoutAngle: number,
-	topPadding: number,
-): HTMLCanvasElement {
-	const cutoutWidth = canvas.width / 2;
-	const cutoutHeight = canvas.height;
-
-	const topLeft = {x: 0, y: 0};
-	const topRight = getPoint(topLeft.x, topLeft.y, cutoutAngle, cutoutWidth);
-	const bottomLeft = getPoint(topLeft.x, topLeft.y, cutoutAngle + Math.PI / 2, cutoutHeight);
-	const bottomRight = getPoint(topRight.x, topRight.y, cutoutAngle + Math.PI / 2, cutoutHeight);
-
-	const rectCutout = getRectFittingIntoHeight(
-		{
-			topLeft: topLeft,
-			topRight: topRight,
-			bottomLeft: bottomLeft,
-			bottomRight: bottomRight,
-		},
-		canvas.height,
-	);
-
-	translateRect(rectCutout, -1000000);
-
-	const intersections = collisionLineRect({x1: chinX, y1: chinY, x2: -1000000, y2: chinY}, rectCutout);
-	let horizontalShiftAmount = Infinity;
-	for (const intersection of intersections) {
-		horizontalShiftAmount = Math.min(
-			horizontalShiftAmount,
-			getDistance(chinX, chinY, intersection.intersectionX, intersection.intersectionY),
-		);
-	}
-
-	translateRect(rectCutout, horizontalShiftAmount);
-
-	const canvasPaddedSize = getDistance(0, 0, canvas.width, canvas.height);
-	const canvasPaddedRotated = document.createElement("canvas");
-	canvasPaddedRotated.width = canvasPaddedSize;
-	canvasPaddedRotated.height = canvasPaddedSize;
-	const canvasPaddedRotatedCtx = get2d(canvasPaddedRotated);
-	canvasPaddedRotatedCtx.translate(canvasPaddedSize / 2, canvasPaddedSize / 2);
-	canvasPaddedRotatedCtx.rotate(-cutoutAngle);
-	canvasPaddedRotatedCtx.translate(-canvas.width / 2, -canvas.height / 2);
-	canvasPaddedRotatedCtx.drawImage(canvas, 0, 0);
-
-	translateRect(rectCutout, (canvasPaddedSize - canvas.width) / 2, (canvasPaddedSize - canvas.height) / 2);
-
-	const canvasFinal = document.createElement("canvas");
-	canvasFinal.width = cutoutWidth;
-	canvasFinal.height = cutoutHeight;
-	const canvasFinalCtx = get2d(canvasFinal);
-	const rectTopLeftFinal = getRotatedPoint(
-		{x: rectCutout.topLeft.x, y: rectCutout.topLeft.y},
-		{
-			x: canvasPaddedRotated.width / 2,
-			y: canvasPaddedRotated.height / 2,
-		},
-		-cutoutAngle,
-	);
-
-	canvasFinalCtx.drawImage(
-		canvasPaddedRotated,
-		rectTopLeftFinal.x,
-		rectTopLeftFinal.y - topPadding,
-		getDistance(rectCutout.topLeft.x, rectCutout.topLeft.y, rectCutout.topRight.x, rectCutout.topRight.y),
-		getDistance(rectCutout.topLeft.x, rectCutout.topLeft.y, rectCutout.bottomLeft.x, rectCutout.bottomLeft.y),
-		0,
-		0,
-		canvasFinal.width,
-		canvasFinal.height,
-	);
-
-	return canvasFinal;
-}
-
-function createHalfFromRightSide(
-	canvas: HTMLCanvasElement,
-	chinX: number,
-	chinY: number,
-	cutoutAngle: number,
-	topPadding: number,
-): HTMLCanvasElement {
-	return createHalfFromLeftSide(createHorizontalFlip(canvas), canvas.width - chinX, chinY, cutoutAngle, topPadding);
-}
-
-function createCanvasMirrorToRight(canvas: HTMLCanvasElement): HTMLCanvasElement {
-	const newCanvas = document.createElement("canvas");
-	newCanvas.width = canvas.width * 2;
-	newCanvas.height = canvas.height;
-	const ctx = get2d(newCanvas);
-	ctx.drawImage(canvas, 0, 0);
-	ctx.translate(newCanvas.width, 0);
-	ctx.scale(-1, 1);
-	ctx.drawImage(canvas, 0, 0);
-	return newCanvas;
-}
-
-function createUnitinu(
-	canvas: HTMLCanvasElement,
-	unitinuType: MirroredUnitinuType,
-	drawSecond: DrawSecond,
-): HTMLCanvasElement {
-	const chinX = canvas.width * drawSecond.faceCenterX;
-	const chinY = canvas.height * drawSecond.unitinu.faceChinY;
-	let topPadding = 0;
-	let cutoutAngle;
-	if (unitinuType.angled === "up") {
-		cutoutAngle = drawSecond.unitinu.upAngle ? -degToRad(drawSecond.unitinu.upAngle) : -unitinuAngle;
-	} else if (unitinuType.angled === "down") {
-		cutoutAngle = unitinuAngle;
-		topPadding = canvas.height * (drawSecond.unitinu.downPadding || 0);
-	} else {
-		cutoutAngle = 0;
-	}
-
-	const {x: chinXRotated, y: chinYRotated} = getRotatedPoint(
-		{x: chinX, y: chinY},
-		{x: 0, y: 0},
-		degToRad(drawSecond.rotation || 0),
-	);
-
-	const createHalfFunction = unitinuType.side === "left" ? createHalfFromLeftSide : createHalfFromRightSide;
-
-	const half = createHalfFunction(canvas, chinXRotated, chinYRotated, cutoutAngle, topPadding);
-	// A curl rooted on the left can leave a disconnected tip on the right.
-	const trim = drawSecond.unitinu.rightTrimTop;
-	if (trim && unitinuType.side === "right" && unitinuType.angled !== "down") {
-		get2d(half).clearRect(0, 0, half.width, half.height * trim);
-	}
-	return createCanvasMirrorToRight(half);
-}
-
 function drawTonalLayers(
 	ctx: CanvasRenderingContext2D,
 	manifest: ImageManifest,
@@ -701,8 +393,8 @@ async function drawResult(id1: string, id2: string): Promise<HTMLCanvasElement> 
 
 const maxCachedFusions = 4;
 /**
- * Recent unmirrored fusions by pair, oldest first. Mirror changes, swapping back and stepping back
- * reuse them, and a pair that is still being drawn is drawn only once.
+ * Recent fusions by pair, oldest first. Size changes, swapping back and stepping back reuse them,
+ * and a pair that is still being drawn is drawn only once.
  */
 const fusions = new Map<string, Promise<HTMLCanvasElement>>();
 
@@ -747,11 +439,6 @@ export function prefetchFusions(pairs: readonly TalentPair[]): void {
 /** The width and height of a full-size portrait. */
 export const portraitSize = 1000;
 
-/** The fusion or, in mirror mode, its mirrored version, which can have another size. */
-function getPortrait(fusion: HTMLCanvasElement, id2: string, unitinuType: UnitinuType): HTMLCanvasElement {
-	return unitinuType.side === "none" ? fusion : createUnitinu(fusion, unitinuType, getTalentById(id2).second);
-}
-
 /**
  * Shrinks a picture in steps that end at twice the target size or less, for the caller to do the last one.
  * Browsers that ignore imageSmoothingQuality (Firefox) skip pixels when they shrink a picture further at
@@ -794,20 +481,19 @@ export async function drawFusion(
 	canvasDOM: HTMLCanvasElement,
 	id1: string,
 	id2: string,
-	unitinuType: UnitinuType,
 	size = canvasDOM.width,
 ): Promise<boolean> {
 	const drawId = ++currentDrawId;
 	const fusion = await getFusion(id1, id2);
 	if (currentDrawId !== drawId) return false;
-	paintPortrait(canvasDOM, getPortrait(fusion, id2, unitinuType), size);
+	paintPortrait(canvasDOM, fusion, size);
 	return true;
 }
 
 /** The fusion as a full-size PNG, however small the page shows it. */
-export async function createFusionPng(id1: string, id2: string, unitinuType: UnitinuType): Promise<Blob> {
+export async function createFusionPng(id1: string, id2: string): Promise<Blob> {
 	const canvas = document.createElement("canvas");
-	paintPortrait(canvas, getPortrait(await getFusion(id1, id2), id2, unitinuType), portraitSize);
+	paintPortrait(canvas, await getFusion(id1, id2), portraitSize);
 	return new Promise((resolve, reject) => {
 		canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("The canvas gave no image"))));
 	});

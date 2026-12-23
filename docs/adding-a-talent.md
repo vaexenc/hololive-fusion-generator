@@ -12,7 +12,6 @@ Picking talents A (first) and B (second) gives "A + B". B supplies the body, and
 2. Draw A's mouth and nose onto B's face, scaled to B's mouth width.
 3. Draw A's eyes scaled to B's eye width. If A has no separate right eye, mirror the left eye.
 4. Recolor each of B's masks (`hair-N`, `body-N`, `etc-N`) with A's palettes (see [Recoloring](#recoloring)). Masks are drawn over the eyes, so hair can cover them. Set `areEyesOnTop` to reverse that.
-5. If mirror mode ("unitinu") is on, cut the image down the face's center line and mirror one half.
 
 If A and B are the same talent, the app shows `original` unchanged.
 
@@ -148,10 +147,6 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 | `eyes.width` | One eye's width, outer to inner corner. |
 | `eyes.faceCenterXToEyeDistance` | Distance from `faceCenterX` to an eye's inner corner. |
 | `eyes.sides` | `"both"`, `"left"` or `"right"`: which eyes get drawn, for faces with one eye hidden. Marine uses `"right"`; all others use `"both"`. |
-| `unitinu.faceChinY` | Y of the chin tip. The mirror cut goes through (`faceCenterX`, `faceChinY`). |
-| `unitinu.upAngle` | Optional upward mirror angle in degrees. Defaults to 6. Botan uses 8 so the cut clears the strand above her head. |
-| `unitinu.downPadding` | Optional extra space above the head in downward mirror views, as a fraction of image height. Defaults to 0. Towa uses 0.04 to keep her cap visible. |
-| `unitinu.rightTrimTop` | Optional fraction of the mirrored half's height to clear at the top in straight and upward right-side views. Matsuri uses this to remove the detached tip of her hair curl. |
 | `rotation` | Optional head tilt in degrees. Negative values tilt counter-clockwise, as with Sora (−10.71), Haato (−1.6) and Towa (−2.25). **Read [Tilted heads](#tilted-heads) before using this.** |
 | `areEyesOnTop` | Optional. Draws the eyes after the masks instead of before (Coco). Doesn't combine with `rotation`, because eyes drawn on top skip the rotation. |
 | `reuseBase` | Optional. Starts from `base` instead of `tonal-base` (see [Recoloring](#recoloring)). |
@@ -160,16 +155,16 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 
 ### Measuring
 
-- **`second` values:** open `original` at 1000×1000 in an image editor. Read the pixel positions of the face's center line, the original mouth and nose, the eye corners and the chin, then divide by 1000.
+- **`second` values:** open `original` at 1000×1000 in an image editor. Read the pixel positions of the face's center line, the original mouth and nose, and the eye corners, then divide by 1000.
 - **`first` values:** trim transparent margins before measuring. For two different eyes, use one crop that encloses all visible pixels from both files. Read positions inside each cropped feature image and divide by that image's width or height.
-- **Eye spacing:** correct eye corners can still leave a talent's eyes too far apart on other faces, because the irises sit differently in each eye. Compare the distance between the iris centers, divided by the height from `eyes.y` to `unitinu.faceChinY` of the body. The median over all bodies is 0.91 to 0.97 for the 14 approved talents. Noel's was 1.05 and looked too wide. To move the eyes closer together without resizing them, lower `first.eyes.xLeft` and `xRight` by the same amount.
+- **Eye spacing:** correct eye corners can still leave a talent's eyes too far apart on other faces, because the irises sit differently in each eye. Compare the distance between the iris centers, divided by the height from the body's `eyes.y` to its chin tip. The median over all bodies is 0.91 to 0.97 for the 14 approved talents. Noel's was 1.05 and looked too wide. To move the eyes closer together without resizing them, lower `first.eyes.xLeft` and `xRight` by the same amount.
 - Only the fractions matter, not the size you measured at. Some existing values are clean fractions of other sizes (Ollie's `faceCenterX` 0.49953… = 541/1083).
 - Expect to adjust the values by eye afterwards. Many existing ones are round numbers (eye `xLeft` 0.12, 0.2) or have been tuned (commit `7d5c760`, "slightly decrease haato eye socket width").
-- **Tuning by eye:** in `pnpm dev`, add `&edit` to the URL (`?f=<other>&s=<id>&edit`) to open the talent editor. It has a slider and a number box for each position of the left pick's `first` and the right pick's `second`, mirror fields included, and redraws as they change. Changes stay in the browser (localStorage) until reset. Click its title bar to collapse it, or drag the bar to move it off the fusion; it keeps its place and state across reloads. "Copy changes" copies them as lines like `gura.second.mouth.y: 0.5696252465483235 -> 0.572`, to apply to `talents.ts` (or to paste to an AI). Once `talents.ts` has a copied value, the page reloads and drops that change.
+- **Tuning by eye:** in `pnpm dev`, add `&edit` to the URL (`?f=<other>&s=<id>&edit`) to open the talent editor. It has a slider and a number box for each position of the left pick's `first` and the right pick's `second`, and redraws as they change. Changes stay in the browser (localStorage) until reset. Click its title bar to collapse it, or drag the bar to move it off the fusion; it keeps its place and state across reloads. "Copy changes" copies them as lines like `gura.second.mouth.y: 0.5696252465483235 -> 0.572`, to apply to `talents.ts` (or to paste to an AI). Once `talents.ts` has a copied value, the page reloads and drops that change.
 
 ### Tilted heads
 
-`rotation` turns the canvas around its **top-left corner** (0, 0), not around the face. Every `second` coordinate is then measured in that rotated frame, including `unitinu.faceChinY`, because `createUnitinu` rotates the chin point the same way. That's why Sora's `faceCenterX` is 0.38 even though her face is near the middle of the image.
+`rotation` turns the canvas around its **top-left corner** (0, 0), not around the face. Every `second` coordinate is then measured in that rotated frame. That's why Sora's `faceCenterX` is 0.38 even though her face is near the middle of the image.
 
 To turn a point you measured on the image, (X, Y) in pixels, into rotated-frame values for rotation θ:
 
@@ -243,7 +238,6 @@ Uncomment the entries only after both talents exist, because a test fails on cus
    - `?f=<id>&s=<id>`: the original portrait
    - `?f=<id>&s=<other>` with several others: the new talent's features and colors on other bodies
    - `?f=<other>&s=<id>`: other features and colors on the new body
-   - mirror mode (the button below the result), through all six variants, with the new talent as the body
 4. To review layers side by side:
    ```sh
    cd static/images/talents/<id>

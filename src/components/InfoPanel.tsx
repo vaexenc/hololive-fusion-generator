@@ -126,7 +126,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 						Current development progress:{" "}
 						<span className="whitespace-nowrap">{getTalentCountEnabled()} / 78 talents</span>
 					</li>
-					<li>Possible combinations (without mirroring): {calculateTalentVariationsEnabled()}</li>
+					<li>Possible combinations: {calculateTalentVariationsEnabled()}</li>
 				</ul>
 				<h2 className="mt-6 text-xl font-bold">Credits</h2>
 				<ul className={listClasses}>

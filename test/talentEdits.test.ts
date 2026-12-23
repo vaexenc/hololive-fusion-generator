@@ -28,12 +28,12 @@ describe("talent edits", () => {
 	});
 
 	it("add a left-out field and remove it again on reset", () => {
-		expect(talents.gura.second.unitinu).not.toHaveProperty("upAngle");
-		setValue("gura", getField("second.unitinu.upAngle"), 7);
-		expect(talents.gura.second.unitinu.upAngle).toBe(7);
-		expect(formatChanges(getEdits())).toContain("gura.second.unitinu.upAngle: unset (default 6) -> 7");
+		expect(talents.gura.second).not.toHaveProperty("rotation");
+		setValue("gura", getField("second.rotation"), 7);
+		expect(talents.gura.second.rotation).toBe(7);
+		expect(formatChanges(getEdits())).toContain("gura.second.rotation: unset (default 0) -> 7");
 		expect(resetEdits()).toEqual(["gura"]);
-		expect(talents.gura.second.unitinu).not.toHaveProperty("upAngle");
+		expect(talents.gura.second).not.toHaveProperty("rotation");
 	});
 
 	it("drop a change that is set back to the saved value", () => {

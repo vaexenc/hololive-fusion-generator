@@ -142,7 +142,7 @@ def check(tid):
         if not 0 <= e["xLeft"] < e["xRight"] <= 1:
             errs.append(f"eyes xLeft/xRight out of order: {e['xLeft']}, {e['xRight']}")
 
-    need =["faceCenterX", "unitinu.faceChinY", "mouth.y", "mouth.width", "nose.y",
+    need =["faceCenterX", "mouth.y", "mouth.width", "nose.y",
             "eyes.y", "eyes.width", "eyes.faceCenterXToEyeDistance", "eyes.sides"]
     for dotted in need:
         node = second

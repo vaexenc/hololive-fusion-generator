@@ -13,7 +13,6 @@ import {
 	getEdits,
 	getResetValue,
 	getValue,
-	isMirrorField,
 	resetEdits,
 	roundToStep,
 	secondFields,
@@ -42,18 +41,16 @@ let latest: {pair: TalentPair; onRedraw: () => void};
 function redraw(pair: TalentPair, onRedraw: () => void): void {
 	latest = {pair, onRedraw};
 	if (isDrawing) return;
-	if (staleIds.size) {
-		for (const id of staleIds) forgetFusions(id);
-		staleIds.clear();
-		isDrawing = true;
-		// Result reports a failed draw: it waits for the same one.
-		void getFusion(...pair)
-			.catch(() => {})
-			.then(() => {
-				isDrawing = false;
-				if (staleIds.size) redraw(latest.pair, latest.onRedraw);
-			});
-	}
+	for (const id of staleIds) forgetFusions(id);
+	staleIds.clear();
+	isDrawing = true;
+	// Result reports a failed draw: it waits for the same one.
+	void getFusion(...pair)
+		.catch(() => {})
+		.then(() => {
+			isDrawing = false;
+			if (staleIds.size) redraw(latest.pair, latest.onRedraw);
+		});
 	onRedraw();
 }
 
@@ -105,12 +102,12 @@ export default function TalentEditor({pair, onRedraw}: TalentEditorProps) {
 	const [fallbackText, setFallbackText] = useState("");
 	const [id1, id2] = pair;
 	const changeCount = Object.keys(edits).length;
-	// The same talent twice draws the original portrait, which only the mirror fields change.
+	// The same talent twice draws the original portrait, which no field changes.
 	const isOriginal = id1 === id2;
 
 	function change(id: string, field: Field, value: number) {
 		setValue(id, field, value);
-		if (!isMirrorField(field)) staleIds.add(id);
+		staleIds.add(id);
 		redraw(pair, onRedraw);
 	}
 
@@ -242,24 +239,26 @@ export default function TalentEditor({pair, onRedraw}: TalentEditorProps) {
 				<div className="overflow-y-auto px-2 pb-2">
 					{isOriginal ? (
 						<p className="mb-1 text-neutral-500">
-							The same talent twice shows the original: only the mirror applies.
+							The same talent twice shows the original, which has no positions to edit.
 						</p>
 					) : (
-						<FieldGroup
-							title={`Features: ${id1} (first)`}
-							id={id1}
-							fields={firstFields}
-							edits={edits}
-							onChange={change}
-						/>
+						<>
+							<FieldGroup
+								title={`Features: ${id1} (first)`}
+								id={id1}
+								fields={firstFields}
+								edits={edits}
+								onChange={change}
+							/>
+							<FieldGroup
+								title={`Body: ${id2} (second)`}
+								id={id2}
+								fields={secondFields}
+								edits={edits}
+								onChange={change}
+							/>
+						</>
 					)}
-					<FieldGroup
-						title={`Body: ${id2} (second)`}
-						id={id2}
-						fields={isOriginal ? secondFields.filter(isMirrorField) : secondFields}
-						edits={edits}
-						onChange={change}
-					/>
 				</div>
 			)}
 		</aside>
