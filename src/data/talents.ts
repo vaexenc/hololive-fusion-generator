@@ -3251,7 +3251,7 @@ export const talents: Record<string, Talent> = {
 				width: 0.0925,
 				y: 0.4247856586126267,
 			},
-			reuseBase: true,
+			maskShading: true,
 			masks: {
 				hair: [{levels: [0, 96, 162, 215, 231, 244, 255]}],
 				body: [{levels: [0, 20, 38, 59, 90, 140, 255]}, {levels: [0, 49, 83, 118, 150, 194, 255]}],

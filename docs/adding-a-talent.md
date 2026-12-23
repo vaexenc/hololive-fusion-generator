@@ -27,7 +27,7 @@ The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven light
 
 The generated WebPs are included. `scripts/prepare-tonal.js` made the first `tonal-base.webp` of Gura, Ollie, Botan, Towa and Suisei, but only Gura's is still its output. The other four were repaired or rebuilt later, and running the script for them, or without an id, undoes that. To rebuild Gura's with ImageMagick 7, put `gura-base-new.png` in `_ignore/` and run `node scripts/prepare-tonal.js gura`. The script uses the existing clean base for the facial patches.
 
-For a body with independently shaded grayscale masks, set `second.maskShading` to `true` and measure `levels` on those masks. This keeps a light stripe from brightening the dark fabric under its antialiased edge. All talents use it except Gura and the five with `reuseBase` (Coco, Anya, Calli, Kiara and Ina). Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
+For a body with independently shaded grayscale masks, set `second.maskShading` to `true` and measure `levels` on those masks. This keeps a light stripe from brightening the dark fabric under its antialiased edge. All talents use it except Gura and the four with `reuseBase` (Coco, Anya, Kiara and Ina). Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
 
 ## Checklist
 
