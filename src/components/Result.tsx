@@ -1,9 +1,8 @@
 import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
-import SaveIcon from "@material-design-icons/svg/outlined/file_download.svg?react";
 import MirrorIcon from "@material-design-icons/svg/outlined/flip.svg?react";
+import OpenIcon from "@material-design-icons/svg/outlined/open_in_new.svg?react";
 import SwapIcon from "@material-design-icons/svg/outlined/swap_horiz.svg?react";
 import {useEffect, useRef, useState} from "react";
-import {downloadFile} from "../lib/download.ts";
 import {createFusionPng, drawFusion, portraitSize, prefetchFusions} from "../lib/draw.ts";
 import {getFullNameStringById, getFusionStringByIds} from "../lib/name.ts";
 import {getNeighborPairs, type TalentPair} from "../lib/selection.ts";
@@ -79,10 +78,17 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}
 			.catch((error: unknown) => console.error("Could not render fusion", error));
 	}, [id1, id2, unitinuType, canvasSize, revision]);
 
-	function save() {
+	function openImage() {
+		// Popup blockers only allow a tab that opens right on the click, so it opens before the image is ready.
+		const tab = window.open("", "_blank");
+		if (!tab) return;
 		createFusionPng(id1, id2, unitinuType)
-			.then((png) => downloadFile(png, `${fusionName}.png`))
-			.catch((error: unknown) => console.error("Could not save fusion", error));
+			// The URL is never revoked, so that the image can still be reloaded and saved in its tab.
+			.then((png) => tab.location.replace(URL.createObjectURL(png)))
+			.catch((error: unknown) => {
+				tab.close();
+				console.error("Could not open fusion", error);
+			});
 	}
 
 	// In mirror mode a flipped copy of the name is clipped to the other half.
@@ -104,6 +110,8 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}
 					role="img"
 					aria-label={`Fusion of ${getFullNameStringById(id1)} and ${getFullNameStringById(id2)}`}
 					aria-busy={isLoading}
+					// The browser's own menu would open or save the image at the size the page shows it.
+					onContextMenu={(event) => event.preventDefault()}
 					className="block w-full rounded-lg bg-white"
 				/>
 				{/* While a new pair loads, the previous portrait is washed out at once. */}
@@ -118,10 +126,10 @@ export function Result({pair, unitinuType, onSwap, onRandom, onMirror, revision}
 				/>
 				{/* Shows while the pointer is on the portrait. Touchscreens can't hover, so there it's always visible. */}
 				<IconButton
-					Icon={SaveIcon}
-					title="Save image"
-					onClick={save}
-					className="absolute top-1 right-0 size-10 p-1"
+					Icon={OpenIcon}
+					title="Open full-size image in new tab"
+					onClick={openImage}
+					className="absolute top-2 right-1 size-9 p-1 wide:right-1.5"
 					iconClassName="opacity-0 transition-opacity group-hover:opacity-100 group-has-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
 				/>
 			</div>
