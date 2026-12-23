@@ -1823,10 +1823,7 @@ export const talents: Record<string, Talent> = {
 			masks: {
 				hair: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.42}],
 				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.35},
-				],
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
 			},
 		},
 	},
