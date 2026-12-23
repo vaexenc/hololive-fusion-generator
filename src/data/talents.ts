@@ -1979,7 +1979,6 @@ export const talents: Record<string, Talent> = {
 				],
 				body: [
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.46},
 					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.66},
 				],
 				etc: [
