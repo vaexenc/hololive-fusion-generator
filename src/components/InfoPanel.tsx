@@ -123,7 +123,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 				<ul className={listClasses}>
 					<li>
 						Current development progress:{" "}
-						<span className="whitespace-nowrap">{getTalentCountEnabled()} / 50+ talents</span>
+						<span className="whitespace-nowrap">{getTalentCountEnabled()} / 78 talents</span>
 					</li>
 					<li>Possible combinations (without mirroring): {calculateTalentVariationsEnabled()}</li>
 				</ul>
