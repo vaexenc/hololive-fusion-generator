@@ -4213,9 +4213,6 @@ export const talents: Record<string, Talent> = {
 					{
 						levels: [0, 45, 91, 128, 166, 210, 255],
 					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
 				],
 				etc: [
 					{
