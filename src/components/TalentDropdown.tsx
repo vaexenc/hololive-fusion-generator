@@ -146,9 +146,13 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 							// Keeps focus in the field, so a phone's keyboard stays up.
 							onMouseDown={(event) => event.preventDefault()}
 							onClick={clearSearch}
-							className="absolute top-0 right-0 size-10 cursor-pointer p-2 wide:hover:scale-120 wide:active:scale-90"
+							className="group/button absolute top-0 right-0 size-10 cursor-pointer p-2"
 						>
-							<ClearIcon aria-hidden className="size-full fill-current drop-shadow-icon" />
+							{/* The icon scales instead of the button, see IconButton. */}
+							<ClearIcon
+								aria-hidden
+								className="size-full fill-current drop-shadow-icon wide:group-hover/button:scale-120 wide:group-active/button:scale-90"
+							/>
 						</button>
 					)}
 				</div>

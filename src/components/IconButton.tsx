@@ -21,12 +21,18 @@ export function IconButton({Icon, title, onClick, className, iconClassName = "",
 			title={title}
 			aria-label={title}
 			onClick={onClick}
-			className={`mx-1 cursor-pointer rounded-md text-white wide:mx-0.5 wide:transition-transform wide:duration-35 wide:hover:scale-120 wide:active:scale-90 ${className}`}
+			className={`group/button mx-1 cursor-pointer rounded-md text-white wide:mx-0.5 ${className}`}
 		>
-			<Icon
-				aria-hidden
-				className={`size-full fill-current ${lightShadow ? "drop-shadow-icon-light" : "drop-shadow-icon"} ${iconClassName}`}
-			/>
+			{/* Only the content scales. If the button itself shrank on press, a click near its edge would be
+			 * released outside of it and get lost. Without pointer events, the grown icon can't be pressed
+			 * outside the button either.
+			 */}
+			<span className="pointer-events-none block size-full wide:transition-transform wide:duration-35 wide:group-hover/button:scale-120 wide:group-active/button:scale-90">
+				<Icon
+					aria-hidden
+					className={`size-full fill-current ${lightShadow ? "drop-shadow-icon-light" : "drop-shadow-icon"} ${iconClassName}`}
+				/>
+			</span>
 		</button>
 	);
 }

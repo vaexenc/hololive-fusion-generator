@@ -24,8 +24,9 @@ const stateClasses: Record<InfoState, string> = {
 	out: "animate-info-out select-none",
 };
 
+// The ::after keeps the pressable area from shrinking with the button, which would lose clicks near its edge.
 const backgroundButtonClasses =
-	"inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-white text-sm font-bold shadow-sm transition hover:bg-neutral-100 active:scale-95 active:bg-neutral-200";
+	"relative inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-white text-sm font-bold shadow-sm transition hover:bg-neutral-100 after:absolute after:-inset-[3%] after:rounded-full active:scale-95 active:bg-neutral-200";
 const iconClasses = "size-5 fill-current";
 const listClasses = "info-list mt-2 list-disc space-y-1.5 pl-5 wide:pl-7";
 const nestedListClasses = "mt-1.5 list-disc space-y-1.5 pl-4 wide:pl-6";
