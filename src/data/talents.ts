@@ -2228,12 +2228,13 @@ export const talents: Record<string, Talent> = {
 	laplus: {
 		enabled: true,
 		name: {
-			last: "la+",
-			first: "darknesss",
-			lastBefore: "la",
-			lastAfter: "+",
-			firstBefore: "dark",
-			firstAfter: "nesss",
+			last: "darknesss",
+			first: "la+",
+			lastBefore: "dark",
+			lastAfter: "nesss",
+			firstBefore: "la",
+			firstAfter: "+",
+			isFirstNameFirst: true,
 		},
 		first: {
 			mouth: {

@@ -4,9 +4,11 @@ import {getTalentById, type Talent} from "./talent.ts";
 export interface FullName {
 	last: string;
 	first: string;
+	/** Shows both parts as written instead of capitalizing them. */
+	keepCase?: boolean;
 }
 
-type NamePart = keyof FullName;
+type NamePart = "last" | "first";
 
 function capitalize(text: string): string {
 	return text[0].toUpperCase() + text.slice(1);
@@ -40,14 +42,17 @@ function fuseNames(id1: string, id2: string): FullName {
 	return {last, first: fusePart(talent1, talent2, "first")};
 }
 
-function formatName({last, first}: FullName): string {
-	return [last, first].filter(Boolean).map(capitalize).join(" ");
+/** Joins the parts of a name made from these talents, last name first unless one of them is written the other way. */
+function formatName({last, first, keepCase}: FullName, ids: string[]): string {
+	const isFirstNameFirst = ids.some((id) => getTalentById(id).name.isFirstNameFirst);
+	const parts = (isFirstNameFirst ? [first, last] : [last, first]).filter(Boolean);
+	return (keepCase ? parts : parts.map(capitalize)).join(" ");
 }
 
 export function getFullNameStringById(id: string): string {
-	return formatName(getTalentById(id).name);
+	return formatName(getTalentById(id).name, [id]);
 }
 
 export function getFusionStringByIds(id1: string, id2: string): string {
-	return formatName(fuseNames(id1, id2));
+	return formatName(fuseNames(id1, id2), [id1, id2]);
 }

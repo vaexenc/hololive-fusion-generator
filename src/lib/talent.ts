@@ -12,6 +12,8 @@ export interface TalentName {
 	first: string;
 	firstBefore: string;
 	firstAfter: string;
+	/** Writes the first name before the last name, in the talent's own name and in every fusion with them. */
+	isFirstNameFirst?: boolean;
 }
 
 type Seven<T> = [T, T, T, T, T, T, T];

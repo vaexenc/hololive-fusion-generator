@@ -11,6 +11,10 @@ describe("getFullNameStringById()", () => {
 	it("preserves IRyS's capitalization without a surname", () => {
 		expect(name.getFullNameStringById("irys")).toBe("IRyS");
 	});
+
+	it("writes La+'s first name first", () => {
+		expect(name.getFullNameStringById("laplus")).toBe("La+ Darknesss");
+	});
 });
 
 describe("getFusionStringByIds()", () => {
@@ -41,6 +45,18 @@ describe("getFusionStringByIds()", () => {
 
 	it("creates 'Usagawr Pekogura' from pekora and gura", () => {
 		expect(name.getFusionStringByIds("pekora", "gura")).toBe("Usagawr Pekogura");
+	});
+
+	it("writes the first name first in every pair with La+", () => {
+		expect(name.getFusionStringByIds("laplus", "laplus")).toBe("La+ Darknesss");
+		expect(name.getFusionStringByIds("laplus", "sana")).toBe("Lana Darkumo");
+		expect(name.getFusionStringByIds("pekora", "laplus")).toBe("Peko+ Usanesss");
+		expect(name.getFusionStringByIds("laplus", "irys")).toBe("LaRyS");
+		expect(name.getFusionStringByIds("irys", "laplus")).toBe("Ir+ Darknesss");
+	});
+
+	it("keeps the lowercase 'a' of 'a+ Sharknesss' from gura and laplus", () => {
+		expect(name.getFusionStringByIds("gura", "laplus")).toBe("a+ Sharknesss");
 	});
 });
 

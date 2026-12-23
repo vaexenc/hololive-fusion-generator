@@ -11,4 +11,5 @@ export const customNames: Record<string, FullName> = {
 	"luna moona": {last: "himenova", first: "loona"},
 	"moona luna": {last: "hoshimori", first: "moonanora"},
 	"ina luna": {last: "ninomori", first: "inanora"},
+	"gura laplus": {last: "Sharknesss", first: "a+", keepCase: true},
 };

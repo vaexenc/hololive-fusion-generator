@@ -186,7 +186,7 @@ Code: [src/lib/name.ts](../src/lib/name.ts). For A + B, each part (last, first) 
 
 1. Join A's `Before` with B's `After`. If A's piece ends with the letter B's piece starts with, drop one copy: Ina + Kiara: "ina" + "ara" gives "inara".
 2. If the result equals either talent's original name, use A's `Before` plus B's full name instead: Pekora + Gura: "peko" + "ra" = "pekora", so "peko" + "gura" = "pekogura".
-3. An entry in `customNames.ts`, keyed by `"<idA> <idB>"`, replaces both parts for that pair and order (`"calli kiara": {last: "morinashi", first: "clara"}`). A test checks that both ids exist, since a misspelled one would silently never apply.
+3. An entry in `customNames.ts`, keyed by `"<idA> <idB>"`, replaces both parts for that pair and order (`"calli kiara": {last: "morinashi", first: "clara"}`). A test checks that both ids exist, since a misspelled one would silently never apply. The parts are capitalized like generated names. To show them exactly as written, add `keepCase: true`: Gura + La+ is "a+ Sharknesss", with a lowercase "a".
 
 To preview every name a new talent makes, in both orders (replace `gura`):
 
@@ -221,6 +221,8 @@ hololive writes these talents' names given name first. Swap them when adding the
 All other talents not yet added are already written family name first. The ASOBI★MAWARI-TAI! names are assumed to be too, because they are Japanese-style; this hasn't been checked.
 
 Elizabeth Rose Bloodflame drops "Rose" completely, in her own name and in fusions, so the app shows her as "Bloodflame Elizabeth".
+
+La+ Darknesss is the exception. Her entry has the parts swapped too (`last: "darknesss"`, `first: "la+"`), but `isFirstNameFirst: true` writes the first name first in her own name and in every pair with her, in both orders: "Lana Darkumo" (La+ + Sana), "Peko+ Usanesss" (Pekora + La+). Last name first gives "Darknesss La+" and "Usanesss Peko+", which sound wrong.
 
 ### Fuwawa and Mococo
 
