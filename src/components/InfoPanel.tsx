@@ -25,7 +25,7 @@ const stateClasses: Record<InfoState, string> = {
 };
 
 const backgroundButtonClasses =
-	"inline-flex h-10 cursor-pointer items-center gap-1 rounded-full bg-white text-sm font-bold shadow-sm ring-1 ring-black/10 transition hover:bg-neutral-100 active:scale-95 active:bg-neutral-200";
+	"inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-white text-sm font-bold shadow-sm transition hover:bg-neutral-100 active:scale-95 active:bg-neutral-200";
 const iconClasses = "size-5 fill-current";
 const listClasses = "info-list mt-2 list-disc space-y-1.5 pl-5 wide:pl-7";
 const nestedListClasses = "mt-1.5 list-disc space-y-1.5 pl-4 wide:pl-6";
@@ -92,7 +92,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 				<CloseIcon aria-hidden className="size-full fill-current" />
 			</button>
 			<div className="relative flex max-h-[60vh] w-full flex-col overflow-auto pb-4 wide:h-full wide:max-h-full wide:px-4">
-				<h2 className="text-2xl font-bold">Background Switcher</h2>
+				<h2 className="text-xl font-bold">Background Switcher</h2>
 				<div className="mt-2 flex flex-wrap gap-2">
 					<button
 						type="button"
@@ -119,7 +119,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 						Random
 					</button>
 				</div>
-				<h2 className="mt-5 text-2xl font-bold">Info</h2>
+				<h2 className="mt-6 text-xl font-bold">Info</h2>
 				<ul className={listClasses}>
 					<li>
 						Current development progress:{" "}
@@ -127,7 +127,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 					</li>
 					<li>Possible combinations (without mirroring): {calculateTalentVariationsEnabled()}</li>
 				</ul>
-				<h2 className="mt-5 text-2xl font-bold">Credits</h2>
+				<h2 className="mt-6 text-xl font-bold">Credits</h2>
 				<ul className={listClasses}>
 					<li>
 						Made by vaexenc{" "}
