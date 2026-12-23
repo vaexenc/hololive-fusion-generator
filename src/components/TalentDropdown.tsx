@@ -3,7 +3,7 @@ import SearchIcon from "@material-design-icons/svg/outlined/search.svg?react";
 import {useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent} from "react";
 import {getFullNameStringById} from "../lib/name.ts";
 import {searchTalents} from "../lib/search.ts";
-import {stepTalent} from "../lib/selection.ts";
+import {jumpTalent, stepTalent} from "../lib/selection.ts";
 import {getTalentImageUrl} from "../lib/talent.ts";
 
 interface TalentDropdownProps {
@@ -68,6 +68,11 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 		searchRef.current!.focus({preventScroll: true});
 	}
 
+	/** How many entries fit in the list's visible part. */
+	function getPageSize(): number {
+		return Math.max(1, Math.floor(entriesRef.current!.clientHeight / highlightedRef.current!.offsetHeight));
+	}
+
 	// Selection follows the arrow keys, as the fusion updates live.
 	function pickAndStay(entryId: string) {
 		onPick(entryId);
@@ -86,6 +91,9 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 			}
 		} else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
 			if (highlightedId) pickAndStay(stepTalent(highlightedId, event.key === "ArrowUp" ? -1 : 1, matches));
+		} else if (event.key === "PageUp" || event.key === "PageDown") {
+			const step = event.key === "PageUp" ? -1 : 1;
+			if (highlightedId) pickAndStay(jumpTalent(highlightedId, step * getPageSize(), matches));
 		} else if ((event.key === "Home" || event.key === "End") && !query) {
 			// With text in the search field, these move the cursor.
 			pickAndStay(matches[event.key === "Home" ? 0 : matches.length - 1]);

@@ -12,6 +12,18 @@ describe("stepTalent()", () => {
 	});
 });
 
+describe("jumpTalent()", () => {
+	it("moves several places through the dropdown order", () => {
+		expect(selection.jumpTalent(talentIds[2], 5)).toBe(talentIds[7]);
+		expect(selection.jumpTalent(talentIds[7], -5)).toBe(talentIds[2]);
+	});
+
+	it("stops at both ends", () => {
+		expect(selection.jumpTalent(talentIds[2], -5)).toBe(talentIds[0]);
+		expect(selection.jumpTalent(talentIds.at(-3)!, 5)).toBe(talentIds.at(-1));
+	});
+});
+
 describe("getNeighborPairs()", () => {
 	it("steps each side once in both directions", () => {
 		const [id1, id2] = [talentIds[1], talentIds[5]];

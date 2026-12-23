@@ -13,6 +13,11 @@ export function stepTalent(id: string, step: number, ids: readonly string[] = ta
 	return ids[mod(ids.indexOf(id) + step, ids.length)];
 }
 
+/** Like `stepTalent()`, but stops at the first and last of `ids`. */
+export function jumpTalent(id: string, step: number, ids: readonly string[] = talentIds): string {
+	return ids[Math.min(Math.max(ids.indexOf(id) + step, 0), ids.length - 1)];
+}
+
 /** The pairs one arrow press away, on either side. */
 export function getNeighborPairs([id1, id2]: TalentPair): TalentPair[] {
 	return [
