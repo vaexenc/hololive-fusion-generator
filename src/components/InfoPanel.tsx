@@ -2,7 +2,7 @@ import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
 import PrevIcon from "@material-design-icons/svg/outlined/chevron_left.svg?react";
 import NextIcon from "@material-design-icons/svg/outlined/chevron_right.svg?react";
 import CloseIcon from "@material-design-icons/svg/outlined/close.svg?react";
-import {useEffect, useRef, type MouseEvent} from "react";
+import {useEffect, useRef, type ComponentProps, type MouseEvent} from "react";
 import {cycleBackground, getRandomDifferentBackgroundIndex} from "../lib/background.ts";
 import {calculateTalentVariationsEnabled, getTalentCountEnabled} from "../lib/talent.ts";
 
@@ -25,7 +25,6 @@ const stateClasses: Record<InfoState, string> = {
 const backgroundButtonClasses =
 	"inline-flex h-10 cursor-pointer items-center gap-1 rounded-full bg-white text-sm font-bold shadow-sm ring-1 ring-black/10 transition hover:bg-neutral-100 active:scale-95 active:bg-neutral-200";
 const backgroundIconClasses = "size-5 fill-current";
-const linkClasses = "font-bold text-[rgb(30%,30%,30%)] underline hover:text-[rgb(121,121,121)]";
 const listClasses = "info-list mt-2 list-disc space-y-1.5 pl-5 wide:pl-7";
 const nestedListClasses = "mt-1.5 list-disc space-y-1.5 pl-4 wide:pl-6";
 
@@ -34,6 +33,11 @@ function isOnBackdrop(event: MouseEvent<HTMLDialogElement>): boolean {
 	if (event.target !== event.currentTarget) return false;
 	const {left, right, top, bottom} = event.currentTarget.getBoundingClientRect();
 	return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+}
+
+/** A link that opens in a new tab, so the current fusion stays open. */
+function Link(props: ComponentProps<"a">) {
+	return <a target="_blank" className="font-bold text-[#bf4076] hover:text-[#db6d9a]" {...props} />;
 }
 
 export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}: InfoPanelProps) {
@@ -125,61 +129,42 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 				<ul className={listClasses}>
 					<li>
 						Made by vaexenc (
-						<a className={linkClasses} href="https://github.com/vaexenc/hololive-fusion-generator">
-							Repository
-						</a>
-						,{" "}
-						<a className={linkClasses} href="https://twitter.com/vaexenc">
-							Twitter
-						</a>
-						)
+						<Link href="https://github.com/vaexenc/hololive-fusion-generator">Repository</Link>,{" "}
+						<Link href="https://twitter.com/vaexenc">Twitter</Link>)
 					</li>
 					<li>
-						smol ame graphics by{" "}
-						<a className={linkClasses} href="https://twitter.com/walfieee">
-							Walfie
-						</a>
+						smol ame graphics by <Link href="https://twitter.com/walfieee">Walfie</Link>
 					</li>
 					<li>
 						Okayu sprite from{" "}
-						<a className={linkClasses} href="https://www.youtube.com/watch?v=j6P_m6adkgc" lang="ja">
+						<Link href="https://www.youtube.com/watch?v=j6P_m6adkgc" lang="ja">
 							もぐもぐYUMMY！
-						</a>
+						</Link>
 					</li>
 					<li>
 						Background graphics:
 						<ul className={nestedListClasses}>
 							<li>
-								<a className={linkClasses} href="https://www.youtube.com/watch?v=DlZYG2NVaqo">
+								<Link href="https://www.youtube.com/watch?v=DlZYG2NVaqo">
 									Hololive Alternative 30 sec teaser video
-								</a>
+								</Link>
 							</li>
 							<li>
-								<a className={linkClasses} href="https://www.youtube.com/watch?v=3RxlzJWWzdY">
+								<Link href="https://www.youtube.com/watch?v=3RxlzJWWzdY">
 									Hololive Alternative full teaser video
-								</a>
+								</Link>
 							</li>
 							<li>
-								<a className={linkClasses} href="https://alt.hololive.tv/en">
-									Hololive Alternative website
-								</a>
+								<Link href="https://alt.hololive.tv/en">Hololive Alternative website</Link>
 							</li>
 						</ul>
 					</li>
 					<li>
-						<a className={linkClasses} href="https://en.hololive.tv">
-							Hololive
-						</a>{" "}
-						/{" "}
-						<a className={linkClasses} href="https://cover-corp.com/">
-							Cover Corporation
-						</a>
+						<Link href="https://en.hololive.tv">Hololive</Link> /{" "}
+						<Link href="https://cover-corp.com/">Cover Corporation</Link>
 					</li>
 					<li>
-						Inspired by{" "}
-						<a className={linkClasses} href="https://pokemon.alexonsager.net/">
-							Pokemon Fusion
-						</a>
+						Inspired by <Link href="https://pokemon.alexonsager.net/">Pokemon Fusion</Link>
 					</li>
 				</ul>
 				<p className="mt-auto pt-8 text-sm">
