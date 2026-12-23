@@ -1,6 +1,6 @@
 # Source art for the remaining talents
 
-Status as of 2026-12-22. The search is for official art that can become a 1000×1000 portrait for every talent not yet in the generator. The files are in `_ignore/remaining-renders/`, which is gitignored and exists only on the user's machine. Its `sources.txt` lists each file with its size and where it came from.
+Status as of 2026-12-23. The search is for official art that can become a 1000×1000 portrait for every talent not yet in the generator. The files are in `_ignore/remaining-renders/`, which is gitignored and exists only on the user's machine. Its `sources.txt` lists each file with its size and where it came from.
 
 ## Scope
 
@@ -55,13 +55,17 @@ All of these talents have been added, except Aloe. The files are in the root of 
 
 The eyes of IRyS, Aki, Bae and Risu were remade later from enlarged images: `irys base uprezzed 2026-12-22_092954_00001_.png` in the root, and `<id>-eyes-uprez.png` in `_undersized/uprezzed/` for the other three.
 
-Three talents from before the search were remade from larger images:
+Seven talents from before the search were remade:
 
 | Talent | File | Source |
 | --- | --- | --- |
 | Ame | `ame very highres.png` | 3836×8640, origin not recorded |
 | Fubuki | `_ignore/Shirakami-Fubuki_pr-img_02 uprez.png` | official `pr-img_02`, enlarged to 8000×8000 |
+| Haato | `_ignore/sorted, unfiltered/haato/haato.png` | 3992×3992, origin not recorded |
+| Korone | `_ignore/sorted, unfiltered/korone/korone.PNG` | 1000×1000 with only 256 colors, origin not recorded; a larger image would add detail |
+| Okayu | `_ignore/sorted, unfiltered/okayu/okayu.png` | 866×3008, origin not recorded |
 | Pekora | `_ignore/pekora high res.jpg` | 3034×3906, origin not recorded |
+| Sora | `_ignore/sorted, unfiltered/sora/sora.png` | 3600×3600, origin not recorded |
 
 ### Not in the generator yet
 
