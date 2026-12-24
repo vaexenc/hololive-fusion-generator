@@ -97,7 +97,7 @@ After cropping, subtract the left and top offsets from the original anchor in pi
 
 Entries are TypeScript object literals, formatted with oxfmt like the rest of the code.
 
-Where the entry sits in `talents.ts` sets its place in the dropdown and in up/down cycling. The current order is by branch (Japan, DEV_IS, Indonesia, English), then roughly by generation: sora, suisei, fubuki, matsuri, aki, haato, aqua, shion, ayame, subaru, mio, okayu, korone, pekora, flare, noel, marine, kanata, coco, watame, towa, luna, botan, polka, nene, lamy, laplus, lui, chloe, iroha, kanade, risu, moona, iofi, ollie, anya, reine, zeta, kaela, kobo, calli, kiara, ina, gura, ame, irys, sana, fauna, mumei, bae, shiori, bijou, nerissa, elizabeth, cecilia.
+Where the entry sits in `talents.ts` sets its place in the dropdown and in up/down cycling. The current order is by branch (Japan, DEV_IS, Indonesia, English), then roughly by generation: sora, suisei, fubuki, matsuri, aki, haato, aqua, shion, ayame, subaru, mio, okayu, korone, pekora, flare, noel, marine, kanata, coco, watame, towa, luna, botan, polka, nene, lamy, laplus, lui, chloe, iroha, kanade, risu, moona, iofi, ollie, anya, reine, zeta, kaela, kobo, calli, kiara, ina, gura, ame, irys, sana, fauna, kronii, mumei, bae, shiori, bijou, nerissa, elizabeth, cecilia.
 
 `enabled: false` keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator still checks disabled talents, so it reports their missing images.
 

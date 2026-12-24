@@ -3802,6 +3802,95 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	kronii: {
+		enabled: true,
+		name: {
+			last: "ouro",
+			first: "kronii",
+			lastBefore: "ouro",
+			lastAfter: "uro",
+			firstBefore: "kro",
+			firstAfter: "nii",
+		},
+		first: {
+			mouth: {
+				x: 0.4969,
+				y: 0.2143,
+				width: 1.0063,
+				hasSub: true,
+			},
+			nose: {
+				x: 0.4545,
+				y: 0.4474,
+				hasSub: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.1057,
+				xRight: 0.9173,
+				y: 0.4682,
+			},
+			palettes: {
+				hair: [
+					["#080912", "#2b2f47", "#424962", "#545a72", "#727a97", "#a1a9c5", "#eceefd"],
+					["#03040c", "#080f2a", "#0d143f", "#161f57", "#2f3c78", "#6575ac", "#ccd6f3"],
+				],
+				body: [
+					["#08141f", "#2c5a78", "#5d94b5", "#95cdee", "#b2e5fc", "#cdf4ff", "#f4feff"],
+					["#030417", "#0a1550", "#0c1f85", "#1c3cc8", "#3f66f6", "#86a6ff", "#e4ecff"],
+					["#262338", "#6f6a82", "#b3afc6", "#e3e1ef", "#f4f3fa", "#fcfbfe", "#ffffff"],
+				],
+				etc: [
+					["#140b03", "#54350a", "#8f6212", "#c59a2b", "#e3bd55", "#f8e08a", "#fffbe0"],
+					["#03051c", "#081a6e", "#0a2cc0", "#0f45f0", "#3f7dff", "#93c3ff", "#eefaff"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.4994,
+			mouth: {
+				y: 0.4502,
+				width: 0.0474,
+			},
+			nose: {
+				y: 0.42,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0403,
+				width: 0.0883,
+				y: 0.3536,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				etc: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+			},
+		},
+	},
+
 	mumei: {
 		enabled: true,
 		name: {
