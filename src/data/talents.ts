@@ -4173,8 +4173,8 @@ export const talents: Record<string, Talent> = {
 			},
 			palettes: {
 				hair: [
-					["#1c1220", "#66536b", "#a591a8", "#d2c2d4", "#ebdfeb", "#f9f2f9", "#ffffff"],
 					["#07060b", "#17161e", "#272631", "#3a3843", "#57545f", "#8d8893", "#e4dfe8"],
+					["#1c1220", "#66536b", "#a591a8", "#d2c2d4", "#ebdfeb", "#f9f2f9", "#ffffff"],
 				],
 				body: [
 					["#0b090c", "#262127", "#413b42", "#5c545d", "#7e747d", "#a99fa8", "#efe9ee"],
