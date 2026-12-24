@@ -2526,6 +2526,75 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	ao: {
+		enabled: true,
+		name: {
+			last: "hiodoshi",
+			first: "ao",
+			lastBefore: "hio",
+			lastAfter: "doshi",
+			firstBefore: "ao",
+			firstAfter: "ao",
+		},
+		first: {
+			mouth: {
+				x: 0.50427,
+				y: 0.46667,
+				width: 1.36752,
+				hasSub: true,
+			},
+			nose: {
+				x: 0.38889,
+				y: 0.92258,
+				hasSub: true,
+				hasAdd: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.06728,
+				xRight: 0.88073,
+				y: 0.46212,
+			},
+			palettes: {
+				hair: [
+					["#07090f", "#111a2b", "#1f2f49", "#31466a", "#50668a", "#7f98bd", "#e2ebf6"],
+					["#06070d", "#121c33", "#1d3568", "#2f5db2", "#4079d8", "#72a6f2", "#dcebff"],
+				],
+				body: [
+					["#0b0a0c", "#232326", "#46484f", "#6a6c75", "#8c8c92", "#aca7a8", "#e0dddc"],
+					["#07080d", "#121e39", "#1e3364", "#2e4b8c", "#4367b3", "#6490e2", "#b5ccf9"],
+					["#050609", "#0e1218", "#19212b", "#25303c", "#3b4754", "#616e7b", "#a8b3bd"],
+				],
+				etc: [
+					["#140c06", "#4a3015", "#8a6430", "#c2963f", "#e6bf5c", "#f8dc84", "#fff7d0"],
+					["#101214", "#3c4044", "#74787c", "#a9adb0", "#cdcfd0", "#e7e8e6", "#ffffff"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.50025,
+			mouth: {
+				y: 0.3725,
+				width: 0.04,
+			},
+			nose: {
+				y: 0.33075,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.03525,
+				width: 0.0665,
+				y: 0.278,
+			},
+			maskShading: true,
+			masks: {
+				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+			},
+		},
+	},
+
 	kanade: {
 		enabled: true,
 		name: {
