@@ -73,6 +73,81 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	miko: {
+		enabled: true,
+		name: {
+			last: "sakura",
+			first: "miko",
+			lastBefore: "saku",
+			lastAfter: "kura",
+			firstBefore: "mi",
+			firstAfter: "ko",
+		},
+		first: {
+			mouth: {
+				x: 0.5017,
+				y: 0.52,
+				width: 1,
+				hasSub: true,
+				hasAdd: true,
+			},
+			nose: {
+				x: 0.7738,
+				y: 0.7345,
+				hasSub: true,
+				hasAdd: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.0795,
+				xRight: 0.9148,
+				y: 0.5683,
+			},
+			palettes: {
+				hair: [
+					["#3a0822", "#a01e3f", "#dc4859", "#fa7580", "#ff9ea0", "#ffd3c0", "#fff1df"],
+					["#29051d", "#70102f", "#ad2540", "#da4457", "#f1757c", "#ffaca3", "#ffe3d3"],
+				],
+				body: [
+					["#22041a", "#590428", "#8c0334", "#bd0c4a", "#de3a6c", "#f2768e", "#fdd3d0"],
+					["#2b2036", "#71657f", "#a99fb8", "#d5cfd9", "#ece7ea", "#fbf8f7", "#ffffff"],
+					["#3a1420", "#8a4038", "#cc7a4c", "#f0b45f", "#fbd06c", "#ffe382", "#fff8c8"],
+				],
+				etc: [
+					["#3d0b26", "#93284f", "#d64672", "#f27a8f", "#ffa6b4", "#ffd0da", "#fff4ef"],
+					["#2e141c", "#7d4633", "#c0803f", "#ecb55c", "#fbd77c", "#fdeb98", "#fffbe0"],
+					["#1b1c1c", "#4a4f3c", "#6d8450", "#8fb762", "#b5d07a", "#d9e58c", "#f8fbd4"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.5006,
+			mouth: {
+				y: 0.4877,
+				width: 0.0575,
+			},
+			nose: {
+				y: 0.4342,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0416,
+				width: 0.0735,
+				y: 0.3895,
+			},
+			maskShading: true,
+			masks: {
+				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				etc: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+				],
+			},
+		},
+	},
+
 	suisei: {
 		enabled: true,
 		name: {

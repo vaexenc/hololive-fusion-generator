@@ -11,7 +11,7 @@ The roster comes from [talent-list.md](talent-list.md). These are excluded:
 - A-chan, who is staff and not on the list
 - Mano Aloe, who won't be added (decided 2026-12-21), even though a usable file exists
 
-Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 44 of them have been added since then, and Aloe won't be. That leaves 14, all with usable art.
+Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 45 of them have been added since then, and Aloe won't be. That leaves 13, all with usable art.
 
 ## What counts as usable
 
@@ -47,6 +47,7 @@ All of these talents have been added, except Aloe. The files are in the root of 
 | La+ | laplus.png | `_ignore/sorted, unfiltered` |
 | Lui | lui.png | `_ignore/sorted, unfiltered` |
 | Matsuri | matsuri.png | `_ignore/sorted, unfiltered` |
+| Miko | `_ignore/sorted, unfiltered/miko/miko.png` | 1070×1070 and transparent, looks like a render of her 3D model, origin not recorded; used as it is |
 | Mio | mio.jpg | Danbooru 3341438, designer's reveal art |
 | Moona | moona.jpg | her debut post on X (via Danbooru 3859585) |
 | Risu | risu.jpg | designer yatomi's reference sheet on X, 4096×2840 |
@@ -73,8 +74,6 @@ Seven talents from before the search were remade:
 
 - **Japan:** Mela, Sopia, Tsuzuri, Kyoko
 - **DEV_IS:** Ririka, Raden, Riona, Niko, Su, Chihaya, Vivi
-
-Miko has a usable file too: `_ignore/sorted, unfiltered/miko/miko.png`, 1070×1070 and transparent, a neutral front bust in her current default outfit. It looks like a render of her 3D model, but it was accepted on 2026-12-24. Her hair nearly touches the top edge, so add space above it. It has not been enlarged yet.
 
 AZKi's official `pr-img_01` is enlarged as `_undersized/uprezzed/azki uprez.png` (8000×8000). Her head is tilted by only about 3.5°, which `rotation` handles, and both eyes are visible. Her mouth is open, and one hand is raised beside her body.
 

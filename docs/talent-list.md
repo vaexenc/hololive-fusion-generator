@@ -4,12 +4,12 @@ HOLOSTARS excluded for now. Names are family name first, as the app shows them, 
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
-| hololive Japan | 35 | 8 | 32 |
+| hololive Japan | 35 | 8 | 33 |
 | hololive DEV_IS | 9 | 1 | 3 |
 | hololive Indonesia | 9 | 0 | 9 |
 | hololive English | 16 | 4 | 20 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **64** |
+| **Total** | **69** | **19** | **65** |
 
 ## hololive Japan
 
@@ -20,7 +20,7 @@ HOLOSTARS excluded for now. Names are family name first, as the app shows them, 
 | Tokino Sora | 2017-09-07 | Active | ✅ |
 | Roboco | 2018-03-04 | Active |  |
 | Hoshimachi Suisei | 2018-03-22 | Active | ✅ |
-| Sakura Miko | 2018-08-01 | Active |  |
+| Sakura Miko | 2018-08-01 | Active | ✅ |
 | AZKi | 2018-11-15 | Active |  |
 
 ### Gen 1
