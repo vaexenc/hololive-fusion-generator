@@ -2290,6 +2290,82 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	koyori: {
+		enabled: true,
+		name: {
+			last: "hakui",
+			first: "koyori",
+			lastBefore: "haku",
+			lastAfter: "kui",
+			firstBefore: "koyo",
+			firstAfter: "yori",
+		},
+		first: {
+			mouth: {
+				x: 0.5,
+				y: 0.4706,
+				width: 1.0933,
+				hasSub: true,
+				hasAdd: false,
+			},
+			nose: {
+				x: 0.3714,
+				y: 0.4516,
+				hasSub: true,
+				hasAdd: false,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.1875,
+				xRight: 0.9479,
+				y: 0.5571,
+			},
+			palettes: {
+				hair: [
+					["#4f1d2d", "#98596f", "#d796ac", "#f5bfcf", "#fcd5e0", "#ffe8ee", "#fffaf9"],
+					["#45121c", "#8f3446", "#c95a6b", "#ec7c88", "#f5a1a9", "#fccbd0", "#fff1f0"],
+				],
+				body: [
+					["#3a1026", "#7a3a5c", "#b56a93", "#e9a9cc", "#f9c3dc", "#ffd9ea", "#fff3f8"],
+					["#3b3036", "#85757d", "#bfb0b8", "#e9dfe5", "#f8f1f4", "#fefafb", "#ffffff"],
+					["#070102", "#1c0f0d", "#342025", "#533a40", "#74555d", "#a98d94", "#f1e6e8"],
+				],
+				etc: [
+					["#082a37", "#1f4a5e", "#4f8ea3", "#86d8e6", "#adf8fd", "#d6ffff", "#ffffff"],
+					["#130806", "#5b3117", "#ae7641", "#f3bb73", "#fddb93", "#fdeebd", "#fffbed"],
+					["#37000a", "#881329", "#c94f5c", "#eb787d", "#f5a0a8", "#fbcdd6", "#fff3f6"],
+					["#150043", "#4a2380", "#8a5cc4", "#c9a6fd", "#e3c6fe", "#fbe0ff", "#fff8ff"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.492,
+			mouth: {
+				y: 0.5405,
+				width: 0.042,
+			},
+			nose: {
+				y: 0.4905,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0495,
+				width: 0.073,
+				y: 0.437,
+			},
+			maskShading: true,
+			masks: {
+				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+				etc: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+				],
+			},
+		},
+	},
+
 	chloe: {
 		enabled: true,
 		name: {
