@@ -4,7 +4,7 @@ A static web page that combines two Hololive talents into one name and portrait,
 
 ## Commands
 
-- `pnpm dev`: Vite dev server on all interfaces, on Vite's default port 5173. Check drawing changes here. `?edit` in the URL opens the talent editor.
+- `pnpm dev`: Vite dev server on all interfaces, on port 45346. Check drawing changes here. `?edit` in the URL opens the talent editor.
 - `pnpm test`: Vitest. Covers `src/lib/` (names, talent lookup, talent search, picking talents, tonal ramps, util) and the talent editor's change list; nothing tests drawing.
 - `pnpm lint`: Oxlint.
 - `pnpm fmt`: formats with oxfmt (`.oxfmtrc.json`). `pnpm fmt:check` only reports.

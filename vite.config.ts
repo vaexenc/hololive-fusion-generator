@@ -62,10 +62,12 @@ export default defineConfig({
 	// Icons become React components inside the shared pnpm store, where React can only be found from the project.
 	resolve: {dedupe: ["react"]},
 	server: {
+		port: 45346,
 		host: true,
 		// Added to Vite's defaults (.git, node_modules, dist). `_ignore/` alone has tens of thousands of files.
 		watch: {ignored: ["**/_ignore/**", "**/.playwright-mcp/**", "**/coverage/**"]},
 	},
+	preview: {port: 45347},
 	plugins: [
 		react(),
 		babel({presets: [reactCompilerPreset()]}),
