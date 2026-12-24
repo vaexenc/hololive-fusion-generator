@@ -11,7 +11,7 @@ The roster comes from [talent-list.md](talent-list.md). These are excluded:
 - A-chan, who is staff and not on the list
 - Mano Aloe, who won't be added (decided 2026-12-21), even though a usable file exists
 
-Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 42 of them have been added since then, and Aloe won't be. That leaves 16: 14 with usable art and 2 without.
+Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 42 of them have been added since then, and Aloe won't be. That leaves 16: 15 with usable art and 1 without.
 
 ## What counts as usable
 
@@ -76,10 +76,9 @@ Seven talents from before the search were remade:
 
 Miko has a usable file too: `_ignore/sorted, unfiltered/miko/miko.png`, 1070×1070 and transparent, a neutral front bust in her current default outfit. It looks like a render of her 3D model, but it was accepted on 2026-12-24. Her hair nearly touches the top edge, so add space above it. It has not been enlarged yet.
 
-2 talents have no usable file:
+AZKi's official `pr-img_01` is enlarged as `_undersized/uprezzed/azki uprez.png` (8000×8000). Her head is tilted by only about 3.5°, which `rotation` handles, and both eyes are visible. Her mouth is open, and one hand is raised beside her body.
 
-- **Roboco:** her `pr-img_02` is enlarged too, but her head is tilted, one eye is covered and her hands are raised. In `pr-img_01` she winks with both hands at her face.
-- **AZKi:** only her `pr-img_01` is saved. Her body is turned, one hand is raised and her mouth is open.
+Roboco has no usable file. Her `pr-img_02` is enlarged too, but her head is tilted, one eye is covered and her hands are raised. In `pr-img_01` she winks with both hands at her face.
 
 ## Folder layout (`_ignore/remaining-renders/`)
 
