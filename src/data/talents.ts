@@ -4820,4 +4820,95 @@ export const talents: Record<string, Talent> = {
 			},
 		},
 	},
+
+	raora: {
+		enabled: true,
+		name: {
+			last: "panthera",
+			first: "raora",
+			lastBefore: "pan",
+			lastAfter: "thera",
+			firstBefore: "rao",
+			firstAfter: "ora",
+		},
+		first: {
+			mouth: {
+				x: 0.5046,
+				y: 0.5652,
+				width: 1.0,
+				hasCutout: true,
+			},
+			nose: {
+				x: 0.9688,
+				y: 0.6525,
+				hasSub: true,
+				hasAdd: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.1491,
+				xRight: 0.8509,
+				y: 0.6164,
+			},
+			palettes: {
+				hair: [
+					["#2b0714", "#7c2f4d", "#b84e76", "#dc6d92", "#f38cb0", "#ffaecb", "#ffe6f0"],
+					["#33191f", "#8d6b74", "#c9aab3", "#ecd7dd", "#fdebf0", "#fff7f9", "#ffffff"],
+				],
+				body: [
+					["#1e0410", "#5a1835", "#8c2950", "#b83c69", "#d4527f", "#e98aa9", "#fbdde7"],
+					["#1f0508", "#6d1a27", "#a32e3d", "#d14b58", "#ea616c", "#f7939a", "#ffe2e4"],
+					["#0b0a0c", "#2c292d", "#474349", "#636066", "#87838b", "#b9b6bf", "#f0eff3"],
+				],
+				etc: [
+					["#1f120c", "#5c4332", "#94735a", "#c89d7c", "#e6bf96", "#f8e2b4", "#fffbe6"],
+					["#0a1130", "#1c3578", "#2d55ae", "#4a7bd6", "#76a3f0", "#aecdfb", "#f2f8ff"],
+					["#14161f", "#454a5c", "#757b91", "#a3a9bd", "#cdd2e0", "#eaedf5", "#ffffff"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.5265,
+				width: 0.054,
+			},
+			nose: {
+				y: 0.4842,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0465,
+				width: 0.08,
+				y: 0.4285,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				etc: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+			},
+		},
+	},
 };
