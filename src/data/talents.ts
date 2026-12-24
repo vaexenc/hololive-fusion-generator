@@ -2816,6 +2816,79 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	ririka: {
+		enabled: true,
+		name: {
+			last: "ichijou",
+			first: "ririka",
+			lastBefore: "ichi",
+			lastAfter: "jou",
+			firstBefore: "riri",
+			firstAfter: "rika",
+		},
+		first: {
+			mouth: {
+				x: 0.49907,
+				y: 0.36,
+				width: 0.99065,
+				hasSub: true,
+				hasAdd: false,
+				hasCutout: true,
+			},
+			nose: {
+				x: 0.49412,
+				y: 0.70833,
+				hasSub: true,
+				hasAdd: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.1804,
+				xRight: 0.9373,
+				y: 0.536,
+			},
+			palettes: {
+				hair: [
+					["#2c0b10", "#813037", "#c65c58", "#e67f78", "#f59c8e", "#fbc3ae", "#fff0e2"],
+					["#2d0a18", "#7d2140", "#b03a5c", "#d8557f", "#ee8aa9", "#ffb8ce", "#ffeaf2"],
+					["#33170c", "#8a5230", "#dca063", "#ffd499", "#ffe7b6", "#fff3d3", "#fffdf4"],
+				],
+				body: [
+					["#2c1018", "#7c4450", "#c48189", "#e3adb4", "#f1cbd1", "#f9e3e8", "#fff9fb"],
+					["#1d1a22", "#83869c", "#c3c8da", "#eceaf0", "#f7f2f3", "#fefbfb", "#ffffff"],
+					["#1c1730", "#565083", "#8480b5", "#a9a3cf", "#c3c0ea", "#dcdcf8", "#f7f8ff"],
+				],
+				etc: [
+					["#2a110a", "#7a3c22", "#b5693c", "#dfa15f", "#f3c78a", "#fbe6c0", "#fffaf0"],
+					["#0c1424", "#273557", "#3f5f94", "#5b8fc4", "#8db8dc", "#c5dcec", "#f4faff"],
+					["#060508", "#17161c", "#2b2a33", "#403e4a", "#5c5b69", "#85889a", "#dcdfe8"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.5002,
+			mouth: {
+				y: 0.403,
+				width: 0.053,
+			},
+			nose: {
+				y: 0.37125,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.04255,
+				width: 0.06575,
+				y: 0.315,
+			},
+			maskShading: true,
+			masks: {
+				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+			},
+		},
+	},
+
 	raden: {
 		enabled: true,
 		name: {
