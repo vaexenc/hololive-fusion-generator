@@ -11,7 +11,7 @@ The roster comes from [talent-list.md](talent-list.md). These are excluded:
 - A-chan, who is staff and not on the list
 - Mano Aloe, who won't be added (decided 2026-12-21), even though a usable file exists
 
-Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 48 of them have been added since then, and Aloe won't be. That leaves 10, all with usable art.
+Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 49 of them have been added since then, and Aloe won't be. That leaves 9, all with usable art.
 
 ## What counts as usable
 
@@ -52,6 +52,7 @@ All of these talents have been added, except Aloe. The files are in the root of 
 | Mio | mio.jpg | Danbooru 3341438, designer's reveal art |
 | Moona | moona.jpg | her debut post on X (via Danbooru 3859585) |
 | Risu | risu.jpg | designer yatomi's reference sheet on X, 4096×2840 |
+| Roboco | `_undersized/uprezzed/roboco uprez 2026-12-24_174957_00001_.png` | official `pr-img_01`, enlarged to 8000×8000 |
 | Sana | sana.png | `_ignore/sorted, unfiltered` |
 | Shion, Subaru, Noel, Marine, Watame, Luna, Zeta, Kaela, Kobo, Mumei, Shiori, Bijou, Nerissa, Elizabeth, Cecilia, Kronii, Fuwawa, Choco, Gigi, Raora, Mococo, Koyori, Hajime, Ao, Raden, Ririka | `_undersized/uprezzed/<id>_pr-img_02_4x_00001_.png` | official `pr-img_02`, enlarged 4× |
 
@@ -75,8 +76,6 @@ Seven talents from before the search were remade:
 
 - **Japan:** Mela, Sopia, Tsuzuri, Kyoko
 - **DEV_IS:** Riona, Niko, Su, Chihaya, Vivi
-
-Roboco's official `pr-img_01` is enlarged as `_undersized/uprezzed/roboco uprez 2026-12-24_174957_00001_.png` (8000×8000). Her head is tilted by about 7°, her mouth is open, and both index fingers touch her cheeks. She winks, so leave out `eye-right` and the app mirrors her open eye. Don't use her `pr-img_02`: one eye is covered there.
 
 ## Folder layout (`_ignore/remaining-renders/`)
 
