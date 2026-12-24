@@ -1879,7 +1879,7 @@ export const talents: Record<string, Talent> = {
 			faceCenterX: 0.5,
 			mouth: {
 				y: 0.642,
-				width: 0.066,
+				width: 0.053,
 			},
 			nose: {
 				y: 0.59,
