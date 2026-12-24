@@ -11,7 +11,7 @@ The roster comes from [talent-list.md](talent-list.md). These are excluded:
 - A-chan, who is staff and not on the list
 - Mano Aloe, who won't be added (decided 2026-12-21), even though a usable file exists
 
-Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 46 of them have been added since then, and Aloe won't be. That leaves 12, all with usable art.
+Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 47 of them have been added since then, and Aloe won't be. That leaves 11, all with usable art.
 
 ## What counts as usable
 
@@ -34,6 +34,7 @@ All of these talents have been added, except Aloe. The files are in the root of 
 | Mano Aloe (won't be added) | aloe.png | `_ignore/sorted, unfiltered` |
 | Aqua | aqua.png | `_ignore/sorted, unfiltered` |
 | Ayame | ayame.jpg | `_ignore/sorted, unfiltered` |
+| AZKi | `_undersized/uprezzed/azki uprez.png` | official `pr-img_01`, enlarged to 8000×8000 |
 | Bae | bae.png | crop of the official `pr-img_02` |
 | Chloe | chloe uprezzed.png | `_ignore/sorted, unfiltered`, 1000×2618, enlarged 4× |
 | Fauna | fauna.png | `_ignore/sorted, unfiltered` |
@@ -74,8 +75,6 @@ Seven talents from before the search were remade:
 
 - **Japan:** Mela, Sopia, Tsuzuri, Kyoko
 - **DEV_IS:** Ririka, Riona, Niko, Su, Chihaya, Vivi
-
-AZKi's official `pr-img_01` is enlarged as `_undersized/uprezzed/azki uprez.png` (8000×8000). Her head is tilted by only about 3.5°, which `rotation` handles, and both eyes are visible. Her mouth is open, and one hand is raised beside her body.
 
 Roboco's official `pr-img_01` is enlarged as `_undersized/uprezzed/roboco uprez 2026-12-24_174957_00001_.png` (8000×8000). Her head is tilted by about 7°, her mouth is open, and both index fingers touch her cheeks. She winks, so leave out `eye-right` and the app mirrors her open eye. Don't use her `pr-img_02`: one eye is covered there.
 
