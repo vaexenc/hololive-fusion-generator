@@ -5,11 +5,11 @@ HOLOSTARS excluded for now. Names are family name first, as the app shows them, 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
 | hololive Japan | 35 | 8 | 33 |
-| hololive DEV_IS | 9 | 1 | 3 |
+| hololive DEV_IS | 9 | 1 | 4 |
 | hololive Indonesia | 9 | 0 | 9 |
 | hololive English | 16 | 4 | 20 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **65** |
+| **Total** | **69** | **19** | **66** |
 
 ## hololive Japan
 
@@ -112,7 +112,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 | Hiodoshi Ao | 2023-09-09 | Graduated 2025-10-03 | ✅ |
 | Otonose Kanade | 2023-09-09 | Active | ✅ |
 | Ichijou Ririka | 2023-09-09 | Active |  |
-| Juufuutei Raden | 2023-09-10 | Active |  |
+| Juufuutei Raden | 2023-09-10 | Active | ✅ |
 | Todoroki Hajime | 2023-09-10 | Active | ✅ |
 
 ### FLOW GLOW
