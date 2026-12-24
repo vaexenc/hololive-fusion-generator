@@ -1099,17 +1099,16 @@ export const talents: Record<string, Talent> = {
 		},
 		first: {
 			mouth: {
-				x: 0.5,
-				y: 0.34615384615384615,
-				width: 0.8780487804878049,
+				x: 0.4934210526315789,
+				y: 0.39473684210526316,
+				width: 0.9473684210526315,
 				hasSub: true,
 				hasAdd: true,
 			},
 			nose: {
-				x: 0.5096153846153846,
-				y: 0.82,
+				x: 0.47619047619047616,
+				y: 0.8626666666666667,
 				hasSub: true,
-				hasAdd: true,
 			},
 			eyes: {
 				areDifferent: false,
