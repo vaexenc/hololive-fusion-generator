@@ -11,7 +11,7 @@ The roster comes from [talent-list.md](talent-list.md). These are excluded:
 - A-chan, who is staff and not on the list
 - Mano Aloe, who won't be added (decided 2026-12-21), even though a usable file exists
 
-Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 33 of them have been added since then, and Aloe won't be. That leaves 25: 22 with usable art and 3 without.
+Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 42 of them have been added since then, and Aloe won't be. That leaves 16: 14 with usable art and 2 without.
 
 ## What counts as usable
 
@@ -74,10 +74,11 @@ Seven talents from before the search were remade:
 - **Japan:** Mela, Sopia, Tsuzuri, Kyoko
 - **DEV_IS:** Ao, Ririka, Raden, Hajime, Riona, Niko, Su, Chihaya, Vivi
 
-3 talents have no usable file:
+Miko has a usable file too: `_ignore/sorted, unfiltered/miko/miko.png`, 1070×1070 and transparent, a neutral front bust in her current default outfit. It looks like a render of her 3D model, but it was accepted on 2026-12-24. Her hair nearly touches the top edge, so add space above it. It has not been enlarged yet.
+
+2 talents have no usable file:
 
 - **Roboco:** her `pr-img_02` is enlarged too, but her head is tilted, one eye is covered and her hands are raised. In `pr-img_01` she winks with both hands at her face.
-- **Miko:** no official image shows the default outfit in a neutral pose. See the open items.
 - **AZKi:** only her `pr-img_01` is saved. Her body is turned, one hand is raised and her mouth is open.
 
 ## Folder layout (`_ignore/remaining-renders/`)
@@ -92,9 +93,8 @@ Seven talents from before the search were remade:
 
 ## Open items
 
-1. **Miko.** `_ignore/sorted, unfiltered/miko/miko.png` is 1070×1070 and transparent, a neutral front bust in her current default outfit. It is large enough, but it looks like a render of her 3D model rather than a drawing. None of her official images shows the default outfit in a neutral pose.
-2. **Alternate outfits.** Large neutral front views exist in outfits that are not the default: Choco's second outfit (1261×4096, Danbooru 3577181), Mumei's casual outfit (2000×3424, 7259985) and Shiori's red dress (2396×3000, 8707754). None was saved.
-3. **Leads not yet followed.** These could give larger originals than the enlarged files:
+1. **Alternate outfits.** Large neutral front views exist in outfits that are not the default: Choco's second outfit (1261×4096, Danbooru 3577181), Mumei's casual outfit (2000×3424, 7259985) and Shiori's red dress (2396×3000, 8707754). None was saved.
+2. **Leads not yet followed.** These could give larger originals than the enlarged files:
    - The Wayback listing for `custom-images.strikinglycdn.com` (the old site's second CDN host) timed out. It may hold more old-site busts, for example holoX.
    - Designers' Pixiv originals can be larger than their X posts. Gigi's sheet is 6162×2400 on Pixiv against 4096×1595 on X. The other Justice designers (MEPHISTO, DSmile, Nekojira) and the Advent designers have not been checked on Pixiv.
    - The official hololive DEV_IS account on X may have posted the debut visuals at full size.
