@@ -4309,4 +4309,96 @@ export const talents: Record<string, Talent> = {
 			},
 		},
 	},
+
+	cecilia: {
+		enabled: true,
+		name: {
+			last: "immergreen",
+			first: "cecilia",
+			lastBefore: "immer",
+			lastAfter: "green",
+			firstBefore: "ceci",
+			firstAfter: "lia",
+		},
+		first: {
+			mouth: {
+				x: 0.4946,
+				y: 0.6364,
+				width: 1.0,
+				hasCutout: true,
+			},
+			nose: {
+				x: 0.4714,
+				y: 0.1739,
+				hasSub: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.082,
+				xRight: 0.8579,
+				y: 0.5814,
+			},
+			palettes: {
+				hair: [
+					["#14110f", "#6a6460", "#a8a19d", "#d3cbc7", "#ece7e4", "#faf8f5", "#ffffff"],
+					["#0b1713", "#2f5a48", "#4c9c7c", "#66c9a2", "#86e6bd", "#aef5d6", "#e9fff6"],
+				],
+				body: [
+					["#020f09", "#033a1f", "#056138", "#0f8a53", "#1fb072", "#63dba6", "#d2fbea"],
+					["#1c0406", "#6d0f1b", "#a81f2c", "#dd3b41", "#fc6462", "#ff9290", "#ffe3e0"],
+					["#120c0a", "#382b28", "#5a4640", "#7b6055", "#a07d6c", "#c7a793", "#f6ebdf"],
+				],
+				etc: [
+					["#1a100a", "#4e3a27", "#806344", "#ad8a62", "#d0b083", "#f0ddae", "#fffbe6"],
+					["#1b0203", "#5e0207", "#980007", "#d3101c", "#f34558", "#ffa3b9", "#fff5f7"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.518,
+				width: 0.046,
+			},
+			nose: {
+				y: 0.483,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.047,
+				width: 0.071,
+				y: 0.418,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				etc: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+			},
+		},
+	},
 };
