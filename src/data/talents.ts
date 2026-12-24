@@ -4645,6 +4645,90 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	gigi: {
+		enabled: true,
+		name: {
+			last: "murin",
+			first: "gigi",
+			lastBefore: "mu",
+			lastAfter: "rin",
+			firstBefore: "gi",
+			firstAfter: "gi",
+		},
+		first: {
+			mouth: {
+				x: 0.5,
+				y: 0.6875,
+				width: 0.77,
+				hasCutout: true,
+			},
+			nose: {
+				x: 0.4891,
+				y: 0.9196,
+				hasSub: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.1392,
+				xRight: 0.9639,
+				y: 0.5074,
+			},
+			palettes: {
+				hair: [
+					["#2f1b17", "#8a6048", "#c5967a", "#e9c2a1", "#f8dbbd", "#ffecd3", "#fffaef"],
+					["#0e080a", "#2b1e21", "#433337", "#5b474d", "#7a636a", "#a58d92", "#e6d8d8"],
+				],
+				body: [
+					["#2b1207", "#9c420f", "#dc6d1f", "#f8982d", "#ffb144", "#ffcb7c", "#ffebc9"],
+					["#33200a", "#a86f1a", "#e2a634", "#fcca4b", "#ffdf62", "#fff08c", "#fffbd9"],
+					["#1c0408", "#560b14", "#8c0e1b", "#c00b1f", "#e01a2c", "#f3555c", "#ffc6c0"],
+				],
+				etc: [
+					["#1c0408", "#560b14", "#8c0e1b", "#c00b1f", "#e01a2c", "#f3555c", "#ffc6c0"],
+					["#33200a", "#a86f1a", "#e2a634", "#fcca4b", "#ffdf62", "#fff08c", "#fffbd9"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.4967,
+			mouth: {
+				y: 0.6395,
+				width: 0.0566,
+			},
+			nose: {
+				y: 0.6008,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0472,
+				width: 0.08,
+				y: 0.5505,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+			},
+		},
+	},
+
 	cecilia: {
 		enabled: true,
 		name: {
