@@ -1929,8 +1929,8 @@ export const talents: Record<string, Talent> = {
 				hasAdd: true,
 			},
 			nose: {
-				x: 0.5094339622641509,
-				y: 0.7692307692307693,
+				x: 0.5203,
+				y: 0.8353,
 				hasSub: true,
 				hasAdd: true,
 			},
