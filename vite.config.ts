@@ -59,6 +59,8 @@ function preloadFonts(): Plugin {
 
 export default defineConfig({
 	publicDir: "static",
+	// Icons become React components inside the shared pnpm store, where React can only be found from the project.
+	resolve: {dedupe: ["react"]},
 	server: {
 		host: true,
 		// Added to Vite's defaults (.git, node_modules, dist). `_ignore/` alone has tens of thousands of files.
