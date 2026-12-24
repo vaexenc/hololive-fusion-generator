@@ -97,7 +97,7 @@ After cropping, subtract the left and top offsets from the original anchor in pi
 
 Entries are TypeScript object literals, formatted with oxfmt like the rest of the code.
 
-Where the entry sits in `talents.ts` sets its place in the dropdown and in up/down cycling. The current order is by branch (Japan, DEV_IS, Indonesia, English), then roughly by generation: sora, suisei, fubuki, matsuri, aki, haato, aqua, shion, ayame, subaru, mio, okayu, korone, pekora, flare, noel, marine, kanata, coco, watame, towa, luna, botan, polka, nene, lamy, laplus, lui, chloe, iroha, kanade, risu, moona, iofi, ollie, anya, reine, zeta, kaela, kobo, calli, kiara, ina, gura, ame, irys, sana, fauna, kronii, mumei, bae, shiori, bijou, nerissa, fuwawa, elizabeth, cecilia.
+Where the entry sits in `talents.ts` sets its place in the dropdown and in up/down cycling. The current order is by branch (Japan, DEV_IS, Indonesia, English), then roughly by generation: sora, suisei, fubuki, matsuri, aki, haato, aqua, shion, ayame, subaru, mio, okayu, korone, pekora, flare, noel, marine, kanata, coco, watame, towa, luna, botan, polka, nene, lamy, laplus, lui, chloe, iroha, kanade, risu, moona, iofi, ollie, anya, reine, zeta, kaela, kobo, calli, kiara, ina, gura, ame, irys, sana, fauna, kronii, mumei, bae, shiori, bijou, nerissa, fuwawa, mococo, elizabeth, cecilia.
 
 `enabled: false` keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator still checks disabled talents, so it reports their missing images.
 
@@ -208,7 +208,6 @@ hololive writes these talents' names given name first. Swap them when adding the
 
 | Talent | `last` | `first` |
 | --- | --- | --- |
-| Mococo Abyssgard | abyssgard | mococo |
 | Gigi Murin | murin | gigi |
 | Raora Panthera | panthera | raora |
 
@@ -220,14 +219,12 @@ La+ Darknesss is the exception. Her entry has the parts swapped too (`last: "dar
 
 ### Fuwawa and Mococo
 
-The twins share the surname Abyssgard, so their generated fusions double it: "Abyssabyssgard". `customNames.ts` has overrides for both orders with their duo name, in capitals and without a surname, but they are commented out:
+The twins share the surname Abyssgard, so their generated fusions double it: "Abyssabyssgard". `customNames.ts` therefore has overrides for both orders with their duo name, in capitals and without a surname:
 
 ```ts
 "fuwawa mococo": {last: "", first: "FUWAMOCO"},
 "mococo fuwawa": {last: "", first: "MOCOFUWA"},
 ```
-
-Uncomment the entries only after both talents exist, because a test fails on custom names for unknown ids.
 
 ## Verifying
 

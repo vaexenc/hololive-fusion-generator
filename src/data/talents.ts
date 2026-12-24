@@ -4402,6 +4402,94 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	mococo: {
+		enabled: true,
+		name: {
+			last: "abyssgard",
+			first: "mococo",
+			lastBefore: "abyss",
+			lastAfter: "gard",
+			firstBefore: "moco",
+			firstAfter: "co",
+		},
+		first: {
+			mouth: {
+				x: 0.4946,
+				y: 0.5455,
+				width: 0.9783,
+				hasSub: true,
+			},
+			nose: {
+				x: 0.49,
+				y: 0.8718,
+				hasSub: true,
+				hasAdd: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.1851,
+				xRight: 0.9543,
+				y: 0.5585,
+			},
+			palettes: {
+				hair: [
+					["#120b06", "#6c5847", "#c4af97", "#f6eadb", "#fdf5ec", "#fefaf5", "#ffffff"],
+					["#2b0413", "#7d1b3e", "#ca5a82", "#f99ec4", "#fdcbe2", "#ffe6f2", "#fff8fc"],
+				],
+				body: [
+					["#1e040f", "#65183a", "#be5680", "#f99fbf", "#ffc4d2", "#ffe0e8", "#fff6f9"],
+					["#050305", "#1c171f", "#373039", "#5a5461", "#7b7483", "#a8a2af", "#e6e3ea"],
+					["#14121a", "#5b5768", "#aeaabb", "#e9e7f0", "#f8f7fb", "#fefdff", "#ffffff"],
+				],
+				etc: [
+					["#2a0316", "#8a1b49", "#cf4d83", "#f797c0", "#ffb9dc", "#ffd9ec", "#fff6fb"],
+					["#2b0a1c", "#742549", "#c94a7c", "#fb98c5", "#fecce9", "#fdeefa", "#ffffff"],
+					["#030203", "#17141a", "#2f2a34", "#4b4550", "#6e6874", "#a09aa6", "#e4e1e8"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.5075,
+				width: 0.045,
+			},
+			nose: {
+				y: 0.4645,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0495,
+				width: 0.07,
+				y: 0.4222,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				etc: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+			},
+		},
+	},
+
 	elizabeth: {
 		enabled: true,
 		name: {
