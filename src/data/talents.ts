@@ -4505,7 +4505,7 @@ export const talents: Record<string, Talent> = {
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.0403,
-				width: 0.0883,
+				width: 0.0751,
 				y: 0.3536,
 			},
 			maskShading: true,
