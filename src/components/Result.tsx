@@ -5,6 +5,7 @@ import {useEffect, useRef, useState} from "react";
 import {createFusionPng, drawFusion, portraitSize, prefetchFusions} from "../lib/draw.ts";
 import {getFullNameStringById, getFusionStringByIds} from "../lib/name.ts";
 import {getNeighborPairs, type TalentPair} from "../lib/selection.ts";
+import {Headpat} from "./Headpat.tsx";
 import {IconButton} from "./IconButton.tsx";
 
 interface ResultProps {
@@ -93,6 +94,7 @@ export function Result({pair, onSwap, onRandom, revision}: ResultProps) {
 					aria-hidden
 					className={`pointer-events-none absolute inset-0 bg-[url(/images/loading-indicator.webp)] bg-size-[40%] bg-center bg-no-repeat ${isLoading ? "opacity-100 transition-opacity delay-200 starting:opacity-0" : "opacity-0"}`}
 				/>
+				{!isLoading && <Headpat pair={pair} canvasSize={canvasSize} />}
 				{/* Shows while the pointer is on the portrait. Touchscreens can't hover, so there it's always visible. */}
 				<IconButton
 					Icon={OpenIcon}

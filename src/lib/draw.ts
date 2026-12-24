@@ -240,6 +240,51 @@ function drawEyes(
 	}
 }
 
+/** Draws closed, smiling eyes and a blush in place of the eyes, for headpats. */
+function drawHappyEyes(ctx: CanvasRenderingContext2D, talent1Draw: DrawFirst, talent2Draw: DrawSecond): void {
+	const {width, height} = ctx.canvas;
+	const {faceCenterXToEyeDistance, sides, width: eyeWidthFace, y} = talent2Draw.eyes;
+	const eyeWidth = width * eyeWidthFace;
+	const ink = talent1Draw.palettes.hair?.[0][0] ?? "#201423";
+
+	for (const side of ["left", "right"] as const) {
+		if (sides !== "both" && sides !== side) continue;
+		ctx.save();
+		// From here on, the eye is 1 wide, with its middle at 0 and its outer corner at -0.5.
+		ctx.translate(width * talent2Draw.faceCenterX, height * y);
+		if (side === "right") ctx.scale(-1, 1);
+		ctx.translate(-width * faceCenterXToEyeDistance - eyeWidth / 2, 0);
+		ctx.scale(eyeWidth, eyeWidth);
+
+		ctx.save();
+		ctx.translate(-0.1, 0.62);
+		ctx.scale(1, 0.5);
+		const blush = ctx.createRadialGradient(0, 0, 0, 0, 0, 0.6);
+		blush.addColorStop(0, "rgb(255 90 120 / 0.45)");
+		blush.addColorStop(1, "rgb(255 90 120 / 0)");
+		ctx.fillStyle = blush;
+		ctx.fillRect(-0.6, -0.6, 1.2, 1.2);
+		ctx.restore();
+
+		// The lid is an arch, thickest at its top. Two lashes stick out of its outer end.
+		ctx.fillStyle = ink;
+		ctx.beginPath();
+		ctx.moveTo(-0.52, 0.26);
+		ctx.bezierCurveTo(-0.34, -0.24, 0.26, -0.26, 0.48, 0.2);
+		ctx.bezierCurveTo(0.24, -0.1, -0.24, -0.08, -0.52, 0.26);
+		ctx.fill();
+		ctx.beginPath();
+		ctx.moveTo(-0.45, 0.13);
+		ctx.quadraticCurveTo(-0.56, 0.12, -0.64, 0.05);
+		ctx.quadraticCurveTo(-0.54, 0.05, -0.4, 0.03);
+		ctx.moveTo(-0.38, 0.03);
+		ctx.quadraticCurveTo(-0.48, -0.01, -0.53, -0.1);
+		ctx.quadraticCurveTo(-0.44, -0.06, -0.3, -0.05);
+		ctx.fill();
+		ctx.restore();
+	}
+}
+
 function drawTonalLayers(
 	ctx: CanvasRenderingContext2D,
 	manifest: ImageManifest,
@@ -271,11 +316,51 @@ function drawTonalLayers(
 	ctx.putImageData(output, 0, 0);
 }
 
-async function drawResult(id1: string, id2: string): Promise<HTMLCanvasElement> {
+/** Draws the talent's original portrait with happy eyes. Recoloring it like a fusion would shift its colors. */
+async function drawHappyOriginal(canvas: HTMLCanvasElement, id: string): Promise<HTMLCanvasElement> {
+	const {first, second} = getTalentById(id);
+	const {faceCenterX, rotation, eyes, nose, mouth} = second;
+	const maskLayers = paletteTypes.flatMap((type) =>
+		(second.masks[type] ?? []).map((mask, i) => mask.file ?? type + "-" + i),
+	);
+	const load = (layer: string) => createImageLoadPromise(createImage(getTalentImageUrl(id, layer)));
+	const [base, ...masks] = await Promise.all(["base", ...maskLayers].map(load));
+	await drawOriginalTalent(canvas, id);
+	const ctx = get2d(canvas);
+	const {width, height} = canvas;
+
+	// The base has no eyes, but no nose and mouth either. So it only covers the original beside the nose, down to
+	// between the nose and the mouth.
+	const noseSide = width * eyes.faceCenterXToEyeDistance * 0.6;
+	const bottom = (height * (nose.y + mouth.y)) / 2;
+	ctx.save();
+	setRotation(ctx, rotation);
+	ctx.beginPath();
+	ctx.rect(width * faceCenterX - noseSide, bottom, -width, -height);
+	ctx.rect(width * faceCenterX + noseSide, bottom, width, -height);
+	unsetRotation(ctx, rotation);
+	ctx.clip();
+	ctx.drawImage(base, 0, 0);
+	ctx.restore();
+
+	const eyeLayer = get2d(createCanvasSameSize(canvas));
+	setRotation(eyeLayer, rotation);
+	drawHappyEyes(eyeLayer, first, second);
+	unsetRotation(eyeLayer, rotation);
+	if (!second.areEyesOnTop) {
+		// The masks cover the hair, which hangs over the eyes.
+		eyeLayer.globalCompositeOperation = "destination-out";
+		for (const mask of masks) eyeLayer.drawImage(mask, 0, 0);
+	}
+	ctx.drawImage(eyeLayer.canvas, 0, 0);
+	return canvas;
+}
+
+async function drawResult(id1: string, id2: string, isHappy: boolean): Promise<HTMLCanvasElement> {
 	const canvas = document.createElement("canvas");
 
 	if (id1 === id2) {
-		return drawOriginalTalent(canvas, id1);
+		return isHappy ? drawHappyOriginal(canvas, id1) : drawOriginalTalent(canvas, id1);
 	}
 
 	const ctx = get2d(canvas);
@@ -377,17 +462,18 @@ async function drawResult(id1: string, id2: string): Promise<HTMLCanvasElement> 
 		}
 	}
 
-	if (imageManifest.eyes && !talent2Draw.areEyesOnTop) {
-		drawEyes(ctx, imageManifest, talent1Draw, talent2Draw);
-	}
+	const drawEyeLayer = () => {
+		if (isHappy) drawHappyEyes(ctx, talent1Draw, talent2Draw);
+		else if (imageManifest.eyes) drawEyes(ctx, imageManifest, talent1Draw, talent2Draw);
+	};
+
+	if (!talent2Draw.areEyesOnTop) drawEyeLayer();
 
 	unsetRotation(ctx, rotation);
 
 	drawTonalLayers(ctx, imageManifest, talent1Draw, talent2Draw);
 
-	if (imageManifest.eyes && talent2Draw.areEyesOnTop) {
-		drawEyes(ctx, imageManifest, talent1Draw, talent2Draw);
-	}
+	if (talent2Draw.areEyesOnTop) drawEyeLayer();
 	return canvas;
 }
 
@@ -398,13 +484,14 @@ const maxCachedFusions = 4;
  */
 const fusions = new Map<string, Promise<HTMLCanvasElement>>();
 
-export function getFusion(id1: string, id2: string): Promise<HTMLCanvasElement> {
-	const key = id1 + " " + id2;
+/** The fusion of id1's features onto id2's body. A happy one has its eyes closed, for headpats. */
+export function getFusion(id1: string, id2: string, isHappy = false): Promise<HTMLCanvasElement> {
+	const key = id1 + " " + id2 + (isHappy ? " happy" : "");
 	let fusion = fusions.get(key);
 	if (fusion) {
 		fusions.delete(key);
 	} else {
-		const drawing = drawResult(id1, id2);
+		const drawing = drawResult(id1, id2, isHappy);
 		// Forget a failed draw, so the pair can be tried again.
 		drawing.catch(() => {
 			if (fusions.get(key) === drawing) fusions.delete(key);
@@ -490,10 +577,21 @@ export async function drawFusion(
 	return true;
 }
 
+/** The fusion as `drawFusion` draws it, on a new canvas. */
+export async function createPortrait(
+	id1: string,
+	id2: string,
+	size: number,
+	isHappy = false,
+): Promise<HTMLCanvasElement> {
+	const canvas = document.createElement("canvas");
+	paintPortrait(canvas, await getFusion(id1, id2, isHappy), size);
+	return canvas;
+}
+
 /** The fusion as a full-size PNG, however small the page shows it. */
 export async function createFusionPng(id1: string, id2: string): Promise<Blob> {
-	const canvas = document.createElement("canvas");
-	paintPortrait(canvas, await getFusion(id1, id2), portraitSize);
+	const canvas = await createPortrait(id1, id2, portraitSize);
 	return new Promise((resolve, reject) => {
 		canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("The canvas gave no image"))));
 	});

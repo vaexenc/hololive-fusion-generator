@@ -15,6 +15,8 @@ Picking talents A (first) and B (second) gives "A + B". B supplies the body, and
 
 If A and B are the same talent, the app shows `original` unchanged.
 
+During a headpat, drawn closed eyes and a blush replace A's eyes in step 3. A talent on their own body gets them on `original`, with the area around the eyes taken from `base`.
+
 So every talent needs two parts of drawing data: `first` (its features and palettes, used when it's A) and `second` (where things go on its face and its recolor masks, used when it's B).
 
 The code is in [src/lib/draw.ts](../src/lib/draw.ts) (`createImageManifest`, `drawResult`, `drawEyes`, `drawTonalLayers`) and the data in [src/data/talents.ts](../src/data/talents.ts). The `Talent` type in [src/lib/talent.ts](../src/lib/talent.ts) lists every field. Because the data is TypeScript, `tsc` checks every entry: the editor underlines a missing, misspelled or wrongly typed field as you type, and `pnpm build` rejects it.
