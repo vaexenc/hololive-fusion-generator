@@ -700,6 +700,75 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	choco: {
+		enabled: true,
+		name: {
+			last: "yuzuki",
+			first: "choco",
+			lastBefore: "yuzu",
+			lastAfter: "zuki",
+			firstBefore: "choco",
+			firstAfter: "choco",
+		},
+		first: {
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.1869,
+				xRight: 0.8957,
+				y: 0.5168,
+			},
+			nose: {
+				x: 0.6364,
+				y: 0.5,
+				hasSub: true,
+			},
+			mouth: {
+				x: 0.4859,
+				y: 0.4783,
+				width: 1.0254,
+				hasSub: true,
+			},
+			palettes: {
+				hair: [
+					["#260e09", "#7d3b20", "#c98a56", "#efca8a", "#f6dda6", "#fdf2cd", "#fffdf2"],
+					["#2a0609", "#8c1f2b", "#c83a4c", "#ea5a70", "#f28688", "#f9b9a8", "#fff0e2"],
+				],
+				body: [
+					["#360e1d", "#8f3f60", "#cf87a1", "#f7c5d0", "#fcd9e0", "#ffebef", "#ffffff"],
+					["#1a1630", "#6d699b", "#b2addb", "#e7e4f5", "#f5f3fb", "#fdfcff", "#ffffff"],
+					["#04040f", "#0b0d28", "#171a3d", "#272c58", "#434d82", "#7a86bc", "#e0e5fa"],
+				],
+				etc: [
+					["#26100c", "#7a4f22", "#bc8d42", "#f0cb86", "#fbe2ad", "#fff3d8", "#ffffff"],
+					["#07061a", "#1f1c3c", "#38335c", "#574f86", "#7d76b2", "#b3b0e0", "#f3f2ff"],
+				],
+			},
+		},
+		second: {
+			rotation: -6.3,
+			faceCenterX: 0.4495,
+			mouth: {
+				y: 0.5328,
+				width: 0.056,
+			},
+			nose: {
+				y: 0.4967,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0363,
+				width: 0.0712,
+				y: 0.4382,
+			},
+			maskShading: true,
+			masks: {
+				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+			},
+		},
+	},
+
 	subaru: {
 		enabled: true,
 		name: {
