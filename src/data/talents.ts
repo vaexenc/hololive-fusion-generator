@@ -2940,8 +2940,8 @@ export const talents: Record<string, Talent> = {
 			},
 			eyes: {
 				areDifferent: false,
-				xLeft: 0.1992,
-				xRight: 0.8789,
+				xLeft: 0.2492,
+				xRight: 0.9289,
 				y: 0.6503,
 			},
 			palettes: {
