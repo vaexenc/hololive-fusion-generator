@@ -4223,4 +4223,90 @@ export const talents: Record<string, Talent> = {
 			},
 		},
 	},
+
+	elizabeth: {
+		enabled: true,
+		name: {
+			last: "bloodflame",
+			first: "elizabeth",
+			lastBefore: "blood",
+			lastAfter: "flame",
+			firstBefore: "eliza",
+			firstAfter: "beth",
+		},
+		first: {
+			mouth: {
+				x: 0.5105,
+				y: 0.4698,
+				width: 0.9754,
+				hasSub: true,
+			},
+			nose: {
+				x: 0.1052,
+				y: 0.2499,
+				hasSub: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.1613,
+				xRight: 0.8744,
+				y: 0.5364,
+			},
+			palettes: {
+				hair: [
+					["#130508", "#4c1319", "#872229", "#b8343a", "#d04340", "#e58d9b", "#ddb4f0"],
+					["#0b0920", "#2a2358", "#4a4090", "#6257b0", "#6876d2", "#8fb0ee", "#e4ebff"],
+				],
+				body: [
+					["#0a0405", "#3a1013", "#6e1e20", "#992c2b", "#b43a35", "#d26a60", "#f3c4ba"],
+					["#0b0a10", "#4c4d63", "#8b8fae", "#bcc2dc", "#dfe0ec", "#f5f1f6", "#ffffff"],
+					["#050303", "#1e1614", "#3a2a26", "#58403a", "#765850", "#9d8078", "#dccbc4"],
+				],
+				etc: [
+					["#050b22", "#122a66", "#1f4fc0", "#3f78fb", "#4fa6ff", "#55dcff", "#ecfff6"],
+					["#16040a", "#5c0e14", "#a01a1c", "#cf2a28", "#e4463c", "#f58a7c", "#ffe6e0"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.5028,
+			mouth: {
+				y: 0.4522,
+				width: 0.051,
+			},
+			nose: {
+				y: 0.404,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0465,
+				width: 0.0685,
+				y: 0.353,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				body: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+				etc: [
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+					},
+				],
+			},
+		},
+	},
 };

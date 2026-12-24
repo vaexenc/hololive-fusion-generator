@@ -7,9 +7,9 @@ HOLOSTARS excluded for now. Names are family name first, as the app shows them, 
 | hololive Japan | 35 | 8 | 30 |
 | hololive DEV_IS | 9 | 1 | 1 |
 | hololive Indonesia | 9 | 0 | 9 |
-| hololive English | 16 | 4 | 13 |
+| hololive English | 16 | 4 | 14 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **53** |
+| **Total** | **69** | **19** | **54** |
 
 ## hololive Japan
 
@@ -195,7 +195,7 @@ IRyS and the remaining Council members now form the unit Promise.
 
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
-| Bloodflame Elizabeth | 2024-06-21 | Active |  |
+| Bloodflame Elizabeth | 2024-06-21 | Active | ✅ |
 | Murin Gigi | 2024-06-21 | Active |  |
 | Immergreen Cecilia | 2024-06-22 | Active |  |
 | Panthera Raora | 2024-06-22 | Active |  |

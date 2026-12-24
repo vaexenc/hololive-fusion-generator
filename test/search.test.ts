@@ -20,7 +20,7 @@ describe("searchTalents()", () => {
 	});
 
 	it("puts names that start with the query before names that contain it", () => {
-		expect(searchTalents("ame")).toEqual(["ame", "ayame", "watame"]);
+		expect(searchTalents("ame")).toEqual(["ame", "ayame", "watame", "elizabeth"]);
 		expect(searchTalents("shira")).toEqual(["fubuki", "flare"]);
 	});
 

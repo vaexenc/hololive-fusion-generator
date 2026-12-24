@@ -1,6 +1,6 @@
 # Source art for the remaining talents
 
-Status as of 2026-12-23. The search is for official art that can become a 1000×1000 portrait for every talent not yet in the generator. The files are in `_ignore/remaining-renders/`, which is gitignored and exists only on the user's machine. Its `sources.txt` lists each file with its size and where it came from.
+Status as of 2026-12-24. The search is for official art that can become a 1000×1000 portrait for every talent not yet in the generator. The files are in `_ignore/remaining-renders/`, which is gitignored and exists only on the user's machine. Its `sources.txt` lists each file with its size and where it came from.
 
 ## Scope
 
@@ -51,7 +51,7 @@ All of these talents have been added, except Aloe. The files are in the root of 
 | Moona | moona.jpg | her debut post on X (via Danbooru 3859585) |
 | Risu | risu.jpg | designer yatomi's reference sheet on X, 4096×2840 |
 | Sana | sana.png | `_ignore/sorted, unfiltered` |
-| Shion, Subaru, Noel, Marine, Watame, Luna, Zeta, Kaela, Kobo, Mumei, Shiori, Bijou, Nerissa | `_undersized/uprezzed/<id>_pr-img_02_4x_00001_.png` | official `pr-img_02`, enlarged 4× |
+| Shion, Subaru, Noel, Marine, Watame, Luna, Zeta, Kaela, Kobo, Mumei, Shiori, Bijou, Nerissa, Elizabeth | `_undersized/uprezzed/<id>_pr-img_02_4x_00001_.png` | official `pr-img_02`, enlarged 4× |
 
 The eyes of IRyS, Aki, Bae and Risu were remade later from enlarged images: `irys base uprezzed 2026-12-22_092954_00001_.png` in the root, and `<id>-eyes-uprez.png` in `_undersized/uprezzed/` for the other three.
 
@@ -69,10 +69,10 @@ Seven talents from before the search were remade:
 
 ### Not in the generator yet
 
-22 talents have an enlarged official front view in `_undersized/uprezzed/`, named `<id>_pr-img_02_4x_00001_.png`. For Mela, Sopia, Tsuzuri and Kyoko it is their `pr-img_01`, named `<id>_4x_00001_.png`.
+21 talents have an enlarged official front view in `_undersized/uprezzed/`, named `<id>_pr-img_02_4x_00001_.png`. For Mela, Sopia, Tsuzuri and Kyoko it is their `pr-img_01`, named `<id>_4x_00001_.png`.
 
 - **Japan:** Choco, Koyori, Mela, Sopia, Tsuzuri, Kyoko
-- **English:** Kronii, Fuwawa, Mococo, Elizabeth, Gigi, Cecilia, Raora
+- **English:** Kronii, Fuwawa, Mococo, Gigi, Cecilia, Raora
 - **DEV_IS:** Ao, Ririka, Raden, Hajime, Riona, Niko, Su, Chihaya, Vivi
 
 3 talents have no usable file:
