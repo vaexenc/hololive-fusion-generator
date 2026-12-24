@@ -4921,17 +4921,17 @@ export const talents: Record<string, Talent> = {
 		second: {
 			faceCenterX: 0.4985,
 			mouth: {
-				y: 0.644,
+				y: 0.445,
 				width: 0.05,
 			},
 			nose: {
-				y: 0.608,
+				y: 0.409,
 			},
 			eyes: {
 				sides: "both",
 				faceCenterXToEyeDistance: 0.041,
 				width: 0.072,
-				y: 0.5385,
+				y: 0.3395,
 			},
 			maskShading: true,
 			masks: {
