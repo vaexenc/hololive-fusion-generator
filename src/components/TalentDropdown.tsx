@@ -142,7 +142,7 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 						value={query}
 						onChange={(event) => onQueryChange(event.target.value)}
 						// The line below stands in for the focus ring. The indent leaves room for the text shadow.
-						className="h-10 w-full border-b border-white/40 pr-10 pl-11 indent-2 text-shadow-box placeholder:text-white/80 focus:border-white focus:shadow-none focus:outline-none"
+						className="h-10 w-full border-b border-white/40 pr-10 pl-11 indent-2 text-shadow-box placeholder:text-white placeholder:opacity-65 focus:border-white focus:shadow-none focus:outline-none"
 					/>
 					{query && (
 						<button
