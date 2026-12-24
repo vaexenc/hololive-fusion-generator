@@ -4313,6 +4313,95 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	fuwawa: {
+		enabled: true,
+		name: {
+			last: "abyssgard",
+			first: "fuwawa",
+			lastBefore: "abyss",
+			lastAfter: "gard",
+			firstBefore: "fuwa",
+			firstAfter: "wawa",
+		},
+		first: {
+			mouth: {
+				x: 0.4956,
+				y: 0.5833,
+				width: 0.9835,
+				hasSub: true,
+			},
+			nose: {
+				x: 0.5462,
+				y: 0.8898,
+				hasSub: true,
+				hasAdd: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.2556,
+				xRight: 0.9352,
+				y: 0.569,
+			},
+			palettes: {
+				hair: [
+					["#120b06", "#6c5847", "#c4af97", "#f6eadb", "#fdf5ec", "#fefaf5", "#ffffff"],
+					["#0a1128", "#2e4475", "#7793c8", "#aec5ed", "#d3e1f8", "#e8f1fc", "#f7fbff"],
+				],
+				body: [
+					["#070b1c", "#22345f", "#6182b7", "#a8caf2", "#bbe2f9", "#d8f1fd", "#f6fcff"],
+					["#050407", "#121016", "#231f29", "#38323d", "#524c58", "#7b7583", "#d9d6de"],
+					["#1f1826", "#5a5162", "#a29bab", "#d9d5df", "#f0edf4", "#faf8fc", "#ffffff"],
+				],
+				etc: [
+					["#0a1330", "#2c4a86", "#7294d6", "#c8dafc", "#dcebff", "#ecf6ff", "#fbfeff"],
+					["#0a0a24", "#1f2668", "#4a55c6", "#98abf4", "#d0defc", "#eff5ff", "#fdfeff"],
+					["#050406", "#151217", "#262129", "#39333d", "#4f4853", "#77707b", "#dcd8df"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.5095,
+				width: 0.0448,
+			},
+			nose: {
+				y: 0.4693,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0495,
+				width: 0.07,
+				y: 0.4222,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{
+						levels: [0, 74, 108, 162, 220, 242, 255],
+					},
+					{
+						levels: [0, 55, 112, 162, 212, 240, 255],
+						highlightLimit: 0.55,
+					},
+				],
+				body: [
+					{
+						levels: [0, 58, 107, 146, 170, 212, 255],
+					},
+				],
+				etc: [
+					{
+						levels: [0, 52, 105, 181, 205, 230, 255],
+					},
+					{
+						levels: [0, 52, 98, 157, 206, 235, 255],
+					},
+				],
+			},
+		},
+	},
+
 	elizabeth: {
 		enabled: true,
 		name: {

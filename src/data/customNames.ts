@@ -13,6 +13,7 @@ export const customNames: Record<string, FullName> = {
 	"ina luna": {last: "ninomori", first: "inanora"},
 	"gura laplus": {last: "Sharknesss", first: "a+", keepCase: true},
 	"marine kiara": {last: "hounashi", first: "marinara"},
+	"kiara fuwawa": {last: "takagard", first: "kiwawa"},
 	// Uncomment once both twins are added.
 	// "fuwawa mococo": {last: "", first: "FUWAMOCO"},
 	// "mococo fuwawa": {last: "", first: "MOCOFUWA"},

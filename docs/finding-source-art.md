@@ -51,7 +51,7 @@ All of these talents have been added, except Aloe. The files are in the root of 
 | Moona | moona.jpg | her debut post on X (via Danbooru 3859585) |
 | Risu | risu.jpg | designer yatomi's reference sheet on X, 4096×2840 |
 | Sana | sana.png | `_ignore/sorted, unfiltered` |
-| Shion, Subaru, Noel, Marine, Watame, Luna, Zeta, Kaela, Kobo, Mumei, Shiori, Bijou, Nerissa, Elizabeth, Cecilia, Kronii | `_undersized/uprezzed/<id>_pr-img_02_4x_00001_.png` | official `pr-img_02`, enlarged 4× |
+| Shion, Subaru, Noel, Marine, Watame, Luna, Zeta, Kaela, Kobo, Mumei, Shiori, Bijou, Nerissa, Elizabeth, Cecilia, Kronii, Fuwawa | `_undersized/uprezzed/<id>_pr-img_02_4x_00001_.png` | official `pr-img_02`, enlarged 4× |
 
 The eyes of IRyS, Aki, Bae and Risu were remade later from enlarged images: `irys base uprezzed 2026-12-22_092954_00001_.png` in the root, and `<id>-eyes-uprez.png` in `_undersized/uprezzed/` for the other three.
 
@@ -69,10 +69,10 @@ Seven talents from before the search were remade:
 
 ### Not in the generator yet
 
-19 talents have an enlarged official front view in `_undersized/uprezzed/`, named `<id>_pr-img_02_4x_00001_.png`. For Mela, Sopia, Tsuzuri and Kyoko it is their `pr-img_01`, named `<id>_4x_00001_.png`.
+18 talents have an enlarged official front view in `_undersized/uprezzed/`, named `<id>_pr-img_02_4x_00001_.png`. For Mela, Sopia, Tsuzuri and Kyoko it is their `pr-img_01`, named `<id>_4x_00001_.png`.
 
 - **Japan:** Choco, Koyori, Mela, Sopia, Tsuzuri, Kyoko
-- **English:** Fuwawa, Mococo, Gigi, Raora
+- **English:** Mococo, Gigi, Raora
 - **DEV_IS:** Ao, Ririka, Raden, Hajime, Riona, Niko, Su, Chihaya, Vivi
 
 3 talents have no usable file:
