@@ -2,8 +2,9 @@ import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import react, {reactCompilerPreset} from "@vitejs/plugin-react";
 import fs from "node:fs";
-import {defineConfig, type Plugin} from "vite";
+import type {Plugin} from "vite";
 import svgr from "vite-plugin-svgr";
+import {configDefaults, defineConfig} from "vitest/config";
 
 // Lists static/images/backgrounds/ at build time as `virtual:background-images`.
 function backgroundImages(): Plugin {
@@ -68,6 +69,8 @@ export default defineConfig({
 		watch: {ignored: ["**/_ignore/**", "**/.playwright-mcp/**", "**/coverage/**"]},
 	},
 	preview: {port: 45347},
+	// `_ignore/` holds git worktrees with their own copies of the tests.
+	test: {exclude: [...configDefaults.exclude, "_ignore/**"]},
 	plugins: [
 		react(),
 		babel({presets: [reactCompilerPreset()]}),
