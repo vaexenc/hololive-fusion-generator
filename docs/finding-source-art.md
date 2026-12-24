@@ -11,7 +11,7 @@ The roster comes from [talent-list.md](talent-list.md). These are excluded:
 - A-chan, who is staff and not on the list
 - Mano Aloe, who won't be added (decided 2026-12-21), even though a usable file exists
 
-Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 42 of them have been added since then, and Aloe won't be. That leaves 16: 15 with usable art and 1 without.
+Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 42 of them have been added since then, and Aloe won't be. That leaves 16, all with usable art.
 
 ## What counts as usable
 
@@ -78,7 +78,7 @@ Miko has a usable file too: `_ignore/sorted, unfiltered/miko/miko.png`, 1070×10
 
 AZKi's official `pr-img_01` is enlarged as `_undersized/uprezzed/azki uprez.png` (8000×8000). Her head is tilted by only about 3.5°, which `rotation` handles, and both eyes are visible. Her mouth is open, and one hand is raised beside her body.
 
-Roboco has no usable file. Her `pr-img_02` is enlarged too, but her head is tilted, one eye is covered and her hands are raised. In `pr-img_01` she winks with both hands at her face.
+Roboco's official `pr-img_01` is enlarged as `_undersized/uprezzed/roboco uprez 2026-12-24_174957_00001_.png` (8000×8000). Her head is tilted by about 7°, her mouth is open, and both index fingers touch her cheeks. She winks, so leave out `eye-right` and the app mirrors her open eye. Don't use her `pr-img_02`: one eye is covered there.
 
 ## Folder layout (`_ignore/remaining-renders/`)
 
