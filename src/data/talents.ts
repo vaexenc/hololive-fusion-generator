@@ -3101,6 +3101,77 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	chihaya: {
+		enabled: true,
+		name: {
+			last: "rindo",
+			first: "chihaya",
+			lastBefore: "rin",
+			lastAfter: "do",
+			firstBefore: "chiha",
+			firstAfter: "haya",
+		},
+		first: {
+			mouth: {
+				x: 0.4978,
+				y: 0.4643,
+				width: 0.9784,
+				hasCutout: true,
+			},
+			nose: {
+				x: 0.875,
+				y: 0.59,
+				hasSub: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.1521,
+				xRight: 0.8994,
+				y: 0.482,
+			},
+			palettes: {
+				hair: [
+					["#08070b", "#1b1c24", "#2f343f", "#454f5b", "#62717d", "#8ba2ad", "#d3e4ea"],
+					["#06343d", "#0b626b", "#1c969c", "#3cc5ca", "#6fdfe0", "#a5f1ee", "#eefffc"],
+					["#3a3742", "#8f8b99", "#c9c6cf", "#f0eef2", "#f8f7fa", "#fdfdfe", "#ffffff"],
+				],
+				body: [
+					["#06343d", "#0b626b", "#1a959b", "#38c4c8", "#64d9db", "#9beeeb", "#eafffc"],
+					["#070608", "#19181b", "#2a292c", "#3e3c3f", "#5b595c", "#8b898c", "#d8d7da"],
+					["#3a3742", "#8f8b99", "#c9c6cf", "#f0eef2", "#f8f7fa", "#fdfdfe", "#ffffff"],
+					["#241731", "#583f6f", "#8c6ba6", "#bb96cf", "#cfb0de", "#e4cfee", "#fbf5ff"],
+				],
+				etc: [
+					["#241731", "#583f6f", "#8c6ba6", "#bb96cf", "#cfb0de", "#e4cfee", "#fbf5ff"],
+					["#1d1c20", "#5a595e", "#8d8c91", "#b9b8bd", "#d2d1d6", "#e8e8eb", "#ffffff"],
+					["#2b060c", "#6d1420", "#a92937", "#d64653", "#e6747d", "#f3abb0", "#fff0f1"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.43,
+				width: 0.0565,
+			},
+			nose: {
+				y: 0.3865,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0447,
+				width: 0.0665,
+				y: 0.3375,
+			},
+			maskShading: true,
+			masks: {
+				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+			},
+		},
+	},
+
 	risu: {
 		enabled: true,
 		name: {
