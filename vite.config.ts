@@ -65,11 +65,10 @@ export default defineConfig({
 	server: {
 		port: 45346,
 		host: true,
-		// Added to Vite's defaults (.git, node_modules, dist). `_ignore/` alone has tens of thousands of files.
+		// Added to Vite's defaults (.git, node_modules, dist).
 		watch: {ignored: ["**/_ignore/**", "**/.playwright-mcp/**", "**/coverage/**"]},
 	},
 	preview: {port: 45347},
-	// `_ignore/` holds git worktrees with their own copies of the tests.
 	test: {exclude: [...configDefaults.exclude, "_ignore/**"]},
 	plugins: [
 		react(),
