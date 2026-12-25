@@ -1,6 +1,12 @@
 # Adding a talent
 
-How fusions are drawn, what files and data a new talent needs, and how to check the result.
+How fusions are drawn, what files and data a new talent needs, and how to check the result. Three other documents go with it:
+
+- [talent-brief.md](talent-brief.md): the steps for one talent, from source art to a commit
+- [decisions.md](decisions.md): choices that are settled for the existing talents
+- [finding-source-art.md](finding-source-art.md): where to find usable art
+
+The source art isn't in the repository, only the finished layers in `static/images/talents/`.
 
 The project calls characters "talents". A talent's id is a short lowercase name (`gura`, `calli`) used as the key in `talents.ts`, as the image folder name and in URL parameters (`?f=gura&s=calli`). The talent search in the dropdown also finds talents by id.
 
@@ -27,9 +33,9 @@ Run `pnpm dev` and open [Gura on Ollie](http://localhost:45346/?f=gura&s=ollie) 
 
 The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven lightness levels per mask, as each mask's `levels` in `second.masks`. For an existing 1000 × 1000 clean portrait, set `second.reuseBase` to true to sample `base.webp` directly. The renderer then desaturates the masked parts of `base` to neutralize the existing colors before applying the ramps. The first talent supplies seven matching colors per palette in `first.palettes.hair`, `.body` and `.etc`, from ink through highlights. Pick them from this talent's own art. The renderer measures HSL lightness on the clean portrait and interpolates between those colors. Mask alpha controls coverage. For near-white materials, a mask's `highlightLimit` sets the fraction of contrast retained above the midtone (default 1). A mask's optional `file` selects a replacement image, such as Gura's `tonal-hair-1`. A mask's optional `palette` gives it seven fixed colors instead of the first talent's, for a part that keeps its own color but lies over the eyes, such as the frame of Niko's glasses.
 
-The generated WebPs are included. `scripts/prepare-tonal.js` made the first `tonal-base.webp` of Gura, Ollie, Botan, Towa and Suisei, but only Gura's is still its output. The other four were repaired or rebuilt later, and running the script for them, or without an id, undoes that. To rebuild Gura's with ImageMagick 7, put `gura-base-new.png` in `_ignore/` and run `node scripts/prepare-tonal.js gura`. The script uses the existing clean base for the facial patches.
+Gura's `tonal-base.webp` and `tonal-hair-1.webp` were made by `scripts/prepare-tonal.js`. Its input isn't in the repository, so edit the WebPs directly.
 
-For a body with independently shaded grayscale masks, set `second.maskShading` to `true` and measure `levels` on those masks. This keeps a light stripe from brightening the dark fabric under its antialiased edge. All talents use it except Gura and the four with `reuseBase` (Coco, Anya, Kiara and Ina). Extend each material's shading to the edge of its own mask and save losslessly. The clean portrait still supplies the face and silhouette.
+For a body with independently shaded grayscale masks, set `second.maskShading` to `true` and measure `levels` on those masks. This keeps a light stripe from brightening the dark fabric under its antialiased edge. All talents use it except Gura and the four with `reuseBase` (Coco, Anya, Kiara and Ina). Extend each material's shading to the edge of its own mask. The clean portrait still supplies the face and silhouette.
 
 ## Checklist
 
@@ -38,6 +44,7 @@ A typical commit (see `git show 1b160bc`, "create fubuki") contains:
 - [ ] Images in `static/images/talents/<id>/` (see [Images](#images))
 - [ ] An entry in `src/data/talents.ts` (see [Data entry](#data-entry))
 - [ ] The count in `README.md` and the counts and checkmark in `docs/talent-list.md`
+- [ ] Anything you had to decide about the talent in [decisions.md](decisions.md), if a later remake would need to know it
 - [ ] Optional: name overrides in `src/data/customNames.ts` (see [Names](#names))
 - [ ] Optional: a credit in `src/components/InfoPanel.tsx` if the art needs one (Okayu's sprite has one)
 - [ ] Optional: a name test in `test/name.test.ts`
@@ -67,13 +74,51 @@ Each talent's images go in its own folder, `static/images/talents/<id>/`, named 
 
 Every current talent has at least one mouth file and one nose file. Which files exist must match the `hasSub`/`hasAdd`/`hasCutout` flags in its entry.
 
+### Framing
+
+- Show the head and torso, cut off around the chest or midriff. The whole head has to be in the picture, with hat, horns or ears. A very long part may be cropped, as with Nerissa's horn.
+- Leave about 1.9% of the picture's height between the top edge and the topmost point of the talent.
+- The head, from the top of the hair to the chin, takes up about 38% of the height. Big headgear makes it smaller.
+- Look at `original.webp` of a few talents next to yours before you go on. A different size or height is hard to change later, because every layer and value depends on it.
+
+### Making the layers
+
+The layers can be painted by hand in an image editor or built with scripts. This is how the scripted ones were made:
+
+1. Crop the art and scale it to 2000×2000, on white. This is the detail image that everything else is made from. If the art has transparency, scale with premultiplied alpha.
+2. Repair the detail image. Enlarged art often has melted jewelry and lettering, invented lines in the irises, jagged outlines or a dirty gray rim. Compare it with the smaller official image. Repair it here, so that `original` gets the repair too, and don't redraw anything else.
+3. Give every pixel a material label: place color seeds inside zones that you set by hand, then grow them. Measure the zones on enlarged crops with a pixel grid.
+4. Build each mask only from its own material's pixels.
+5. Cut out the eyes, mouth and nose, then paint them out for `base` and `tonal-base`. No trace of eyes, lashes, lid creases, mouth or nose may remain. Keep eyebrows, blush and moles.
+6. Scale everything down to 1000×1000 at the end.
+
+Save `tonal-base` losslessly and masks at quality 97, with RGB 0 where alpha is 0.
+
+### Eye cutouts
+
+- Keep the whole upper lid, all lashes and the small lower lashes. Leave out skin, hair, eyebrows and lid creases. The lower edge must not be straight or cut off.
+- Skin under the lash tips and at the inner corner can't be seen on pale faces, but it turns into white wedges and specks on Sana (brown) and Flare (tan). End the white where the eye ends, let only the lash continue, and remove the skin's share from partly covered edge pixels.
+- If hair covers part of an eye, use the other eye mirrored, or rebuild the covered part from it.
+- To test the cutout and its values, put the talent's own features back on the clean portrait with the `first` and `second` values. They have to land on the original ones within 1 px.
+
+### What gets colored
+
+- **Colored:** all hair, colored clothing, gold and other colored metal, gems and colored accessories. White and black hair too.
+- **Left original:** white clothing, black and almost black clothing, gray and silver metal, fur and white fluff, black lace, prints and small emblems. Black, gray and bone-colored horns stay too, such as Watame's horns and Fauna's antlers, but colored horns are recolored (La+, IRyS).
+- **Colored parts of uncolored things are colored.** This is easy to miss. Examples are the light blue tips of Mela's black horns, the stripes on Mela's white tassels, the red hub of the steering wheel on Chihaya's choker, and the blue in Nerissa's horns. Go over every uncolored part and look for such spots.
+- Dark fabric with a clear color of its own is colored, such as Vivi's brown head ribbons.
+- **Eyebrows** in a strong color get the hair color, as a darker tone in the hair's mask. Kyoko's orange ones stood out on white and blue hair.
+- [decisions.md](decisions.md) lists the exceptions for each talent. If you can't tell, ask.
+
 ### Recolor masks
 
 - A mask covers one region (main hair, a hair streak, a jacket, a ribbon). Opaque pixels replace `base` there.
 - Masks are grayscale. Usually only their alpha matters, because the shading comes from the clean portrait. With `second.maskShading`, the mask's own gray values supply the shading, and `levels` are measured on the mask.
 - When B is the body, B's mask *i* of a kind gets A's palette *i* of that kind, wrapping around if A has fewer palettes. Order masks and palettes from most to least important: `hair-0` is the main hair, `hair-1` a secondary color, and so on.
-- Leave horns, gray and silver metal, and small signature accessories out of the masks, so they keep their original colors on fusions. Examples are Watame's horns, Chloe's metal parts and the cheese on Bae's choker. Gold and other colored metal usually gets a mask like any other part. On many talents, white and black clothing stays out too, such as Aqua's apron, Noel's armor and Chloe's leather.
+- With `maskShading`, use the levels `[0, 45, 91, 128, 166, 210, 255]` and put the main tone of each mask at the 4th one: the median gray of its opaque pixels should be about 120 to 135. The main color of each palette belongs at the 4th step too. Otherwise colors come out too dark or too pale on fusions.
+- Smooth the noise in a mask's gray, but not its drawn lines. Otherwise Kanata, Sana, Moona and Iofi show bright speckles as donors.
 - Where an uncolored part meets a colored one, `tonal-base` must hold only the uncolored part's color, and the mask's alpha is the colored part's share of the pixel. Otherwise the original color shows as a rim.
+- **Everywhere outside the masks, `tonal-base` must look exactly like `original`,** outlines included. A black outline between a colored and an uncolored part easily gets thicker, jagged or broken when the color is painted out. Leave such an outline uncolored and as wide as in the art, and color only the inside. To find mistakes, compare the two images outside all masks and look at every group of pixels that differs by more than about 40 of 255. Leave out the painted-out eyes, mouth and nose.
 - Removing a mask moves the later ones of its kind up a number, so those parts take A's next more important color. Check that they still look right.
 - For two-tone hair, trace each thin streak that crosses into the other color as one smooth curve, and give its whole length to one mask. Masks made from color thresholds break such streaks into dashes, as they did on Shiori.
 - Give a drawn outline between two masks to one of them along its whole length. If it switches between them, the edge looks like a zipper.
@@ -200,6 +245,7 @@ node scripts/print-names.ts gura
 This needs Node 24 or later, which runs TypeScript directly. Without an id it prints every pair. Check the output for:
 
 - **Doubled pieces.** Two names that start the same way trigger rule 2, which repeats that start. These are fine and stay: "Shirashiranui" (Fubuki + Flare), "Takatakanashi" (Lui + Kiara), "Kanakanata" (Kanade + Kanata). Suisei and Moona got `customNames.ts` entries instead: "Machinova Suina" and "Novamachi Moosei", made from the ends of the two surnames.
+- **Unfortunate words.** They stay unless someone asks for an override (see [decisions.md](decisions.md#names)).
 - **Fusions that don't fuse.** If the other name already starts with A's `Before`, the fusion gives that name back unchanged. Aqua's `firstBefore` was "a", so Aqua + Aki gave "Aki"; with "aqu" it gives "Aquki".
 
 ### Single names
@@ -225,6 +271,17 @@ The twins share the surname Abyssgard, so their generated fusions double it: "Ab
 "mococo fuwawa": {last: "", first: "MOCOFUWA"},
 ```
 
+## Remaking a talent
+
+A remake replaces the art of an existing talent, for example with a larger image. Unless something else is asked for, these stay as they are:
+
+- the size and position of the body
+- which parts are colored, and in which mask
+- the palette values
+- the images and values of the eyes, mouth and nose
+
+Read the talent's row in [decisions.md](decisions.md) first.
+
 ## Verifying
 
 1. `python scripts/validate-talent.py <id>` checks the entry against the files: missing or extra files, sizes, channels, matching sizes within a feature, grayscale masks, required fields. It needs Pillow and Node 24. Errors are real problems; warnings are judgment calls.
@@ -233,6 +290,9 @@ The twins share the surname Abyssgard, so their generated fusions double it: "Ab
    - `?f=<id>&s=<id>`: the original portrait
    - `?f=<id>&s=<other>` with several others: the new talent's features and colors on other bodies
    - `?f=<other>&s=<id>`: other features and colors on the new body
+   - `?f=<id>&s=<id>` and one fusion while you rub the head. The closed eyes of the headpat have to sit where the eyes were, behind hair and glasses.
+
+   To render many pairs, open the dev server in a headless browser and call `createPortrait(idA, idB, 1000)` from `/src/lib/draw.ts`, which returns a canvas. Reload the page after changing values, because finished fusions are cached.
 4. To review layers side by side:
    ```sh
    cd static/images/talents/<id>
@@ -247,7 +307,7 @@ Run these checks before committing a new talent or a mask repair. **Check covera
 
 1. **Make a comparison sheet.** Include `original.webp`, a flat-color composite of the masks, and six final browser renders from `?f=<donor>&s=<id>` with Botan, Towa, Haato, Kiara, Aqua and Gura as donors. Open each render with the button that appears over the portrait and save it from the new tab: it has the full 1000×1000, while the canvas on the page is only as large as it shows. Label each panel and keep it at 1000×1000. If a donor is the body itself, substitute another contrasting donor because a same-talent pair displays the original portrait.
 2. **Inspect each browser render at native size.** Start with Botan. Her near-black and near-white colors expose shading errors. Check both dark fabric turning light and light fabric turning dark. Use Haato, Kiara and Aqua to spot color bleeding between adjacent materials. Use Gura's white hair to spot brown or yellow fringes where hair meets a dark part. Also inspect Towa at 2× and follow narrow stripes through seams and shadows. On Botan's body, the three right stripes must stay continuous through the waist without an extra stripe on the arm.
-3. **Compare matching crops at 400% zoom** side by side with the original artwork. Follow individual strands across skin and clothing, then check collars, straps, zippers, fur, jewelry, ribbon loops, stitching and the outer silhouette. Look for broken contours, filled-in openings, exposed original colors, bright fringes, dark speckles and abrupt cuts. Preserve intentional trim and highlights.
+3. **Compare matching crops at 400% zoom** side by side with the original artwork. Follow individual strands across skin and clothing, then check collars, straps, zippers, fur, jewelry, ribbon loops, stitching and the outer silhouette. Go over the whole portrait this way, in tiles of at most 250×250 px, because a full view hides the defects. Look at 800% where a colored part meets an uncolored one. Look for broken contours, filled-in openings, exposed original colors, bright fringes, dark speckles and abrupt cuts. Preserve intentional trim and highlights.
 4. **Check alpha coverage.** For the flat-color panel, give each mask a distinct color and composite its alpha over the clean portrait in draw order (`hair`, `body`, `etc`, lowest index first). Two half-opaque layers leave a quarter of the base visible. Extend the underlying material beneath antialiased edges where needed. For intricate or overlapping details, trace each boundary with supersampled Bézier paths and downsample to 1000×1000. Color thresholds alone can break thin lines or merge adjacent shapes.
 5. **Inspect shading independently of alpha.** With `second.maskShading`, view each mask's grayscale values with alpha disabled and follow the tones through partially covered edge pixels. Otherwise inspect the clean portrait's lightness. If coverage is complete but a fringe remains, correct the affected material's edge tones and check the resize filter and `highlightLimit`. On IRyS, use Botan to check the bow, ribbon loops and star-shaped seams for stray white lines.
 6. **Verify the fix in the browser.** Regenerate the sheet from the saved WebPs. Compare the same crops before and after at the same zoom, check neighboring details for new artifacts, and rerun the validator and tests. Resolve visible defects before committing.

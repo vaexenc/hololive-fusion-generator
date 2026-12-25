@@ -7,7 +7,7 @@ A static web page that combines two Hololive talents into one name and portrait,
 - `pnpm dev`: Vite dev server on all interfaces, on port 45346. Check drawing changes here. `?edit` in the URL opens the talent editor.
 - `pnpm test`: Vitest. Covers `src/lib/` (names, talent lookup, talent search, picking talents, tonal ramps, headpats, util) and the talent editor's change list; nothing tests drawing.
 - `pnpm lint`: Oxlint.
-- `pnpm fmt`: formats with oxfmt (`.oxfmtrc.json`). `pnpm fmt:check` only reports.
+- `pnpm fmt`: formats with oxfmt (`.oxfmtrc.json`). `pnpm fmt:check` only reports. On Windows it can fail after a merge or cherry-pick because of CRLF line endings; `pnpm fmt` fixes that without changing the content.
 - `pnpm build`: type-checks with `tsc -b`, then builds into `dist/` (gitignored). `static/CNAME` is copied along.
 - `pnpm release`: builds and pushes `dist/` to the `gh-pages` branch, which **publishes the live site**. Ask before running it. (Not `pnpm deploy`, which is a built-in pnpm command.)
 - `python scripts/validate-talent.py [id ...]`: checks talents' data against their image files. Needs Pillow and Node 24.
@@ -28,6 +28,8 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 - `vite.config.ts`: also defines `virtual:background-images`, the build-time list of `static/images/backgrounds/`.
 - `static/`: Vite's public folder, copied as-is into the build. Talent images are `static/images/talents/<id>/<layer>.webp`; `getTalentImageUrl` in `src/lib/talent.ts` builds their URLs.
 
+`_ignore/` is gitignored scratch space for previews, scripts, source art and worktrees. Assume that it is empty. Docs, code and commit messages must not depend on anything in it.
+
 ## Code style
 
 Formatted with oxfmt (`.oxfmtrc.json`): tabs, double quotes, 120 columns, no spaces inside braces (`{x: 0}`), trailing commas in multi-line structures, sorted imports.
@@ -45,15 +47,9 @@ Read [docs/adding-a-talent.md](docs/adding-a-talent.md) first. It covers how fus
 
 Before committing a new talent or a mask repair, complete the [mask coverage checks](docs/adding-a-talent.md#mask-coverage-checks). Compare the original and flat-color masks with 1000×1000 browser renders using Botan, Towa, Haato, Kiara, Aqua and Gura as donors. Inspect fine details at 400% zoom and check alpha coverage and grayscale shading separately. The validator and tests can't detect visible gaps or color bleeding.
 
-The layer art of the 14 talents added before December 2026 (painting out the face, cutting out features, grayscale masks) was done by hand in an image editor. The latest talents' layers come from scripts in `_ignore/render/<id>/`. Suisei's scripts are in `_ignore/suisei/`. Fubuki, Pekora and Ame were remade with scripts too, in `_ignore/render/round6/` (Fubuki, Pekora) and `_ignore/render/round5/` (Ame). On 2026-12-23, Sora, Haato, Okayu and Korone were remade and the masks of 36 other talents redone or changed; those scripts are in `_ignore/render/round9/<id>/` and replace the older ones. Where there is also a folder `<id>-<part>/`, such as `mio-bells/`, it holds the talent's latest change. `_ignore/` is gitignored, so they exist only on the user's machine.
+[docs/talent-brief.md](docs/talent-brief.md) has the steps for making one talent, and is the brief to give to a subagent. [docs/decisions.md](docs/decisions.md) lists what is settled for the existing talents: coloring, names and accepted flaws. Read it before you change or remake a talent, and don't raise its points again.
 
-For a new talent, start from `_ignore/render/talent-kit/BRIEF.md`. It describes the steps and names Shion's scripts (`_ignore/render/shion/`) as the template to adapt. They give every pixel of a 2000×2000 version of the art a material label, build each mask only from its own material's pixels, and scale the result down to 1000×1000. The kit also has:
-
-- `shoot.mjs`: renders fusions with the app's own drawing code
-- `proportions.ts`: compares face values with the baseline below
-- `eye-check.py`: shows an eye cutout and its corner lines on several skin colors
-- `coverage.py`: shows the masks in flat colors and lists gaps
-- `add.sh`: moves a finished talent from its branch into the working tree, updates the docs and runs the checks
+The layer art of the 14 talents added before December 2026 (painting out the face, cutting out features, grayscale masks) was done by hand in an image editor. The layers of the later ones, and of the seven that were remade since (Sora, Fubuki, Haato, Okayu, Korone, Pekora and Ame), were built with scripts, as [the guide](docs/adding-a-talent.md#making-the-layers) describes. Neither the scripts nor the source art are in the repository.
 
 ### Face parameter baseline
 
@@ -62,6 +58,17 @@ The face parameters (eyes, mouth and nose in `first` and `second`) of the 14 tal
 Fubuki, Pekora and Ame were remade from larger images on 2026-12-22. That changed their `first` values, because the feature images are new. Their `second` values are still the approved ones.
 
 A common mistake is measuring the eye corners at the lash tips instead of the eye itself. In `first.eyes` it makes the talent's eyes too small on other faces. In `second.eyes` it makes other talents' eyes too big on theirs.
+
+## Working with the user
+
+- **Start only on a clear go.** Begin a new talent, a remake, subagents or worktrees only when the user says so ("go", "implement ..."). Picking an option, adding a detail or asking a question isn't a go. Don't stop running work without asking either.
+- **"Show me", "preview" and "give examples" mean pictures only.** Change nothing until the user says to apply it.
+- **Talent image work goes to subagents,** one per talent, each with its own worktree and branch, at most 15 at once. Look at every result yourself, enlarged and next to the original, and send it back if something is rough. Bring finished work into the current branch without asking, one commit per talent.
+- **Changes to face values,** such as "the eyes are too large on others": render the current value next to two or three others on several talents, pick the best one, apply it and show before and after.
+- **Do exactly what was asked.** If a change would also alter how other talents look, leave that part out and mention it.
+- **Commits:** commit as you go, one new commit per change. Squash only when asked, and never commits that are already pushed. Only a subject line, no body and no attribution lines. New talents are `create <id>`, remakes `remake <id>`.
+- `talents.ts` has no comments.
+- Show results as pictures, with before and after where it helps.
 
 ## Status (2026-12-25)
 
