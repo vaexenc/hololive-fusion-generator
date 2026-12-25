@@ -17,7 +17,7 @@ Choices that were made by eye for the existing talents. The images and values in
 | Calli | The black jacket stays original. |
 | Chihaya | The red hub and needle of the steering wheel on the choker are colored. Its gray ring and spokes stay original. |
 | Elizabeth | The dark top stays original, even though that leaves little colored clothing. The shoulders are colored. |
-| Fauna | The chest ribbon has two colors. The gem on it has the color of the ribbon's ends. |
+| Fauna | The chest ribbon has two colors. The gem on it and the drops of the earrings have the color of the ribbon's ends. The gold trim of the clothes and the frame of the gem have the second clothing color. The gold of the earrings stays original. |
 | Fuwawa, Mococo | The black jackets stay original. |
 | IRyS | The black parts of the clothes and the black stars on the head stay original. |
 | Kaela | The silver metal of the goggles stays original. The crystal earring and the black jacket are colored. |
