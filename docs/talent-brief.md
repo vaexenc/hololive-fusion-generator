@@ -15,14 +15,14 @@ If you coordinate several talents, prepare these four things for each one, and s
 
 - Use your own branch, `add-<id>`, and your own worktree if several talents are made at once. Run `pnpm install` in it. Never share `node_modules` between worktrees.
 - Put scripts, previews and other scratch files into `_ignore/`. It is gitignored and empty in a fresh clone, so nothing in the repository may depend on it. Check pictures that others should see have to be handed over separately.
-- Change only `static/images/talents/<id>/` and the talent's entry in `src/data/talents.ts`. When several talents are made at once, the coordinator updates the counts, lists and docs. That file has no comments, and it stays that way.
+- Change only `static/images/talents/<id>/`, the talent's entry in `src/data/talents.ts` and its chin in `scripts/faces.ts`. When several talents are made at once, the coordinator updates the counts, lists and docs. `talents.ts` has no comments, and it stays that way.
 
 ## Steps
 
 1. Read [adding-a-talent.md](adding-a-talent.md) completely, and look at the images and the entry of one finished talent with similar hair or clothing. Raden has two very different hair colors, Ririka has hair that fades into another color, Bijou has glassy parts and Niko has glasses over the eyes.
 2. Crop the art and repair it ([Making the layers](adding-a-talent.md#making-the-layers)).
 3. Make the clean portrait, the [eye cutouts](adding-a-talent.md#eye-cutouts), and the [mouth and nose images](adding-a-talent.md#mouth-and-nose-blend-images).
-4. Measure the face values. Compare them only with the 14 approved talents in `CLAUDE.md`. A value outside their range is a reason to look again, not proof of a mistake.
+4. Measure the face values and the chin, then run `node scripts/face-proportions.ts <id>`. It compares them with the 14 approved talents. A value outside their range is a reason to look again, not proof of a mistake.
 5. Make the masks ([What gets colored](adding-a-talent.md#what-gets-colored), [Recolor masks](adding-a-talent.md#recolor-masks)). The places where a colored part meets an uncolored one are the hard part.
 6. Pick the palettes from the talent's own art, the most important color first. Look at them on several other bodies: the talent should be recognizable by color. A body palette may hold white, black or a color just below the crop.
 7. Run `node scripts/print-names.ts <id>` and read all the names.

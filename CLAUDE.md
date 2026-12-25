@@ -12,6 +12,9 @@ A static web page that combines two Hololive talents into one name and portrait,
 - `pnpm release`: builds and pushes `dist/` to the `gh-pages` branch, which **publishes the live site**. Ask before running it. (Not `pnpm deploy`, which is a built-in pnpm command.)
 - `python scripts/validate-talent.py [id ...]`: checks talents' data against their image files. Needs Pillow and Node 24.
 - `node scripts/print-names.ts [id ...]`: prints the fused names of every pair, or only of pairs with these talents. Needs Node 24.
+- `pnpm dlx --package=playwright node scripts/render-fusions.js <out folder> <picture> ...`: renders fusions and sheets of faces to PNG files, such as `faces-on:niko` or `kiara:niko`. The top of the script lists the pictures. Playwright isn't a dependency; this command fetches it for one run.
+- `node scripts/face-proportions.ts [id ...]`: compares face values with the range of the approved talents. Needs Node 24.
+- `python scripts/show-eyes.py <id> <out.png>`, `show-masks.py <id> <out folder>` and `compare-unmasked.py <id> ...`: check a talent's eye cutouts, its masks, and the parts outside the masks. They need Pillow, the last two also NumPy.
 
 The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm install`; never share `node_modules` between checkouts.
 
@@ -49,7 +52,7 @@ Before committing a new talent or a mask repair, complete the [mask coverage che
 
 [docs/talent-brief.md](docs/talent-brief.md) has the steps for making one talent, and is the brief to give to a subagent. [docs/decisions.md](docs/decisions.md) lists what is settled for the existing talents: coloring, names and accepted flaws. Read it before you change or remake a talent, and don't raise its points again.
 
-The layer art of the 14 talents added before December 2026 (painting out the face, cutting out features, grayscale masks) was done by hand in an image editor. The layers of the later ones, and of the seven that were remade since (Sora, Fubuki, Haato, Okayu, Korone, Pekora and Ame), were built with scripts, as [the guide](docs/adding-a-talent.md#making-the-layers) describes. Neither the scripts nor the source art are in the repository.
+The layer art of the 14 talents added before December 2026 (painting out the face, cutting out features, grayscale masks) was done by hand in an image editor. The layers of the later ones, and of the seven that were remade since (Sora, Fubuki, Haato, Okayu, Korone, Pekora and Ame), were built with scripts, as [the guide](docs/adding-a-talent.md#making-the-layers) describes. Those scripts were written for one picture each and aren't in the repository, and neither is the source art.
 
 ### Face parameter baseline
 
