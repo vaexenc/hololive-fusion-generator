@@ -46,12 +46,12 @@ Before committing, complete [verification](#verifying), including the [mask cove
 
 ## Images
 
-Each talent's images go in its own folder, `static/images/talents/<id>/`, named by layer as in the table. All images are `.webp`. Use lossy compression; existing `base` files are 60–110 KB.
+Each talent's images go in its own folder, `static/images/talents/<id>/`, named by layer as in the table. All images are `.webp`. Use lossy compression; existing `base` files are 60–230 KB.
 
 | File | Size | Channels | Contents |
 |---|---|---|---|
 | `original.webp` | same as base | RGB | The untouched portrait. |
-| `base.webp` | 1000×1000 | RGB | The portrait with eyes, mouth and nose painted out. Keep the blush. |
+| `base.webp` | 1000×1000 | RGB | The portrait with eyes, mouth and nose painted out. Keep the blush. Continue the shading of the skin instead of filling in one flat color, which shows as a light patch around other mouths. Check with the contrast raised. |
 | `medium.webp` | 500×500 | RGB | Picker thumbnail. A resize of `original`. |
 | `small.webp` | 100×100 | RGB | Dropdown thumbnail. Usually a resize of `original`; Ame's is a chibi drawing. |
 | `hair-N.webp`, `body-N`, `etc-N` | same as base | RGBA | Grayscale recolor masks (see below). N counts from 0. |
@@ -74,8 +74,10 @@ Every current talent has at least one mouth file and one nose file. Which files 
 - Where an uncolored part meets a colored one, `tonal-base` must hold only the uncolored part's color, and the mask's alpha is the colored part's share of the pixel. Otherwise the original color shows as a rim.
 - Removing a mask moves the later ones of its kind up a number, so those parts take A's next more important color. Check that they still look right.
 - For two-tone hair, trace each thin streak that crosses into the other color as one smooth curve, and give its whole length to one mask. Masks made from color thresholds break such streaks into dashes, as they did on Shiori.
+- Give a drawn outline between two masks to one of them along its whole length. If it switches between them, the edge looks like a zipper.
+- For a part that fades from one color to another, such as Fauna's ribbon or Bijou's crystals, fade the alpha of the upper mask over the lower one, which stays opaque underneath.
 - Masks are drawn in the order hair, body, etc, each from 0 up, so later masks cover earlier ones.
-- Each mask file needs an entry in `second.masks`, in order. If a talent has no masks of a kind (Gura and Pekora have no `etc`), leave that kind out.
+- Each mask file needs an entry in `second.masks`, in order. If a talent has no masks of a kind (Gura, Pekora and Gigi have no `etc`), leave that kind out.
 
 ### Mouth and nose blend images
 
@@ -88,6 +90,8 @@ magick original.webp base.webp -compose difference -composite -crop WxH+X+Y +rep
 ```
 
 This is close to, but not exactly, what the existing files contain (tested on Gura and Fubuki's first version: average error 8–19 out of 255), so the author probably touched them up by hand.
+
+Everything around the feature must be black, and soft shading must fade out to black. Leftover skin tone shows as a light rectangle on other faces, as it did with Lamy and Flare.
 
 Crop the mouth and nose separately. Within each feature, apply the same crop to all layers. Keep the smallest rectangle enclosing every pixel where any blend RGB channel or cutout alpha exceeds 3 out of 255. The validator warns about leftover margins.
 
@@ -127,9 +131,9 @@ Coordinates here are fractions (0–1) of the feature image's own width or heigh
 | Field | Meaning |
 |---|---|
 | `mouth.x`, `mouth.y` | The point in the mouth image that lands on the face's center line, at the other talent's `mouth.y`. Usually the mouth's center. |
-| `mouth.width` | How much of the mouth image's width counts as the mouth. It gets scaled to match the other talent's `mouth.width`. Roughly the width of the non-black area (Gura: 1.0, Haato: 0.977). |
+| `mouth.width` | How much of the mouth image's width counts as the mouth. It gets scaled to match the other talent's `mouth.width`. Roughly the width of the non-black area (Gura: 1.0, Haato: 0.977). A smaller value makes the mouth larger on other faces. The nose scales with it. |
 | `mouth.hasSub`, `hasAdd`, `hasCutout` | Which mouth files exist. |
-| `nose.x`, `nose.y` | The point in the nose image (usually the tip) that lands on the center line, at the other talent's `nose.y`. |
+| `nose.x`, `nose.y` | The point in the nose image that lands on the center line, at the other talent's `nose.y`. Usually the center of the small dark spot, not of the shading around it. |
 | `nose.hasSub`, `hasAdd` | Which nose files exist. |
 | `eyes.xLeft`, `eyes.xRight` | The eye's outer and inner corners in the eye image. These are **not** the image edges, since lashes stick out past the corners (Gura: 0.052 / 0.974; Ollie: 0.22 / 0.93). The inner corner is the one that gets positioned. |
 | `eyes.y` | The vertical point in the eye image (usually the eye's middle) that lands at the other talent's `eyes.y`. |
@@ -143,13 +147,13 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 | Field | Meaning |
 |---|---|
 | `faceCenterX` | X of the face's vertical center line. Mouth, nose and eyes are centered on it. |
-| `mouth.y`, `mouth.width` | Y of the mouth and the mouth's width. The donor's mouth is scaled to this width. |
-| `nose.y` | Y of the nose. |
+| `mouth.y`, `mouth.width` | Y of the mouth and the mouth's width. The donor's mouth is scaled to this width, and the nose with it. |
+| `nose.y` | Y of the nose, at the center of the small dark spot. Flare's nose is a round shaded spot, so there it's the center of that. |
 | `eyes.y` | Y of the eyes' middle. |
 | `eyes.width` | One eye's width, outer to inner corner. |
 | `eyes.faceCenterXToEyeDistance` | Distance from `faceCenterX` to an eye's inner corner. |
 | `eyes.sides` | `"both"`, `"left"` or `"right"`: which eyes get drawn, for faces with one eye hidden. Marine uses `"right"`; all others use `"both"`. |
-| `rotation` | Optional head tilt in degrees. Negative values tilt counter-clockwise, as with Sora (−10.71), Haato (−1.6) and Towa (−2.25). **Read [Tilted heads](#tilted-heads) before using this.** |
+| `rotation` | Optional head tilt in degrees. Negative values tilt counter-clockwise, as with Sora (−10.71), Haato (−1.6) and Towa (−2.25). Positive values tilt clockwise, as with Roboco (9). **Read [Tilted heads](#tilted-heads) before using this.** |
 | `areEyesOnTop` | Optional. Draws the eyes after the masks instead of before (Coco). Doesn't combine with `rotation`, because eyes drawn on top skip the rotation. |
 | `reuseBase` | Optional. Starts from `base` instead of `tonal-base` (see [Recoloring](#recoloring)). |
 | `maskShading` | Optional. Takes each mask's shading from its own gray values instead of the clean portrait. |
@@ -159,7 +163,7 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 
 - **`second` values:** open `original` at 1000×1000 in an image editor. Read the pixel positions of the face's center line, the original mouth and nose, and the eye corners, then divide by 1000.
 - **`first` values:** trim transparent margins before measuring. For two different eyes, use one crop that encloses all visible pixels from both files. Read positions inside each cropped feature image and divide by that image's width or height.
-- **Eye spacing:** correct eye corners can still leave a talent's eyes too far apart on other faces, because the irises sit differently in each eye. Compare the distance between the iris centers, divided by the height from the body's `eyes.y` to its chin tip. The median over all bodies is 0.91 to 0.97 for the 14 approved talents. Noel's was 1.05 and looked too wide. To move the eyes closer together without resizing them, lower `first.eyes.xLeft` and `xRight` by the same amount.
+- **Eye spacing:** correct eye corners can still leave a talent's eyes too far apart on other faces, because the irises sit differently in each eye. Compare the distance between the iris centers, divided by the height from the body's `eyes.y` to its chin tip. The median over all bodies is 0.91 to 0.97 for the 14 approved talents. Noel's was 1.05 and looked too wide. To move the eyes closer together without resizing them, lower `first.eyes.xLeft` and `xRight` by the same amount; raise both to move them apart. To make them smaller, lower `xLeft` and raise `xRight`. Long inner lashes make eyes look too close together even within that range, so Raden's and Nerissa's are at about 1.01.
 - Only the fractions matter, not the size you measured at. Some existing values are clean fractions of other sizes (Ollie's `faceCenterX` 0.49953… = 541/1083).
 - Expect to adjust the values by eye afterwards. Many existing ones are round numbers (eye `xLeft` 0.12, 0.2) or have been tuned (commit `7d5c760`, "slightly decrease haato eye socket width").
 - **Tuning by eye:** in `pnpm dev`, add `&edit` to the URL (`?f=<other>&s=<id>&edit`) to open the talent editor. It has a slider and a number box for each position of the left pick's `first` and the right pick's `second`, and redraws as they change. Changes stay in the browser (localStorage) until reset. Click its title bar to collapse it, or drag the bar to move it off the fusion; it keeps its place and state across reloads. "Copy changes" copies them as lines like `gura.second.mouth.y: 0.5696252465483235 -> 0.572`, to apply to `talents.ts` (or to paste to an AI). Once `talents.ts` has a copied value, the page reloads and drops that change.
@@ -200,7 +204,7 @@ This needs Node 24 or later, which runs TypeScript directly. Without an id it pr
 
 IRyS, Roboco and AZKi have a single name. When the single-name talent comes first, the fusion keeps the other talent's surname and fuses the given names as usual: IRyS + Gura = "Gawr Ira". When it comes second, the fusion is a single name too: Gura + IRyS = "GuRyS". Two single names always give a single name.
 
-`firstAfter` keeps the talent's capitals, since it ends the fused name. `firstBefore` stays lowercase, so the fusion reads "Ira", not "IRa". The planned pieces for the two not yet added are Roboco `firstBefore: "robo"`, `firstAfter: "boco"` and AZKi `firstBefore: "az"`, `firstAfter: "ZKi"`.
+`firstAfter` keeps the talent's capitals, since it ends the fused name. `firstBefore` stays lowercase, so the fusion reads "Ira", not "IRa". Roboco is split into `firstBefore: "robo"` and `firstAfter: "boco"`, AZKi into `firstBefore: "az"` and `firstAfter: "ZKi"`.
 
 ### Name order
 
