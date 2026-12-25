@@ -3327,6 +3327,87 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	niko: {
+		enabled: true,
+		name: {
+			last: "koganei",
+			first: "niko",
+			lastBefore: "koga",
+			lastAfter: "nei",
+			firstBefore: "ni",
+			firstAfter: "ko",
+		},
+		first: {
+			mouth: {
+				x: 0.49756,
+				y: 0.47333,
+				width: 0.97561,
+				hasSub: true,
+			},
+			nose: {
+				x: 0.45714,
+				y: 0.80484,
+				hasSub: true,
+				hasAdd: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.13673,
+				xRight: 0.90473,
+				y: 0.57746,
+			},
+			palettes: {
+				hair: [
+					["#2a1a12", "#7d5c42", "#c9a57c", "#f3dfb6", "#faecca", "#fdf5de", "#fffdf4"],
+					["#070405", "#1b1413", "#302624", "#453a37", "#6b5d59", "#a0928f", "#e2dad8"],
+				],
+				body: [
+					["#0a090c", "#2b2a31", "#47464f", "#63626d", "#83818c", "#adabb4", "#eceaf0"],
+					["#2a0d04", "#7d330d", "#cc5f16", "#f98a2c", "#fdab4e", "#fecd8a", "#fff1d8"],
+					["#020203", "#0b0b0d", "#161519", "#232228", "#3b3a44", "#6b6a77", "#cfced8"],
+				],
+				etc: [
+					["#1b0d08", "#6e3721", "#c06d49", "#f59f77", "#fcb896", "#fed5bf", "#fff4ec"],
+					["#0e2a22", "#3f7463", "#76b39c", "#a6dcc4", "#c1ebd8", "#dcf6ea", "#fafffd"],
+					["#121116", "#46444f", "#85838f", "#bfbdc8", "#d6d5df", "#ebeaf1", "#ffffff"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.49985,
+			mouth: {
+				y: 0.3793,
+				width: 0.05,
+			},
+			nose: {
+				y: 0.3452,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.03685,
+				width: 0.066,
+				y: 0.2815,
+			},
+			maskShading: true,
+			masks: {
+				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				body: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+				],
+				etc: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{
+						levels: [0, 45, 91, 128, 166, 210, 255],
+						palette: ["#050102", "#24140e", "#42322a", "#69584d", "#968574", "#c5b8a1", "#fcf4d9"],
+					},
+				],
+			},
+		},
+	},
+
 	su: {
 		enabled: true,
 		name: {

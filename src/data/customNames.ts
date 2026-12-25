@@ -16,4 +16,5 @@ export const customNames: Record<string, FullName> = {
 	"kiara fuwawa": {last: "takagard", first: "kiwawa"},
 	"fuwawa mococo": {last: "", first: "FUWAMOCO"},
 	"mococo fuwawa": {last: "", first: "MOCOFUWA"},
+	"niko gigi": {last: "kogarin", first: "nikogi"},
 };

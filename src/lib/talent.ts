@@ -29,6 +29,8 @@ export interface Mask {
 	highlightLimit?: number;
 	/** An image to use instead of `<kind>-<i>`, such as Gura's generated `tonal-hair-1`. */
 	file?: string;
+	/** A fixed palette for a part that keeps its own color but lies over the eyes, such as the frame of Niko's glasses. */
+	palette?: Palette;
 }
 
 /** Talent A's features in its own images and its colors, used when it is the first talent. */

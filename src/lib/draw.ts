@@ -262,8 +262,8 @@ function drawTonalLayers(
 		const masks = talent2Draw.masks[type]!;
 		for (const [i, image] of images.entries()) {
 			scratch.drawImage(image, 0, 0);
-			const {levels, highlightLimit} = masks[i];
-			const ramp = createRamp(levels, palettes[i % palettes.length], highlightLimit);
+			const {levels, highlightLimit, palette = palettes[i % palettes.length]} = masks[i];
+			const ramp = createRamp(levels, palette, highlightLimit);
 			const layer = scratch.getImageData(0, 0, width, height).data;
 			applyMask(output.data, source || layer, layer, ramp);
 		}

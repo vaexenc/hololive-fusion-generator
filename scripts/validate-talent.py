@@ -81,15 +81,19 @@ def check(tid):
                 if len(cols) != 7 or not all(HEX.match(c) for c in cols):
                     errs.append(f"first.palettes.{kind} palette invalid: {cols}")
         for i, mask in enumerate(second.get("masks", {}).get(kind, [])):
+            cols = mask.get("palette")
+            if cols is not None and (len(cols) != 7 or not all(HEX.match(c) for c in cols)):
+                errs.append(f"second.masks.{kind}[{i}] palette invalid: {cols}")
             if mask.get("file"):
                 img(mask["file"], "rgba", (1000, 1000))
             im = img(f"{kind}-{i}", "rgba", base.size if base else None)
             if im is None or im.mode != "RGBA":
                 continue
             pixels = getattr(im, "get_flattened_data", im.getdata)()
-            px = [p for p in pixels if p[3] > 200]
+            # A mask can be see-through all over, like Niko's lenses.
+            px = [p for p in pixels if p[3] > 200] or [p for p in pixels if p[3] > 50]
             if not px:
-                errs.append(f"{kind}-{i} has no opaque pixels")
+                errs.append(f"{kind}-{i} has no visible pixels")
                 continue
             sat = max(max(p[:3]) - min(p[:3]) for p in px)
             if sat > 4:
