@@ -11,7 +11,7 @@ The roster comes from [talent-list.md](talent-list.md). These are excluded:
 - A-chan, who is staff and not on the list
 - Mano Aloe, who won't be added (decided 2026-12-21), even though a usable file exists
 
-Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 57 of them have been added since then, and Aloe won't be. That leaves 1, all with usable art.
+Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 58 of them have been added since then, and Aloe won't be. That leaves 0, all with usable art.
 
 ## What counts as usable
 
@@ -55,7 +55,7 @@ All of these talents have been added, except Aloe. The files are in the root of 
 | Roboco | `_undersized/uprezzed/roboco uprez 2026-12-24_174957_00001_.png` | official `pr-img_01`, enlarged to 8000×8000 |
 | Sana | sana.png | `_ignore/sorted, unfiltered` |
 | Shion, Subaru, Noel, Marine, Watame, Luna, Zeta, Kaela, Kobo, Mumei, Shiori, Bijou, Nerissa, Elizabeth, Cecilia, Kronii, Fuwawa, Choco, Gigi, Raora, Mococo, Koyori, Hajime, Ao, Raden, Ririka, Chihaya, Vivi, Su, Riona, Niko | `_undersized/uprezzed/<id>_pr-img_02_4x_00001_.png` | official `pr-img_02`, enlarged 4× |
-| Mela, Tsuzuri, Sopia | `_undersized/uprezzed/<id>_4x_00001_.png` | official `pr-img_01`, enlarged 4× |
+| Mela, Tsuzuri, Sopia, Kyoko | `_undersized/uprezzed/<id>_4x_00001_.png` | official `pr-img_01`, enlarged 4× |
 
 The eyes of IRyS, Aki, Bae and Risu were remade later from enlarged images: `irys base uprezzed 2026-12-22_092954_00001_.png` in the root, and `<id>-eyes-uprez.png` in `_undersized/uprezzed/` for the other three.
 
@@ -73,9 +73,9 @@ Seven talents from before the search were remade:
 
 ### Not in the generator yet
 
-1 talents have an enlarged official front view in `_undersized/uprezzed/`, named `<id>_pr-img_02_4x_00001_.png`. For Mela, Sopia, Tsuzuri and Kyoko it is their `pr-img_01`, named `<id>_4x_00001_.png`.
+0 talents have an enlarged official front view in `_undersized/uprezzed/`, named `<id>_pr-img_02_4x_00001_.png`. For Mela, Sopia, Tsuzuri and Kyoko it is their `pr-img_01`, named `<id>_4x_00001_.png`.
 
-- **Japan:** Kyoko
+
 
 
 ## Folder layout (`_ignore/remaining-renders/`)

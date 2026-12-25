@@ -4,12 +4,12 @@ HOLOSTARS excluded for now. hololive's announcers (holoAN) and staff aren't list
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
-| hololive Japan | 35 | 8 | 38 |
+| hololive Japan | 35 | 8 | 39 |
 | hololive DEV_IS | 9 | 1 | 10 |
 | hololive Indonesia | 9 | 0 | 9 |
 | hololive English | 16 | 4 | 20 |
 | hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **77** |
+| **Total** | **69** | **19** | **78** |
 
 ## hololive Japan
 
@@ -101,7 +101,7 @@ Shirakami Fubuki (Gen 1) is also a member.
 | Achichi Mela | 2026-09-24 | Active | ✅ |
 | Sorashina Sopia | 2026-09-24 | Active | ✅ |
 | Suzuna Tsuzuri | 2026-09-25 | Active | ✅ |
-| Hyakuto Kyoko | 2026-09-25 | Active |  |
+| Hyakuto Kyoko | 2026-09-25 | Active | ✅ |
 
 ## hololive DEV_IS
 

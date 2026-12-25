@@ -2985,6 +2985,80 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	kyoko: {
+		enabled: true,
+		name: {
+			last: "hyakuto",
+			first: "kyoko",
+			lastBefore: "hyaku",
+			lastAfter: "kuto",
+			firstBefore: "kyo",
+			firstAfter: "yoko",
+		},
+		first: {
+			mouth: {
+				x: 0.49638,
+				y: 0.42105,
+				width: 0.86957,
+				hasSub: true,
+			},
+			nose: {
+				x: 0.45455,
+				y: 0.45556,
+				hasSub: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.17628,
+				xRight: 0.96464,
+				y: 0.57407,
+			},
+			palettes: {
+				hair: [
+					["#2c0508", "#7a2414", "#c4541f", "#f58433", "#fba04c", "#ffc473", "#fff3b8"],
+					["#2b0410", "#6f1a3c", "#a83a5e", "#d05a88", "#f07fa6", "#ffa5c2", "#ffe3ec"],
+				],
+				body: [
+					["#060a1c", "#141f48", "#1f3a78", "#2458ac", "#3f82d6", "#8fb4ee", "#dce8fb"],
+					["#0c2410", "#3f6410", "#7fa50f", "#aede14", "#cdf53c", "#e4ff7a", "#f8ffd8"],
+					["#1c1a2c", "#625f7e", "#a6a6c8", "#dcdcf0", "#ebebf8", "#f7f7fd", "#ffffff"],
+					["#050507", "#161517", "#2c2a2b", "#4a4644", "#6a6562", "#98948f", "#dedbd6"],
+				],
+				etc: [
+					["#2c0d02", "#8a3a08", "#c86a14", "#eda02f", "#f5bf3e", "#f8ef52", "#fffff0"],
+					["#1c1004", "#5c421a", "#a07c3c", "#d8b468", "#ecd08a", "#f9e9b6", "#fffdf0"],
+					["#0e1c08", "#3f7414", "#7cc31c", "#c4ee26", "#f2ff34", "#f9ff8c", "#ffffe6"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.5015,
+				width: 0.06,
+			},
+			nose: {
+				y: 0.4723,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.03655,
+				width: 0.07375,
+				y: 0.40775,
+			},
+			maskShading: true,
+			masks: {
+				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				etc: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+				],
+			},
+		},
+	},
+
 	ao: {
 		enabled: true,
 		name: {
