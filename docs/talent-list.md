@@ -1,6 +1,6 @@
 # hololive talents
 
-HOLOSTARS excluded for now. Names are family name first, as the app shows them, even where hololive writes the given name first. As of 2026-12-19. Debut dates are from the [Hololive Fan Wiki](https://hololive.wiki/wiki/Members), and the roster from the [official talent page](https://hololive.hololivepro.com/en/talents/).
+HOLOSTARS excluded for now. hololive's announcers (holoAN) and staff aren't listed either. Names are family name first, as the app shows them, even where hololive writes the given name first. As of 2026-12-25. Debut dates are from the [Hololive Fan Wiki](https://hololive.wiki/wiki/Members), and the roster from the [official talent page](https://hololive.hololivepro.com/en/talents/).
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
