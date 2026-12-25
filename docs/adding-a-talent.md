@@ -120,7 +120,7 @@ name: {
 },
 ```
 
-`last` is the family name and `first` the given name. The app always shows the family name first, even where hololive writes the given name first: Moona Hoshinova is `last: "hoshinova"`, `first: "moona"` and shows as "Hoshinova Moona". [Name order](#name-order) lists the talents not yet added whose order needs swapping.
+`last` is the family name and `first` the given name. The app always shows the family name first, even where hololive writes the given name first: Moona Hoshinova is `last: "hoshinova"`, `first: "moona"` and shows as "Hoshinova Moona". See [Name order](#name-order).
 
 The app capitalizes the first letter of each part for display. Use lowercase for fusion pieces and preserve internal capitals in full names, as in `first: "iRyS"`. For a talent with a single name, set `last`, `lastBefore` and `lastAfter` to `""`, and keep the name's capitals in `firstAfter` (IRyS: `firstAfter: "RyS"`); see [Single names](#single-names). See [Names](#names) for how the parts combine.
 
@@ -208,7 +208,7 @@ IRyS, Roboco and AZKi have a single name. When the single-name talent comes firs
 
 ### Name order
 
-`last` holds the family name, also for talents whose names hololive writes given name first: Fuwawa Abyssgard is `last: "abyssgard"`, `first: "fuwawa"`. All talents not yet added are already written family name first. The ASOBI★MAWARI-TAI! names are assumed to be too, because they are Japanese-style; this hasn't been checked.
+`last` holds the family name, also for talents whose names hololive writes given name first: Fuwawa Abyssgard is `last: "abyssgard"`, `first: "fuwawa"`. The ASOBI★MAWARI-TAI! names are assumed to be written family name first, because they are Japanese-style; this hasn't been checked.
 
 Elizabeth Rose Bloodflame drops "Rose" completely, in her own name and in fusions, so the app shows her as "Bloodflame Elizabeth".
 

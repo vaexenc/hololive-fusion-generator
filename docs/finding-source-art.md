@@ -1,6 +1,6 @@
-# Source art for the remaining talents
+# Finding source art
 
-Status as of 2026-12-25. The search is for official art that can become a 1000×1000 portrait for every talent not yet in the generator. The files are in `_ignore/remaining-renders/`, which is gitignored and exists only on the user's machine. Its `sources.txt` lists each file with its size and where it came from.
+Status as of 2026-12-25. The search was for official art that could become a 1000×1000 portrait for every talent not yet in the generator. All of them have been added, so this page now helps with new talents and remakes. The files are in `_ignore/remaining-renders/`, which is gitignored and exists only on the user's machine. Its `sources.txt` lists each file with its size and where it came from.
 
 ## Scope
 
@@ -11,7 +11,7 @@ The roster comes from [talent-list.md](talent-list.md). These are excluded:
 - A-chan, who is staff and not on the list
 - Mano Aloe, who won't be added (decided 2026-12-21), even though a usable file exists
 
-Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 58 of them have been added since then, and Aloe won't be. That leaves 0, all with usable art.
+Graduated and affiliate talents are included. When the search started, 20 talents were in the project and 59 remained. 58 of them have been added since then, and Aloe won't be.
 
 ## What counts as usable
 
@@ -24,9 +24,7 @@ Graduated and affiliate talents are included. When the search started, 20 talent
 
 ## Status
 
-### In the generator
-
-All of these talents have been added, except Aloe. The files are in the root of `_ignore/remaining-renders/` unless a folder is given.
+The files are in the root of `_ignore/remaining-renders/` unless a folder is given.
 
 | Talent | File | Source |
 | --- | --- | --- |
@@ -70,13 +68,6 @@ Seven talents from before the search were remade:
 | Okayu | `_ignore/sorted, unfiltered/okayu/okayu.png` | 866×3008, origin not recorded |
 | Pekora | `_ignore/pekora high res.jpg` | 3034×3906, origin not recorded |
 | Sora | `_ignore/sorted, unfiltered/sora/sora.png` | 3600×3600, origin not recorded |
-
-### Not in the generator yet
-
-0 talents have an enlarged official front view in `_undersized/uprezzed/`, named `<id>_pr-img_02_4x_00001_.png`. For Mela, Sopia, Tsuzuri and Kyoko it is their `pr-img_01`, named `<id>_4x_00001_.png`.
-
-
-
 
 ## Folder layout (`_ignore/remaining-renders/`)
 
