@@ -35,6 +35,7 @@ Choices that were made by eye for the existing talents. The images and values in
 | Reine | The white clothes stay original. |
 | Shiori | The dark top and the fur of the jacket stay original. The black half of the hair is the main color, the white half the second one. |
 | Subaru | The teal whistle is colored. The stopwatch stays original. |
+| Tsuzuri | The bell on the hat stays original. The pink and blue pieces on the tie, the dots and the stripe on the white hat ribbon and the hat on the name tag are colored. |
 | Vivi | The brown ribbons on the head are colored, with their star pattern in a lighter tone. |
 | Watame | The horns stay original, including the strip at their base. |
 | Zeta | The white and black of the clothes and the metal lock on the chest stay original. |
@@ -44,7 +45,7 @@ Choices that were made by eye for the existing talents. The images and values in
 - The face values of the 14 talents added before December 2026 are approved. `CLAUDE.md` lists them.
 - These also stay as they are: Sana's mouth on others, the noses of Sana, Risu, Aqua and Shion on others, and the size of other talents' mouths on Flare and Bae.
 - Ame lends a closed mouth to others. The dropdown thumbnail (`small.webp`) stays the chibi drawing.
-- Nerissa's long horn is cropped, and the clock around Kronii's head was removed.
+- Nerissa's long horn is cropped. The clock around Kronii's head and the parcel on Tsuzuri's back were removed.
 - Miko's picture is used at its own size. It doesn't need a larger version.
 - Mano Aloe won't be added, and neither will the talents of hololive China.
 
