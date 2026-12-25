@@ -1,3 +1,6 @@
+// Usage: node scripts/prepare-tonal.js <id> <portrait>
+// Makes a talent's tonal-base.webp from the full-size RGBA portrait at the given path.
+// Overwrites the existing file. Only Gura's is still this script's output; the others were repaired later.
 // Run with Node and ImageMagick 7. Only the old clean skin patches are needed
 // from base.webp. The rest of the plate comes from the full-size RGBA portrait.
 import {execFileSync} from "node:child_process";
@@ -35,52 +38,46 @@ function refineStreaks(dir, pixels) {
 	], {input: streaks});
 }
 
-function portraitSource(id) {
-	if (id === "botan") {
-		return [
-			resolve(__dirname, "../_ignore/botan.png"), "-resize", "986x986",
-			"-background", "none", "-gravity", "South", "-extent", "1000x1000", "+gravity"
-		];
-	}
-	if (id === "suisei") return [resolve(__dirname, "../_ignore/7188.png")];
-	if (id === "towa") {
-		return [resolve(__dirname, "../_ignore/towa.png"), "-crop", "2720x2720+778+374", "+repage"];
-	}
-	return [resolve(__dirname, "../_ignore", id + "-base-new.png")];
+// Fits the portrait to the frame of base.webp.
+const framing = {
+	botan: ["-resize", "986x986", "-background", "none", "-gravity", "South", "-extent", "1000x1000", "+gravity"],
+	towa: ["-crop", "2720x2720+778+374", "+repage"]
+};
+
+const [id, portrait] = process.argv.slice(2);
+const regions = patches[id];
+if (!regions || !portrait) {
+	console.error("Usage: node scripts/prepare-tonal.js <id> <portrait>");
+	console.error("Ids: " + Object.keys(patches).join(", "));
+	process.exit(1);
 }
+const dir = resolve(__dirname, "../static/images/talents", id);
+const pixels = execFileSync("magick", [
+	resolve(portrait), ...(framing[id] ?? []),
+	// Avoid bright ringing along Towa's jacket seams and Ollie's pale hair streaks.
+	"-filter", id === "towa" || id === "ollie" ? "Triangle" : "Lanczos", "-resize", "1000x1000",
+	"(", resolve(dir, "base.webp"), "(", "-size", "1000x1000", "xc:black",
+	"-fill", "white", "-draw", regions.join(" "), "-blur", "0x2", ")",
+	"-alpha", "off", "-compose", "CopyOpacity", "-composite", ")",
+	"-compose", "Over", "-composite", "-depth", "8", "rgba:-"
+], {maxBuffer: 4000000});
 
-const selected = process.argv.slice(2);
-for (const id of selected.length ? selected : Object.keys(patches)) {
-	const regions = patches[id];
-	if (!regions) throw new Error("Unknown tonal portrait: " + id);
-	const dir = resolve(__dirname, "../static/images/talents", id);
-	const pixels = execFileSync("magick", [
-		...portraitSource(id),
-		// Avoid bright ringing along Towa's jacket seams and Ollie's pale hair streaks.
-		"-filter", id === "towa" || id === "ollie" ? "Triangle" : "Lanczos", "-resize", "1000x1000",
-		"(", resolve(dir, "base.webp"), "(", "-size", "1000x1000", "xc:black",
-		"-fill", "white", "-draw", regions.join(" "), "-blur", "0x2", ")",
-		"-alpha", "off", "-compose", "CopyOpacity", "-composite", ")",
-		"-compose", "Over", "-composite", "-depth", "8", "rgba:-"
-	], {maxBuffer: 4000000});
+if (id === "gura") refineStreaks(dir, pixels);
 
-	if (id === "gura") refineStreaks(dir, pixels);
-
-	// Neutralize the old dye at antialiased edges, retaining HSL lightness.
-	// Towa's purple and pink both have more blue than green.
-	for (let i = 0; i < pixels.length; i += 4) {
-		const r = pixels[i];
-		const g = pixels[i + 1];
-		const b = pixels[i + 2];
-		const dye = id === "towa" ? b - g : id === "ollie" ? r - g : b - r;
-		const amount = Math.max(0, Math.min(1, (dye - 12) / 28));
-		const light = (Math.max(r, g, b) + Math.min(r, g, b)) / 2;
-		for (let c = i; c < i + 3; c++) {
-			pixels[c] = Math.round(pixels[c] + (light - pixels[c]) * amount);
-		}
+// Neutralize the old dye at antialiased edges, retaining HSL lightness.
+// Towa's purple and pink both have more blue than green.
+for (let i = 0; i < pixels.length; i += 4) {
+	const r = pixels[i];
+	const g = pixels[i + 1];
+	const b = pixels[i + 2];
+	const dye = id === "towa" ? b - g : id === "ollie" ? r - g : b - r;
+	const amount = Math.max(0, Math.min(1, (dye - 12) / 28));
+	const light = (Math.max(r, g, b) + Math.min(r, g, b)) / 2;
+	for (let c = i; c < i + 3; c++) {
+		pixels[c] = Math.round(pixels[c] + (light - pixels[c]) * amount);
 	}
-	execFileSync("magick", [
-		"-size", "1000x1000", "-depth", "8", "rgba:-", "-define", "webp:lossless=true",
-		resolve(dir, "tonal-base.webp")
-	], {input: pixels});
 }
+execFileSync("magick", [
+	"-size", "1000x1000", "-depth", "8", "rgba:-", "-define", "webp:lossless=true",
+	resolve(dir, "tonal-base.webp")
+], {input: pixels});
