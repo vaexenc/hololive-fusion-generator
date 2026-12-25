@@ -2828,6 +2828,90 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	sopia: {
+		enabled: true,
+		name: {
+			last: "sorashina",
+			first: "sopia",
+			lastBefore: "sora",
+			lastAfter: "shina",
+			firstBefore: "so",
+			firstAfter: "pia",
+		},
+		first: {
+			mouth: {
+				x: 0.4892,
+				y: 0.57143,
+				width: 0.97653,
+				hasSub: true,
+			},
+			nose: {
+				x: 0.49818,
+				y: 0.87356,
+				hasSub: true,
+				hasAdd: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.16455,
+				xRight: 0.89545,
+				y: 0.53264,
+			},
+			palettes: {
+				hair: [
+					["#17103a", "#393095", "#625ada", "#8a84fb", "#a19dff", "#abc9f9", "#e8f4ff"],
+					["#3a2a08", "#8f7a10", "#d8c208", "#fdf30c", "#fdf75a", "#fdfba0", "#ffffe6"],
+					["#0e2352", "#2f62a8", "#5fa5e4", "#8fcbfb", "#a5dcfc", "#c4ecfd", "#f0fbff"],
+				],
+				body: [
+					["#2a2440", "#8a84b0", "#bdb6e2", "#ebe8f8", "#f6f3fc", "#fdfbfe", "#ffffff"],
+					["#04142e", "#0a4f9c", "#06a0e0", "#02d8fb", "#3fe9fe", "#8ff3ff", "#e8feff"],
+					["#382a06", "#8c7410", "#d9bf06", "#fef300", "#fef95c", "#fefca6", "#ffffe8"],
+					["#0a0826", "#24246a", "#3e3c9c", "#6a66d6", "#8a8cf8", "#aab2ff", "#e8ecff"],
+				],
+				etc: [
+					["#0a1c50", "#1a5fc0", "#12a4ec", "#22d3fb", "#6fe6fd", "#b0f4fe", "#ffffff"],
+					["#43103e", "#9c3a86", "#de74c4", "#f9a4ec", "#fcc0f1", "#fdd9f4", "#ffffff"],
+					["#3a2012", "#84562a", "#c58a3c", "#efc47a", "#f7d99c", "#fcebc4", "#fffaec"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.50025,
+			mouth: {
+				y: 0.51775,
+				width: 0.052,
+			},
+			nose: {
+				y: 0.4775,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.04875,
+				width: 0.0725,
+				y: 0.424,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+				],
+				body: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+				],
+				etc: [
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+				],
+			},
+		},
+	},
+
 	tsuzuri: {
 		enabled: true,
 		name: {

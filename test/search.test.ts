@@ -40,7 +40,7 @@ describe("searchTalents()", () => {
 	});
 
 	it("reads full-width letters", () => {
-		expect(searchTalents("ｓｏｒａ")).toEqual(["sora"]);
+		expect(searchTalents("ｓｏｒａ")).toEqual(["sora", "sopia"]);
 	});
 
 	it("allows typos if nothing matches exactly", () => {
