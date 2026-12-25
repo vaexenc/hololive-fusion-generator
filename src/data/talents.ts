@@ -3172,6 +3172,81 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	vivi: {
+		enabled: true,
+		name: {
+			last: "kikirara",
+			first: "vivi",
+			lastBefore: "kiki",
+			lastAfter: "rara",
+			firstBefore: "vi",
+			firstAfter: "vi",
+		},
+		first: {
+			mouth: {
+				x: 0.5042,
+				y: 0.5,
+				width: 0.95798,
+				hasSub: true,
+				hasCutout: true,
+			},
+			nose: {
+				x: 0.5,
+				y: 0.90227,
+				hasSub: true,
+				hasAdd: true,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.20833,
+				xRight: 0.91667,
+				y: 0.60131,
+			},
+			palettes: {
+				hair: [
+					["#35060f", "#8c1f3f", "#d64a72", "#fb84a8", "#ff9fb9", "#ffc4d6", "#fff2f7"],
+					["#150a34", "#46278c", "#7c51c9", "#b18cf0", "#c9a8fc", "#d2c8ff", "#eff5ff"],
+				],
+				body: [
+					["#170a2b", "#38206a", "#5f38a8", "#8a5cd8", "#a981ea", "#cbaef8", "#f1e8ff"],
+					["#060507", "#18171b", "#2c2b30", "#434248", "#64646c", "#93949e", "#dcdde4"],
+					["#2b231d", "#857869", "#c5b9a5", "#f3ead9", "#fbf5e8", "#fffcf3", "#ffffff"],
+				],
+				etc: [
+					["#12063a", "#34168c", "#5a2ed0", "#8350f0", "#a37cf8", "#cbb4ff", "#f5efff"],
+					["#3d0630", "#92155f", "#d42f92", "#f75cc0", "#ff86cf", "#ffb7dd", "#fff0f8"],
+					["#0c0709", "#2a1d24", "#45323c", "#6b4d58", "#8c6c79", "#c3a9b6", "#f6e6f2"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.5,
+			mouth: {
+				y: 0.5585,
+				width: 0.057,
+			},
+			nose: {
+				y: 0.5224,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.0445,
+				width: 0.0765,
+				y: 0.47,
+			},
+			maskShading: true,
+			masks: {
+				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+				etc: [
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+				],
+			},
+		},
+	},
+
 	risu: {
 		enabled: true,
 		name: {
