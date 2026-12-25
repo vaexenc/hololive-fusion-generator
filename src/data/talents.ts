@@ -3182,6 +3182,81 @@ export const talents: Record<string, Talent> = {
 		},
 	},
 
+	su: {
+		enabled: true,
+		name: {
+			last: "mizumiya",
+			first: "su",
+			lastBefore: "mizu",
+			lastAfter: "miya",
+			firstBefore: "su",
+			firstAfter: "su",
+		},
+		first: {
+			mouth: {
+				x: 0.47857,
+				y: 0.53571,
+				width: 1.0,
+				hasSub: false,
+				hasAdd: false,
+				hasCutout: true,
+			},
+			nose: {
+				x: 0.42941,
+				y: 0.9,
+				hasSub: true,
+				hasAdd: false,
+			},
+			eyes: {
+				areDifferent: false,
+				xLeft: 0.12644,
+				xRight: 0.97126,
+				y: 0.57714,
+			},
+			palettes: {
+				hair: [
+					["#10202f", "#3d6680", "#7fb2cc", "#b9e0ee", "#d3eef6", "#e8f8fb", "#fbffff"],
+					["#2a1436", "#7a4a8a", "#c486cc", "#efaeee", "#f7c9f5", "#fbdff9", "#fff6ff"],
+				],
+				body: [
+					["#0f2c3a", "#3f7f97", "#74bfd6", "#a6eefb", "#bdf5fd", "#d6fbff", "#f6ffff"],
+					["#23242b", "#858b9b", "#bfc6d3", "#eceef3", "#f7f7fa", "#fcfcfd", "#ffffff"],
+					["#060608", "#17181d", "#2a2b32", "#3f4149", "#5c5e68", "#888b96", "#d6d8e0"],
+				],
+				etc: [
+					["#060f22", "#1d3f74", "#3f78bd", "#73b2e8", "#98cdf3", "#c3e4fa", "#f5fbff"],
+					["#2e2208", "#7d6322", "#c2a13c", "#eed769", "#f7e68a", "#fbf1b5", "#fffdee"],
+					["#0a2630", "#1f7287", "#3db4cc", "#6de3f3", "#94eef8", "#c2f7fc", "#f5ffff"],
+				],
+			},
+		},
+		second: {
+			faceCenterX: 0.49675,
+			mouth: {
+				y: 0.57175,
+				width: 0.035,
+			},
+			nose: {
+				y: 0.541,
+			},
+			eyes: {
+				sides: "both",
+				faceCenterXToEyeDistance: 0.04725,
+				width: 0.0735,
+				y: 0.486,
+			},
+			maskShading: true,
+			masks: {
+				hair: [
+					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7},
+					{levels: [0, 45, 91, 128, 166, 210, 255]},
+				],
+				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+			},
+		},
+	},
+
 	chihaya: {
 		enabled: true,
 		name: {
