@@ -28,6 +28,13 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 - `src/index.css`: Tailwind setup: fonts, the `tall`/`wide` layout variants, keyframes, and the few rules that don't fit utility classes.
 - `vite.config.ts`: also defines `virtual:background-images`, the build-time list of `static/images/backgrounds/`.
 - `static/`: Vite's public folder, copied as-is into the build. Talent images are `static/images/talents/<id>/<layer>.webp`; `getTalentImageUrl` in `src/lib/talent.ts` builds their URLs.
+- `scripts/`: checks and previews for talents, run by hand (see [Commands](#commands)). `faces.ts` holds the chin positions and the approved talents.
+- `test/`: the Vitest tests, one file per module they cover.
+- `docs/`:
+  - [adding-a-talent.md](docs/adding-a-talent.md): the guide to drawing, images, data and checks
+  - [talent-brief.md](docs/talent-brief.md): the steps for making one talent
+  - [finding-source-art.md](docs/finding-source-art.md): where to find usable art, and where the current portraits come from
+  - [talent-list.md](docs/talent-list.md): the roster, with debut dates, status and who is in the project
 
 `_ignore/` is gitignored scratch space for previews, scripts, source art and worktrees. Assume that it is empty. Docs, code and commit messages must not depend on anything in it.
 
