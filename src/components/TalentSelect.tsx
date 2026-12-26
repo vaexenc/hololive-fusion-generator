@@ -1,7 +1,7 @@
 import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
 import DownIcon from "@material-design-icons/svg/outlined/keyboard_arrow_down.svg?react";
 import UpIcon from "@material-design-icons/svg/outlined/keyboard_arrow_up.svg?react";
-import {useEffect, useId, useRef, useState, type MouseEvent} from "react";
+import {useId, useRef, useState} from "react";
 import type {TalentId} from "../data/talents.ts";
 import {getFullNameStringById} from "../lib/name.ts";
 import type {Side} from "../lib/selection.ts";
@@ -26,15 +26,11 @@ const sideClasses = {
 
 export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: TalentSelectProps) {
 	const [isOpen, setIsOpen] = useState(false);
-	// The click that opened the dropdown also reaches the document listener below.
-	const openingEvent = useRef<Event | null>(null);
 	const sectionRef = useRef<HTMLElement>(null);
 	const portraitRef = useRef<HTMLButtonElement>(null);
 	const listboxId = useId();
 
-	function openDropdown(event: MouseEvent) {
-		if (isOpen) return;
-		openingEvent.current = event.nativeEvent;
+	function openDropdown() {
 		setIsOpen(true);
 	}
 
@@ -43,18 +39,6 @@ export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: Talen
 		if (sectionRef.current!.contains(document.activeElement)) portraitRef.current!.focus({preventScroll: true});
 		setIsOpen(false);
 	}
-
-	useEffect(() => {
-		if (!isOpen) return;
-
-		function onDocumentClick(event: globalThis.MouseEvent) {
-			if (event === openingEvent.current) return;
-			closeDropdown();
-		}
-
-		document.addEventListener("click", onDocumentClick);
-		return () => document.removeEventListener("click", onDocumentClick);
-	}, [isOpen]);
 
 	const hiddenWhileOpen = isOpen ? "invisible" : "";
 	const sideName = sideNames[side];
@@ -75,8 +59,8 @@ export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: Talen
 						aria-haspopup="listbox"
 						aria-expanded={isOpen}
 						aria-controls={listboxId}
-						onClick={openDropdown}
-						// Keeps focus in the open list, so that this click closes it instead of reopening it.
+						onClick={isOpen ? closeDropdown : openDropdown}
+						// Keeps focus in the open dropdown. Losing it would close the dropdown, and the click would reopen it.
 						onMouseDown={(event) => isOpen && event.preventDefault()}
 						className={`aspect-square w-full cursor-pointer rounded-lg bg-white bg-cover bg-center wide:hover:brightness-108 ${isOpen ? "rounded-b-none" : ""}`}
 						style={{backgroundImage: `url(${getTalentImageUrl(talentId, "medium")})`}}
