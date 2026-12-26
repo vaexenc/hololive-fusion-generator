@@ -107,6 +107,7 @@ Save `tonal-base` losslessly and masks at quality 97, with RGB 0 where alpha is 
 
 - **Colored:** all hair, colored clothing, gold and other colored metal, gems and colored accessories. White and black hair too.
 - **Left original:** white clothing, black and almost black clothing, gray and silver metal, fur and white fluff, black lace, prints and small emblems. Black, gray and bone-colored horns stay too, such as Watame's horns and Fauna's antlers, but colored horns are recolored (La+, IRyS).
+- **Objects that usually have a specific color stay original,** even gold or brightly colored ones. Examples are yellow bells (Ayame, Mio, Miko, Tsuzuri) and the yellow mouse cheese on Bae's choker.
 - **Colored parts of uncolored things are colored.** This is easy to miss. Examples are the light blue tips of Mela's black horns, the stripes on Mela's white tassels, the red hub of the steering wheel on Chihaya's choker, and the blue in Nerissa's horns. Go over every uncolored part and look for such spots.
 - Dark fabric with a clear color of its own is colored, such as Vivi's brown head ribbons.
 - **Eyebrows** in a strong color get the hair color, as a darker tone in the hair's mask. Kyoko's orange ones stood out on white and blue hair.
