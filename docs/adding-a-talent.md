@@ -111,7 +111,7 @@ Save `tonal-base` losslessly and masks at quality 97, with RGB 0 where alpha is 
 - **Colored parts of uncolored things are colored.** This is easy to miss. Examples are the light blue tips of Mela's black horns, the stripes on Mela's white tassels, the red hub of the steering wheel on Chihaya's choker, and the blue in Nerissa's horns. Go over every uncolored part and look for such spots.
 - Dark fabric with a clear color of its own is colored, such as Vivi's brown head ribbons.
 - **Eyebrows** in a strong color get the hair color, as a darker tone in the hair's mask. Kyoko's orange ones stood out on white and blue hair.
-- [decisions.md](decisions.md) lists the exceptions for each talent. If you can't tell, ask.
+- **Any of these rules can be overridden for a single talent,** case by case. [decisions.md](decisions.md) lists the exceptions. If you can't tell, ask.
 
 ### Recolor masks
 
