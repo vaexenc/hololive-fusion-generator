@@ -49,9 +49,10 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 
 	/** The current headpat, or a new one. */
 	function start(): HeadpatMotion {
-		motionRef.current ??= new HeadpatMotion(head, addHeart);
+		const motion = motionRef.current ?? new HeadpatMotion(head, addHeart);
+		motionRef.current = motion;
 		setIsPatting(true);
-		return motionRef.current;
+		return motion;
 	}
 
 	useEffect(() => {
@@ -69,7 +70,7 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 			.catch((error: unknown) => console.error("Could not render headpat", error));
 
 		let lastTime = performance.now();
-		let frame = requestAnimationFrame(function draw(time) {
+		const draw = (time: number) => {
 			// After a pause, such as in a background tab, the motion goes on where it was.
 			motion.step(clamp(time - lastTime, 0, 50) / 1000);
 			lastTime = time;
@@ -98,7 +99,8 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 				);
 			}
 			frame = requestAnimationFrame(draw);
-		});
+		};
+		let frame = requestAnimationFrame(draw);
 		return () => cancelAnimationFrame(frame);
 	}, [isPatting, id1, id2, canvasSize]);
 
