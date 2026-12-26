@@ -50,7 +50,7 @@ Read [docs/adding-a-talent.md](docs/adding-a-talent.md) first. It covers how fus
 
 Before committing a new talent or a mask repair, complete the [mask coverage checks](docs/adding-a-talent.md#mask-coverage-checks). Compare the original and flat-color masks with 1000×1000 browser renders using Botan, Towa, Haato, Kiara, Aqua and Gura as donors. Inspect fine details at 400% zoom and check alpha coverage and grayscale shading separately. The validator and tests can't detect visible gaps or color bleeding.
 
-[docs/talent-brief.md](docs/talent-brief.md) has the steps for making one talent, and is the brief to give to a subagent. [docs/decisions.md](docs/decisions.md) lists what is settled for the existing talents: coloring, names and accepted flaws. Read it before you change or remake a talent, and don't raise its points again.
+[docs/talent-brief.md](docs/talent-brief.md) has the steps for making one talent. [docs/decisions.md](docs/decisions.md) lists what is settled for the existing talents: coloring, names and accepted flaws. Read it before you change or remake a talent, and don't raise its points again.
 
 The layer art of the 14 talents added before December 2026 (painting out the face, cutting out features, grayscale masks) was done by hand in an image editor. The layers of the later ones, and of the seven that were remade since (Sora, Fubuki, Haato, Okayu, Korone, Pekora and Ame), were built with scripts, as [the guide](docs/adding-a-talent.md#making-the-layers) describes. Those scripts were written for one picture each and aren't in the repository, and neither is the source art.
 
