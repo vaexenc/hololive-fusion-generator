@@ -388,7 +388,7 @@ function shrinkInSteps(picture: HTMLCanvasElement, targetSize: number): HTMLCanv
 	return picture;
 }
 
-/** Resizes the canvas to a square and draws the portrait, which is square too, onto white. */
+/** Makes the canvas `size` pixels wide and high and draws the portrait, which is square too, onto white. */
 export function paintPortrait(canvas: HTMLCanvasElement, portrait: HTMLCanvasElement, size: number): void {
 	canvas.width = size;
 	canvas.height = size;
@@ -399,27 +399,7 @@ export function paintPortrait(canvas: HTMLCanvasElement, portrait: HTMLCanvasEle
 	ctx.drawImage(shrinkInSteps(portrait, size), 0, 0, size, size);
 }
 
-let currentDrawId = 0;
-
-/**
- * Draws the fusion of id1's features onto id2's body into canvasDOM, and resolves to whether it
- * did: a call that a newer one overtakes while loading gives up without drawing. The canvas becomes
- * `size` pixels wide and high just before the draw, as resizing clears it.
- */
-export async function drawFusion(
-	canvasDOM: HTMLCanvasElement,
-	id1: TalentId,
-	id2: TalentId,
-	size = canvasDOM.width,
-): Promise<boolean> {
-	const drawId = ++currentDrawId;
-	const fusion = await getFusion(id1, id2);
-	if (currentDrawId !== drawId) return false;
-	paintPortrait(canvasDOM, fusion, size);
-	return true;
-}
-
-/** The fusion as `drawFusion` draws it, on a new canvas. */
+/** The fusion on white, on a new canvas that is `size` pixels wide and high. */
 export async function createPortrait(
 	id1: TalentId,
 	id2: TalentId,

@@ -2,7 +2,7 @@ import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
 import OpenIcon from "@material-design-icons/svg/outlined/open_in_new.svg?react";
 import SwapIcon from "@material-design-icons/svg/outlined/swap_horiz.svg?react";
 import {useEffect, useRef, useState} from "react";
-import {createFusionPng, drawFusion, portraitSize, prefetchFusions} from "../lib/draw.ts";
+import {createFusionPng, getFusion, paintPortrait, portraitSize, prefetchFusions} from "../lib/draw.ts";
 import {getFullNameStringById, getFusionStringByIds} from "../lib/name.ts";
 import {getNeighborPairs, type TalentPair} from "../lib/selection.ts";
 import {Headpat} from "./Headpat.tsx";
@@ -45,15 +45,20 @@ export function Result({pair, onSwap, onRandom, revision}: ResultProps) {
 		};
 	}, []);
 
-	// drawFusion drops a draw that a newer one has overtaken, so quick clicks are safe.
+	// A fusion that is ready only after a newer one was picked isn't shown, so quick clicks are safe.
 	useEffect(() => {
-		drawFusion(canvasRef.current!, id1, id2, canvasSize)
-			.then((drawn) => {
-				if (!drawn) return;
+		let isCurrent = true;
+		getFusion(id1, id2)
+			.then((fusion) => {
+				if (!isCurrent) return;
+				paintPortrait(canvasRef.current!, fusion, canvasSize);
 				setDrawnPairKey(id1 + " " + id2);
 				prefetchFusions(getNeighborPairs([id1, id2]));
 			})
 			.catch((error: unknown) => console.error("Could not render fusion", error));
+		return () => {
+			isCurrent = false;
+		};
 	}, [id1, id2, canvasSize, revision]);
 
 	function openImage() {
