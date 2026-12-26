@@ -84,8 +84,6 @@ def check(tid):
             cols = mask.get("palette")
             if cols is not None and (len(cols) != 7 or not all(HEX.match(c) for c in cols)):
                 errs.append(f"second.masks.{kind}[{i}] palette invalid: {cols}")
-            if mask.get("file"):
-                img(mask["file"], "rgba", (1000, 1000))
             im = img(f"{kind}-{i}", "rgba", base.size if base else None)
             if im is None or im.mode != "RGBA":
                 continue

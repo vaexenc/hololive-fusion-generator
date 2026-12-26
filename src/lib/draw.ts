@@ -76,12 +76,7 @@ function getEyeSides({eyes: {sides}}: DrawSecond): Side[] {
 function getMasks(id: string): {type: PaletteType; i: number; mask: Mask; url: string}[] {
 	const {masks} = getTalentById(id).second;
 	return paletteTypes.flatMap((type) =>
-		(masks[type] ?? []).map((mask, i) => ({
-			type,
-			i,
-			mask,
-			url: getTalentImageUrl(id, mask.file ?? `${type}-${i}`),
-		})),
+		(masks[type] ?? []).map((mask, i) => ({type, i, mask, url: getTalentImageUrl(id, `${type}-${i}`)})),
 	);
 }
 

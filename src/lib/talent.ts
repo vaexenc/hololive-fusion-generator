@@ -27,8 +27,6 @@ export interface Mask {
 	levels: [0, number, number, number, number, number, 255];
 	/** For near-white materials: the fraction of contrast kept above the midtone. Defaults to 1. */
 	highlightLimit?: number;
-	/** An image to use instead of `<kind>-<i>`, such as Gura's generated `tonal-hair-1`. */
-	file?: string;
 	/** A fixed palette for a part that keeps its own color but lies over the eyes, such as the frame of Niko's glasses. */
 	palette?: Palette;
 }
