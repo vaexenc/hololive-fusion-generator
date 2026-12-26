@@ -6,7 +6,7 @@ The source art isn't in the repository, so you have to get it yourself.
 
 ## Scope
 
-The roster comes from [talent-list.md](talent-list.md). A-chan, who is staff and not on the list, is excluded.
+The roster comes from [talent-list.md](talent-list.md).
 
 Graduated and affiliate talents are included.
 
