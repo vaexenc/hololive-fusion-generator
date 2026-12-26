@@ -63,10 +63,27 @@ describe("getInitialPair()", () => {
 		expect(selection.getInitialPair("?f=gura&s=kiara")).toEqual(["gura", "kiara"]);
 	});
 
-	it("keeps one URL talent and picks the other at random", () => {
-		const [first, second] = selection.getInitialPair("?s=kiara");
-		expect(talentIds).toContain(first);
-		expect(second).toBe("kiara");
+	it("shows the same talent twice if the URL says so", () => {
+		expect(selection.getInitialPair("?f=gura&s=gura")).toEqual(["gura", "gura"]);
+	});
+
+	// A random talent matches a given one about once in 78 calls, so this many calls show it for sure.
+	it.each(["?f=gura", "?f=gura&s=nobody"])("picks another random second talent for '%s'", (search) => {
+		for (let i = 0; i < 3000; i++) {
+			const [first, second] = selection.getInitialPair(search);
+			expect(first).toBe("gura");
+			expect(talentIds).toContain(second);
+			expect(second).not.toBe("gura");
+		}
+	});
+
+	it.each(["?s=kiara", "?f=nobody&s=kiara"])("picks another random first talent for '%s'", (search) => {
+		for (let i = 0; i < 3000; i++) {
+			const [first, second] = selection.getInitialPair(search);
+			expect(talentIds).toContain(first);
+			expect(first).not.toBe("kiara");
+			expect(second).toBe("kiara");
+		}
 	});
 
 	it("picks two different random talents for unknown ids", () => {

@@ -55,12 +55,17 @@ function getTalentParam(params: URLSearchParams, name: string): TalentId | undef
 	return talentIds.find((id) => id === param);
 }
 
-/** A random pair, overridden by the `f` (first) and `s` (second) URL parameters. */
+/**
+ * The talents in the `f` (first) and `s` (second) URL parameters. A side whose parameter is missing or unknown gets a
+ * random talent, different from the other side's.
+ */
 export function getInitialPair(search: string): TalentPair {
-	const start = talentIds[getRandomInt(talentIds.length)];
-	const [random1, random2] = randomizeBoth([start, start]);
 	const params = new URLSearchParams(search);
-	return [getTalentParam(params, "f") ?? random1, getTalentParam(params, "s") ?? random2];
+	const first = getTalentParam(params, "f");
+	const second = getTalentParam(params, "s");
+	if (first && second) return [first, second];
+	const start = first ?? second ?? talentIds[getRandomInt(talentIds.length)];
+	return randomizeOne([start, start], second ? 0 : 1);
 }
 
 /** `search` with `f` and `s` set to the picked talents, or unchanged if it has neither parameter. */
