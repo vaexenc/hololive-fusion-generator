@@ -109,6 +109,12 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 		if (!event.currentTarget.contains(event.relatedTarget)) onClose();
 	}
 
+	// A press on the list, its scrollbar, "No results" or an edge leaves focus where it is, so the dropdown stays open
+	// and typing goes on. It also keeps a phone's keyboard up. A middle press still starts scrolling.
+	function onPanelMouseDown(event: MouseEvent) {
+		if (event.target !== searchRef.current && event.button !== 1) event.preventDefault();
+	}
+
 	const highlightedOptionId = highlightedId && getOptionId(highlightedId);
 
 	return (
@@ -117,7 +123,10 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 			onBlur={onBlur}
 			className={`relative z-500 w-full self-start ${isOpen ? "visible" : "invisible"}`}
 		>
-			<div className="absolute z-100 w-full rounded-b-lg bg-[linear-gradient(rgba(95%,95%,95%,0.9),rgba(85%,85%,85%,0.85))] pb-2 wide:bg-[linear-gradient(rgba(100%,100%,100%,0.5),rgba(90%,90%,90%,0.05))]">
+			<div
+				onMouseDown={onPanelMouseDown}
+				className="absolute z-100 w-full rounded-b-lg bg-[linear-gradient(rgba(95%,95%,95%,0.9),rgba(85%,85%,85%,0.85))] pb-2 wide:bg-[linear-gradient(rgba(100%,100%,100%,0.5),rgba(90%,90%,90%,0.05))]"
+			>
 				<div className="relative mb-1">
 					<SearchIcon
 						aria-hidden
@@ -150,8 +159,6 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 							aria-label="Clear search"
 							// Tab leaves the dropdown, also with text in the field.
 							tabIndex={-1}
-							// Keeps focus in the field, so a phone's keyboard stays up.
-							onMouseDown={(event) => event.preventDefault()}
 							onClick={clearSearch}
 							className="group/button absolute top-0 right-0 size-10 cursor-pointer p-2"
 						>
@@ -170,8 +177,6 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 					tabIndex={-1}
 					aria-label={label}
 					aria-activedescendant={highlightedOptionId}
-					// Keeps focus in the search field, so that typing works after scrolling with the scrollbar.
-					onMouseDown={(event) => event.button === 0 && event.preventDefault()}
 					className="relative max-h-80 overflow-y-auto wide:max-h-52 wide:scrollbar-light"
 				>
 					{matches.map((entryId) => {
