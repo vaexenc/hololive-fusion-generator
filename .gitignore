@@ -1,5 +1,6 @@
 /_ignore/
 /.vscode/
+/CLAUDE.local.md
 /coverage/
 /dist/*
 /node_modules/
