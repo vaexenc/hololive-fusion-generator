@@ -64,14 +64,11 @@ A common mistake is measuring the eye corners at the lash tips instead of the ey
 
 ## Working with the user
 
-- **Start only on a clear go.** Begin a new talent, a remake, subagents or worktrees only when the user says so ("go", "implement ..."). Picking an option, adding a detail or asking a question isn't a go. Don't stop running work without asking either.
-- **"Show me", "preview" and "give examples" mean pictures only.** Change nothing until the user says to apply it.
-- **Talent image work goes to subagents,** one per talent, each with its own worktree and branch, at most 15 at once. Look at every result yourself, enlarged and next to the original, and send it back if something is rough. Bring finished work into the current branch without asking, one commit per talent.
+- **Talent image work:** look at every result yourself, enlarged and next to the original, and redo it if something is rough. Make one commit per talent.
 - **Changes to face values,** such as "the eyes are too large on others": render the current value next to two or three others on several talents, pick the best one, apply it and show before and after.
-- **Do exactly what was asked.** If a change would also alter how other talents look, leave that part out and mention it.
-- **Commits:** commit as you go, one new commit per change. Squash only when asked, and never commits that are already pushed. Only a subject line, no body and no attribution lines. New talents are `create <id>`, remakes `remake <id>`.
+- **Side effects on other talents:** if a change would also alter how other talents look, leave that part out and mention it.
+- **Commits:** only a subject line, no body and no attribution lines. New talents are `create <id>`, remakes `remake <id>`. Never squash commits that are already pushed.
 - `talents.ts` has no comments.
-- Show results as pictures, with before and after where it helps.
 
 ## Status (2026-12-25)
 
