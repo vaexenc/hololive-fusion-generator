@@ -34,7 +34,8 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 	const [isPatting, setIsPatting] = useState(false);
 	const [isHeld, setIsHeld] = useState(false);
 	const [hearts, setHearts] = useState<Heart[]>([]);
-	const {area, tilt, unit} = getHead(getTalentById(id2).second);
+	const head = getHead(getTalentById(id2).second);
+	const {area, tilt, unit} = head;
 
 	function addHeart({x, y}: Point) {
 		const heart = {
@@ -48,7 +49,7 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 
 	/** The current headpat, or a new one. */
 	function start(): HeadpatMotion {
-		motionRef.current ??= new HeadpatMotion(getHead(getTalentById(id2).second), addHeart);
+		motionRef.current ??= new HeadpatMotion(head, addHeart);
 		setIsPatting(true);
 		return motionRef.current;
 	}
@@ -56,7 +57,6 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 	useEffect(() => {
 		const motion = motionRef.current;
 		if (!isPatting || !motion) return;
-		const head = getHead(getTalentById(id2).second);
 		const ctx = canvasRef.current!.getContext("2d")!;
 		const root = rootRef.current!;
 		const hand = handRef.current!;
@@ -81,15 +81,21 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 			// The hand is placed on the window, as it follows the pointer anywhere on the page.
 			const {left, top, width} = root.getBoundingClientRect();
 			const {x, y} = motion.hand;
-			hand.style.width = `${handWidth * head.unit * width}px`;
+			hand.style.width = `${handWidth * motion.head.unit * width}px`;
 			hand.style.transform =
 				`translate(${left + x * width}px, ${top + y * width}px) ` +
-				`rotate(${head.tilt + motion.lean}deg) scale(${1 + 0.12 * motion.lift})`;
+				`rotate(${motion.head.tilt + motion.lean}deg) scale(${1 + 0.12 * motion.lift})`;
 			hand.style.opacity = String(motion.handOpacity);
 			// Too far from the head, the hand is gone and the cursor is back.
 			if (cursorRef.current) cursorRef.current.style.cursor = motion.handOpacity < 0.5 ? "grabbing" : "none";
 			if (portraits) {
-				drawDented(ctx, motion.isHappy ? portraits.happy : portraits.normal, head, motion.hand, motion.depth);
+				drawDented(
+					ctx,
+					motion.isHappy ? portraits.happy : portraits.normal,
+					motion.head,
+					motion.hand,
+					motion.depth,
+				);
 			}
 			frame = requestAnimationFrame(draw);
 		});

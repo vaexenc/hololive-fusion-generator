@@ -99,7 +99,8 @@ export function Result({pair, onSwap, onRandom, revision}: ResultProps) {
 					aria-hidden
 					className={`pointer-events-none absolute inset-0 bg-[url(/images/loading-indicator.webp)] bg-size-[40%] bg-center bg-no-repeat ${isLoading ? "opacity-100 transition-opacity delay-200 starting:opacity-0" : "opacity-0"}`}
 				/>
-				{!isLoading && <Headpat pair={pair} canvasSize={canvasSize} />}
+				{/* The key makes Headpat find the head again after an edit in the talent editor. */}
+				{!isLoading && <Headpat key={revision} pair={pair} canvasSize={canvasSize} />}
 				{/* Shows while the pointer is on the portrait. Touchscreens can't hover, so there it's always visible. */}
 				<IconButton
 					Icon={OpenIcon}

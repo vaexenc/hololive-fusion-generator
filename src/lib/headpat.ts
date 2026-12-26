@@ -106,6 +106,7 @@ const afterglowDuration = 0.7;
 
 /** Moves the hand and the head during a headpat. Time only passes in `step()`. */
 export class HeadpatMotion {
+	readonly head: Head;
 	/** Where the middle of the hand is. While the pointer holds it, it is exactly at the pointer, on the head or not. */
 	hand: Point;
 	/** How far the hand is lifted, from 0 (down) to 1 (gone). */
@@ -115,7 +116,6 @@ export class HeadpatMotion {
 	/** How far the hand leans into its movement, in degrees. */
 	lean = 0;
 
-	private readonly head: Head;
 	private readonly onPat: (hand: Point) => void;
 	private lastHand: Point;
 	private depthSpeed = 0;
