@@ -10,7 +10,6 @@ The roster comes from [talent-list.md](talent-list.md). These are excluded:
 
 - terminated talents: Yozora Mel, Hitomi Chris and Uruha Rushia
 - A-chan, who is staff and not on the list
-- Mano Aloe, who won't be added (decided 2026-12-21)
 
 Graduated and affiliate talents are included.
 
