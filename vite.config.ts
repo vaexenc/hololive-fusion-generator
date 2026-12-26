@@ -2,6 +2,7 @@ import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import react, {reactCompilerPreset} from "@vitejs/plugin-react";
 import fs from "node:fs";
+import {join} from "node:path";
 import type {Plugin} from "vite";
 import svgr from "vite-plugin-svgr";
 import {configDefaults, defineConfig} from "vitest/config";
@@ -10,7 +11,7 @@ import {configDefaults, defineConfig} from "vitest/config";
 function backgroundImages(): Plugin {
 	const id = "virtual:background-images";
 	const resolvedId = "\0" + id;
-	const dir = "static/images/backgrounds";
+	const dir = join(import.meta.dirname, "static/images/backgrounds");
 	const getNumber = (fileName: string) => Number(/^bg(\d+)\./.exec(fileName)?.[1]);
 	return {
 		name: "background-images",
