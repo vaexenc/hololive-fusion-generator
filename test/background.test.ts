@@ -2,7 +2,7 @@ import {beforeEach, describe, expect, it, vi} from "vitest";
 import {getRandomDifferentBackgroundIndex} from "../src/lib/background.ts";
 
 const images = vi.hoisted((): string[] => []);
-vi.mock("virtual:background-images", () => ({default: images}));
+vi.mock("../src/lib/backgroundImages.ts", () => ({backgroundImages: images}));
 
 beforeEach(() => {
 	vi.stubGlobal("localStorage", {removeItem: () => {}});

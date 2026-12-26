@@ -1,4 +1,4 @@
-import backgroundImages from "virtual:background-images";
+import {backgroundImages} from "./backgroundImages.ts";
 import {getRandomExcept, getRandomInt, mod} from "./util.ts";
 
 // A background picked with prev/next is remembered across visits; a random one is not.
