@@ -1,6 +1,6 @@
 {
 	"$schema": "./node_modules/oxfmt/configuration_schema.json",
-	"ignorePatterns": ["*.md", "scripts/prepare-tonal.js"],
+	"ignorePatterns": ["*.md"],
 	"bracketSpacing": false,
 	"endOfLine": "lf",
 	"printWidth": 120,
