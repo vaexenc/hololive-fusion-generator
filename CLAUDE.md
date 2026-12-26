@@ -61,11 +61,3 @@ The face parameters (eyes, mouth and nose in `first` and `second`) of the 14 tal
 Fubuki, Pekora and Ame were remade from larger images on 2026-12-22. That changed their `first` values, because the feature images are new. Their `second` values are still the approved ones.
 
 A common mistake is measuring the eye corners at the lash tips instead of the eye itself. In `first.eyes` it makes the talent's eyes too small on other faces. In `second.eyes` it makes other talents' eyes too big on theirs.
-
-## Working with the user
-
-- **Talent image work:** look at every result yourself, enlarged and next to the original, and redo it if something is rough. Make one commit per talent.
-- **Changes to face values,** such as "the eyes are too large on others": render the current value next to two or three others on several talents, pick the best one, apply it and show before and after.
-- **Side effects on other talents:** if a change would also alter how other talents look, leave that part out and mention it.
-- **Commits:** only a subject line, no body and no attribution lines. New talents are `create <id>`, remakes `remake <id>`. Never squash commits that are already pushed.
-- `talents.ts` has no comments.
