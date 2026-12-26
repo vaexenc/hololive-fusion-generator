@@ -1,9 +1,8 @@
 # Adding a talent
 
-How fusions are drawn, what files and data a new talent needs, and how to check the result. Three other documents go with it:
+How fusions are drawn, what files and data a new talent needs, and how to check the result. Two other documents go with it:
 
 - [talent-brief.md](talent-brief.md): the steps for one talent, from source art to a commit
-- [decisions.md](decisions.md): choices that are settled for the existing talents
 - [finding-source-art.md](finding-source-art.md): where to find usable art
 
 The source art isn't in the repository, only the finished layers in `static/images/talents/`.
@@ -45,7 +44,6 @@ A typical commit (see `git show 1b160bc`, "create fubuki") contains:
 - [ ] An entry in `src/data/talents.ts` (see [Data entry](#data-entry))
 - [ ] The Y of the chin tip in `scripts/faces.ts`, which the check scripts need
 - [ ] The count in `README.md` and the counts and checkmark in `docs/talent-list.md`
-- [ ] Anything you had to decide about the talent in [decisions.md](decisions.md), if a later remake would need to know it
 - [ ] Optional: name overrides in `src/data/customNames.ts` (see [Names](#names))
 - [ ] Optional: a credit in `src/components/InfoPanel.tsx` if the art needs one (Okayu's sprite has one)
 - [ ] Optional: a name test in `test/name.test.ts`
@@ -111,7 +109,7 @@ Save `tonal-base` losslessly and masks at quality 97, with RGB 0 where alpha is 
 - **Colored parts of uncolored things are colored.** This is easy to miss. Examples are the light blue tips of Mela's black horns, the stripes on Mela's white tassels, the red hub of the steering wheel on Chihaya's choker, and the blue in Nerissa's horns. Go over every uncolored part and look for such spots.
 - Dark fabric with a clear color of its own is colored, such as Vivi's brown head ribbons.
 - **Eyebrows** in a strong color get the hair color, as a darker tone in the hair's mask. Kyoko's orange ones stood out on white and blue hair.
-- **Any of these rules can be overridden for a single talent,** case by case. [decisions.md](decisions.md) lists the exceptions. If you can't tell, ask.
+- **Any of these rules can be overridden for a single talent,** case by case. If you can't tell, ask.
 
 ### Recolor masks
 
@@ -249,7 +247,7 @@ node scripts/print-names.ts gura
 This needs Node 24 or later, which runs TypeScript directly. Without an id it prints every pair. Check the output for:
 
 - **Doubled pieces.** Two names that start the same way trigger rule 2, which repeats that start. These are fine and stay: "Shirashiranui" (Fubuki + Flare), "Takatakanashi" (Lui + Kiara), "Kanakanata" (Kanade + Kanata). Suisei and Moona got `customNames.ts` entries instead: "Machinova Suina" and "Novamachi Moosei", made from the ends of the two surnames.
-- **Unfortunate words.** They stay unless someone asks for an override (see [decisions.md](decisions.md#names)).
+- **Unfortunate words.** They stay unless someone asks for an override.
 - **Fusions that don't fuse.** If the other name already starts with A's `Before`, the fusion gives that name back unchanged. Aqua's `firstBefore` was "a", so Aqua + Aki gave "Aki"; with "aqu" it gives "Aquki".
 
 ### Single names
@@ -283,8 +281,6 @@ A remake replaces the art of an existing talent, for example with a larger image
 - which parts are colored, and in which mask
 - the palette values
 - the images and values of the eyes, mouth and nose
-
-Read the talent's row in [decisions.md](decisions.md) first.
 
 ## Verifying
 
