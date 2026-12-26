@@ -290,7 +290,7 @@ A remake replaces the art of an existing talent, for example with a larger image
 
 ## Verifying
 
-1. `python scripts/validate-talent.py <id>` checks the entry against the files: missing or extra files, sizes, channels, matching sizes within a feature, grayscale masks, required fields. It needs Pillow and Node 24. Errors are real problems; warnings are judgment calls.
+1. `python scripts/validate-talent.py <id>` checks the entry against the files: missing or extra files, sizes, channels, matching sizes within a feature, grayscale masks. It also finds mistakes that `tsc` can't, such as empty name parts and invalid colors. It needs Pillow and Node 24. Errors are real problems; warnings are judgment calls.
 2. `pnpm test`. It also checks that the image files of every talent are exactly those its entry needs.
 3. `pnpm dev` (Vite dev server, port 45346) and look at:
    - `?f=<id>&s=<id>`: the original portrait

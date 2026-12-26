@@ -1,4 +1,4 @@
-"""Check a talent's entry in src/data/talents.ts against its image files.
+"""Check a talent's entry in src/data/talents.ts against its image files, and for mistakes that its type allows.
 
 Usage: python scripts/validate-talent.py [talent-id ...]
 With no ids, checks every talent. Needs Pillow (pip install pillow) and Node 24.
@@ -44,9 +44,10 @@ def check(tid):
     errs, warns = [], []
     t = TALENTS[tid]
     first, second = t["first"], t["second"]
-    names = IMAGES[tid] or []
-    if not names:
+    names = IMAGES[tid]
+    if names is None:
         errs.append("the entry is too incomplete to tell which images it needs (pnpm exec tsc -b says what is missing)")
+        return errs, warns
     images = {}
     for name in names:
         path = os.path.join(IMG, tid, f"{name}.webp")
@@ -56,13 +57,13 @@ def check(tid):
             errs.append(f"missing {tid}/{name}.webp (a missing image makes the fusion hang silently)")
 
     surname = ("last", "lastBefore", "lastAfter")
-    single_name = all(t["name"].get(k) == "" for k in surname)
+    single_name = all(t["name"][k] == "" for k in surname)
     for k in (*surname, "first", "firstBefore", "firstAfter"):
         if single_name and k in surname:
             continue
-        v = t["name"].get(k)
+        v = t["name"][k]
         if not v:
-            errs.append(f"name.{k} missing")
+            errs.append(f"name.{k} is empty")
         elif k in ("first", "last"):
             if v[0].isupper():
                 warns.append(f"name.{k} {v!r} should start lowercase")
@@ -90,15 +91,15 @@ def check(tid):
             errs.append(f"{tid}/{name}.webp is {im.size}, expected {size}")
 
     for kind in PALETTE:
-        palettes = first.get("palettes", {}).get(kind)
+        palettes = first["palettes"][kind]
         if not palettes:
-            errs.append(f"first.palettes.{kind} missing or empty")
-        for cols in palettes or []:
-            if len(cols) != 7 or not all(HEX.match(c) for c in cols):
+            errs.append(f"first.palettes.{kind} is empty")
+        for cols in palettes:
+            if not all(HEX.match(c) for c in cols):
                 errs.append(f"first.palettes.{kind} palette invalid: {cols}")
-        for i, mask in enumerate(second.get("masks", {}).get(kind, [])):
-            cols = mask.get("palette")
-            if cols is not None and (len(cols) != 7 or not all(HEX.match(c) for c in cols)):
+        for i, mask in enumerate(second["masks"].get(kind, [])):
+            cols = mask.get("palette", [])
+            if not all(HEX.match(c) for c in cols):
                 errs.append(f"second.masks.{kind}[{i}] palette invalid: {cols}")
     for name, im in images.items():
         if not MASK.fullmatch(name) or im.mode != "RGBA":
@@ -132,34 +133,19 @@ def check(tid):
         if any(margins):
             warns.append(f"{kind} empty margins in pixels (left, top, right, bottom): {margins}")
 
-    m = first.get("mouth")
-    if m and not any(m.get(flag) for flag in ("hasSub", "hasAdd", "hasCutout")):
+    if not any(first["mouth"].get(flag) for flag in ("hasSub", "hasAdd", "hasCutout")):
         errs.append("first.mouth has none of hasSub/hasAdd/hasCutout")
     check_blend_layers("mouth")
     check_blend_layers("nose")
-    if first.get("nose") and not m:
-        warns.append("nose is only drawn when a mouth exists")
-    e = first.get("eyes")
-    if e:
-        left, right = images.get("eye-left"), images.get("eye-right")
-        if left and right and left.size != right.size:
-            errs.append("eye-left and eye-right differ in size")
-        if not 0 <= e["xLeft"] < e["xRight"] <= 1:
-            errs.append(f"eyes xLeft/xRight out of order: {e['xLeft']}, {e['xRight']}")
-
-    need =["faceCenterX", "mouth.y", "mouth.width", "nose.y",
-            "eyes.y", "eyes.width", "eyes.faceCenterXToEyeDistance", "eyes.sides"]
-    for dotted in need:
-        node = second
-        for part in dotted.split("."):
-            node = node.get(part) if isinstance(node, dict) else None
-        if node is None:
-            errs.append(f"second.{dotted} missing")
-    if second.get("eyes", {}).get("sides") not in ("both", "left", "right"):
-        errs.append("second.eyes.sides must be both/left/right")
+    left, right = images.get("eye-left"), images.get("eye-right")
+    if left and right and left.size != right.size:
+        errs.append("eye-left and eye-right differ in size")
+    e = first["eyes"]
+    if not 0 <= e["xLeft"] < e["xRight"] <= 1:
+        errs.append(f"eyes xLeft/xRight out of order: {e['xLeft']}, {e['xRight']}")
 
     folder = os.path.join(IMG, tid)
-    on_disk = set(os.listdir(folder)) if names and os.path.isdir(folder) else set()
+    on_disk = set(os.listdir(folder)) if os.path.isdir(folder) else set()
     for extra in sorted(on_disk - {f"{name}.webp" for name in names}):
         warns.append(f"unreferenced file {tid}/{extra} (missing mask or has* flag?)")
     return errs, warns
@@ -172,7 +158,11 @@ for tid in ids:
         print(f"{tid}: not in talents.ts")
         failed = True
         continue
-    errs, warns = check(tid)
+    try:
+        errs, warns = check(tid)
+    except KeyError as error:
+        errs = [f"the entry is too incomplete to check, it has no {error} (pnpm exec tsc -b says what is missing)"]
+        warns = []
     status = "FAIL" if errs else ("warn" if warns else "ok")
     print(f"{tid:8} {status}")
     for x in errs:
