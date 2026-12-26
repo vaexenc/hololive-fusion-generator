@@ -44,7 +44,7 @@ names = [os.path.basename(path)[:-len(".webp")]
          for path in sorted(glob.glob(os.path.join(folder, kind + "-*.webp")))]
 if not names:
     sys.exit(f"{tid} has no masks")
-base = read("tonal-base" if os.path.exists(os.path.join(folder, "tonal-base.webp")) else "base")
+base = read("tonal-base")
 opacity = base[..., 3] / 255
 flat = base[..., :3].copy()
 coverage = np.zeros(opacity.shape)

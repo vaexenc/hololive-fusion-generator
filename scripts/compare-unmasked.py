@@ -33,13 +33,9 @@ for tid in sys.argv[1:]:
     folder = os.path.join(root, "static/images/talents", tid)
     if not os.path.isdir(folder):
         sys.exit(f"Unknown talent: {tid}")
-    clean = os.path.join(folder, "tonal-base.webp")
-    if not os.path.exists(clean):
-        print(f"{tid}: has no tonal-base, its unmasked parts come straight from base")
-        continue
     original = read_on_white(os.path.join(folder, "original.webp"))
     base = read_on_white(os.path.join(folder, "base.webp"))
-    differs = np.abs(read_on_white(clean) - original).max(axis=2) > LIMIT
+    differs = np.abs(read_on_white(os.path.join(folder, "tonal-base.webp")) - original).max(axis=2) > LIMIT
     differs &= np.abs(base - original).max(axis=2) <= LIMIT
     for kind in ("hair", "body", "etc"):
         for path in glob.glob(os.path.join(folder, kind + "-*.webp")):

@@ -76,13 +76,12 @@ def check(tid):
             warns.append(f"name.{k} {v!r} should be lowercase")
 
     base = images.get("base")
-    if second.get("reuseBase") and base and base.size != (1000, 1000):
-        errs.append("reuseBase needs a 1000x1000 base")
     for name, im in images.items():
         if OPAQUE.fullmatch(name):
             if im.mode != "RGB":
                 warns.append(f"{tid}/{name}.webp is {im.mode}, existing talents use RGB")
-        elif im.mode != "RGBA":
+        # A tonal-base can have a white background, like Coco's. WebP then leaves out the alpha channel.
+        elif im.mode != "RGBA" and name != "tonal-base":
             errs.append(f"{tid}/{name}.webp is {im.mode}, needs an alpha channel")
         size = SIZES.get(name)
         if base and (name == "original" or MASK.fullmatch(name)):

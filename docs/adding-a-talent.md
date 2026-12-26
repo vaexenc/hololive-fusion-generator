@@ -14,7 +14,7 @@ The project calls characters "talents". A talent's id is a short lowercase name 
 
 Picking talents A (first) and B (second) gives "A + B". B supplies the body, and A supplies the face features and colors:
 
-1. Start with B's clean portrait, with the eyes, mouth and nose painted out: `tonal-base`, or `base` if B sets `second.reuseBase`. With `reuseBase`, desaturate the parts of `base` covered by B's recolor masks.
+1. Start with `tonal-base`, B's clean portrait with the eyes, mouth and nose painted out.
 2. Draw A's mouth and nose onto B's face, scaled to B's mouth width.
 3. Draw A's eyes scaled to B's eye width. If A has no separate right eye, mirror the left eye.
 4. Recolor each of B's masks (`hair-N`, `body-N`, `etc-N`) with A's palettes (see [Recoloring](#recoloring)). Masks are drawn over the eyes, so hair can cover them. Set `areEyesOnTop` to reverse that.
@@ -31,9 +31,9 @@ The code is in [src/lib/draw.ts](../src/lib/draw.ts) (`planFusion`, `drawFused`,
 
 Run `pnpm dev` and open [Gura on Ollie](http://localhost:45346/?f=gura&s=ollie) or [Ollie on Gura](http://localhost:45346/?f=ollie&s=gura).
 
-The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp` and seven lightness levels per mask, as each mask's `levels` in `second.masks`. For an existing 1000 × 1000 clean portrait, set `second.reuseBase` to true to sample `base.webp` directly. The renderer then desaturates the masked parts of `base` to neutralize the existing colors before applying the ramps. The first talent supplies seven matching colors per palette in `first.palettes.hair`, `.body` and `.etc`, from ink through highlights. Pick them from this talent's own art. The renderer measures HSL lightness on the clean portrait and interpolates between those colors. Mask alpha controls coverage. For near-white materials, a mask's `highlightLimit` sets the fraction of contrast retained above the midtone (default 1). A mask's optional `palette` gives it seven fixed colors instead of the first talent's, for a part that keeps its own color but lies over the eyes, such as the frame of Niko's glasses.
+The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp`, grayscale masks, and seven lightness levels per mask, as each mask's `levels` in `second.masks`. The first talent supplies seven matching colors per palette in `first.palettes.hair`, `.body` and `.etc`, from ink through highlights. Pick them from this talent's own art. The renderer measures HSL lightness on the mask and interpolates between those colors. Mask alpha controls coverage. For near-white materials, a mask's `highlightLimit` sets the fraction of contrast retained above the midtone (default 1). A mask's optional `palette` gives it seven fixed colors instead of the first talent's, for a part that keeps its own color but lies over the eyes, such as the frame of Niko's glasses.
 
-For a body with independently shaded grayscale masks, set `second.maskShading` to `true` and measure `levels` on those masks. This keeps a light stripe from brightening the dark fabric under its antialiased edge. All talents use it except Gura and the four with `reuseBase` (Coco, Anya, Kiara and Ina). Extend each material's shading to the edge of its own mask. The clean portrait still supplies the face and silhouette.
+Each mask has its own shading. This keeps a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask. The clean portrait supplies the face, the uncolored parts and the silhouette.
 
 ## Checklist
 
@@ -53,13 +53,13 @@ Before committing, complete [verification](#verifying), including the [mask cove
 
 ## Images
 
-Each talent's images go in its own folder, `static/images/talents/<id>/`, named by layer as in the table. All images are `.webp`. Use lossy compression, except for `tonal-base`; existing `base` files are 60–230 KB.
+Each talent's images go in its own folder, `static/images/talents/<id>/`, named by layer as in the table. All images are `.webp`. Use lossy compression, except for `tonal-base` and the masks of [five talents](#recolor-masks); existing `base` files are 60–230 KB.
 
 | File | Size | Channels | Contents |
 |---|---|---|---|
 | `original.webp` | same as base | RGB | The untouched portrait. |
 | `base.webp` | 1000×1000 | RGB | The portrait with eyes, mouth and nose painted out. Keep the blush. Continue the shading of the skin instead of filling in one flat color, which shows as a light patch around other mouths. Check with the contrast raised. |
-| `tonal-base.webp` | 1000×1000 | RGBA | The picture that fusions on this body start from: `base` with a transparent background. Where a colored part meets an uncolored one, it holds only the uncolored part's color (see [Recolor masks](#recolor-masks)). Save it losslessly. Leave it out with `second.reuseBase`. |
+| `tonal-base.webp` | 1000×1000 | RGBA | The picture that fusions on this body start from: `base` with a transparent background. Where a colored part meets an uncolored one, it holds only the uncolored part's color (see [Recolor masks](#recolor-masks)). Save it losslessly. Coco, Anya, Kiara and Ina have a white background instead. |
 | `medium.webp` | 500×500 | RGB | Picker thumbnail. A resize of `original`. |
 | `small.webp` | 100×100 | RGB | Dropdown thumbnail. Usually a resize of `original`; Ame's is a chibi drawing. |
 | `hair-N.webp`, `body-N`, `etc-N` | same as base | RGBA | Grayscale recolor masks (see below). N counts from 0. |
@@ -114,9 +114,10 @@ Save `tonal-base` losslessly and masks at quality 97, with RGB 0 where alpha is 
 ### Recolor masks
 
 - A mask covers one region (main hair, a hair streak, a jacket, a ribbon). Opaque pixels replace `base` there.
-- Masks are grayscale. Usually only their alpha matters, because the shading comes from the clean portrait. With `second.maskShading`, the mask's own gray values supply the shading, and `levels` are measured on the mask.
+- Masks are grayscale. Their gray values supply the shading, and `levels` are measured on them.
 - When B is the body, B's mask *i* of a kind gets A's palette *i* of that kind, wrapping around if A has fewer palettes. Order masks and palettes from most to least important: `hair-0` is the main hair, `hair-1` a secondary color, and so on.
-- With `maskShading`, use the levels `[0, 45, 91, 128, 166, 210, 255]` and put the main tone of each mask at the 4th one: the median gray of its opaque pixels should be about 120 to 135. The main color of each palette belongs at the 4th step too. Otherwise colors come out too dark or too pale on fusions.
+- Use the levels `[0, 45, 91, 128, 166, 210, 255]` and put the main tone of each mask at the 4th one: the median gray of its opaque pixels should be about 120 to 135. The main color of each palette belongs at the 4th step too. Otherwise colors come out too dark or too pale on fusions.
+- The masks of Coco, Anya, Kiara, Ina and Gura have the lightness of the original art instead, with their own levels. Save them losslessly, because lossy compression shifts their colors.
 - Smooth the noise in a mask's gray, but not its drawn lines. Otherwise Kanata, Sana, Moona and Iofi show bright speckles as donors.
 - Where an uncolored part meets a colored one, `tonal-base` must hold only the uncolored part's color, and the mask's alpha is the colored part's share of the pixel. Otherwise the original color shows as a rim.
 - **Everywhere outside the masks, `tonal-base` must look exactly like `original`,** outlines included. A black outline between a colored and an uncolored part easily gets thicker, jagged or broken when the color is painted out. Leave such an outline uncolored and as wide as in the art, and color only the inside. `python scripts/compare-unmasked.py <id>` lists the places where the two differ. Look at each larger group enlarged.
@@ -203,8 +204,6 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 | `eyes.sides` | `"both"`, `"left"` or `"right"`: which eyes get drawn, for faces with one eye hidden. Marine uses `"right"`; all others use `"both"`. |
 | `rotation` | Optional head tilt in degrees. Negative values tilt counter-clockwise, as with Sora (−10.71), Haato (−1.6) and Towa (−2.25). Positive values tilt clockwise, as with Roboco (9). **Read [Tilted heads](#tilted-heads) before using this.** |
 | `areEyesOnTop` | Optional. Draws the eyes after the masks instead of before (Coco). |
-| `reuseBase` | Optional. Starts from `base` instead of `tonal-base` (see [Recoloring](#recoloring)). |
-| `maskShading` | Optional. Takes each mask's shading from its own gray values instead of the clean portrait. |
 | `masks.hair`, `masks.body`, `masks.etc` | One entry per mask file `<kind>-N`, in order: `{levels: [...]}`, plus an optional `highlightLimit` and `palette` (see [Recoloring](#recoloring)). Leave out kinds with none. |
 
 ### Measuring
@@ -319,7 +318,7 @@ Run these checks before committing a new talent or a mask repair. **Check covera
 2. **Inspect each browser render at native size.** Start with Botan. Her near-black and near-white colors expose shading errors. Check both dark fabric turning light and light fabric turning dark. Use Haato, Kiara and Aqua to spot color bleeding between adjacent materials. Use Gura's white hair to spot brown or yellow fringes where hair meets a dark part. Also inspect Towa at 2× and follow narrow stripes through seams and shadows. On Botan's body, the three right stripes must stay continuous through the waist without an extra stripe on the arm.
 3. **Compare matching crops at 400% zoom** side by side with the original artwork. Follow individual strands across skin and clothing, then check collars, straps, zippers, fur, jewelry, ribbon loops, stitching and the outer silhouette. Go over the whole portrait this way, in tiles of at most 250×250 px, because a full view hides the defects. Look at 800% where a colored part meets an uncolored one. Look for broken contours, filled-in openings, exposed original colors, bright fringes, dark speckles and abrupt cuts. Preserve intentional trim and highlights.
 4. **Check alpha coverage.** The flat-color panel shows each mask in its own color over the clean portrait, in draw order (`hair`, `body`, `etc`, lowest index first). `show-masks.py` also marks the places that the masks cover only partly. Two half-opaque layers leave a quarter of the base visible. Extend the underlying material beneath antialiased edges where needed. For intricate or overlapping details, trace each boundary with supersampled Bézier paths and downsample to 1000×1000. Color thresholds alone can break thin lines or merge adjacent shapes.
-5. **Inspect shading independently of alpha.** With `second.maskShading`, view each mask's grayscale values with alpha disabled and follow the tones through partially covered edge pixels. Otherwise inspect the clean portrait's lightness. If coverage is complete but a fringe remains, correct the affected material's edge tones and check the resize filter and `highlightLimit`. On IRyS, use Botan to check the bow, ribbon loops and star-shaped seams for stray white lines.
+5. **Inspect shading independently of alpha.** View each mask's grayscale values with alpha disabled and follow the tones through partially covered edge pixels. If coverage is complete but a fringe remains, correct the affected material's edge tones and check the resize filter and `highlightLimit`. On IRyS, use Botan to check the bow, ribbon loops and star-shaped seams for stray white lines.
 6. **Verify the fix in the browser.** Regenerate the sheet from the saved WebPs. Compare the same crops before and after at the same zoom, check neighboring details for new artifacts, and rerun the validator and tests. Resolve visible defects before committing.
 
 ## Pitfalls

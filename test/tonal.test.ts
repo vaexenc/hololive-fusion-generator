@@ -26,11 +26,10 @@ test("interpolates between the specified ink, midtone and highlight colors", () 
 	expect([...ramp.slice(-3)]).toEqual([255, 255, 255]);
 });
 
-test("hair uses the original lightness above eyes and preserves silhouette alpha", () => {
+test("colors by the lightness of the mask and preserves silhouette alpha", () => {
 	const pixels = new Uint8ClampedArray([10, 30, 40, 255, 0, 0, 0, 128, 22, 33, 44, 255]);
-	const source = [200, 30, 0, 255, 255, 255, 255, 128, 255, 255, 255, 255];
-	const mask = [0, 0, 0, 255, 0, 0, 0, 128, 0, 0, 0, 0];
-	applyMask(pixels, source, mask, createRamp([0, 255], ["#000000", "#ffffff"]));
+	const mask = [200, 30, 0, 255, 255, 255, 255, 128, 255, 255, 255, 0];
+	applyMask(pixels, mask, createRamp([0, 255], ["#000000", "#ffffff"]));
 	expect([...pixels]).toEqual([100, 100, 100, 255, 255, 255, 255, 128, 22, 33, 44, 255]);
 });
 

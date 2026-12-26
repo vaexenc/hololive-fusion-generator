@@ -168,23 +168,16 @@ function drawHappyEyes(ctx: CanvasRenderingContext2D, id1: TalentId, second: Dra
 
 function drawTonalLayers(
 	ctx: CanvasRenderingContext2D,
-	base: HTMLImageElement,
 	masks: {image: HTMLImageElement; mask: Mask; palette: Palette}[],
-	maskShading: boolean | undefined,
 ): void {
 	const {width, height} = ctx.canvas;
 	const output = ctx.getImageData(0, 0, width, height);
 	const scratch = get2d(createCanvas(width, height), {willReadFrequently: true});
 	scratch.globalCompositeOperation = "copy";
-	let source;
-	if (!maskShading) {
-		scratch.drawImage(base, 0, 0);
-		source = scratch.getImageData(0, 0, width, height).data;
-	}
 	for (const {image, mask, palette} of masks) {
 		scratch.drawImage(image, 0, 0);
 		const layer = scratch.getImageData(0, 0, width, height).data;
-		applyMask(output.data, source || layer, layer, createRamp(mask.levels, palette, mask.highlightLimit));
+		applyMask(output.data, layer, createRamp(mask.levels, palette, mask.highlightLimit));
 	}
 	ctx.putImageData(output, 0, 0);
 }
@@ -256,17 +249,6 @@ export async function drawFused(id1: TalentId, id2: TalentId, isHappy = false): 
 	const ctx = get2d(canvas);
 	ctx.drawImage(base, 0, 0);
 	ctx.imageSmoothingQuality = "high";
-	if (second.reuseBase) {
-		const gray = get2d(createCanvas(width, height));
-		gray.drawImage(base, 0, 0);
-		gray.globalCompositeOperation = "saturation";
-		gray.fillRect(0, 0, width, height);
-		const maskUnion = get2d(createCanvas(width, height));
-		for (const {image} of masks) maskUnion.drawImage(image, 0, 0);
-		gray.globalCompositeOperation = "destination-in";
-		gray.drawImage(maskUnion.canvas, 0, 0);
-		ctx.drawImage(gray.canvas, 0, 0);
-	}
 
 	const drawEyes = () => {
 		if (isHappy) return drawHappyEyes(ctx, id1, second);
@@ -287,7 +269,7 @@ export async function drawFused(id1: TalentId, id2: TalentId, isHappy = false): 
 	drawFeature(ctx, nose, mouthScale, first.nose, {x: faceCenterX, y: height * second.nose.y});
 	if (!second.areEyesOnTop) drawEyes();
 	// This works on the pixels directly, so the rotation doesn't affect it.
-	drawTonalLayers(ctx, base, masks, second.maskShading);
+	drawTonalLayers(ctx, masks);
 	if (second.areEyesOnTop) drawEyes();
 	ctx.restore();
 	return canvas;

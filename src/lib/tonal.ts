@@ -31,20 +31,14 @@ export function createRamp(stops: number[], colors: string[], highlightLimit = 1
 	return ramp;
 }
 
-export function applyMask(
-	pixels: Pixels,
-	source: ArrayLike<number>,
-	mask: ArrayLike<number>,
-	ramp: Uint8ClampedArray,
-): void {
+export function applyMask(pixels: Pixels, mask: ArrayLike<number>, ramp: Uint8ClampedArray): void {
 	for (let i = 0; i < pixels.length; i += 4) {
 		if (!mask[i + 3] || !pixels[i + 3]) continue;
 		// At the silhouette the base already carries the edge transparency.
 		const coverage = Math.min(1, mask[i + 3] / pixels[i + 3]);
-		// The source is the clean plate or the layer's own grayscale shading.
-		const r = source[i];
-		const g = source[i + 1];
-		const b = source[i + 2];
+		const r = mask[i];
+		const g = mask[i + 1];
+		const b = mask[i + 2];
 		const shade = Math.round((Math.min(r, g, b) + Math.max(r, g, b)) / 2) * 3;
 		for (let c = 0; c < 3; c++) {
 			pixels[i + c] += (ramp[shade + c] - pixels[i + c]) * coverage;

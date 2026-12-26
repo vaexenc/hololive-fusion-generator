@@ -36,9 +36,9 @@ export function getFeatureImages(id: TalentId): FeatureImages {
 
 /** The images that a fusion takes from its second talent. */
 export function getBodyImages(id: TalentId): BodyImages {
-	const {reuseBase, masks} = getTalentById(id).second;
+	const {masks} = getTalentById(id).second;
 	return {
-		base: reuseBase ? "base" : "tonal-base",
+		base: "tonal-base",
 		masks: paletteTypes.flatMap((type) =>
 			(masks[type] ?? []).map((mask, i) => ({name: `${type}-${i}`, type, i, mask})),
 		),
