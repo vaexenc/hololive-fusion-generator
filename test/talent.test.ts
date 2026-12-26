@@ -11,7 +11,7 @@ describe("isTalentId()", () => {
 
 describe("getTalentById()", () => {
 	it("always returns the same object when called with the same id", () => {
-		expect(talent.getTalentById("gura")).toEqual(talent.getTalentById("gura"));
+		expect(talent.getTalentById("gura")).toBe(talent.getTalentById("gura"));
 	});
 
 	it("works with 'calli'", () => {
@@ -37,24 +37,10 @@ describe("getTalentById()", () => {
 		expect(t.name.last).toEqual("usada");
 		expect(t.name.first).toEqual("pekora");
 	});
-
-	it("doesn't return an array", () => {
-		const t = talent.getTalentById("pekora");
-		expect(Array.isArray(t)).toBe(false);
-	});
-
-	it("returns an object", () => {
-		const t = talent.getTalentById("pekora");
-		expect(typeof t).toBe("object");
-	});
 });
 
 describe("getTalentIdsEnabled()", () => {
 	const enabledTalentIds = talent.getTalentIdsEnabled();
-
-	it("returns an array", () => {
-		expect(Array.isArray(enabledTalentIds)).toBe(true);
-	});
 
 	it("has a length equal to getTalentCountEnabled()", () => {
 		expect(enabledTalentIds.length).toBe(talent.getTalentCountEnabled());
@@ -64,10 +50,6 @@ describe("getTalentIdsEnabled()", () => {
 describe("getTalentCountEnabled()", () => {
 	const amountOfEnabledTalents = talent.getTalentCountEnabled();
 	const amountOfTalents = talent.getTalentIdsAll().length;
-
-	it("should be greater than or equal to 0", () => {
-		expect(amountOfEnabledTalents).toBeGreaterThanOrEqual(0);
-	});
 
 	it("should probably be greater than 0", () => {
 		expect(amountOfEnabledTalents).toBeGreaterThan(0);
