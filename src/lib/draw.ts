@@ -256,9 +256,8 @@ async function drawHappyOriginal(id: TalentId): Promise<HTMLCanvasElement> {
 	return canvas;
 }
 
-async function drawResult(id1: TalentId, id2: TalentId, isHappy: boolean): Promise<HTMLCanvasElement> {
-	if (id1 === id2) return isHappy ? drawHappyOriginal(id1) : drawOriginalTalent(id1);
-
+/** Draws id1's features and colors onto id2's body, also if both are the same talent. */
+export async function drawFused(id1: TalentId, id2: TalentId, isHappy = false): Promise<HTMLCanvasElement> {
 	const {first} = getTalentById(id1);
 	const {second} = getTalentById(id2);
 	const plan = planFusion(id1, id2);
@@ -313,6 +312,12 @@ async function drawResult(id1: TalentId, id2: TalentId, isHappy: boolean): Promi
 
 	if (second.areEyesOnTop) drawEyes();
 	return canvas;
+}
+
+/** Draws what the app shows for a pair: the fusion, or the original portrait for the same talent twice. */
+function drawResult(id1: TalentId, id2: TalentId, isHappy: boolean): Promise<HTMLCanvasElement> {
+	if (id1 !== id2) return drawFused(id1, id2, isHappy);
+	return isHappy ? drawHappyOriginal(id1) : drawOriginalTalent(id1);
 }
 
 const maxCachedFusions = 4;
@@ -384,7 +389,7 @@ function shrinkInSteps(picture: HTMLCanvasElement, targetSize: number): HTMLCanv
 }
 
 /** Resizes the canvas to a square and draws the portrait, which is square too, onto white. */
-function paintPortrait(canvas: HTMLCanvasElement, portrait: HTMLCanvasElement, size: number): void {
+export function paintPortrait(canvas: HTMLCanvasElement, portrait: HTMLCanvasElement, size: number): void {
 	canvas.width = size;
 	canvas.height = size;
 	const ctx = get2d(canvas);

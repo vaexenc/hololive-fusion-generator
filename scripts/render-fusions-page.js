@@ -1,6 +1,5 @@
 // The part of render-fusions.js that runs in the browser.
-import {talents} from "../src/data/talents.ts";
-import {createPortrait, portraitSize} from "../src/lib/draw.ts";
+import {createPortrait, drawFused, paintPortrait, portraitSize} from "../src/lib/draw.ts";
 import {getTalentById, getTalentIdsAll} from "../src/lib/talent.ts";
 import {approvedIds, chins} from "./faces.ts";
 
@@ -95,10 +94,10 @@ const sheets = {
 	},
 
 	async self(id) {
-		// The app draws a talent on their own body as the original. A copy under another id is drawn like a fusion.
-		talents[id + "~"] = getTalentById(id);
 		const original = await createPortrait(id, id, portraitSize);
-		const own = await createPortrait(id + "~", id, portraitSize);
+		// createPortrait would give the original here too, as the app shows that for the same talent twice.
+		const {canvas: own} = createCanvas(portraitSize, portraitSize);
+		paintPortrait(own, await drawFused(id, id), portraitSize);
 		const tiles = [
 			cutFace(original, id, "original", 900, 780),
 			cutFace(own, id, "own features and colors on the clean portrait", 900, 780),

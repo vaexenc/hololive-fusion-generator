@@ -73,10 +73,6 @@ try {
 	const page = await browser.newPage();
 	page.on("console", (message) => message.type() === "error" && console.error(message.text()));
 	await page.route(`${origin}/blank`, (route) => route.fulfill({contentType: "text/html", body: "<!doctype html>"}));
-	// `self` draws a copy of the talent, named with a trailing "~", which has the same images.
-	await page.route(/\/images\/talents\/[^/]+~\//, (route) =>
-		route.continue({url: route.request().url().replace("~/", "/")}),
-	);
 	await page.goto(`${origin}/blank`);
 	mkdirSync(out, {recursive: true});
 	for (const picture of pictures) {
