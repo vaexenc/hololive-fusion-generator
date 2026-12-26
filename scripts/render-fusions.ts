@@ -17,11 +17,7 @@ import {existsSync, mkdirSync, rmSync, writeFileSync} from "node:fs";
 import {join, resolve} from "node:path";
 import {chromium, type Browser} from "playwright-core";
 import {createServer} from "vite";
-
-/** The part of render-fusions-page.ts that this script uses. Node has no types for canvases. */
-interface PageScript {
-	render(picture: string): Promise<Record<string, {toDataURL(type: string): string}>>;
-}
+import type {PageScript} from "./render-fusions-types.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const [out, ...pictures] = process.argv.slice(2);
@@ -64,8 +60,8 @@ try {
 	for (const picture of pictures) {
 		const rendered = await page.evaluateHandle(
 			async ({script, picture}) => {
-				const {render}: PageScript = await import(script);
-				return render(picture);
+				const {default: pageScript}: {default: PageScript} = await import(script);
+				return pageScript.render(picture);
 			},
 			{script: "/scripts/render-fusions-page.ts", picture},
 		);

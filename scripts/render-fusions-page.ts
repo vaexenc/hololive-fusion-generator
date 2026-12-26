@@ -3,6 +3,7 @@ import type {TalentId} from "../src/data/talents.ts";
 import {createPortrait, drawFused, paintPortrait, portraitSize} from "../src/lib/draw.ts";
 import {getTalentById, getTalentIdsAll, isTalentId} from "../src/lib/talent.ts";
 import {approvedIds, chins} from "./faces.ts";
+import type {PageScript} from "./render-fusions-types.ts";
 
 /** Canvases by file name. */
 type Pictures = Record<string, HTMLCanvasElement>;
@@ -132,8 +133,7 @@ async function renderPair(id1: TalentId, id2: TalentId, part?: string): Promise<
 	return {[`${id1}_${id2}_${part.replaceAll(",", "-")}`]: canvas};
 }
 
-/** Renders one of the pictures that render-fusions.ts lists. */
-export async function render(picture: string): Promise<Pictures> {
+async function render(picture: string): Promise<Pictures> {
 	if (picture === "approved") return renderApproved();
 	const [names, part] = picture.split("@");
 	const [first, id] = names.split(":");
@@ -143,3 +143,5 @@ export async function render(picture: string): Promise<Pictures> {
 	}
 	throw new Error(`Unknown talent or picture in "${picture}"`);
 }
+
+export default {render} satisfies PageScript;
