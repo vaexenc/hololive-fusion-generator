@@ -11,10 +11,8 @@ A static web page that combines two Hololive talents into one name and portrait,
 - `pnpm build`: type-checks with `tsc -b`, then builds into `dist/` (gitignored). `static/CNAME` is copied along.
 - `pnpm release`: builds and pushes `dist/` to the `gh-pages` branch, which **publishes the live site**. Ask before running it. (Not `pnpm deploy`, which is a built-in pnpm command.)
 - `python scripts/validate-talent.py [id ...]`: checks talents' data against their image files. Needs Pillow and Node 24.
-- `node scripts/print-names.ts [id ...]`: prints the fused names of every pair, or only of pairs with these talents. Needs Node 24.
 - `pnpm dlx --package=playwright node scripts/render-fusions.js <out folder> <picture> ...`: renders fusions and sheets of faces to PNG files, such as `faces-on:niko` or `kiara:niko`. The top of the script lists the pictures. Playwright isn't a dependency; this command fetches it for one run.
-- `node scripts/face-proportions.ts [id ...]`: compares face values with the range of the approved talents. Needs Node 24.
-- `python scripts/show-eyes.py <id> <out.png>`, `show-masks.py <id> <out folder>` and `compare-unmasked.py <id> ...`: check a talent's eye cutouts, its masks, and the parts outside the masks. They need Pillow, the last two also NumPy.
+- [docs/adding-a-talent.md](docs/adding-a-talent.md) describes the other scripts for checking talents.
 
 The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm install`; never share `node_modules` between checkouts.
 
@@ -43,21 +41,10 @@ Tailwind: for text sizes, icon sizes and spacing, prefer the nearest step of Tai
 
 ## Adding a talent
 
-Read [docs/adding-a-talent.md](docs/adding-a-talent.md) first. It covers how fusions are drawn, every image layer and data field, how to measure coordinates, name rules, verification and pitfalls. The two pitfalls that cost the most time:
+Read [docs/adding-a-talent.md](docs/adding-a-talent.md) first. It covers how fusions are drawn, every image layer and data field, how to measure coordinates, name rules, verification and pitfalls. [docs/talent-brief.md](docs/talent-brief.md) has the steps for making one talent.
 
-- A missing or misnamed image leaves the loading indicator up for good, with only a console error ("Could not load ..."). Run the validator.
-- `rotation` turns the canvas around the image's top-left corner, so a tilted talent's `second` coordinates are in a rotated frame.
+A missing or misnamed image leaves the loading indicator up for good, with only a console error ("Could not load ..."). Run the validator.
 
-Before committing a new talent or a mask repair, complete the [mask coverage checks](docs/adding-a-talent.md#mask-coverage-checks). Compare the original and flat-color masks with 1000×1000 browser renders using Botan, Towa, Haato, Kiara, Aqua and Gura as donors. Inspect fine details at 400% zoom and check alpha coverage and grayscale shading separately. The validator and tests can't detect visible gaps or color bleeding.
+Before committing a new talent or a mask repair, complete the [mask coverage checks](docs/adding-a-talent.md#mask-coverage-checks). The validator and tests can't detect visible gaps or color bleeding.
 
-[docs/talent-brief.md](docs/talent-brief.md) has the steps for making one talent.
-
-The layer art of the 14 talents added before December 2026 (painting out the face, cutting out features, grayscale masks) was done by hand in an image editor. The layers of the later ones, and of the seven that were remade since (Sora, Fubuki, Haato, Okayu, Korone, Pekora and Ame), were built with scripts, as [the guide](docs/adding-a-talent.md#making-the-layers) describes. Those scripts were written for one picture each and aren't in the repository, and neither is the source art.
-
-### Face parameter baseline
-
-The face parameters (eyes, mouth and nose in `first` and `second`) of the 14 talents added before December 2026 are approved: `sora`, `fubuki`, `haato`, `okayu`, `korone`, `pekora`, `coco`, `ollie`, `anya`, `calli`, `kiara`, `ina`, `gura` and `ame`. They are the baseline for good-looking faces. Compare other talents' proportions with these 14 only, and don't change their values unless asked.
-
-Fubuki, Pekora and Ame were remade from larger images on 2026-12-22. That changed their `first` values, because the feature images are new. Their `second` values are still the approved ones.
-
-A common mistake is measuring the eye corners at the lash tips instead of the eye itself. In `first.eyes` it makes the talent's eyes too small on other faces. In `second.eyes` it makes other talents' eyes too big on theirs.
+The [face values](docs/adding-a-talent.md#approved-face-values) of the 14 talents in `approvedIds` in [scripts/faces.ts](scripts/faces.ts) are approved. Don't change them unless asked.

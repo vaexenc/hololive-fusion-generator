@@ -1,6 +1,6 @@
 // Face data for the check scripts. The app doesn't use it.
 
-/** The talents whose face values are approved: the baseline for all others (see CLAUDE.md). */
+/** The talents whose face values are approved: the baseline for all others (see docs/adding-a-talent.md). */
 export const approvedIds = [
 	"sora",
 	"fubuki",

@@ -82,7 +82,7 @@ Every current talent has at least one mouth file and one nose file. Which files 
 
 ### Making the layers
 
-The layers can be painted by hand in an image editor or built with scripts. This is how the scripted ones were made:
+The layers can be painted by hand in an image editor or built with scripts. Those of the 14 talents added before December 2026 were made by hand. Those of the later ones, and of the seven that were remade since (Sora, Fubuki, Haato, Okayu, Korone, Pekora and Ame), were built with scripts. The scripts were written for one picture each and aren't in the repository. This is how the scripted layers were made:
 
 1. Crop the art and scale it to 2000×2000, on white. This is the detail image that everything else is made from. If the art has transparency, scale with premultiplied alpha.
 2. Repair the detail image. Enlarged art often has melted jewelry and lettering, invented lines in the irises, jagged outlines or a dirty gray rim. Compare it with the smaller official image. Repair it here, so that `original` gets the repair too, and don't redraw anything else.
@@ -211,11 +211,18 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 
 - **`second` values:** open `original` at 1000×1000 in an image editor. Read the pixel positions of the face's center line, the original mouth and nose, and the eye corners, then divide by 1000.
 - **`first` values:** trim transparent margins before measuring. For two different eyes, use one crop that encloses all visible pixels from both files. Read positions inside each cropped feature image and divide by that image's width or height.
+- **Eye corners:** measure the eye itself, not the lash tips. Measuring at the lash tips in `first.eyes` makes the talent's eyes too small on other faces. In `second.eyes` it makes other talents' eyes too big on this one.
 - **Eye spacing:** correct eye corners can still leave a talent's eyes too far apart on other faces, because the irises sit differently in each eye. Compare the distance between the iris centers, divided by the height from the body's `eyes.y` to its chin tip. The median over all bodies is 0.91 to 0.97 for the 14 approved talents. Noel's was 1.05 and looked too wide. To move the eyes closer together without resizing them, lower `first.eyes.xLeft` and `xRight` by the same amount; raise both to move them apart. To make them smaller, lower `xLeft` and raise `xRight`. Long inner lashes make eyes look too close together even within that range, so Raden's and Nerissa's are at about 1.01.
 - **Proportions:** `node scripts/face-proportions.ts <id>` compares the values with the range of the 14 approved talents and says what a value above or below it does. It measures in multiples of the height from the eyes to the chin tip, so add the chin to `scripts/faces.ts` first, as a fraction in the same frame as `second`. A value outside the range is a reason to look again, not proof of a mistake.
 - Only the fractions matter, not the size you measured at. Some existing values are clean fractions of other sizes (Ollie's `faceCenterX` 0.49953… = 541/1083).
 - Expect to adjust the values by eye afterwards. Many existing ones are round numbers (eye `xLeft` 0.12, 0.2) or have been tuned (commit `7d5c760`, "slightly decrease haato eye socket width").
 - **Tuning by eye:** in `pnpm dev`, add `&edit` to the URL (`?f=<other>&s=<id>&edit`) to open the talent editor. It has a slider and a number box for each position of the left pick's `first` and the right pick's `second`, and redraws as they change. Changes stay in the browser (localStorage) until reset. Click its title bar to collapse it, or drag the bar to move it off the fusion; it keeps its place and state across reloads. "Copy changes" copies them as lines like `gura.second.mouth.y: 0.5696252465483235 -> 0.572`, to apply to `talents.ts` (or to paste to an AI). Once `talents.ts` has a copied value, the page reloads and drops that change.
+
+### Approved face values
+
+The face values (eyes, mouth and nose in `first` and `second`) of the 14 talents added before December 2026 are approved. They are the baseline for good-looking faces, and `approvedIds` in [scripts/faces.ts](../scripts/faces.ts) lists them. Compare other talents' proportions with these 14 only, and don't change their values unless asked.
+
+Fubuki, Pekora and Ame were remade from larger images on 2026-12-22. That changed their `first` values, because the feature images are new. Their `second` values are still the approved ones.
 
 ### Tilted heads
 
