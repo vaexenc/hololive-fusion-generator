@@ -122,10 +122,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 				</div>
 				<h2 className="mt-6 text-xl font-bold">Info</h2>
 				<ul className={listClasses}>
-					<li>
-						Current development progress:{" "}
-						<span className="whitespace-nowrap">{getTalentCountEnabled()} / 78 talents</span>
-					</li>
+					<li>Available talents: {getTalentCountEnabled()}</li>
 					<li>Possible combinations: {calculateTalentVariationsEnabled()}</li>
 				</ul>
 				<h2 className="mt-6 text-xl font-bold">Credits</h2>
