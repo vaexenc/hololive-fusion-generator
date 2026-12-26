@@ -47,7 +47,7 @@ Choices that were made by eye for the existing talents. The images and values in
 - Ame lends a closed mouth to others. The dropdown thumbnail (`small.webp`) stays the chibi drawing.
 - Nerissa's long horn is cropped. The clock around Kronii's head and the parcel on Tsuzuri's back were removed.
 - Miko's picture is used at its own size. It doesn't need a larger version.
-- Mano Aloe won't be added, and neither will the talents of hololive China.
+- Mano Aloe won't be added.
 
 ## Accepted flaws
 

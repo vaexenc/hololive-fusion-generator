@@ -1,6 +1,6 @@
 # hololive talents
 
-HOLOSTARS excluded for now. hololive's announcers (holoAN) and staff aren't listed either. Names are family name first, as the app shows them, even where hololive writes the given name first. As of 2026-12-25. Debut dates are from the [Hololive Fan Wiki](https://hololive.wiki/wiki/Members), and the roster from the [official talent page](https://hololive.hololivepro.com/en/talents/).
+hololive's announcers (holoAN) and staff aren't listed. Names are family name first, as the app shows them, even where hololive writes the given name first. As of 2026-12-25. Debut dates are from the [Hololive Fan Wiki](https://hololive.wiki/wiki/Members), and the roster from the [official talent page](https://hololive.hololivepro.com/en/talents/).
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
@@ -8,8 +8,7 @@ HOLOSTARS excluded for now. hololive's announcers (holoAN) and staff aren't list
 | hololive DEV_IS | 9 | 1 | 10 |
 | hololive Indonesia | 9 | 0 | 9 |
 | hololive English | 16 | 4 | 20 |
-| hololive China (closed) | 0 | 6 | 0 |
-| **Total** | **69** | **19** | **78** |
+| **Total** | **69** | **13** | **78** |
 
 ## hololive Japan
 
@@ -199,23 +198,3 @@ IRyS and the remaining Council members now form the unit Promise.
 | Murin Gigi | 2024-06-21 | Active | ✅ |
 | Immergreen Cecilia | 2024-06-22 | Active | ✅ |
 | Panthera Raora | 2024-06-22 | Active | ✅ |
-
-## hololive China
-
-The branch closed in late 2020. Its talents won't be added to the generator.
-
-### Gen 1
-
-| Talent | Debut | Status | In project |
-| --- | --- | --- | --- |
-| Yogiri | 2019-09-27 | Left 2020-12-20 |  |
-| Civia | 2019-11-01 | Left 2020-11-18 |  |
-| Spade Echo | 2020-01-30 | Left 2020-11-21 |  |
-
-### Gen 2
-
-| Talent | Debut | Status | In project |
-| --- | --- | --- | --- |
-| Doris | 2020-04-03 | Left 2020-12-05 |  |
-| Rosalyn | 2020-04-05 | Left 2020-12-27 |  |
-| Artia | 2020-04-11 | Left 2020-11-19 |  |

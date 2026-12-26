@@ -9,7 +9,6 @@ The source art isn't in the repository, so you have to get it yourself.
 The roster comes from [talent-list.md](talent-list.md). These are excluded:
 
 - terminated talents: Yozora Mel, Hitomi Chris and Uruha Rushia
-- hololive China and HOLOSTARS
 - A-chan, who is staff and not on the list
 - Mano Aloe, who won't be added (decided 2026-12-21)
 
@@ -57,7 +56,7 @@ The origin of the others wasn't recorded. Korone's art was only 1000×1000 with 
 | Source | Notes |
 | --- | --- |
 | Official site (`hololive.hololivepro.com/en/talents/<slug>/`) | `pr-img_NN` images, mostly 2000×2000 WebP with the figure about 1850 px tall, so the head is about 250–300 px. Older full-size PNG uploads have been deleted (404), and the old PNGs that Wayback kept are smaller (Kronii's was 1000×1440). The WordPress media API (`?rest_route=/wp/v2/media`) answers but returns nothing. Use these for outfit reference. |
-| Old official site (www.hololive.tv, hosted on Strikingly) | The CDN still serves originals: take an image URL from an archived page and drop the resize part, giving `https://user-images.strikinglycdn.com/res/hrscywv4p/image/upload/1369026/<name>`. To find names, use Wayback's CDX listing of that CDN path filtered on `1369026`, and the monthly snapshots of `/member` and `/memberold`. This gave Iroha's bust and one of Luna waving, which wasn't used; all other large busts there are talents already in the project, terminated talents or HOLOSTARS. The Japanese-named bust-ups (`…バストアップ…`) are only 800×800. |
+| Old official site (www.hololive.tv, hosted on Strikingly) | The CDN still serves originals: take an image URL from an archived page and drop the resize part, giving `https://user-images.strikinglycdn.com/res/hrscywv4p/image/upload/1369026/<name>`. To find names, use Wayback's CDX listing of that CDN path filtered on `1369026`, and the monthly snapshots of `/member` and `/memberold`. This gave Iroha's bust and one of Luna waving, which wasn't used; none of the other large busts there are needed. The Japanese-named bust-ups (`…バストアップ…`) are only 800×800. |
 | PR TIMES, Cover company 30268 (`prtimes.jp/main/html/rd/p/0000NNNNN.000030268.html`, originals at `prtimes.jp/i/30268/<NNN>/origin/<file>`) | ID gen 2 (319) had 4500×7848 originals, the source of Reine's portrait. Council (478) has 720×720 busts only; the `resize` path is a smaller 650×650 copy. Small: 106, 196, 267, 562, 978 (ReGLOSS) and 1060. Release 1269 (ASOBI★MAWARI-TAI!) only has a large logo. The release list renders client-side, so find releases by web search. |
 | Virtual YouTuber Fandom wiki | The API works; the image CDN returns 403 to scripts, so get files elsewhere. Each file page's wikitext has a `Source:` line, usually a post on X; follow it there. The talent page's "External links" section lists the talent's X account, and the infobox's `character_designer` field links the designer's. |
 | X, through fxtwitter | `https://api.fxtwitter.com/<user>/status/<id>` returns a post's images with their original sizes, and `https://pbs.twimg.com/media/<id>.jpg?name=orig` serves them. Originals are capped at 4096 px on the long side. Talents' own debut and pre-debut posts are worth checking: Moona's and Kanade's were 4096 px tall, while Ririka's and Ao's were only 900×1200 and 1450×2048. |
