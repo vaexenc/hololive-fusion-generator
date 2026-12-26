@@ -27,9 +27,9 @@ describe("getTalentById()", () => {
 	});
 
 	it("works with 'ame'", () => {
-		const t = talent.getTalentById("gura");
-		expect(t.name.last).toEqual("gawr");
-		expect(t.name.first).toEqual("gura");
+		const t = talent.getTalentById("ame");
+		expect(t.name.last).toEqual("watson");
+		expect(t.name.first).toEqual("amelia");
 	});
 
 	it("works with 'pekora'", () => {
