@@ -64,3 +64,22 @@ describe("mod()", () => {
 		expect(util.mod(-34, 10)).toBe(6);
 	});
 });
+
+describe("clamp()", () => {
+	it("keeps a value inside the range and moves one outside to the nearest end", () => {
+		expect(util.clamp(3, 0, 10)).toBe(3);
+		expect(util.clamp(-3, 0, 10)).toBe(0);
+		expect(util.clamp(13, 0, 10)).toBe(10);
+	});
+
+	it.each([-20, -3, 5])("returns min for %i when max is below min", (value) => {
+		expect(util.clamp(value, 0, -10)).toBe(0);
+	});
+});
+
+describe("degToRad()", () => {
+	it("converts degrees to radians", () => {
+		expect(util.degToRad(180)).toBe(Math.PI);
+		expect(util.degToRad(-90)).toBe(-Math.PI / 2);
+	});
+});

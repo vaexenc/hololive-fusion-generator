@@ -1,4 +1,5 @@
 import type {DrawSecond} from "./talent.ts";
+import {clamp, degToRad} from "./util.ts";
 
 /** A position on a portrait, in fractions of its size. */
 export interface Point {
@@ -17,12 +18,8 @@ export interface Head {
 }
 
 function rotate({x, y}: Point, degrees: number): Point {
-	const angle = (degrees * Math.PI) / 180;
+	const angle = degToRad(degrees);
 	return {x: x * Math.cos(angle) - y * Math.sin(angle), y: x * Math.sin(angle) + y * Math.cos(angle)};
-}
-
-function clamp(value: number, min: number, max: number): number {
-	return Math.min(Math.max(value, min), max);
 }
 
 /** How far the eyes are below the middle of the head's area, in multiples of the head's unit. */

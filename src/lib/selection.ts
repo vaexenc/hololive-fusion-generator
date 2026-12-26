@@ -1,6 +1,6 @@
 import type {TalentId} from "../data/talents.ts";
 import {getTalentIdsEnabled} from "./talent.ts";
-import {getRandomInt, mod} from "./util.ts";
+import {clamp, getRandomInt, mod} from "./util.ts";
 
 /** Enabled talents in dropdown order. */
 export const talentIds = getTalentIdsEnabled();
@@ -16,7 +16,7 @@ export function stepTalent(id: TalentId, step: number, ids: readonly TalentId[] 
 
 /** Like `stepTalent()`, but stops at the first and last of `ids`. */
 export function jumpTalent(id: TalentId, step: number, ids: readonly TalentId[] = talentIds): TalentId {
-	return ids[Math.min(Math.max(ids.indexOf(id) + step, 0), ids.length - 1)];
+	return ids[clamp(ids.indexOf(id) + step, 0, ids.length - 1)];
 }
 
 /** The pairs one arrow press away, on either side. */

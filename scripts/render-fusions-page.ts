@@ -2,6 +2,7 @@
 import type {TalentId} from "../src/data/talents.ts";
 import {createPortrait, drawFused, paintPortrait, portraitSize} from "../src/lib/draw.ts";
 import {getTalentById, getTalentIdsAll, isTalentId} from "../src/lib/talent.ts";
+import {degToRad} from "../src/lib/util.ts";
 import {approvedIds, chins} from "./faces.ts";
 import type {PageScript} from "./render-fusions-types.ts";
 
@@ -46,7 +47,7 @@ function cutFace(
 	ctx.scale(scale, scale);
 	// Face positions are in a frame that is rotated around the portrait's top-left corner.
 	ctx.translate(-faceCenterX * portrait.width, -eyes.y * portrait.height - faceHeight * 0.42);
-	ctx.rotate((-rotation * Math.PI) / 180);
+	ctx.rotate(degToRad(-rotation));
 	ctx.drawImage(portrait, 0, 0);
 	ctx.resetTransform();
 	drawLabel(ctx, label);

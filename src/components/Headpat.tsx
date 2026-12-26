@@ -4,6 +4,7 @@ import {createPortrait, getFusion} from "../lib/draw.ts";
 import {drawDented, getHead, HeadpatMotion, type Point} from "../lib/headpat.ts";
 import type {TalentPair} from "../lib/selection.ts";
 import {getTalentById} from "../lib/talent.ts";
+import {clamp} from "../lib/util.ts";
 
 interface HeadpatProps {
 	pair: TalentPair;
@@ -70,7 +71,7 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 		let lastTime = performance.now();
 		let frame = requestAnimationFrame(function draw(time) {
 			// After a pause, such as in a background tab, the motion goes on where it was.
-			motion.step(Math.min(Math.max(time - lastTime, 0), 50) / 1000);
+			motion.step(clamp(time - lastTime, 0, 50) / 1000);
 			lastTime = time;
 			if (motion.isOver) {
 				motionRef.current = undefined;

@@ -18,3 +18,12 @@ export function getRandomIntUnique(maxExclusive: number, restricted: number | nu
 export function mod(x: number, m: number): number {
 	return ((x % m) + m) % m;
 }
+
+/** Keeps `value` between `min` and `max`. If `max` is below `min`, the result is `min`. */
+export function clamp(value: number, min: number, max: number): number {
+	return Math.max(min, Math.min(value, max));
+}
+
+export function degToRad(degrees: number): number {
+	return (degrees * Math.PI) / 180;
+}

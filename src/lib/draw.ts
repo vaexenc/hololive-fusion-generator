@@ -3,6 +3,7 @@ import {getBodyImages, getFeatureImages, type MouthImage, type NoseImage} from "
 import type {TalentPair} from "./selection.ts";
 import {getTalentById, getTalentImageUrl, type DrawSecond, type Mask, type Palette} from "./talent.ts";
 import {applyMask, createRamp} from "./tonal.ts";
+import {degToRad} from "./util.ts";
 
 type Side = "left" | "right";
 
@@ -56,10 +57,6 @@ function assertImagesAreSameSize(images: HTMLImageElement[]): void {
 	for (const {width, height} of images) {
 		if (width !== images[0].width || height !== images[0].height) throw new Error("images are of different sizes");
 	}
-}
-
-function degToRad(angle: number): number {
-	return (angle * Math.PI) / 180;
 }
 
 function getEyeSides({eyes: {sides}}: DrawSecond): Side[] {

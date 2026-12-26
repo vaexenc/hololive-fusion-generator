@@ -8,6 +8,7 @@ import {useRef, useState, useSyncExternalStore, type PointerEvent} from "react";
 import type {TalentId} from "../data/talents.ts";
 import {forgetFusions, getFusion} from "../lib/draw.ts";
 import type {TalentPair} from "../lib/selection.ts";
+import {clamp} from "../lib/util.ts";
 import {
 	firstFields,
 	formatChanges,
@@ -79,10 +80,6 @@ function loadPanelState(): PanelState {
 		// Unreadable state falls back to the defaults.
 	}
 	return state;
-}
-
-function clamp(value: number, min: number, max: number): number {
-	return Math.max(min, Math.min(value, max));
 }
 
 /** How far the pointer moves before pressing the header drags the panel rather than toggling it. */
