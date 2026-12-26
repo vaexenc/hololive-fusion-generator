@@ -2,7 +2,7 @@
 import {talents} from "../src/data/talents.ts";
 import {createPortrait, portraitSize} from "../src/lib/draw.ts";
 import {getTalentById, getTalentIdsAll} from "../src/lib/talent.ts";
-import {approvedIds, getChin} from "./faces.ts";
+import {approvedIds, chins} from "./faces.ts";
 
 const donors = ["botan", "towa", "haato", "kiara", "aqua", "gura"];
 const gap = 6;
@@ -27,7 +27,7 @@ function drawLabel(ctx, label) {
 /** Cuts out the face of the talent who lends the body, upright and always with the same height from eyes to chin. */
 function cutFace(portrait, bodyId, label, width = 300, height = 260) {
 	const {faceCenterX, rotation = 0, eyes} = getTalentById(bodyId).second;
-	const faceHeight = (getChin(bodyId) - eyes.y) * portrait.height;
+	const faceHeight = (chins[bodyId] - eyes.y) * portrait.height;
 	const scale = height / (faceHeight * 2);
 	const {canvas, ctx} = createCanvas(width, height);
 	ctx.fillStyle = "white";

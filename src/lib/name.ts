@@ -1,4 +1,5 @@
 import {customNames} from "../data/customNames.ts";
+import type {TalentId} from "../data/talents.ts";
 import {getTalentById, type Talent} from "./talent.ts";
 
 export interface FullName {
@@ -31,11 +32,11 @@ function fusePart(talent1: Talent, talent2: Talent, part: NamePart): string {
 	return fusion === name1 || fusion === name2 ? join(before, name2) : fusion;
 }
 
-function fuseNames(id1: string, id2: string): FullName {
+function fuseNames(id1: TalentId, id2: TalentId): FullName {
 	const talent1 = getTalentById(id1);
 	const talent2 = getTalentById(id2);
 	if (id1 === id2) return talent1.name;
-	const customName = customNames[id1 + " " + id2];
+	const customName = customNames[`${id1} ${id2}` as const];
 	if (customName) return customName;
 	// A single-name talent in second place makes the fusion a single name too: Gura + IRyS = "GuRyS".
 	const last = talent2.name.last ? fusePart(talent1, talent2, "last") : "";
@@ -43,16 +44,16 @@ function fuseNames(id1: string, id2: string): FullName {
 }
 
 /** Joins the parts of a name made from these talents, last name first unless one of them is written the other way. */
-function formatName({last, first, keepCase}: FullName, ids: string[]): string {
+function formatName({last, first, keepCase}: FullName, ids: TalentId[]): string {
 	const isFirstNameFirst = ids.some((id) => getTalentById(id).name.isFirstNameFirst);
 	const parts = (isFirstNameFirst ? [first, last] : [last, first]).filter(Boolean);
 	return (keepCase ? parts : parts.map(capitalize)).join(" ");
 }
 
-export function getFullNameStringById(id: string): string {
+export function getFullNameStringById(id: TalentId): string {
 	return formatName(getTalentById(id).name, [id]);
 }
 
-export function getFusionStringByIds(id1: string, id2: string): string {
+export function getFusionStringByIds(id1: TalentId, id2: TalentId): string {
 	return formatName(fuseNames(id1, id2), [id1, id2]);
 }

@@ -2,6 +2,7 @@ import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
 import DownIcon from "@material-design-icons/svg/outlined/keyboard_arrow_down.svg?react";
 import UpIcon from "@material-design-icons/svg/outlined/keyboard_arrow_up.svg?react";
 import {useEffect, useId, useRef, useState, type MouseEvent} from "react";
+import type {TalentId} from "../data/talents.ts";
 import {getFullNameStringById} from "../lib/name.ts";
 import type {Side} from "../lib/selection.ts";
 import {getTalentImageUrl} from "../lib/talent.ts";
@@ -10,8 +11,8 @@ import {TalentDropdown} from "./TalentDropdown.tsx";
 
 interface TalentSelectProps {
 	side: Side;
-	talentId: string;
-	onSelect: (talentId: string) => void;
+	talentId: TalentId;
+	onSelect: (talentId: TalentId) => void;
 	onStep: (step: 1 | -1) => void;
 	onRandom: () => void;
 }

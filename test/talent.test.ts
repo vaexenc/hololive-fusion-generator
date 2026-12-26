@@ -2,16 +2,16 @@ import {describe, expect, it} from "vitest";
 import * as talent from "../src/lib/talent.ts";
 import * as util from "../src/lib/util.ts";
 
+describe("isTalentId()", () => {
+	it("accepts only the ids of talents", () => {
+		expect(talent.isTalentId("gura")).toBe(true);
+		for (const id of ["", " ", "Gura", "nobody", "toString"]) expect(talent.isTalentId(id)).toBe(false);
+	});
+});
+
 describe("getTalentById()", () => {
 	it("always returns the same object when called with the same id", () => {
 		expect(talent.getTalentById("gura")).toEqual(talent.getTalentById("gura"));
-	});
-
-	it("throws when talent with given id doesn't exist", () => {
-		expect(() => talent.getTalentById("")).toThrow();
-		expect(() => talent.getTalentById(" ")).toThrow();
-		expect(() => talent.getTalentById("1")).toThrow();
-		expect(() => talent.getTalentById("abcdefg")).toThrow();
 	});
 
 	it("works with 'calli'", () => {

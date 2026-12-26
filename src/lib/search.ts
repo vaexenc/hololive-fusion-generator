@@ -1,3 +1,4 @@
+import type {TalentId} from "../data/talents.ts";
 import {getFullNameStringById} from "./name.ts";
 import {talentIds} from "./selection.ts";
 
@@ -43,7 +44,7 @@ function getMaxTypos(term: string): number {
 }
 
 /** The talents whose name contains every term with the fewest typos, if those are few enough. */
-function searchWithTypos(terms: string[]): string[] {
+function searchWithTypos(terms: string[]): TalentId[] {
 	const matches = entries
 		.flatMap(({id, words}) => {
 			const total: Typos = {toStart: 0, toWhole: 0};
@@ -64,7 +65,7 @@ function searchWithTypos(terms: string[]): string[] {
  * words come first, so that "ame" finds Amelia before Ayame. If no name matches, the closest ones with a few typos
  * allowed. An empty query finds everyone, in dropdown order.
  */
-export function searchTalents(query: string): string[] {
+export function searchTalents(query: string): TalentId[] {
 	const terms = splitWords(query);
 	const starting = entries.filter(({words}) => terms.every((term) => words.some((word) => word.startsWith(term))));
 	const containing = entries.filter(({words}) => terms.every((term) => words.some((word) => word.includes(term))));

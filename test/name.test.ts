@@ -1,7 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {customNames} from "../src/data/customNames.ts";
 import * as name from "../src/lib/name.ts";
-import {getTalentIdsAll} from "../src/lib/talent.ts";
 
 describe("getFullNameStringById()", () => {
 	it("returns 'Gawr Gura' on 'gura'", () => {
@@ -57,13 +55,5 @@ describe("getFusionStringByIds()", () => {
 
 	it("keeps the lowercase 'a' of 'a+ Sharknesss' from gura and laplus", () => {
 		expect(name.getFusionStringByIds("gura", "laplus")).toBe("a+ Sharknesss");
-	});
-});
-
-describe("customNames", () => {
-	it.each(Object.keys(customNames))("'%s' names two existing talents", (key) => {
-		const ids = key.split(" ");
-		expect(ids).toHaveLength(2);
-		for (const id of ids) expect(getTalentIdsAll()).toContain(id);
 	});
 });

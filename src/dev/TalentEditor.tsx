@@ -5,6 +5,7 @@ import CollapseIcon from "@material-design-icons/svg/outlined/expand_less.svg?re
 import ExpandIcon from "@material-design-icons/svg/outlined/expand_more.svg?react";
 import UndoIcon from "@material-design-icons/svg/outlined/undo.svg?react";
 import {useRef, useState, useSyncExternalStore, type PointerEvent} from "react";
+import type {TalentId} from "../data/talents.ts";
 import {forgetFusions, getFusion} from "../lib/draw.ts";
 import type {TalentPair} from "../lib/selection.ts";
 import {
@@ -29,7 +30,7 @@ interface TalentEditorProps {
 }
 
 /** Talents edited since their fusions were last drawn. */
-const staleIds = new Set<string>();
+const staleIds = new Set<TalentId>();
 let isDrawing = false;
 let latest: {pair: TalentPair; onRedraw: () => void};
 
@@ -105,7 +106,7 @@ export default function TalentEditor({pair, onRedraw}: TalentEditorProps) {
 	// The same talent twice draws the original portrait, which no field changes.
 	const isOriginal = id1 === id2;
 
-	function change(id: string, field: Field, value: number) {
+	function change(id: TalentId, field: Field, value: number) {
 		setValue(id, field, value);
 		staleIds.add(id);
 		redraw(pair, onRedraw);
@@ -267,10 +268,10 @@ export default function TalentEditor({pair, onRedraw}: TalentEditorProps) {
 
 interface FieldGroupProps {
 	title: string;
-	id: string;
+	id: TalentId;
 	fields: readonly Field[];
 	edits: Edits;
-	onChange: (id: string, field: Field, value: number) => void;
+	onChange: (id: TalentId, field: Field, value: number) => void;
 }
 
 function FieldGroup({title, id, fields, edits, onChange}: FieldGroupProps) {
@@ -292,7 +293,7 @@ function FieldGroup({title, id, fields, edits, onChange}: FieldGroupProps) {
 }
 
 interface FieldRowProps {
-	id: string;
+	id: TalentId;
 	field: Field;
 	value: number;
 	isChanged: boolean;

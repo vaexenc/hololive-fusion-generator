@@ -1,20 +1,19 @@
 // Prints fused names for review, both orders of each pair. Needs Node 24 or later.
 //   node scripts/print-names.ts            every pair
 //   node scripts/print-names.ts gura ...   only pairs that include these talents
+import type {TalentId} from "../src/data/talents.ts";
 import {getFullNameStringById, getFusionStringByIds} from "../src/lib/name.ts";
-import {getTalentIdsAll} from "../src/lib/talent.ts";
+import {getTalentIdsAll, isTalentId} from "../src/lib/talent.ts";
 
 const ids = getTalentIdsAll();
 const selected = process.argv.slice(2);
 
-for (const id of selected) {
-	if (!ids.includes(id)) {
-		console.error(`Unknown talent: ${id}`);
-		process.exit(1);
-	}
+if (!selected.every(isTalentId)) {
+	console.error(`Unknown talent: ${selected.find((id) => !isTalentId(id))}`);
+	process.exit(1);
 }
 
-function printFusion(id1: string, id2: string): void {
+function printFusion(id1: TalentId, id2: TalentId): void {
 	const names = `${getFullNameStringById(id1)} + ${getFullNameStringById(id2)}`;
 	console.log(`${names} = ${getFusionStringByIds(id1, id2)}`);
 }

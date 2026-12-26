@@ -1,3 +1,4 @@
+import type {TalentId} from "../data/talents.ts";
 import {getTalentIdsEnabled} from "./talent.ts";
 import {getRandomInt, mod} from "./util.ts";
 
@@ -5,16 +6,16 @@ import {getRandomInt, mod} from "./util.ts";
 export const talentIds = getTalentIdsEnabled();
 
 /** The picked talents: the first lends the face, the second the body. */
-export type TalentPair = readonly [string, string];
+export type TalentPair = readonly [TalentId, TalentId];
 export type Side = 0 | 1;
 
 /** The talent `step` places away from `id` in `ids` (by default the dropdown order), wrapping around. */
-export function stepTalent(id: string, step: number, ids: readonly string[] = talentIds): string {
+export function stepTalent(id: TalentId, step: number, ids: readonly TalentId[] = talentIds): TalentId {
 	return ids[mod(ids.indexOf(id) + step, ids.length)];
 }
 
 /** Like `stepTalent()`, but stops at the first and last of `ids`. */
-export function jumpTalent(id: string, step: number, ids: readonly string[] = talentIds): string {
+export function jumpTalent(id: TalentId, step: number, ids: readonly TalentId[] = talentIds): TalentId {
 	return ids[Math.min(Math.max(ids.indexOf(id) + step, 0), ids.length - 1)];
 }
 
@@ -29,7 +30,7 @@ export function getNeighborPairs([id1, id2]: TalentPair): TalentPair[] {
 }
 
 /** A random talent that is none of `excluded`. Callers make sure one is left. */
-function getRandomTalentExcept(excluded: readonly string[]): string {
+function getRandomTalentExcept(excluded: readonly TalentId[]): TalentId {
 	const candidates = talentIds.filter((id) => !excluded.includes(id));
 	return candidates[getRandomInt(candidates.length)];
 }
@@ -49,9 +50,9 @@ export function randomizeBoth([oldId1, oldId2]: TalentPair): TalentPair {
 	return [newId1, newId2];
 }
 
-function getTalentParam(params: URLSearchParams, name: string): string | undefined {
-	const id = params.get(name);
-	return id && talentIds.includes(id) ? id : undefined;
+function getTalentParam(params: URLSearchParams, name: string): TalentId | undefined {
+	const param = params.get(name);
+	return talentIds.find((id) => id === param);
 }
 
 /** A random pair, overridden by the `f` (first) and `s` (second) URL parameters. */

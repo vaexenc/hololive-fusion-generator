@@ -10,6 +10,7 @@ import {
 	setValue,
 	type Field,
 } from "../src/dev/talentEdits.ts";
+import {getTalentById} from "../src/lib/talent.ts";
 
 function getField(path: string): Field {
 	return [...firstFields, ...secondFields].find((field) => field.path === path)!;
@@ -30,7 +31,7 @@ describe("talent edits", () => {
 	it("add a left-out field and remove it again on reset", () => {
 		expect(talents.gura.second).not.toHaveProperty("rotation");
 		setValue("gura", getField("second.rotation"), 7);
-		expect(talents.gura.second.rotation).toBe(7);
+		expect(getTalentById("gura").second.rotation).toBe(7);
 		expect(formatChanges(getEdits())).toContain("gura.second.rotation: unset (default 0) -> 7");
 		expect(resetEdits()).toEqual(["gura"]);
 		expect(talents.gura.second).not.toHaveProperty("rotation");

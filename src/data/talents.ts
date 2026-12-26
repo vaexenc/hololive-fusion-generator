@@ -1,6 +1,6 @@
 import type {Talent} from "../lib/talent.ts";
 
-export const talents: Record<string, Talent> = {
+export const talents = {
 	sora: {
 		enabled: true,
 		name: {
@@ -6099,4 +6099,6 @@ export const talents: Record<string, Talent> = {
 			},
 		},
 	},
-};
+} satisfies Record<string, Talent>;
+
+export type TalentId = keyof typeof talents;

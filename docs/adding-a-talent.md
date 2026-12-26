@@ -41,7 +41,7 @@ The commit for a new talent contains:
 
 - [ ] Images in `static/images/talents/<id>/` (see [Images](#images))
 - [ ] An entry in `src/data/talents.ts` (see [Data entry](#data-entry))
-- [ ] The Y of the chin tip in `scripts/faces.ts`, which the check scripts need
+- [ ] The Y of the chin tip in `scripts/faces.ts`, which the check scripts need. `pnpm build` rejects a talent without one.
 - [ ] The count in `README.md` and the counts and checkmark in [talent-list.md](talent-list.md)
 - [ ] Optional: name overrides in `src/data/customNames.ts` (see [Names](#names))
 - [ ] Optional: a credit in `src/components/InfoPanel.tsx` if the art needs one (Okayu's sprite has one)
@@ -243,7 +243,7 @@ Code: [src/lib/name.ts](../src/lib/name.ts). For A + B, each part (last, first) 
 
 1. Join A's `Before` with B's `After`. If A's piece ends with the letter B's piece starts with, drop one copy: Ina + Kiara: "ina" + "ara" gives "inara".
 2. If the result equals either talent's original name, use A's `Before` plus B's full name instead: Pekora + Gura: "peko" + "ra" = "pekora", so "peko" + "gura" = "pekogura".
-3. An entry in `customNames.ts`, keyed by `"<idA> <idB>"`, replaces both parts for that pair and order (`"calli kiara": {last: "morinashi", first: "clara"}`). A test checks that both ids exist, since a misspelled one would silently never apply. The parts are capitalized like generated names. To show them exactly as written, add `keepCase: true`: Gura + La+ is "a+ Sharknesss", with a lowercase "a".
+3. An entry in `customNames.ts`, keyed by `"<idA> <idB>"`, replaces both parts for that pair and order (`"calli kiara": {last: "morinashi", first: "clara"}`). `tsc` rejects a misspelled id. The parts are capitalized like generated names. To show them exactly as written, add `keepCase: true`: Gura + La+ is "a+ Sharknesss", with a lowercase "a".
 
 To preview every name a new talent makes, in both orders (replace `gura`):
 

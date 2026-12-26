@@ -1,3 +1,4 @@
+import type {TalentId} from "../data/talents.ts";
 import type {TalentPair} from "./selection.ts";
 import {
 	getTalentById,
@@ -73,7 +74,7 @@ function getEyeSides({eyes: {sides}}: DrawSecond): Side[] {
 }
 
 /** The recolor masks of a talent's body, in drawing order. */
-function getMasks(id: string): {type: PaletteType; i: number; mask: Mask; url: string}[] {
+function getMasks(id: TalentId): {type: PaletteType; i: number; mask: Mask; url: string}[] {
 	const {masks} = getTalentById(id).second;
 	return paletteTypes.flatMap((type) =>
 		(masks[type] ?? []).map((mask, i) => ({type, i, mask, url: getTalentImageUrl(id, `${type}-${i}`)})),
@@ -81,7 +82,7 @@ function getMasks(id: string): {type: PaletteType; i: number; mask: Mask; url: s
 }
 
 /** Plans the fusion of id1's features onto id2's body. */
-function planFusion(id1: string, id2: string): FusionPlan {
+function planFusion(id1: TalentId, id2: TalentId): FusionPlan {
 	const {first} = getTalentById(id1);
 	const {second} = getTalentById(id2);
 	const plan: FusionPlan = {
@@ -151,7 +152,7 @@ function forEachEye(ctx: CanvasRenderingContext2D, second: DrawSecond, draw: (si
 }
 
 /** Draws closed, smiling eyes in id1's hair color and a blush in place of the eyes, for headpats. */
-function drawHappyEyes(ctx: CanvasRenderingContext2D, id1: string, second: DrawSecond): void {
+function drawHappyEyes(ctx: CanvasRenderingContext2D, id1: TalentId, second: DrawSecond): void {
 	const eyeWidth = ctx.canvas.width * second.eyes.width;
 	const ink = getTalentById(id1).first.palettes.hair[0][0];
 
@@ -211,7 +212,7 @@ function drawTonalLayers(
 	ctx.putImageData(output, 0, 0);
 }
 
-async function drawOriginalTalent(id: string): Promise<HTMLCanvasElement> {
+async function drawOriginalTalent(id: TalentId): Promise<HTMLCanvasElement> {
 	const original = await loadImage(getTalentImageUrl(id, "original"));
 	const canvas = createCanvas(original.width, original.height);
 	get2d(canvas).drawImage(original, 0, 0);
@@ -219,7 +220,7 @@ async function drawOriginalTalent(id: string): Promise<HTMLCanvasElement> {
 }
 
 /** Draws the talent's original portrait with happy eyes. Recoloring it like a fusion would shift its colors. */
-async function drawHappyOriginal(id: string): Promise<HTMLCanvasElement> {
+async function drawHappyOriginal(id: TalentId): Promise<HTMLCanvasElement> {
 	const {second} = getTalentById(id);
 	const {faceCenterX, rotation = 0, eyes, nose, mouth} = second;
 	const urls = [getTalentImageUrl(id, "base"), ...getMasks(id).map(({url}) => url)];
@@ -255,7 +256,7 @@ async function drawHappyOriginal(id: string): Promise<HTMLCanvasElement> {
 	return canvas;
 }
 
-async function drawResult(id1: string, id2: string, isHappy: boolean): Promise<HTMLCanvasElement> {
+async function drawResult(id1: TalentId, id2: TalentId, isHappy: boolean): Promise<HTMLCanvasElement> {
 	if (id1 === id2) return isHappy ? drawHappyOriginal(id1) : drawOriginalTalent(id1);
 
 	const {first} = getTalentById(id1);
@@ -322,7 +323,7 @@ const maxCachedFusions = 4;
 const fusions = new Map<string, Promise<HTMLCanvasElement>>();
 
 /** The fusion of id1's features onto id2's body. A happy one has its eyes closed, for headpats. */
-export function getFusion(id1: string, id2: string, isHappy = false): Promise<HTMLCanvasElement> {
+export function getFusion(id1: TalentId, id2: TalentId, isHappy = false): Promise<HTMLCanvasElement> {
 	const key = id1 + " " + id2 + (isHappy ? " happy" : "");
 	let fusion = fusions.get(key);
 	if (fusion) {
@@ -341,7 +342,7 @@ export function getFusion(id1: string, id2: string, isHappy = false): Promise<HT
 }
 
 /** Drops the kept fusions with this talent, so they are drawn again with its current values. */
-export function forgetFusions(id: string): void {
+export function forgetFusions(id: TalentId): void {
 	for (const key of [...fusions.keys()]) {
 		if (key.split(" ").includes(id)) fusions.delete(key);
 	}
@@ -402,8 +403,8 @@ let currentDrawId = 0;
  */
 export async function drawFusion(
 	canvasDOM: HTMLCanvasElement,
-	id1: string,
-	id2: string,
+	id1: TalentId,
+	id2: TalentId,
 	size = canvasDOM.width,
 ): Promise<boolean> {
 	const drawId = ++currentDrawId;
@@ -415,8 +416,8 @@ export async function drawFusion(
 
 /** The fusion as `drawFusion` draws it, on a new canvas. */
 export async function createPortrait(
-	id1: string,
-	id2: string,
+	id1: TalentId,
+	id2: TalentId,
 	size: number,
 	isHappy = false,
 ): Promise<HTMLCanvasElement> {
@@ -426,7 +427,7 @@ export async function createPortrait(
 }
 
 /** The fusion as a full-size PNG, however small the page shows it. */
-export async function createFusionPng(id1: string, id2: string): Promise<Blob> {
+export async function createFusionPng(id1: TalentId, id2: TalentId): Promise<Blob> {
 	const canvas = await createPortrait(id1, id2, portraitSize);
 	return new Promise((resolve, reject) => {
 		canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("The canvas gave no image"))));

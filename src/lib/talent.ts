@@ -1,4 +1,4 @@
-import {talents} from "../data/talents.ts";
+import {talents, type TalentId} from "../data/talents.ts";
 import {calculateVariations} from "./util.ts";
 
 export const paletteTypes = ["hair", "body", "etc"] as const;
@@ -74,20 +74,21 @@ export interface Talent {
 	second: DrawSecond;
 }
 
-export function getTalentById(id: string): Talent {
-	const talent = talents[id];
-	if (!talent) throw new Error("talent not found");
-	return talent;
+/** Checks an id that comes from outside, such as a script's arguments. */
+export function isTalentId(id: string): id is TalentId {
+	return Object.hasOwn(talents, id);
 }
 
-export function getTalentIdsAll(): string[] {
-	return Object.keys(talents);
+export function getTalentById(id: TalentId): Talent {
+	return talents[id];
 }
 
-export function getTalentIdsEnabled(): string[] {
-	return Object.entries(talents)
-		.filter(([, talent]) => talent.enabled)
-		.map(([id]) => id);
+export function getTalentIdsAll(): TalentId[] {
+	return Object.keys(talents) as TalentId[];
+}
+
+export function getTalentIdsEnabled(): TalentId[] {
+	return getTalentIdsAll().filter((id) => getTalentById(id).enabled);
 }
 
 export function getTalentCountEnabled(): number {
@@ -98,6 +99,6 @@ export function calculateTalentVariationsEnabled(): number {
 	return calculateVariations(getTalentCountEnabled());
 }
 
-export function getTalentImageUrl(id: string, layer: string): string {
+export function getTalentImageUrl(id: TalentId, layer: string): string {
 	return `images/talents/${id}/${layer}.webp`;
 }

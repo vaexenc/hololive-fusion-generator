@@ -1,7 +1,8 @@
 // Face data for the check scripts. The app doesn't use it.
+import type {TalentId} from "../src/data/talents.ts";
 
 /** The talents whose face values are approved: the baseline for all others (see docs/adding-a-talent.md). */
-export const approvedIds = [
+export const approvedIds: TalentId[] = [
 	"sora",
 	"fubuki",
 	"haato",
@@ -19,7 +20,7 @@ export const approvedIds = [
 ];
 
 /** Y of each talent's chin tip, in the same frame as the talent's `second` values. */
-const chins: Record<string, number> = {
+export const chins: Record<TalentId, number> = {
 	sora: 0.63,
 	roboco: 0.41,
 	miko: 0.5465,
@@ -99,9 +100,3 @@ const chins: Record<string, number> = {
 	cecilia: 0.5785,
 	raora: 0.5785,
 };
-
-export function getChin(id: string): number {
-	const chin = chins[id];
-	if (!chin) throw new Error(`${id} has no chin in scripts/faces.ts. Measure the chin tip and add it.`);
-	return chin;
-}

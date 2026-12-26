@@ -1,6 +1,7 @@
 import type {FullName} from "../lib/name.ts";
+import type {TalentId} from "./talents.ts";
 
-export const customNames: Record<string, FullName> = {
+export const customNames: Partial<Record<`${TalentId} ${TalentId}`, FullName>> = {
 	"calli kiara": {last: "morinashi", first: "clara"},
 	"kiara calli": {last: "takamori", first: "killiope"},
 	"ame ina": {last: "wahtson", first: "ame'nis"},

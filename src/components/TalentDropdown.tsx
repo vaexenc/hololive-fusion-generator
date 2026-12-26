@@ -1,6 +1,7 @@
 import ClearIcon from "@material-design-icons/svg/outlined/close.svg?react";
 import SearchIcon from "@material-design-icons/svg/outlined/search.svg?react";
 import {useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent} from "react";
+import type {TalentId} from "../data/talents.ts";
 import {getFullNameStringById} from "../lib/name.ts";
 import {searchTalents} from "../lib/search.ts";
 import {jumpTalent, stepTalent} from "../lib/selection.ts";
@@ -12,9 +13,9 @@ interface TalentDropdownProps {
 	/** Names the list for screen readers, e.g. "First talent". */
 	label: string;
 	isOpen: boolean;
-	talentId: string;
+	talentId: TalentId;
 	/** Picks a talent and leaves the list open. */
-	onPick: (talentId: string) => void;
+	onPick: (talentId: TalentId) => void;
 	onClose: () => void;
 }
 
@@ -48,11 +49,11 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 		(isTouch ? entriesRef : searchRef).current!.focus({preventScroll: true});
 	}, [isOpen]);
 
-	function getOptionId(entryId: string): string {
+	function getOptionId(entryId: TalentId): string {
 		return `${id}-${entryId}`;
 	}
 
-	function onEntryPointer(event: MouseEvent, entryId: string) {
+	function onEntryPointer(event: MouseEvent, entryId: TalentId) {
 		if (event.button !== 0) return;
 		onPick(entryId);
 		onClose();
@@ -74,7 +75,7 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 	}
 
 	// Selection follows the arrow keys, as the fusion updates live.
-	function pickAndStay(entryId: string) {
+	function pickAndStay(entryId: TalentId) {
 		onPick(entryId);
 		setHasSteppedSinceSearch(true);
 	}

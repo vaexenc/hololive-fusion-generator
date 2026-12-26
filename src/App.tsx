@@ -4,6 +4,7 @@ import {Header} from "./components/Header.tsx";
 import {InfoPanel, type InfoState} from "./components/InfoPanel.tsx";
 import {Result} from "./components/Result.tsx";
 import {TalentSelect} from "./components/TalentSelect.tsx";
+import type {TalentId} from "./data/talents.ts";
 import {
 	randomizeBoth,
 	randomizeOne,
@@ -41,7 +42,7 @@ export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) 
 		return () => clearTimeout(timeout);
 	}, [pair]);
 
-	function setTalent(side: Side, id: string) {
+	function setTalent(side: Side, id: TalentId) {
 		setPair(([first, second]) => (side === 0 ? [id, second] : [first, id]));
 	}
 
