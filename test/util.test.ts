@@ -23,11 +23,20 @@ describe("getRandomInt()", () => {
 	});
 });
 
-describe("getRandomIntUnique()", () => {
-	it("returns a unique random number", () => {
-		for (let i = 0; i < 100; i++) expect(util.getRandomIntUnique(2, 1)).not.toBe(1);
-		for (let i = 0; i < 100; i++) expect(util.getRandomIntUnique(3, 2)).not.toBe(2);
-		for (let i = 0; i < 100; i++) expect(util.getRandomIntUnique(5, [0, 1, 2, 3])).toBe(4);
+describe("getRandomExcept()", () => {
+	it("picks each item that isn't excluded, and no other", () => {
+		const picked = new Set<string | undefined>();
+		for (let i = 0; i < 1000; i++) picked.add(util.getRandomExcept(["a", "b", "c", "d", "e"], ["b", "e"]));
+		expect([...picked].sort()).toEqual(["a", "c", "d"]);
+	});
+
+	it("picks the only item left", () => {
+		for (let i = 0; i < 100; i++) expect(util.getRandomExcept([0, 1, 2], [1, 2])).toBe(0);
+	});
+
+	it("returns undefined when no item is left", () => {
+		expect(util.getRandomExcept(["a"], ["a"])).toBeUndefined();
+		expect(util.getRandomExcept([], [])).toBeUndefined();
 	});
 });
 

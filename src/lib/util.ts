@@ -6,13 +6,10 @@ export function getRandomInt(maxExclusive: number): number {
 	return Math.floor(maxExclusive * Math.random());
 }
 
-export function getRandomIntUnique(maxExclusive: number, restricted: number | number[]): number {
-	const restrictedList = typeof restricted === "number" ? [restricted] : restricted;
-	let newRandomInt = restrictedList[0];
-	while (restrictedList.includes(newRandomInt)) {
-		newRandomInt = getRandomInt(maxExclusive);
-	}
-	return newRandomInt;
+/** A random one of `items` that is none of `excluded`, or undefined if none is left. */
+export function getRandomExcept<T>(items: readonly T[], excluded: readonly T[]): T | undefined {
+	const candidates = items.filter((item) => !excluded.includes(item));
+	return candidates[getRandomInt(candidates.length)];
 }
 
 export function mod(x: number, m: number): number {

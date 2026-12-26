@@ -1,5 +1,5 @@
 import backgroundImages from "virtual:background-images";
-import {getRandomInt, getRandomIntUnique, mod} from "./util.ts";
+import {getRandomExcept, getRandomInt, mod} from "./util.ts";
 
 // A background picked with prev/next is remembered across visits; a random one is not.
 const storageKey = "backgroundIndex";
@@ -39,7 +39,8 @@ export function cycleBackground(index: number, step: 1 | -1): number {
 	return newIndex;
 }
 
+/** A random background other than this one, or this one if there is no other. */
 export function getRandomDifferentBackgroundIndex(index: number): number {
 	deleteSavedBackgroundIndex();
-	return getRandomIntUnique(backgroundImages.length, index);
+	return getRandomExcept([...backgroundImages.keys()], [index]) ?? index;
 }

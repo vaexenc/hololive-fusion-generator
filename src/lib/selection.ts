@@ -1,6 +1,6 @@
 import type {TalentId} from "../data/talents.ts";
 import {getTalentIdsEnabled} from "./talent.ts";
-import {clamp, getRandomInt, mod} from "./util.ts";
+import {clamp, getRandomExcept, getRandomInt, mod} from "./util.ts";
 
 /** Enabled talents in dropdown order. */
 export const talentIds = getTalentIdsEnabled();
@@ -29,24 +29,18 @@ export function getNeighborPairs([id1, id2]: TalentPair): TalentPair[] {
 	];
 }
 
-/** A random talent that is none of `excluded`. Callers make sure one is left. */
-function getRandomTalentExcept(excluded: readonly TalentId[]): TalentId {
-	const candidates = talentIds.filter((id) => !excluded.includes(id));
-	return candidates[getRandomInt(candidates.length)];
-}
-
 /** A new random talent for one side, different from both current ones. */
 export function randomizeOne(pair: TalentPair, side: Side): TalentPair {
 	if (talentIds.length <= 1) return pair;
-	const newId = talentIds.length === 2 ? stepTalent(pair[side], 1) : getRandomTalentExcept(pair);
+	const newId = talentIds.length === 2 ? stepTalent(pair[side], 1) : getRandomExcept(talentIds, pair)!;
 	return side === 0 ? [newId, pair[1]] : [pair[0], newId];
 }
 
 /** New random talents for both sides, each different from what it was and from each other. */
 export function randomizeBoth([oldId1, oldId2]: TalentPair): TalentPair {
 	if (talentIds.length <= 1) return [oldId1, oldId2];
-	const newId1 = getRandomTalentExcept([oldId1]);
-	const newId2 = talentIds.length === 2 ? stepTalent(newId1, 1) : getRandomTalentExcept([oldId2, newId1]);
+	const newId1 = getRandomExcept(talentIds, [oldId1])!;
+	const newId2 = talentIds.length === 2 ? stepTalent(newId1, 1) : getRandomExcept(talentIds, [oldId2, newId1])!;
 	return [newId1, newId2];
 }
 
