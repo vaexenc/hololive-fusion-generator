@@ -6,10 +6,7 @@ The source art isn't in the repository, so you have to get it yourself.
 
 ## Scope
 
-The roster comes from [talent-list.md](talent-list.md). These are excluded:
-
-- terminated talents: Yozora Mel, Hitomi Chris and Uruha Rushia
-- A-chan, who is staff and not on the list
+The roster comes from [talent-list.md](talent-list.md). A-chan, who is staff and not on the list, is excluded.
 
 Graduated and affiliate talents are included.
 

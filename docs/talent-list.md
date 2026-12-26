@@ -4,11 +4,11 @@ hololive's announcers (holoAN) and staff aren't listed. Names are family name fi
 
 | Division | Current | Former | In project |
 | --- | ---: | ---: | ---: |
-| hololive Japan | 35 | 7 | 39 |
+| hololive Japan | 35 | 4 | 39 |
 | hololive DEV_IS | 9 | 1 | 10 |
 | hololive Indonesia | 9 | 0 | 9 |
 | hololive English | 16 | 4 | 20 |
-| **Total** | **69** | **12** | **78** |
+| **Total** | **69** | **9** | **78** |
 
 ## hololive Japan
 
@@ -26,12 +26,10 @@ hololive's announcers (holoAN) and staff aren't listed. Names are family name fi
 
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
-| Yozora Mel | 2018-05-13 | Contract terminated 2024-01-16 |  |
 | Shirakami Fubuki | 2018-06-01 | Active | ✅ |
 | Natsuiro Matsuri | 2018-06-01 | Active | ✅ |
 | Rosenthal Aki | 2018-06-01 | Active | ✅ |
 | Akai Haato | 2018-06-02 | Active | ✅ |
-| Hitomi Chris | 2018-06-03 | Contract terminated 2018-06-26 |  |
 
 ### Gen 2
 
@@ -58,7 +56,6 @@ Shirakami Fubuki (Gen 1) is also a member.
 | Talent | Debut | Status | In project |
 | --- | --- | --- | --- |
 | Usada Pekora | 2019-07-17 | Active | ✅ |
-| Uruha Rushia | 2019-07-18 | Contract terminated 2022-02-24 |  |
 | Shiranui Flare | 2019-08-07 | Active | ✅ |
 | Shirogane Noel | 2019-08-08 | Active | ✅ |
 | Houshou Marine | 2019-08-11 | Active | ✅ |
