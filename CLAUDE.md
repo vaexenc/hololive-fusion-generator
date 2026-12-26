@@ -5,13 +5,13 @@ A static web page that combines two Hololive talents into one name and portrait,
 ## Commands
 
 - `pnpm dev`: Vite dev server on all interfaces, on port 45346. Check drawing changes here. `?edit` in the URL opens the talent editor.
-- `pnpm test`: Vitest. Covers `src/lib/` (names, talent lookup, talent search, picking talents, tonal ramps, headpats, util) and the talent editor's change list; nothing tests drawing.
+- `pnpm test`: Vitest. Covers `src/lib/` (names, talent lookup, talent search, picking talents, tonal ramps, headpats, util) and the talent editor's change list, and checks that every talent has exactly the image files it needs; nothing tests drawing.
 - `pnpm lint`: Oxlint.
 - `pnpm fmt`: formats with oxfmt (`.oxfmtrc.json`). `pnpm fmt:check` only reports. On Windows it can fail after a merge or cherry-pick because of CRLF line endings; `pnpm fmt` fixes that without changing the content.
 - `pnpm build`: type-checks with `tsc -b`, then builds into `dist/` (gitignored). `static/CNAME` is copied along.
 - `pnpm release`: builds and pushes `dist/` to the `gh-pages` branch, which **publishes the live site**. Ask before running it. (Not `pnpm deploy`, which is a built-in pnpm command.)
 - `python scripts/validate-talent.py [id ...]`: checks talents' data against their image files. Needs Pillow and Node 24.
-- `pnpm dlx --package=playwright node scripts/render-fusions.js <out folder> <picture> ...`: renders fusions and sheets of faces to PNG files, such as `faces-on:niko` or `kiara:niko`. The top of the script lists the pictures. Playwright isn't a dependency; this command fetches it for one run.
+- `node scripts/render-fusions.ts <out folder> <picture> ...`: renders fusions and sheets of faces to PNG files, such as `faces-on:niko` or `kiara:niko`. The top of the script lists the pictures.
 - [docs/adding-a-talent.md](docs/adding-a-talent.md) describes the other scripts for checking talents.
 
 The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm install`; never share `node_modules` between checkouts.
@@ -21,6 +21,7 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 - `src/data/talents.ts`: every talent's name parts and drawing data, as a TypeScript object literal. Entry order is the dropdown order. The `Talent` type in `src/lib/talent.ts` describes it, and `tsc` checks every entry against it, including misspelled fields.
 - `src/data/customNames.ts`: name overrides for specific pairs, keyed `"<idA> <idB>"`.
 - `src/lib/draw.ts`: canvas drawing (layering, blending). Builds fusions at 1000×1000, then scales them to the screen pixels the canvas covers. Keeps the last few fusions and prefetches the layers of the pairs one arrow press away.
+- `src/lib/images.ts`: works out the image file names of a talent from its data. The drawing code, the image test and the validator use it.
 - `src/lib/headpat.ts`, `src/components/Headpat.tsx`: headpats, by rubbing the head on the portrait. The head's place comes from the body's `second` face positions, so talents need no data for it. `draw.ts` draws the closed eyes.
 - `src/lib/`: plain TypeScript with no React (names, talents, talent search, selection logic, backgrounds, headpats). Node 24 can import these directly, e.g. `node -e "import('./src/lib/name.ts').then(...)"`.
 - `src/dev/`: the talent editor, dev only (`?edit`; the build leaves it out). Sliders for the positions of the talents on screen, which change the talent objects in place and redraw. The changes stay in localStorage and are copied as `<id>.<path>: old -> new` lines for `talents.ts`. [docs/adding-a-talent.md](docs/adding-a-talent.md#measuring) explains its use.
@@ -50,7 +51,7 @@ Tailwind: for text sizes, icon sizes and spacing, prefer the nearest step of Tai
 
 Read [docs/adding-a-talent.md](docs/adding-a-talent.md) first. It covers how fusions are drawn, every image layer and data field, how to measure coordinates, name rules, verification and pitfalls. [docs/talent-brief.md](docs/talent-brief.md) has the steps for making one talent.
 
-A missing or misnamed image leaves the loading indicator up for good, with only a console error ("Could not load ..."). Run the validator.
+A missing or misnamed image leaves the loading indicator up for good, with only a console error ("Could not load ..."). `pnpm test` and the validator find such files.
 
 Before committing a new talent or a mask repair, complete the [mask coverage checks](docs/adding-a-talent.md#mask-coverage-checks). The validator and tests can't detect visible gaps or color bleeding.
 
