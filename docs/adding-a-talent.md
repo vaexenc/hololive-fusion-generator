@@ -202,7 +202,7 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 | `eyes.faceCenterXToEyeDistance` | Distance from `faceCenterX` to an eye's inner corner. |
 | `eyes.sides` | `"both"`, `"left"` or `"right"`: which eyes get drawn, for faces with one eye hidden. Marine uses `"right"`; all others use `"both"`. |
 | `rotation` | Optional head tilt in degrees. Negative values tilt counter-clockwise, as with Sora (−10.71), Haato (−1.6) and Towa (−2.25). Positive values tilt clockwise, as with Roboco (9). **Read [Tilted heads](#tilted-heads) before using this.** |
-| `areEyesOnTop` | Optional. Draws the eyes after the masks instead of before (Coco). Doesn't combine with `rotation`, because eyes drawn on top skip the rotation. |
+| `areEyesOnTop` | Optional. Draws the eyes after the masks instead of before (Coco). |
 | `reuseBase` | Optional. Starts from `base` instead of `tonal-base` (see [Recoloring](#recoloring)). |
 | `maskShading` | Optional. Takes each mask's shading from its own gray values instead of the clean portrait. |
 | `masks.hair`, `masks.body`, `masks.etc` | One entry per mask file `<kind>-N`, in order: `{levels: [...]}`, plus an optional `highlightLimit` and `palette` (see [Recoloring](#recoloring)). Leave out kinds with none. |

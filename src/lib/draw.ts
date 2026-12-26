@@ -286,11 +286,10 @@ export async function drawFused(id1: TalentId, id2: TalentId, isHappy = false): 
 	drawFeature(ctx, mouth, mouthScale, first.mouth, {x: faceCenterX, y: height * second.mouth.y});
 	drawFeature(ctx, nose, mouthScale, first.nose, {x: faceCenterX, y: height * second.nose.y});
 	if (!second.areEyesOnTop) drawEyes();
-	ctx.restore();
-
+	// This works on the pixels directly, so the rotation doesn't affect it.
 	drawTonalLayers(ctx, base, masks, second.maskShading);
-
 	if (second.areEyesOnTop) drawEyes();
+	ctx.restore();
 	return canvas;
 }
 
