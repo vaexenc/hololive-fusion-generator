@@ -9,11 +9,9 @@ test.each(enabledIds)("%s has valid palette colors and increasing mask levels", 
 	const {first, second} = getTalentById(id);
 	for (const type of paletteTypes) {
 		const palettes = first.palettes[type];
-		if (palettes) {
-			expect(palettes.length).toBeGreaterThan(0);
-			for (const colors of palettes) {
-				for (const color of colors) expect(color).toMatch(/^#[a-f0-9]{6}$/i);
-			}
+		expect(palettes.length).toBeGreaterThan(0);
+		for (const colors of palettes) {
+			for (const color of colors) expect(color).toMatch(/^#[a-f0-9]{6}$/i);
 		}
 		for (const {levels} of second.masks[type] ?? []) {
 			expect(levels.every((v, i) => !i || v > levels[i - 1])).toBe(true);

@@ -22,7 +22,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5476190476190477,
 				y: 0.6250000000000001,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -95,7 +94,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5351,
 				y: 0.5,
-				hasSub: true,
 				hasAdd: false,
 			},
 			eyes: {
@@ -167,7 +165,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.7738,
 				y: 0.7345,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -241,7 +238,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.9215686274509803,
 				y: 0.8888888888888888,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -312,7 +308,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.625,
 				y: 0.5,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -385,7 +380,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4898,
 				y: 0.7534,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -451,7 +445,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5862068965517241,
 				y: 0.7681159420289855,
-				hasSub: true,
 				hasAdd: false,
 			},
 			eyes: {
@@ -524,7 +517,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4375,
 				y: 0.3076923076923077,
-				hasSub: true,
 				hasAdd: true,
 			},
 			mouth: {
@@ -601,7 +593,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.6818181818181818,
 				y: 0.3888888888888889,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -673,7 +664,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5454545454545454,
 				y: 0.5531914893617021,
-				hasSub: true,
 				hasAdd: false,
 			},
 			eyes: {
@@ -747,7 +737,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4583333333333333,
 				y: 0.8048780487804879,
-				hasSub: true,
 			},
 			mouth: {
 				x: 0.4793814432989691,
@@ -841,7 +830,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.3103448275862069,
 				y: 0.8734177215189873,
-				hasSub: true,
 			},
 			mouth: {
 				x: 0.4965986394557823,
@@ -941,7 +929,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.6364,
 				y: 0.5,
-				hasSub: true,
 			},
 			mouth: {
 				x: 0.4859,
@@ -1010,7 +997,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.3268,
 				y: 0.9217,
-				hasSub: true,
 				hasAdd: true,
 			},
 			mouth: {
@@ -1103,7 +1089,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5128205128205128,
 				y: 0.71875,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -1180,7 +1165,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.45,
 				y: 0.8260869565217391,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -1250,7 +1234,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4230769230769231,
 				y: 0.851851851851852,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -1322,7 +1305,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.51742,
 				y: 0.79594,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -1398,7 +1380,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.47619047619047616,
 				y: 0.8626666666666667,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -1476,7 +1457,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.3089,
 				y: 0.8147,
-				hasSub: true,
 			},
 			mouth: {
 				x: 0.4992,
@@ -1558,7 +1538,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5138888888888888,
 				y: 0.5,
-				hasSub: true,
 				hasAdd: true,
 			},
 			mouth: {
@@ -1656,7 +1635,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4479166666666667,
 				y: 0.8214285714285714,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -1738,7 +1716,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.46875,
 				y: 0.6944444444444445,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -1824,7 +1801,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5,
 				y: 0.7857142857142857,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -1908,7 +1884,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.92,
 				y: 0.5405405405405406,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -1977,7 +1952,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.6,
 				y: 0.45,
-				hasSub: true,
 			},
 			mouth: {
 				x: 0.5062,
@@ -2071,7 +2045,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.9122807017543859,
 				y: 0.8571428571428571,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -2138,7 +2111,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5242718446601942,
 				y: 0.574468085106383,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -2220,7 +2192,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5203,
 				y: 0.8353,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -2298,7 +2269,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.36,
 				y: 0.7097142857142857,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -2378,7 +2348,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4838709677419355,
 				y: 0.8571428571428571,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -2458,7 +2427,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.525,
 				y: 0.725,
-				hasSub: true,
 				hasAdd: false,
 			},
 			eyes: {
@@ -2532,7 +2500,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.3714,
 				y: 0.4516,
-				hasSub: true,
 				hasAdd: false,
 			},
 			eyes: {
@@ -2607,7 +2574,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.509090909090909,
 				y: 0.7901234567901234,
-				hasSub: true,
 				hasAdd: false,
 			},
 			mouth: {
@@ -2695,7 +2661,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.07142857142857142,
 				y: 0.7692307692307693,
-				hasSub: true,
 				hasAdd: false,
 			},
 			eyes: {
@@ -2768,7 +2733,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.48235,
 				y: 0.90233,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -2848,7 +2812,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.49818,
 				y: 0.87356,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -2932,7 +2895,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.51481,
 				y: 0.90649,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -3010,7 +2972,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.45455,
 				y: 0.45556,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -3084,7 +3045,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.38889,
 				y: 0.92258,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -3147,7 +3107,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.38461538461538464,
 				y: 0.765625,
-				hasSub: true,
 				hasAdd: false,
 			},
 			mouth: {
@@ -3228,7 +3187,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.49412,
 				y: 0.70833,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -3299,7 +3257,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5769,
 				y: 0.7233,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -3369,7 +3326,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4444,
 				y: 0.8166,
-				hasSub: true,
 				hasAdd: false,
 			},
 			eyes: {
@@ -3440,7 +3396,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.54167,
 				y: 0.50909,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -3510,7 +3465,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.45714,
 				y: 0.80484,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -3593,7 +3547,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.42941,
 				y: 0.9,
-				hasSub: true,
 				hasAdd: false,
 			},
 			eyes: {
@@ -3666,7 +3619,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.875,
 				y: 0.59,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -3738,7 +3690,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5,
 				y: 0.90227,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -3806,7 +3757,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5238095238095238,
 				y: 0.5925925925925926,
-				hasSub: true,
 				hasAdd: false,
 			},
 			mouth: {
@@ -3888,7 +3838,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5,
 				y: 0.6777777777777778,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -3967,7 +3916,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5789473684210527,
 				y: 0.6923076923076923,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -4046,7 +3994,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4523809523809524,
 				y: 0.8909090909090909,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: true,
@@ -4121,7 +4068,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5,
 				y: 0.23076923076923078,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -4194,7 +4140,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4956521739130435,
 				y: 0.8734615384615385,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -4272,7 +4217,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4375,
 				y: 0.5714,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -4358,7 +4302,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4868,
 				y: 0.2059,
-				hasSub: true,
 			},
 			mouth: {
 				x: 0.4971,
@@ -4455,7 +4398,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.187,
 				y: 0.5983,
-				hasSub: true,
 			},
 			mouth: {
 				x: 0.4879,
@@ -4549,7 +4491,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.47058823529411764,
 				y: 0.6944444444444444,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -4617,7 +4558,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.3902439024390244,
 				y: 0.7142857142857142,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -4702,7 +4642,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4642857142857143,
 				y: 0.72,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -4782,7 +4721,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.47058823529411764,
 				y: 0.6595744680851063,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -4852,7 +4790,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.6049,
 				y: 0.7932,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -4915,7 +4852,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4864864864864865,
 				y: 0.6595744680851063,
-				hasSub: true,
 				hasAdd: false,
 			},
 			mouth: {
@@ -5000,7 +4936,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5185185185185185,
 				y: 0.6341463414634146,
-				hasSub: true,
 				hasAdd: false,
 			},
 			eyes: {
@@ -5080,7 +5015,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.37735849056603776,
 				y: 0.76,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -5157,7 +5091,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4545,
 				y: 0.4474,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -5246,7 +5179,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5385,
 				y: 0.7971,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -5344,7 +5276,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5,
 				y: 0.78,
-				hasSub: true,
 				hasAdd: false,
 			},
 			mouth: {
@@ -5429,7 +5360,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.46,
 				y: 0.4706,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -5497,7 +5427,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.48,
 				y: 0.4667,
-				hasSub: true,
 			},
 			mouth: {
 				x: 0.5,
@@ -5582,7 +5511,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4902,
 				y: 0.8118,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -5668,7 +5596,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.5462,
 				y: 0.8898,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -5757,7 +5684,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.49,
 				y: 0.8718,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {
@@ -5845,7 +5771,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.1052,
 				y: 0.2499,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -5931,7 +5856,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4891,
 				y: 0.9196,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -6015,7 +5939,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.4714,
 				y: 0.1739,
-				hasSub: true,
 			},
 			eyes: {
 				areDifferent: false,
@@ -6107,7 +6030,6 @@ export const talents: Record<string, Talent> = {
 			nose: {
 				x: 0.9688,
 				y: 0.6525,
-				hasSub: true,
 				hasAdd: true,
 			},
 			eyes: {

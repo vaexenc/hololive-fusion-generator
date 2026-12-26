@@ -68,10 +68,10 @@ Each talent's images go in its own folder, `static/images/talents/<id>/`, named 
 | `mouth-blend-sub.webp` | any | RGB | Dark parts of the mouth, on black. Drawn with "difference" blending. |
 | `mouth-blend-add.webp` | same as sub | RGB | Light parts of the mouth, on black. Drawn with additive blending. |
 | `mouth-cutout.webp` | same as sub | RGBA | An opaque open mouth, drawn normally (Okayu, Ollie, Pekora). |
-| `nose-sub.webp` | any | RGB | Dark parts of the nose, on black. |
+| `nose-sub.webp` | any | RGB | Dark parts of the nose, on black. Every talent needs it. |
 | `nose-add.webp` | same as nose-sub | RGB | Light parts of the nose, on black. |
 
-Every current talent has at least one mouth file and one nose file. Which files exist must match the `hasSub`/`hasAdd`/`hasCutout` flags in its entry.
+Every talent also needs at least one mouth file. Which mouth files exist must match `mouth.hasSub`, `hasAdd` and `hasCutout` in its entry, and `nose.hasAdd` must match whether there's a `nose-add` file.
 
 ### Framing
 
@@ -182,11 +182,11 @@ Coordinates here are fractions (0–1) of the feature image's own width or heigh
 | `mouth.width` | How much of the mouth image's width counts as the mouth. It gets scaled to match the other talent's `mouth.width`. Roughly the width of the non-black area (Gura: 1.0, Haato: 0.977). A smaller value makes the mouth larger on other faces. The nose scales with it. |
 | `mouth.hasSub`, `hasAdd`, `hasCutout` | Which mouth files exist. |
 | `nose.x`, `nose.y` | The point in the nose image that lands on the center line, at the other talent's `nose.y`. Usually the center of the small dark spot, not of the shading around it. |
-| `nose.hasSub`, `hasAdd` | Which nose files exist. |
+| `nose.hasAdd` | `true` if there's a `nose-add` file. There's no flag for `nose-sub`, as every talent needs it. |
 | `eyes.xLeft`, `eyes.xRight` | The eye's outer and inner corners in the eye image. These are **not** the image edges, since lashes stick out past the corners (Gura: 0.052 / 0.974; Ollie: 0.22 / 0.93). The inner corner is the one that gets positioned. |
 | `eyes.y` | The vertical point in the eye image (usually the eye's middle) that lands at the other talent's `eyes.y`. |
 | `eyes.areDifferent` | `true` if there's an `eye-right` file. |
-| `palettes.hair`, `palettes.body`, `palettes.etc` | Lists of seven colors each, from ink through highlights (see [Recoloring](#recoloring)). Palette *i* recolors the body's mask *i* of that kind, wrapping around. |
+| `palettes.hair`, `palettes.body`, `palettes.etc` | Lists of seven colors each, from ink through highlights (see [Recoloring](#recoloring)). Each kind needs at least one. Palette *i* recolors the body's mask *i* of that kind, wrapping around. |
 
 ### `second`: this talent as the body (B)
 

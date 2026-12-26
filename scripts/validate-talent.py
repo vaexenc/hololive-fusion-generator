@@ -76,10 +76,11 @@ def check(tid):
 
     for kind in PALETTE:
         palettes = first.get("palettes", {}).get(kind)
-        if palettes is not None:
-            for cols in palettes or [[]]:
-                if len(cols) != 7 or not all(HEX.match(c) for c in cols):
-                    errs.append(f"first.palettes.{kind} palette invalid: {cols}")
+        if not palettes:
+            errs.append(f"first.palettes.{kind} missing or empty")
+        for cols in palettes or []:
+            if len(cols) != 7 or not all(HEX.match(c) for c in cols):
+                errs.append(f"first.palettes.{kind} palette invalid: {cols}")
         for i, mask in enumerate(second.get("masks", {}).get(kind, [])):
             cols = mask.get("palette")
             if cols is not None and (len(cols) != 7 or not all(HEX.match(c) for c in cols)):
@@ -128,9 +129,9 @@ def check(tid):
         check_blend_layers("mouth", ims)
     n = first.get("nose")
     if n:
-        ims = [img(s, "rgb") for f, s in [("hasSub", "nose-sub"), ("hasAdd", "nose-add")] if n.get(f)]
-        if not ims:
-            errs.append("first.nose has neither hasSub nor hasAdd")
+        ims = [img("nose-sub", "rgb")]
+        if n.get("hasAdd"):
+            ims.append(img("nose-add", "rgb"))
         check_blend_layers("nose", ims)
         if not m:
             warns.append("nose is only drawn when a mouth exists")

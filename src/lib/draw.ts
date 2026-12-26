@@ -97,7 +97,7 @@ function planFusion(id1: string, id2: string): FusionPlan {
 	if (first.mouth.hasCutout) plan.mouth.push({url: getTalentImageUrl(id1, "mouth-cutout"), blend: "source-over"});
 
 	if (first.nose.hasAdd) plan.nose.push({url: getTalentImageUrl(id1, "nose-add"), blend: "lighter"});
-	if (first.nose.hasSub) plan.nose.push({url: getTalentImageUrl(id1, "nose-sub"), blend: "difference"});
+	plan.nose.push({url: getTalentImageUrl(id1, "nose-sub"), blend: "difference"});
 
 	for (const side of getEyeSides(second)) {
 		const file = first.eyes.areDifferent && side === "right" ? "eye-right" : "eye-left";
@@ -106,7 +106,7 @@ function planFusion(id1: string, id2: string): FusionPlan {
 
 	for (const {type, i, mask, url} of getMasks(id2)) {
 		const palettes = first.palettes[type];
-		if (palettes) plan.masks.push({url, mask, palette: mask.palette ?? palettes[i % palettes.length]});
+		plan.masks.push({url, mask, palette: mask.palette ?? palettes[i % palettes.length]});
 	}
 
 	return plan;
@@ -153,7 +153,7 @@ function forEachEye(ctx: CanvasRenderingContext2D, second: DrawSecond, draw: (si
 /** Draws closed, smiling eyes in id1's hair color and a blush in place of the eyes, for headpats. */
 function drawHappyEyes(ctx: CanvasRenderingContext2D, id1: string, second: DrawSecond): void {
 	const eyeWidth = ctx.canvas.width * second.eyes.width;
-	const ink = getTalentById(id1).first.palettes.hair?.[0][0] ?? "#201423";
+	const ink = getTalentById(id1).first.palettes.hair[0][0];
 
 	forEachEye(ctx, second, () => {
 		// From here on, the eye is 1 wide, with its middle at 0 and its outer corner at -0.5.

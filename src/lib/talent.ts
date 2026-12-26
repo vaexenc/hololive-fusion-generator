@@ -3,7 +3,6 @@ import {calculateVariations} from "./util.ts";
 
 export const paletteTypes = ["hair", "body", "etc"] as const;
 export type PaletteType = (typeof paletteTypes)[number];
-type ByPalette<T> = Partial<Record<PaletteType, T>>;
 
 export interface TalentName {
 	last: string;
@@ -42,9 +41,9 @@ export interface DrawFirst {
 		x: number;
 		y: number;
 	};
-	nose: {hasSub: boolean; hasAdd?: boolean; x: number; y: number};
+	nose: {hasAdd?: boolean; x: number; y: number};
 	/** Palette i of a kind recolors the body's mask i of that kind, wrapping around. */
-	palettes: ByPalette<Palette[]>;
+	palettes: Record<PaletteType, Palette[]>;
 }
 
 /** Talent B's face layout and recolor masks, used when it is the second talent. */
@@ -65,7 +64,7 @@ export interface DrawSecond {
 	/** Takes each mask's shading from its own gray values instead of the clean portrait. */
 	maskShading?: boolean;
 	/** Drawn in the order hair, body, etc, each from 0 up. Leave out kinds with none. */
-	masks: ByPalette<Mask[]>;
+	masks: Partial<Record<PaletteType, Mask[]>>;
 }
 
 export interface Talent {
