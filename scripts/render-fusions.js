@@ -77,7 +77,7 @@ try {
 	mkdirSync(out, {recursive: true});
 	for (const picture of pictures) {
 		const names = await page.evaluate(async (picture) => {
-			const {render} = await import("/scripts/render-fusions-page.js");
+			const {render} = await import("/scripts/render-fusions-page.ts");
 			window.rendered = await render(picture);
 			return Object.keys(window.rendered);
 		}, picture);

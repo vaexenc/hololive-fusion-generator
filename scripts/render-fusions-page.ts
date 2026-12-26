@@ -1,21 +1,25 @@
 // The part of render-fusions.js that runs in the browser.
+import type {TalentId} from "../src/data/talents.ts";
 import {createPortrait, drawFused, paintPortrait, portraitSize} from "../src/lib/draw.ts";
-import {getTalentById, getTalentIdsAll} from "../src/lib/talent.ts";
+import {getTalentById, getTalentIdsAll, isTalentId} from "../src/lib/talent.ts";
 import {approvedIds, chins} from "./faces.ts";
 
-const donors = ["botan", "towa", "haato", "kiara", "aqua", "gura"];
+/** Canvases by file name. */
+type Pictures = Record<string, HTMLCanvasElement>;
+
+const donors: TalentId[] = ["botan", "towa", "haato", "kiara", "aqua", "gura"];
 const gap = 6;
 
-function createCanvas(width, height) {
+function createCanvas(width: number, height: number) {
 	const canvas = document.createElement("canvas");
 	canvas.width = width;
 	canvas.height = height;
-	const ctx = canvas.getContext("2d");
+	const ctx = canvas.getContext("2d")!;
 	ctx.imageSmoothingQuality = "high";
 	return {canvas, ctx};
 }
 
-function drawLabel(ctx, label) {
+function drawLabel(ctx: CanvasRenderingContext2D, label: string): void {
 	ctx.font = "13px sans-serif";
 	ctx.fillStyle = "white";
 	ctx.fillRect(0, 0, ctx.measureText(label).width + 8, 17);
@@ -24,7 +28,13 @@ function drawLabel(ctx, label) {
 }
 
 /** Cuts out the face of the talent who lends the body, upright and always with the same height from eyes to chin. */
-function cutFace(portrait, bodyId, label, width = 300, height = 260) {
+function cutFace(
+	portrait: HTMLCanvasElement,
+	bodyId: TalentId,
+	label: string,
+	width = 300,
+	height = 260,
+): HTMLCanvasElement {
 	const {faceCenterX, rotation = 0, eyes} = getTalentById(bodyId).second;
 	const faceHeight = (chins[bodyId] - eyes.y) * portrait.height;
 	const scale = height / (faceHeight * 2);
@@ -42,14 +52,14 @@ function cutFace(portrait, bodyId, label, width = 300, height = 260) {
 	return canvas;
 }
 
-function shrink(portrait, size, label) {
+function shrink(portrait: HTMLCanvasElement, size: number, label: string): HTMLCanvasElement {
 	const {canvas, ctx} = createCanvas(size, size);
 	ctx.drawImage(portrait, 0, 0, size, size);
 	drawLabel(ctx, label);
 	return canvas;
 }
 
-function createSheet(tiles, columns) {
+function createSheet(tiles: HTMLCanvasElement[], columns: number): HTMLCanvasElement {
 	const width = tiles[0].width + gap;
 	const height = tiles[0].height + gap;
 	const {canvas, ctx} = createCanvas(columns * width, Math.ceil(tiles.length / columns) * height);
@@ -62,13 +72,13 @@ function createSheet(tiles, columns) {
 }
 
 /** Every talent but this one, the approved ones first. */
-function getOthers(id) {
+function getOthers(id: TalentId): TalentId[] {
 	return [...new Set([...approvedIds, ...getTalentIdsAll()])].filter((other) => other !== id);
 }
 
-const sheets = {
+const sheets: Record<string, (id: TalentId) => Promise<Pictures>> = {
 	async donors(id) {
-		const rendered = {};
+		const rendered: Pictures = {};
 		const tiles = [shrink(await createPortrait(id, id, portraitSize), 620, `${id} (original)`)];
 		for (const donor of donors.filter((donor) => donor !== id)) {
 			const portrait = await createPortrait(donor, id, portraitSize);
@@ -106,13 +116,13 @@ const sheets = {
 	},
 };
 
-async function renderApproved() {
-	const tiles = [];
+async function renderApproved(): Promise<Pictures> {
+	const tiles: HTMLCanvasElement[] = [];
 	for (const id of approvedIds) tiles.push(cutFace(await createPortrait(id, id, portraitSize), id, id));
 	return {approved: createSheet(tiles, 5)};
 }
 
-async function renderPair(id1, id2, part) {
+async function renderPair(id1: TalentId, id2: TalentId, part?: string): Promise<Pictures> {
 	const portrait = await createPortrait(id1, id2, portraitSize);
 	if (!part) return {[`${id1}_${id2}`]: portrait};
 	const [x, y, width, height, zoom = 4] = part.split(",").map(Number);
@@ -122,14 +132,14 @@ async function renderPair(id1, id2, part) {
 	return {[`${id1}_${id2}_${part.replaceAll(",", "-")}`]: canvas};
 }
 
-/** Renders one of the pictures that render-fusions.js lists. Returns canvases by file name. */
-export async function render(picture) {
+/** Renders one of the pictures that render-fusions.js lists. */
+export async function render(picture: string): Promise<Pictures> {
 	if (picture === "approved") return renderApproved();
 	const [names, part] = picture.split("@");
 	const [first, id] = names.split(":");
-	const sheet = Object.hasOwn(sheets, first) ? sheets[first] : undefined;
-	for (const name of sheet ? [id] : [first, id]) {
-		if (!getTalentIdsAll().includes(name)) throw new Error(`Unknown talent or picture in "${picture}"`);
+	if (isTalentId(id)) {
+		if (Object.hasOwn(sheets, first)) return sheets[first](id);
+		if (isTalentId(first)) return renderPair(first, id, part);
 	}
-	return sheet ? sheet(id) : renderPair(first, id, part);
+	throw new Error(`Unknown talent or picture in "${picture}"`);
 }
