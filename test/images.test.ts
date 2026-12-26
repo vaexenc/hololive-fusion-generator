@@ -1,0 +1,20 @@
+import {describe, expect, it} from "vitest";
+import {getImageNames} from "../src/lib/images.ts";
+import {getTalentIdsAll} from "../src/lib/talent.ts";
+
+/** The files in static/images/talents/, as "<id>/<name>". */
+const files = Object.keys(import.meta.glob("/static/images/talents/*/*.webp")).map((path) =>
+	path.replace("/static/images/talents/", "").replace(".webp", ""),
+);
+
+describe("getImageNames()", () => {
+	it.each(getTalentIdsAll())("lists exactly the files of '%s'", (id) => {
+		const names = files.filter((file) => file.startsWith(`${id}/`)).map((file) => file.slice(id.length + 1));
+		expect(names.sort()).toEqual(getImageNames(id).sort());
+	});
+
+	it("covers every folder", () => {
+		const folders = new Set(files.map((file) => file.split("/")[0]));
+		expect([...folders].sort()).toEqual(getTalentIdsAll().sort());
+	});
+});

@@ -151,7 +151,7 @@ Entries are TypeScript object literals, formatted with oxfmt like the rest of th
 
 Where the entry sits in `talents.ts` sets its place in the dropdown and in up/down cycling. The order is by branch (Japan, DEV_IS, Indonesia, English), then roughly by generation.
 
-`enabled: false` keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator still checks disabled talents, so it reports their missing images.
+`enabled: false` keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator and the tests still check disabled talents, so they report their missing images.
 
 The examples below are Gura's values.
 
@@ -291,7 +291,7 @@ A remake replaces the art of an existing talent, for example with a larger image
 ## Verifying
 
 1. `python scripts/validate-talent.py <id>` checks the entry against the files: missing or extra files, sizes, channels, matching sizes within a feature, grayscale masks, required fields. It needs Pillow and Node 24. Errors are real problems; warnings are judgment calls.
-2. `pnpm test`.
+2. `pnpm test`. It also checks that the image files of every talent are exactly those its entry needs.
 3. `pnpm dev` (Vite dev server, port 45346) and look at:
    - `?f=<id>&s=<id>`: the original portrait
    - `?f=<id>&s=<other>` with several others: the new talent's features and colors on other bodies
@@ -324,7 +324,7 @@ Run these checks before committing a new talent or a mask repair. **Check covera
 
 ## Pitfalls
 
-- **A missing image only shows in the console.** A 404 (a typo in a filename, a mask entry or `has*` flag without its file) stops the fusion from drawing. The loading indicator stays up, and the console says "Could not load" with the URL. Run the validator.
+- **A missing image only shows in the console.** A 404 (a typo in a filename, a mask entry or `has*` flag without its file) stops the fusion from drawing. The loading indicator stays up, and the console says "Could not load" with the URL. The validator and `pnpm test` find such files. [src/lib/images.ts](../src/lib/images.ts) works out which files an entry needs.
 - **Tilted heads use rotated coordinates.** See [Tilted heads](#tilted-heads).
 - **Feature files must match in size.** `draw.ts` throws if a talent's mouth files, its nose files or its two eye files differ in size, or if its masks differ in size from `base`.
 - **Eyes are placed by their inner corner**, the `xRight` side of the image, not by the image's center.

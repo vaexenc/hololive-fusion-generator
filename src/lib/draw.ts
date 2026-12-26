@@ -1,14 +1,7 @@
 import type {TalentId} from "../data/talents.ts";
+import {getBodyImages, getFeatureImages, type MouthImage, type NoseImage} from "./images.ts";
 import type {TalentPair} from "./selection.ts";
-import {
-	getTalentById,
-	getTalentImageUrl,
-	paletteTypes,
-	type DrawSecond,
-	type Mask,
-	type Palette,
-	type PaletteType,
-} from "./talent.ts";
+import {getTalentById, getTalentImageUrl, type DrawSecond, type Mask, type Palette} from "./talent.ts";
 import {applyMask, createRamp} from "./tonal.ts";
 
 type Side = "left" | "right";
@@ -73,44 +66,31 @@ function getEyeSides({eyes: {sides}}: DrawSecond): Side[] {
 	return sides === "both" ? ["left", "right"] : [sides];
 }
 
-/** The recolor masks of a talent's body, in drawing order. */
-function getMasks(id: TalentId): {type: PaletteType; i: number; mask: Mask; url: string}[] {
-	const {masks} = getTalentById(id).second;
-	return paletteTypes.flatMap((type) =>
-		(masks[type] ?? []).map((mask, i) => ({type, i, mask, url: getTalentImageUrl(id, `${type}-${i}`)})),
-	);
-}
+const blends: Record<MouthImage | NoseImage, GlobalCompositeOperation> = {
+	"mouth-blend-sub": "difference",
+	"mouth-blend-add": "lighter",
+	"mouth-cutout": "source-over",
+	"nose-add": "lighter",
+	"nose-sub": "difference",
+};
 
 /** Plans the fusion of id1's features onto id2's body. */
 function planFusion(id1: TalentId, id2: TalentId): FusionPlan {
-	const {first} = getTalentById(id1);
-	const {second} = getTalentById(id2);
-	const plan: FusionPlan = {
-		base: getTalentImageUrl(id2, second.reuseBase ? "base" : "tonal-base"),
-		mouth: [],
-		nose: [],
-		eyes: [],
-		masks: [],
+	const {mouth, nose, eyes} = getFeatureImages(id1);
+	const {base, masks} = getBodyImages(id2);
+	const {palettes} = getTalentById(id1).first;
+	const planLayer = (name: MouthImage | NoseImage) => ({url: getTalentImageUrl(id1, name), blend: blends[name]});
+	return {
+		base: getTalentImageUrl(id2, base),
+		mouth: mouth.map(planLayer),
+		nose: nose.map(planLayer),
+		eyes: getEyeSides(getTalentById(id2).second).map((side) => ({side, url: getTalentImageUrl(id1, eyes[side])})),
+		masks: masks.map(({name, type, i, mask}) => ({
+			url: getTalentImageUrl(id2, name),
+			mask,
+			palette: mask.palette ?? palettes[type][i % palettes[type].length],
+		})),
 	};
-
-	if (first.mouth.hasSub) plan.mouth.push({url: getTalentImageUrl(id1, "mouth-blend-sub"), blend: "difference"});
-	if (first.mouth.hasAdd) plan.mouth.push({url: getTalentImageUrl(id1, "mouth-blend-add"), blend: "lighter"});
-	if (first.mouth.hasCutout) plan.mouth.push({url: getTalentImageUrl(id1, "mouth-cutout"), blend: "source-over"});
-
-	if (first.nose.hasAdd) plan.nose.push({url: getTalentImageUrl(id1, "nose-add"), blend: "lighter"});
-	plan.nose.push({url: getTalentImageUrl(id1, "nose-sub"), blend: "difference"});
-
-	for (const side of getEyeSides(second)) {
-		const file = first.eyes.areDifferent && side === "right" ? "eye-right" : "eye-left";
-		plan.eyes.push({side, url: getTalentImageUrl(id1, file)});
-	}
-
-	for (const {type, i, mask, url} of getMasks(id2)) {
-		const palettes = first.palettes[type];
-		plan.masks.push({url, mask, palette: mask.palette ?? palettes[i % palettes.length]});
-	}
-
-	return plan;
 }
 
 function getPlanUrls({base, mouth, nose, eyes, masks}: FusionPlan): string[] {
@@ -223,8 +203,11 @@ async function drawOriginalTalent(id: TalentId): Promise<HTMLCanvasElement> {
 async function drawHappyOriginal(id: TalentId): Promise<HTMLCanvasElement> {
 	const {second} = getTalentById(id);
 	const {faceCenterX, rotation = 0, eyes, nose, mouth} = second;
-	const urls = [getTalentImageUrl(id, "base"), ...getMasks(id).map(({url}) => url)];
-	const [canvas, base, ...masks] = await Promise.all([drawOriginalTalent(id), ...urls.map(loadImage)]);
+	const names = ["base", ...getBodyImages(id).masks.map(({name}) => name)];
+	const [canvas, base, ...masks] = await Promise.all([
+		drawOriginalTalent(id),
+		...names.map((name) => loadImage(getTalentImageUrl(id, name))),
+	]);
 	const ctx = get2d(canvas);
 	const {width, height} = canvas;
 
