@@ -247,7 +247,6 @@ node scripts/print-names.ts gura
 This needs Node 24 or later, which runs TypeScript directly. Without an id it prints every pair. Check the output for:
 
 - **Doubled pieces.** Two names that start the same way trigger rule 2, which repeats that start. These are fine and stay: "Shirashiranui" (Fubuki + Flare), "Takatakanashi" (Lui + Kiara), "Kanakanata" (Kanade + Kanata). Suisei and Moona got `customNames.ts` entries instead: "Machinova Suina" and "Novamachi Moosei", made from the ends of the two surnames.
-- **Unfortunate words.** They stay unless someone asks for an override.
 - **Fusions that don't fuse.** If the other name already starts with A's `Before`, the fusion gives that name back unchanged. Aqua's `firstBefore` was "a", so Aqua + Aki gave "Aki"; with "aqu" it gives "Aquki".
 
 ### Single names
