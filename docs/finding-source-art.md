@@ -65,5 +65,5 @@ The origin of the others wasn't recorded. Korone's art was only 1000×1000 with 
 - Measure head size in a native-resolution crop. Thumbnails mislead: Aki was first estimated at 360 px and is about 440 px, and Moona's 1261×4096 file was wrongly rejected because it looked small as a thumbnail.
 - Tall, narrow full-body files (about 1250×4096) usually pass. Files around 2800 px tall are close to the bar.
 - Designer reference sheets pass when they are tall enough: Risu's (2840 px tall) and IRyS's (3728) do, while sheets around 1300–1800 px tall (ReGLOSS, ASOBI★MAWARI-TAI!, Justice on X) do not.
-- `pr-img_02` is a neutral front view for most talents. An earlier note that Gigi, Cecilia, Raora, Riona and Niko had no neutral front view was wrong; it came from looking only at `pr-img_01`.
+- `pr-img_02` is a neutral front view for most talents, even where `pr-img_01` isn't, as with Gigi, Cecilia, Raora, Riona and Niko. Check both before ruling out the official images.
 - Danbooru's "official art" tag mostly finds birthday, album and event art. Large default-outfit design art is rare outside the old official site, designers' sheets and talents' own debut posts.
