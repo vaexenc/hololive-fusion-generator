@@ -1,4 +1,4 @@
-// The part of render-fusions.js that runs in the browser.
+// The part of render-fusions.ts that runs in the browser.
 import type {TalentId} from "../src/data/talents.ts";
 import {createPortrait, drawFused, paintPortrait, portraitSize} from "../src/lib/draw.ts";
 import {getTalentById, getTalentIdsAll, isTalentId} from "../src/lib/talent.ts";
@@ -132,7 +132,7 @@ async function renderPair(id1: TalentId, id2: TalentId, part?: string): Promise<
 	return {[`${id1}_${id2}_${part.replaceAll(",", "-")}`]: canvas};
 }
 
-/** Renders one of the pictures that render-fusions.js lists. */
+/** Renders one of the pictures that render-fusions.ts lists. */
 export async function render(picture: string): Promise<Pictures> {
 	if (picture === "approved") return renderApproved();
 	const [names, part] = picture.split("@");
