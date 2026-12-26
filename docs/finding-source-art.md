@@ -16,7 +16,7 @@ Graduated and affiliate talents are included.
 - **Pose.** Only a regular, neutral front view is usable. Dynamic poses, tilted heads, three-quarter views and hands on the face are all rejected.
 - **Outfit.** Use the debut outfit, in its current version. Some defaults were redrawn, for example IRyS (IRyS 2.0), Flare (the chest cutout was removed) and Nene. Kaela's current default is the one on her official `pr-img_02`. The official talent page is the reference for the current version: `pr-img_01` is usually the default outfit, and `pr-img_02` is usually the same outfit as a neutral front view.
 - **Official art only.** Fan art is not acceptable. Art by the talent's designer, the official site, official accounts and press releases counts.
-- **Enlarged images.** The official `pr-img_02` files have heads of about 250–300 px. Enlarge them 4× with an image upscaler, then scale a square of 2000–2640 px from the 8000×8000 result down to 1000×1000. Upscalers damage small details, so compare the result with the official image. Prefer a larger original where one exists.
+- **Enlarged images.** The official `pr-img_02` files have heads of about 250–300 px. Enlarge them with an image upscaler until the square you crop is at least 2000 px wide, the size of the [detail image](adding-a-talent.md#making-the-layers), then scale the square down to 1000×1000. The existing portraits used 4×, which gave squares of 2000–2640 px, but other factors work too. Upscalers damage small details, so compare the result with the official image. Prefer a larger original where one exists.
 - **Format.** A transparent PNG is preferred. A white or plain background is acceptable.
 
 ## Where the current portraits come from
