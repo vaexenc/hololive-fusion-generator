@@ -82,18 +82,18 @@ export async function drawFused(
 	const plan = planFusion(id1, id2);
 	const images = await loadImages(getPlanUrls(plan));
 	const withImage = <T extends {url: string}>(part: T): Loaded<T> => ({...part, image: images.get(part.url)!});
-	const base = images.get(plan.base)!;
+	const tonalBase = images.get(plan.tonalBase)!;
 	const mouth = plan.mouth.map(withImage);
 	const nose = plan.nose.map(withImage);
 	const eyes = plan.eyes.map(withImage);
 	const masks = plan.masks.map(withImage);
-	assertImagesAreSameSize([base, ...masks.map(({image}) => image)]);
+	assertImagesAreSameSize([tonalBase, ...masks.map(({image}) => image)]);
 	for (const feature of [mouth, nose, eyes]) assertImagesAreSameSize(feature.map(({image}) => image));
 
-	const {width, height} = base;
+	const {width, height} = tonalBase;
 	const canvas = createCanvas(width, height);
 	const ctx = get2d(canvas);
-	ctx.drawImage(base, 0, 0);
+	ctx.drawImage(tonalBase, 0, 0);
 	ctx.imageSmoothingQuality = "high";
 
 	ctx.save();

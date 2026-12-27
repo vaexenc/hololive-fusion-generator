@@ -38,7 +38,7 @@ export function createRamp({levels = standardLevels, highlightLimit = 1}: Mask, 
 export function applyMask(pixels: Pixels, mask: ArrayLike<number>, ramp: Uint8ClampedArray): void {
 	for (let i = 0; i < pixels.length; i += 4) {
 		if (!mask[i + 3] || !pixels[i + 3]) continue;
-		// At the silhouette the base already carries the edge transparency.
+		// At the silhouette the tonal base already carries the edge transparency.
 		const coverage = Math.min(1, mask[i + 3] / pixels[i + 3]);
 		const r = mask[i];
 		const g = mask[i + 1];

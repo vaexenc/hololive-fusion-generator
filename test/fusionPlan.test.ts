@@ -4,9 +4,9 @@ import {getTalentById} from "../src/lib/talent.ts";
 
 describe("planFusion()", () => {
 	it("takes the features from the first talent and the body from the second", () => {
-		const {base, mouth, nose, eyes, masks} = planFusion("kiara", "gura");
+		const {tonalBase, mouth, nose, eyes, masks} = planFusion("kiara", "gura");
 		for (const {url} of [...mouth, ...nose, ...eyes]) expect(url).toMatch(/^\/images\/talents\/kiara\//);
-		expect(base).toBe("/images/talents/gura/tonal-base.webp");
+		expect(tonalBase).toBe("/images/talents/gura/tonal-base.webp");
 		for (const {url} of masks) expect(url).toMatch(/^\/images\/talents\/gura\/(hair|body)-\d\.webp$/);
 	});
 
@@ -30,6 +30,6 @@ describe("getPlanUrls()", () => {
 		const plan = planFusion("kiara", "gura");
 		const {length} = [...plan.mouth, ...plan.nose, ...plan.eyes, ...plan.masks];
 		expect(getPlanUrls(plan)).toHaveLength(1 + length);
-		expect(getPlanUrls(plan)).toContain(plan.base);
+		expect(getPlanUrls(plan)).toContain(plan.tonalBase);
 	});
 });

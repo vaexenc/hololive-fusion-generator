@@ -27,7 +27,7 @@ export interface FeatureImages {
 }
 
 export interface BodyImages {
-	base: "tonal-base";
+	tonalBase: "tonal-base";
 	/** In drawing order. */
 	masks: {name: MaskImage; type: PaletteType; i: number; mask: Mask}[];
 }
@@ -52,7 +52,7 @@ export function getFeatureImages(id: TalentId): FeatureImages {
 export function getBodyImages(id: TalentId): BodyImages {
 	const {masks} = getTalentById(id).second;
 	return {
-		base: "tonal-base",
+		tonalBase: "tonal-base",
 		masks: paletteTypes.flatMap((type) =>
 			(masks[type] ?? []).map((mask, i) => ({name: `${type}-${i}` as const, type, i, mask})),
 		),
@@ -62,8 +62,8 @@ export function getBodyImages(id: TalentId): BodyImages {
 /** Every image that a talent has to have. */
 export function getImageNames(id: TalentId): TalentImage[] {
 	const {mouth, nose, eyes} = getFeatureImages(id);
-	const {base, masks} = getBodyImages(id);
-	const names: TalentImage[] = ["original", "base", "medium", "small", base, ...masks.map(({name}) => name)];
+	const {tonalBase, masks} = getBodyImages(id);
+	const names: TalentImage[] = ["original", "base", "medium", "small", tonalBase, ...masks.map(({name}) => name)];
 	return [...new Set([...names, ...mouth, ...nose, eyes.left, eyes.right])];
 }
 

@@ -11,7 +11,7 @@ export interface FeatureLayer {
 
 /** The images that a fusion draws. The layers of a feature are in drawing order, as their blending doesn't commute. */
 export interface FusionPlan {
-	base: string;
+	tonalBase: string;
 	mouth: FeatureLayer[];
 	nose: FeatureLayer[];
 	/** One for each side of the face that shows an eye. */
@@ -31,11 +31,11 @@ const blends: Record<MouthImage | NoseImage, GlobalCompositeOperation> = {
 /** Plans the fusion of id1's features onto id2's body. */
 export function planFusion(id1: TalentId, id2: TalentId): FusionPlan {
 	const {mouth, nose, eyes} = getFeatureImages(id1);
-	const {base, masks} = getBodyImages(id2);
+	const {tonalBase, masks} = getBodyImages(id2);
 	const {palettes} = getTalentById(id1).first;
 	const planLayer = (name: MouthImage | NoseImage) => ({url: getTalentImageUrl(id1, name), blend: blends[name]});
 	return {
-		base: getTalentImageUrl(id2, base),
+		tonalBase: getTalentImageUrl(id2, tonalBase),
 		mouth: mouth.map(planLayer),
 		nose: nose.map(planLayer),
 		eyes: getEyeSides(getTalentById(id2).second).map((side) => ({side, url: getTalentImageUrl(id1, eyes[side])})),
@@ -47,6 +47,6 @@ export function planFusion(id1: TalentId, id2: TalentId): FusionPlan {
 	};
 }
 
-export function getPlanUrls({base, mouth, nose, eyes, masks}: FusionPlan): string[] {
-	return [base, ...[...mouth, ...nose, ...eyes, ...masks].map(({url}) => url)];
+export function getPlanUrls({tonalBase, mouth, nose, eyes, masks}: FusionPlan): string[] {
+	return [tonalBase, ...[...mouth, ...nose, ...eyes, ...masks].map(({url}) => url)];
 }

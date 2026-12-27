@@ -112,7 +112,7 @@ Save `tonal-base` losslessly and masks at quality 97, with RGB 0 where alpha is 
 
 ### Recolor masks
 
-- A mask covers one region (main hair, a hair streak, a jacket, a ribbon). Opaque pixels replace `base` there.
+- A mask covers one region (main hair, a hair streak, a jacket, a ribbon). Opaque pixels replace `tonal-base` there.
 - Masks are grayscale. Their gray values supply the shading, and `levels` are measured on them.
 - When B is the body, B's mask *i* of a kind gets A's palette *i* of that kind, wrapping around if A has fewer palettes. Order masks and palettes from most to least important: `hair-0` is the main hair, `hair-1` a secondary color, and so on.
 - Make each mask fit the standard levels, `[0, 45, 91, 128, 166, 210, 255]`, so that it needs no `levels`. Put its main tone at the 4th one: the median gray of its opaque pixels should be about 120 to 135. The main color of each palette belongs at the 4th step too. Otherwise colors come out too dark or too pale on fusions.
@@ -325,5 +325,5 @@ Run these checks before committing a new talent or a mask repair. **Check covera
 
 - **Only the console names a missing image.** A 404 (a typo in a filename, a mask entry, mouth layer or flag without its file) stops the fusion from drawing. The portrait shows a "Try again" button, and the console says "Could not load" with the URL. The validator and `pnpm test` find such files. [src/lib/talentImages.ts](../src/lib/talentImages.ts) works out which files an entry needs.
 - **Tilted heads use rotated coordinates.** See [Tilted heads](#tilted-heads).
-- **Feature files must match in size.** `draw.ts` throws if a talent's mouth files, its nose files or its two eye files differ in size, or if its masks differ in size from `base`.
+- **Feature files must match in size.** `draw.ts` throws if a talent's mouth files, its nose files or its two eye files differ in size, or if its masks differ in size from `tonal-base`.
 - **Eyes are placed by their inner corner**, the `xRight` side of the image, not by the image's center.
