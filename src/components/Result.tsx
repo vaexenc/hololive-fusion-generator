@@ -91,7 +91,7 @@ export function Result({pair, onSwap, onRandom}: ResultProps) {
 				{/* The loading indicator only follows if loading takes long enough to notice. */}
 				<div
 					aria-hidden
-					className={`pointer-events-none absolute inset-0 bg-[url(/images/loading-indicator.webp)] bg-size-[40%] bg-center bg-no-repeat ${isLoading ? "opacity-100 transition-opacity delay-200 starting:opacity-0" : "opacity-0"}`}
+					className={`pointer-events-none absolute inset-0 bg-[url(/images/loading-indicator.webp)] bg-size-[40%] bg-center bg-no-repeat ${isLoading ? "opacity-100 transition-opacity delay-500 starting:opacity-0" : "opacity-0"}`}
 				/>
 				{isDrawn && <Headpat pair={pair} canvasSize={canvasSize} />}
 				{!isDrawn && hasFailed && (
