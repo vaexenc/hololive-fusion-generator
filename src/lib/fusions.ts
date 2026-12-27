@@ -1,9 +1,9 @@
 // The fusions as the app shows them: drawn when they are needed, and kept for a while.
 import type {TalentId} from "../data/talents.ts";
-import {createImage} from "./canvas.ts";
 import {drawFused, drawOriginal} from "./draw.ts";
 import {drawHappyFused, drawHappyOriginal} from "./drawHappy.ts";
 import {getPlanUrls, planFusion} from "./fusionPlan.ts";
+import {createImage} from "./loadImages.ts";
 import {getPairKey, type TalentPair} from "./selection.ts";
 import {getTalentById, type Talent} from "./talent.ts";
 import {getTalentImageUrl} from "./talentImages.ts";

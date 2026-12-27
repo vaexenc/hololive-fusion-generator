@@ -5,7 +5,7 @@ import {InfoPanel} from "./components/InfoPanel.tsx";
 import {Result} from "./components/Result.tsx";
 import {TalentSelect} from "./components/TalentSelect.tsx";
 import type {TalentId} from "./data/talents.ts";
-import {keepImages} from "./lib/canvas.ts";
+import {keepImages} from "./lib/loadImages.ts";
 import {randomizeBoth, randomizeOne, talentIds, updatePairParams, type Side, type TalentPair} from "./lib/selection.ts";
 import {getTalentImageUrl} from "./lib/talentImages.ts";
 

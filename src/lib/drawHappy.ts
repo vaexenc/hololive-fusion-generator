@@ -1,8 +1,9 @@
 // Portraits with closed, smiling eyes, for headpats.
 import type {TalentId} from "../data/talents.ts";
-import {createCanvas, get2d, loadImage} from "./canvas.ts";
+import {createCanvas, get2d} from "./canvas.ts";
 import {drawFused, drawOriginal, type DrawEyes} from "./draw.ts";
 import {forEachEye, turnToFace} from "./face.ts";
+import {loadImage} from "./loadImages.ts";
 import {getTalentById} from "./talent.ts";
 import {getBodyImages, getTalentImageUrl, type TalentImage} from "./talentImages.ts";
 
