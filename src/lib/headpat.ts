@@ -1,11 +1,6 @@
+import {getPointOnPortrait, rotate, type Point} from "./face.ts";
 import type {DrawSecond} from "./talent.ts";
-import {clamp, degToRad} from "./util.ts";
-
-/** A position on a portrait, in fractions of its size. */
-export interface Point {
-	x: number;
-	y: number;
-}
+import {clamp} from "./util.ts";
 
 /** Where the head is on a portrait. Lengths are fractions of the portrait's size. */
 export interface Head {
@@ -17,24 +12,15 @@ export interface Head {
 	area: Point & {radiusX: number; radiusY: number};
 }
 
-function rotate({x, y}: Point, degrees: number): Point {
-	const angle = degToRad(degrees);
-	return {x: x * Math.cos(angle) - y * Math.sin(angle), y: x * Math.sin(angle) + y * Math.cos(angle)};
-}
-
 /** How far the eyes are below the middle of the head's area, in multiples of the head's unit. */
 const eyeLevel = 1.9;
 
 /** Finds the head from the face positions of the talent who lends the body. */
-export function getHead({faceCenterX, rotation = 0, eyes, mouth}: DrawSecond): Head {
+export function getHead(second: DrawSecond): Head {
+	const {faceCenterX, rotation = 0, eyes, mouth} = second;
 	const unit = mouth.y - eyes.y;
-	// Face positions are in a frame that is rotated around the portrait's top-left corner.
-	const onCenterLine = (y: number) => rotate({x: faceCenterX, y}, rotation);
-	return {
-		unit,
-		tilt: rotation,
-		area: {...onCenterLine(eyes.y - eyeLevel * unit), radiusX: 1.9 * unit, radiusY: 1.4 * unit},
-	};
+	const middle = getPointOnPortrait({x: faceCenterX, y: eyes.y - eyeLevel * unit}, second);
+	return {unit, tilt: rotation, area: {...middle, radiusX: 1.9 * unit, radiusY: 1.4 * unit}};
 }
 
 /** Where a point is from the middle of the head's area, as if the head was upright. */

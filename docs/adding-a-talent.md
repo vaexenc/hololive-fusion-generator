@@ -234,7 +234,7 @@ x = X·cos θ + Y·sin θ
 y = −X·sin θ + Y·cos θ
 ```
 
-Then divide by 1000. Check: Sora's mouth is at about (484.5, 517) on the image; with θ = −10.71° that gives (380, 598), which matches her `faceCenterX` 0.38 and `mouth.y` 0.598.
+Then divide by 1000. Check: Sora's mouth is at about (484.5, 517) on the image; with θ = −10.71° that gives (380, 598), which matches her `faceCenterX` 0.38 and `mouth.y` 0.598. In the code, [src/lib/face.ts](../src/lib/face.ts) turns between the two.
 
 ## Names
 

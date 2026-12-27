@@ -1,5 +1,6 @@
 import {describe, expect, test} from "vitest";
-import {getContact, getHead, getPush, getVisibility, HeadpatMotion, type Point} from "../src/lib/headpat.ts";
+import type {Point} from "../src/lib/face.ts";
+import {getContact, getHead, getPush, getVisibility, HeadpatMotion} from "../src/lib/headpat.ts";
 import {getTalentById, getTalentIdsEnabled} from "../src/lib/talent.ts";
 
 const head = getHead(getTalentById("gura").second);

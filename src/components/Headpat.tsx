@@ -1,7 +1,8 @@
 import HeartIcon from "@material-design-icons/svg/outlined/favorite.svg?react";
 import {useEffect, useRef, useState, type PointerEvent} from "react";
 import {createPortrait, getFusion} from "../lib/draw.ts";
-import {drawDented, getHead, HeadpatMotion, type Point} from "../lib/headpat.ts";
+import type {Point} from "../lib/face.ts";
+import {drawDented, getHead, HeadpatMotion} from "../lib/headpat.ts";
 import type {TalentPair} from "../lib/selection.ts";
 import {getTalentById} from "../lib/talent.ts";
 import {clamp} from "../lib/util.ts";

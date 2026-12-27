@@ -5,7 +5,7 @@ A static web page that combines two Hololive talents into one name and portrait,
 ## Commands
 
 - `pnpm dev`: Vite dev server on all interfaces, on port 45346. Check drawing changes here. `?edit` in the URL opens the talent editor.
-- `pnpm test`: Vitest. Covers `src/lib/` (names, talent lookup, talent search, picking talents, tonal ramps, headpats, util) and the talent editor's change list, and checks every talent's data and that it has exactly the image files it needs; nothing tests drawing.
+- `pnpm test`: Vitest. Covers `src/lib/` (names, talent lookup, talent search, picking talents, tonal ramps, face positions, headpats, util) and the talent editor's change list, and checks every talent's data and that it has exactly the image files it needs; nothing tests drawing.
 - `pnpm lint`: Oxlint.
 - `pnpm fmt`: formats with oxfmt (`.oxfmtrc.json`). `pnpm fmt:check` only reports. On Windows it can fail after a merge or cherry-pick because of CRLF line endings; `pnpm fmt` fixes that without changing the content.
 - `pnpm build`: type-checks with `tsc -b`, then builds into `dist/` (gitignored). `static/CNAME` is copied along.
@@ -22,6 +22,7 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 - `src/data/customNames.ts`: name overrides for specific pairs, keyed `"<idA> <idB>"`.
 - `src/lib/draw.ts`: canvas drawing (layering, blending). Builds fusions at 1000×1000, then scales them to the screen pixels the canvas covers. Keeps the last few fusions and prefetches the layers of the pairs one arrow press away.
 - `src/lib/images.ts`: works out the image file names of a talent from its data, and builds their URLs. The drawing code, the image test and the validator use it. The `TalentImage` type has every possible name, so `tsc` rejects a misspelled one.
+- `src/lib/face.ts`: turns between the portrait and the rotated frame that the `second` face positions of a tilted head are in. Everything that uses those positions goes through it.
 - `src/lib/headpat.ts`, `src/components/Headpat.tsx`: headpats, by rubbing the head on the portrait. The head's place comes from the body's `second` face positions, so talents need no data for it. `draw.ts` draws the closed eyes.
 - `src/lib/`: plain TypeScript with no React (names, talents, talent search, selection logic, backgrounds, headpats). Node 24 can import these directly, e.g. `node -e "import('./src/lib/name.ts').then(...)"`, except `background.ts` and `backgroundImages.ts`, which need Vite.
 - `src/dev/`: the talent editor, dev only (`?edit`; the build leaves it out). Sliders for the positions of the talents on screen, which change the talent objects in place and redraw. The changes stay in localStorage and are copied as `<id>.<path>: old -> new` lines for `talents.ts`. [docs/adding-a-talent.md](docs/adding-a-talent.md#measuring) explains its use.

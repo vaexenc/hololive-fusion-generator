@@ -1,8 +1,8 @@
 // The part of main.ts that runs in the browser.
 import type {TalentId} from "../../src/data/talents.ts";
 import {createPortrait, drawFused, paintPortrait, portraitSize} from "../../src/lib/draw.ts";
+import {turnUpright} from "../../src/lib/face.ts";
 import {getTalentById, getTalentIdsAll, isTalentId} from "../../src/lib/talent.ts";
-import {degToRad} from "../../src/lib/util.ts";
 import {approvedIds, chins} from "../faces.ts";
 import type {PageScript} from "./types.ts";
 
@@ -37,7 +37,8 @@ function cutFace(
 	width = 300,
 	height = 260,
 ): HTMLCanvasElement {
-	const {faceCenterX, rotation = 0, eyes} = getTalentById(bodyId).second;
+	const {second} = getTalentById(bodyId);
+	const {faceCenterX, eyes} = second;
 	const faceHeight = (chins[bodyId] - eyes.y) * portrait.height;
 	const scale = height / (faceHeight * 2);
 	const {canvas, ctx} = createCanvas(width, height);
@@ -45,9 +46,8 @@ function cutFace(
 	ctx.fillRect(0, 0, width, height);
 	ctx.translate(width / 2, height / 2);
 	ctx.scale(scale, scale);
-	// Face positions are in a frame that is rotated around the portrait's top-left corner.
 	ctx.translate(-faceCenterX * portrait.width, -eyes.y * portrait.height - faceHeight * 0.42);
-	ctx.rotate(degToRad(-rotation));
+	turnUpright(ctx, second);
 	ctx.drawImage(portrait, 0, 0);
 	ctx.resetTransform();
 	drawLabel(ctx, label);

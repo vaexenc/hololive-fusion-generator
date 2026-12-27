@@ -1,4 +1,5 @@
 import type {TalentId} from "../data/talents.ts";
+import {turnToFace} from "./face.ts";
 import {
 	getBodyImages,
 	getFeatureImages,
@@ -10,7 +11,6 @@ import {
 import type {TalentPair} from "./selection.ts";
 import {getTalentById, type DrawSecond, type Mask, type Palette} from "./talent.ts";
 import {applyMask, createRamp} from "./tonal.ts";
-import {degToRad} from "./util.ts";
 
 type Side = "left" | "right";
 
@@ -199,7 +199,7 @@ async function drawOriginalTalent(id: TalentId): Promise<HTMLCanvasElement> {
 /** Draws the talent's original portrait with happy eyes. Recoloring it like a fusion would shift its colors. */
 async function drawHappyOriginal(id: TalentId): Promise<HTMLCanvasElement> {
 	const {second} = getTalentById(id);
-	const {faceCenterX, rotation = 0, eyes, nose, mouth} = second;
+	const {faceCenterX, eyes, nose, mouth} = second;
 	const names: TalentImage[] = ["base", ...getBodyImages(id).masks.map(({name}) => name)];
 	const [canvas, base, ...masks] = await Promise.all([
 		drawOriginalTalent(id),
@@ -213,7 +213,7 @@ async function drawHappyOriginal(id: TalentId): Promise<HTMLCanvasElement> {
 	const noseSide = width * eyes.faceCenterXToEyeDistance * 0.6;
 	const bottom = (height * (nose.y + mouth.y)) / 2;
 	ctx.save();
-	ctx.rotate(degToRad(rotation));
+	turnToFace(ctx, second);
 	ctx.beginPath();
 	ctx.rect(width * faceCenterX - noseSide, bottom, -width, -height);
 	ctx.rect(width * faceCenterX + noseSide, bottom, width, -height);
@@ -224,7 +224,7 @@ async function drawHappyOriginal(id: TalentId): Promise<HTMLCanvasElement> {
 
 	const eyeLayer = get2d(createCanvas(width, height));
 	eyeLayer.save();
-	eyeLayer.rotate(degToRad(rotation));
+	turnToFace(eyeLayer, second);
 	drawHappyEyes(eyeLayer, id, second);
 	eyeLayer.restore();
 	if (!second.areEyesOnTop) {
@@ -268,7 +268,7 @@ export async function drawFused(id1: TalentId, id2: TalentId, isHappy = false): 
 	};
 
 	ctx.save();
-	ctx.rotate(degToRad(second.rotation ?? 0));
+	turnToFace(ctx, second);
 	const faceCenterX = width * second.faceCenterX;
 	// The nose is scaled like the mouth.
 	const mouthScale = (width * second.mouth.width) / (mouth[0].image.width * first.mouth.width);
