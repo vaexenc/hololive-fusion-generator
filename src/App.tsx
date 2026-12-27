@@ -1,4 +1,4 @@
-import {lazy, Suspense, useEffect, useState} from "react";
+import {useEffect, useState, type ComponentType} from "react";
 import {Background} from "./components/Background.tsx";
 import {Header} from "./components/Header.tsx";
 import {InfoPanel} from "./components/InfoPanel.tsx";
@@ -9,17 +9,14 @@ import {keepImages} from "./lib/loadImages.ts";
 import {randomizeBoth, randomizeOne, talentIds, updatePairParams, type Side, type TalentPair} from "./lib/selection.ts";
 import {getTalentImageUrl} from "./lib/talentImages.ts";
 
-// The build leaves the editor out.
-const TalentEditor = import.meta.env.DEV ? lazy(() => import("./dev/TalentEditor.tsx")) : undefined;
-
 interface AppProps {
 	initialPair: TalentPair;
 	initialBackgroundIndex: number;
-	/** Shows the talent editor (`?edit`, dev only). */
-	isEditing: boolean;
+	/** The talent editor, if it is open. */
+	Editor?: ComponentType<{pair: TalentPair}>;
 }
 
-export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) {
+export function App({initialPair, initialBackgroundIndex, Editor}: AppProps) {
 	const [pair, setPair] = useState(initialPair);
 	const [backgroundIndex, setBackgroundIndex] = useState(initialBackgroundIndex);
 	const [isInfoOpen, setIsInfoOpen] = useState(false);
@@ -73,11 +70,7 @@ export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) 
 				backgroundIndex={backgroundIndex}
 				onBackgroundChange={setBackgroundIndex}
 			/>
-			{TalentEditor && isEditing && (
-				<Suspense>
-					<TalentEditor pair={pair} />
-				</Suspense>
-			)}
+			{Editor && <Editor pair={pair} />}
 		</>
 	);
 }

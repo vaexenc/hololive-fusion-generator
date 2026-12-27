@@ -31,7 +31,7 @@ interface TalentEditorProps {
 const buttonClasses =
 	"cursor-pointer rounded bg-neutral-800 px-2 py-1 text-white disabled:cursor-default disabled:opacity-40";
 
-export default function TalentEditor({pair}: TalentEditorProps) {
+export function TalentEditor({pair}: TalentEditorProps) {
 	const edits = useSyncExternalStore(subscribe, getEdits);
 	const [isCopied, setIsCopied] = useState(false);
 	const [fallbackText, setFallbackText] = useState("");
