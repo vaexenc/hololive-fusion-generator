@@ -1,7 +1,7 @@
 import {lazy, Suspense, useEffect, useState} from "react";
 import {Background} from "./components/Background.tsx";
 import {Header} from "./components/Header.tsx";
-import {InfoPanel, type InfoState} from "./components/InfoPanel.tsx";
+import {InfoPanel} from "./components/InfoPanel.tsx";
 import {Result} from "./components/Result.tsx";
 import {TalentSelect} from "./components/TalentSelect.tsx";
 import type {TalentId} from "./data/talents.ts";
@@ -20,7 +20,7 @@ interface AppProps {
 export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) {
 	const [pair, setPair] = useState(initialPair);
 	const [backgroundIndex, setBackgroundIndex] = useState(initialBackgroundIndex);
-	const [infoState, setInfoState] = useState<InfoState>("hidden");
+	const [isInfoOpen, setIsInfoOpen] = useState(false);
 
 	// Keeps the `f` and `s` URL parameters on the current picks. Browsers throw when the URL changes too often
 	// (Safari: 100 times in 30 seconds), so this waits until the picks settle.
@@ -51,7 +51,7 @@ export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) 
 	return (
 		<>
 			<Background backgroundIndex={backgroundIndex} />
-			<Header onInfoOpen={() => setInfoState("in")} />
+			<Header onInfoOpen={() => setIsInfoOpen(true)} />
 			<main className="flex w-full flex-wrap justify-around wide:absolute wide:inset-0 wide:m-auto wide:max-w-6xl wide:min-w-xl wide:flex-nowrap wide:items-center wide:justify-center">
 				{renderTalentSelect(0)}
 				<Result
@@ -62,8 +62,8 @@ export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) 
 				{renderTalentSelect(1)}
 			</main>
 			<InfoPanel
-				state={infoState}
-				onClose={() => setInfoState("out")}
+				isOpen={isInfoOpen}
+				onClose={() => setIsInfoOpen(false)}
 				backgroundIndex={backgroundIndex}
 				onBackgroundChange={setBackgroundIndex}
 			/>

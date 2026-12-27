@@ -13,21 +13,12 @@ import {
 } from "../lib/background.ts";
 import {talentIds} from "../lib/selection.ts";
 
-/** "hidden" until first opened; "out" plays the closing animation and stays hidden. */
-export type InfoState = "hidden" | "in" | "out";
-
 interface InfoPanelProps {
-	state: InfoState;
+	isOpen: boolean;
 	onClose: () => void;
 	backgroundIndex: number;
 	onBackgroundChange: (backgroundIndex: number) => void;
 }
-
-const stateClasses: Record<InfoState, string> = {
-	hidden: "select-none",
-	in: "animate-info-in",
-	out: "animate-info-out select-none",
-};
 
 // The ::after keeps the pressable area from shrinking with the button, which would lose clicks near its edge.
 const backgroundButtonClasses =
@@ -48,7 +39,7 @@ function Link(props: ComponentProps<"a">) {
 	return <a target="_blank" className="font-bold text-[#bf4076] hover:text-[#db6d9a]" {...props} />;
 }
 
-export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}: InfoPanelProps) {
+export function InfoPanel({isOpen, onClose, backgroundIndex, onBackgroundChange}: InfoPanelProps) {
 	const dialogRef = useRef<HTMLDialogElement>(null);
 	// Selecting text by dragging past the panel's edge ends in a click on the backdrop.
 	const pressedOnBackdrop = useRef(false);
@@ -57,8 +48,8 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 	// animation, and the browser hands focus back to the info button.
 	useEffect(() => {
 		const dialog = dialogRef.current!;
-		if (state === "in" && !dialog.open) dialog.showModal();
-		if (state !== "out" || !dialog.open) return;
+		if (isOpen && !dialog.open) dialog.showModal();
+		if (isOpen || !dialog.open) return;
 		let isCancelled = false;
 		void Promise.allSettled(dialog.getAnimations().map((animation) => animation.finished)).then(() => {
 			if (!isCancelled) dialog.close();
@@ -66,7 +57,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 		return () => {
 			isCancelled = true;
 		};
-	}, [state]);
+	}, [isOpen]);
 
 	// A background picked with prev/next is remembered across visits; a random one is not.
 	function stepBackground(step: 1 | -1) {
@@ -90,12 +81,12 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 				onClose();
 			}}
 			// The browser can still close it at once, e.g. on Escape pressed twice in a row.
-			onClose={() => state === "in" && onClose()}
+			onClose={onClose}
 			onPointerDown={(event) => {
 				pressedOnBackdrop.current = isOnBackdrop(event);
 			}}
 			onClick={(event) => pressedOnBackdrop.current && isOnBackdrop(event) && onClose()}
-			className={`fixed top-1/2 left-1/2 w-[80vw] rounded-[10px] bg-[whitesmoke] p-2.5 pt-9 text-[rgb(10%,10%,10%)] shadow-[0_0_7vmin_rgba(0,0,0,0.9)] [transform:translate(-50%,-50%)_scale(1)] backdrop:bg-transparent wide:h-[min(40rem,90vh)] wide:max-w-[60ch] ${stateClasses[state]}`}
+			className={`fixed top-1/2 left-1/2 w-[80vw] rounded-[10px] bg-[whitesmoke] p-2.5 pt-9 text-[rgb(10%,10%,10%)] shadow-[0_0_7vmin_rgba(0,0,0,0.9)] [transform:translate(-50%,-50%)_scale(1)] backdrop:bg-transparent wide:h-[min(40rem,90vh)] wide:max-w-[60ch] ${isOpen ? "animate-info-in" : "animate-info-out select-none"}`}
 		>
 			<div
 				aria-hidden
