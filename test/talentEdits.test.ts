@@ -1,25 +1,33 @@
-import {afterEach, describe, expect, it} from "vitest";
+import {afterEach, describe, expect, it, vi} from "vitest";
 import {talents} from "../src/data/talents.ts";
 import {
 	applyEdits,
+	countEdits,
 	firstFields,
 	formatChanges,
 	getEdits,
+	getResetValue,
 	resetEdits,
+	restoreEdits,
 	roundToStep,
 	secondFields,
 	setValue,
 	type Field,
 } from "../src/dev/talentEdits.ts";
-import {getTalentById} from "../src/lib/talent.ts";
+import {getTalentById, getTalentIdsAll} from "../src/lib/talent.ts";
 
 function getField(path: string): Field {
 	return [...firstFields, ...secondFields].find((field) => field.path === path)!;
 }
 
 afterEach(() => {
+	vi.unstubAllGlobals();
 	resetEdits();
 	applyEdits();
+});
+
+it.each([...firstFields, ...secondFields])("$path has a value or a default for every talent", (field) => {
+	for (const id of getTalentIdsAll()) expect(getResetValue(id, field)).toBeTypeOf("number");
 });
 
 describe("talent edits", () => {
@@ -48,6 +56,53 @@ describe("talent edits", () => {
 		setValue("sora", getField("first.mouth.x"), 0.5);
 		const lines = formatChanges(getEdits()).trim().split("\n");
 		expect(lines.slice(1).map((line) => line.split(":")[0])).toEqual(["sora.first.mouth.x", "gura.second.nose.y"]);
+	});
+});
+
+describe("countEdits", () => {
+	it("counts the changed fields of all talents", () => {
+		expect(countEdits(getEdits())).toBe(0);
+		setValue("gura", getField("second.nose.y"), 0.5);
+		setValue("gura", getField("first.mouth.x"), 0.5);
+		setValue("ame", getField("second.nose.y"), 0.5);
+		expect(countEdits(getEdits())).toBe(3);
+	});
+});
+
+describe("restoreEdits", () => {
+	/** Has localStorage hold only this value, whatever the key. */
+	function stubStored(value: string): void {
+		vi.stubGlobal("localStorage", {getItem: () => value, setItem() {}});
+	}
+
+	it("applies the changes that were kept", () => {
+		const setItem = vi.fn<(key: string, value: string) => void>();
+		vi.stubGlobal("localStorage", {setItem});
+		setValue("gura", getField("second.mouth.y"), 0.7);
+		setValue("gura", getField("second.rotation"), 7);
+		const edits = getEdits();
+		const [, kept] = setItem.mock.lastCall!;
+		resetEdits();
+		applyEdits();
+
+		stubStored(kept);
+		restoreEdits();
+		expect(getEdits()).toEqual(edits);
+		expect(getTalentById("gura").second).toMatchObject({rotation: 7, mouth: {y: 0.7}});
+	});
+
+	it("skips what doesn't exist, isn't a number or is the saved value by now", () => {
+		const {y} = talents.ame.second.nose;
+		const gura = {"second.nose.y": 0.5, "second.nose.z": 0.5, "second.eyes.y": "0.5"};
+		stubStored(JSON.stringify({gura, ame: {"second.nose.y": y}, ina: null, nobody: {"second.nose.y": 0.5}}));
+		restoreEdits();
+		expect(getEdits()).toEqual({gura: {"second.nose.y": 0.5}});
+	});
+
+	it.each(["", "null", "5", "[]", "{"])("changes nothing if '%s' is kept", (value) => {
+		stubStored(value);
+		restoreEdits();
+		expect(getEdits()).toEqual({});
 	});
 });
 

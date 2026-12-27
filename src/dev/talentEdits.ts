@@ -2,7 +2,7 @@
 // `applyEdits()` puts edited copies in the place of the talents, which the app then draws.
 import {talents, type TalentId} from "../data/talents.ts";
 import {loadItem, saveItem} from "../lib/storage.ts";
-import {getTalentIdsAll, isTalentId, replaceTalents, type Talent} from "../lib/talent.ts";
+import {getTalentIdsAll, replaceTalents, type Talent} from "../lib/talent.ts";
 
 /** "a.b.c" paths to the number fields of T, optional ones included. Arrays are skipped. */
 type NumberPath<T> = {
@@ -15,14 +15,16 @@ type NumberPath<T> = {
 				: never;
 }[keyof T & string];
 
+type FieldPath = NumberPath<Pick<Talent, "first" | "second">>;
+
 export interface Field {
-	path: NumberPath<Pick<Talent, "first" | "second">>;
+	path: FieldPath;
 	step: number;
 	/** How far the slider reaches to either side of the saved value. */
 	span: number;
 	/** The lowest value the slider offers. */
 	min?: number;
-	/** The value of an optional field that is left out. */
+	/** The value of an optional field that is left out. Every optional field needs one. */
 	default?: number;
 }
 
@@ -54,8 +56,8 @@ export const secondFields: readonly Field[] = [
 
 const fields = [...firstFields, ...secondFields];
 
-/** Edited values by "<id>.<path>", such as "gura.second.mouth.y". Replaced on every change. */
-export type Edits = Readonly<Record<string, number>>;
+/** The edited values of the talents that have any. A change replaces this object and that talent's object in it. */
+export type Edits = Readonly<Partial<Record<TalentId, Readonly<Partial<Record<FieldPath, number>>>>>>;
 
 const storageKey = "talent-edits";
 /** The talents as talents.ts has them. */
@@ -74,23 +76,18 @@ export function getEdits(): Edits {
 	return edits;
 }
 
-function getEditKey(id: TalentId, field: Field): string {
-	return id + "." + field.path;
-}
-
-/** The object holding the field, and the field's key in it. */
-function locate(talent: Talent, path: string): [Record<string, unknown>, string] {
+/** The object holding the field, and the field's key in it. The path's type makes sure that both exist. */
+function locate(talent: Talent, path: FieldPath): [Record<string, number | undefined>, string] {
 	const keys = path.split(".");
 	const last = keys.pop()!;
-	let node = talent as unknown as Record<string, unknown>;
-	for (const key of keys) node = node[key] as Record<string, unknown>;
-	return [node, last];
+	const node = keys.reduce<unknown>((node, key) => (node as Record<string, unknown>)[key], talent);
+	return [node as Record<string, number | undefined>, last];
 }
 
 /** The value talents.ts has, or undefined for a left-out optional field. */
 export function getSavedValue(id: TalentId, field: Field): number | undefined {
 	const [node, key] = locate(saved[id], field.path);
-	return node[key] as number | undefined;
+	return node[key];
 }
 
 /** The value a change goes back to on reset. */
@@ -100,11 +97,25 @@ export function getResetValue(id: TalentId, field: Field): number {
 
 /** The changed value of a field, or undefined if it has the saved one. */
 export function getEdit(currentEdits: Edits, id: TalentId, field: Field): number | undefined {
-	return currentEdits[getEditKey(id, field)];
+	return currentEdits[id]?.[field.path];
 }
 
 export function getValue(currentEdits: Edits, id: TalentId, field: Field): number {
 	return getEdit(currentEdits, id, field) ?? getResetValue(id, field);
+}
+
+export function countEdits(currentEdits: Edits): number {
+	return Object.values(currentEdits).reduce((count, ownEdits) => count + Object.keys(ownEdits).length, 0);
+}
+
+/** `currentEdits` with this value for the field. The saved value drops the edit. */
+function withValue(currentEdits: Edits, id: TalentId, field: Field, value: number): Edits {
+	const ownEdits = {...currentEdits[id]};
+	if (value === getResetValue(id, field)) delete ownEdits[field.path];
+	else ownEdits[field.path] = value;
+	const next = {...currentEdits, [id]: ownEdits};
+	if (!Object.keys(ownEdits).length) delete next[id];
+	return next;
 }
 
 function commit(next: Edits): void {
@@ -115,10 +126,7 @@ function commit(next: Edits): void {
 
 /** Changes the field. Setting the saved value back drops the change. */
 export function setValue(id: TalentId, field: Field, value: number): void {
-	const next = {...edits};
-	if (value === getResetValue(id, field)) delete next[getEditKey(id, field)];
-	else next[getEditKey(id, field)] = value;
-	commit(next);
+	commit(withValue(edits, id, field, value));
 }
 
 /** Drops every change. */
@@ -126,25 +134,13 @@ export function resetEdits(): void {
 	commit({});
 }
 
-interface Edit {
-	id: TalentId;
-	field: Field;
-	value: number;
-}
-
-/** The changes, in talents.ts order. */
-function listEdits(currentEdits: Edits): Edit[] {
-	return getTalentIdsAll()
-		.flatMap((id) => fields.map((field) => ({id, field, value: getEdit(currentEdits, id, field)})))
-		.filter((edit): edit is Edit => edit.value !== undefined);
-}
-
 /** The saved talent, or a copy with its changes if it has any. */
 function createEdited(id: TalentId): Talent {
-	const ownEdits = listEdits(edits).filter((edit) => edit.id === id);
-	if (!ownEdits.length) return saved[id];
+	if (!edits[id]) return saved[id];
 	const talent = structuredClone(saved[id]);
-	for (const {field, value} of ownEdits) {
+	for (const field of fields) {
+		const value = getEdit(edits, id, field);
+		if (value === undefined) continue;
 		const [node, key] = locate(talent, field.path);
 		node[key] = value;
 	}
@@ -153,41 +149,40 @@ function createEdited(id: TalentId): Talent {
 
 /** Gives the app the talents with their edits. Returns false if it has them already. */
 export function applyEdits(): boolean {
-	const changes = listEdits({...appliedEdits, ...edits}).filter(
-		({id, field}) => getEdit(appliedEdits, id, field) !== getEdit(edits, id, field),
-	);
+	const ids = getTalentIdsAll().filter((id) => edits[id] !== appliedEdits[id]);
 	appliedEdits = edits;
-	if (!changes.length) return false;
-	const ids = new Set(changes.map(({id}) => id));
-	replaceTalents(Object.fromEntries([...ids].map((id) => [id, createEdited(id)])));
+	if (!ids.length) return false;
+	replaceTalents(Object.fromEntries(ids.map((id) => [id, createEdited(id)])));
 	return true;
 }
 
 /** Applies the changes kept in localStorage, skipping fields and talents that no longer exist. */
 export function restoreEdits(): void {
-	let stored: unknown;
+	let stored: Partial<Record<string, Partial<Record<string, unknown>> | null>> | null;
 	try {
 		stored = JSON.parse(loadItem(storageKey) ?? "{}");
 	} catch {
 		return;
 	}
-	if (typeof stored !== "object" || stored === null) return;
-	for (const [editKey, value] of Object.entries(stored)) {
-		const dot = editKey.indexOf(".");
-		const id = editKey.slice(0, dot);
-		const field = fields.find(({path}) => path === editKey.slice(dot + 1));
-		if (field && isTalentId(id) && typeof value === "number") setValue(id, field, value);
+	for (const id of getTalentIdsAll()) {
+		for (const field of fields) {
+			const value = stored?.[id]?.[field.path];
+			if (typeof value === "number") edits = withValue(edits, id, field, value);
+		}
 	}
 	applyEdits();
 }
 
 /** The changes as lines of "<id>.<path>: old -> new", in talents.ts order, for pasting to an AI. */
 export function formatChanges(currentEdits: Edits): string {
-	const lines = listEdits(currentEdits).map(({id, field, value}) => {
-		const savedValue = getSavedValue(id, field);
-		const from = savedValue === undefined ? `unset (default ${field.default})` : String(savedValue);
-		return `${id}.${field.path}: ${from} -> ${value}`;
-	});
+	const lines = getTalentIdsAll().flatMap((id) =>
+		fields.flatMap((field) => {
+			const value = getEdit(currentEdits, id, field);
+			if (value === undefined) return [];
+			const from = getSavedValue(id, field) ?? `unset (default ${field.default})`;
+			return [`${id}.${field.path}: ${from} -> ${value}`];
+		}),
+	);
 	if (!lines.length) return "";
 	return ["In src/data/talents.ts, change these values of `talents` (old -> new):", ...lines, ""].join("\n");
 }

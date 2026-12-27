@@ -12,6 +12,7 @@ import {loadItem, saveItem} from "../lib/storage.ts";
 import {clamp} from "../lib/util.ts";
 import {
 	applyEdits,
+	countEdits,
 	firstFields,
 	formatChanges,
 	getEdit,
@@ -90,7 +91,7 @@ export default function TalentEditor({pair}: TalentEditorProps) {
 	const [isCopied, setIsCopied] = useState(false);
 	const [fallbackText, setFallbackText] = useState("");
 	const [id1, id2] = pair;
-	const changeCount = Object.keys(edits).length;
+	const changeCount = countEdits(edits);
 	// The same talent twice draws the original portrait, which no field changes.
 	const isOriginal = id1 === id2;
 
