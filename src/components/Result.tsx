@@ -9,6 +9,7 @@ import {createPng, paintPortrait, portraitSize} from "../lib/portrait.ts";
 import {getNeighborPairs, getPairKey, type PairKey, type TalentPair} from "../lib/selection.ts";
 import {Headpat} from "./Headpat.tsx";
 import {IconButton} from "./IconButton.tsx";
+import {useCanvasSize} from "./useCanvasSize.ts";
 import {useTalent} from "./useTalent.ts";
 
 interface ResultProps {
@@ -24,34 +25,13 @@ export function Result({pair, onSwap, onRandom}: ResultProps) {
 	const [hasFailed, setHasFailed] = useState(false);
 	// Counts the presses of "Try again".
 	const [retries, setRetries] = useState(0);
-	const [canvasSize, setCanvasSize] = useState(portraitSize);
+	const canvasSize = useCanvasSize(canvasRef);
 	const [id1, id2] = pair;
 	const talent1 = useTalent(id1);
 	const talent2 = useTalent(id2);
 	const isDrawn = drawnPairKey === getPairKey(id1, id2);
 	const isLoading = !isDrawn && !hasFailed;
 	const fusionName = getFusionStringByIds(id1, id2);
-
-	// The canvas gets one pixel per screen pixel it covers. Leaving the scaling to the browser makes thin lines jagged.
-	useEffect(() => {
-		const canvas = canvasRef.current!;
-		let pixelRatio: MediaQueryList | undefined;
-		const measure = () => {
-			// Zooming, or moving the window to another monitor, can change the pixel ratio alone.
-			pixelRatio?.removeEventListener("change", measure);
-			pixelRatio = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
-			pixelRatio.addEventListener("change", measure);
-			const screenPixels = Math.round(canvas.getBoundingClientRect().width * window.devicePixelRatio);
-			// A hidden canvas has no width. It keeps its size, and so its picture, until it shows again.
-			if (screenPixels > 0) setCanvasSize(Math.min(screenPixels, portraitSize));
-		};
-		const observer = new ResizeObserver(measure);
-		observer.observe(canvas);
-		return () => {
-			observer.disconnect();
-			pixelRatio?.removeEventListener("change", measure);
-		};
-	}, []);
 
 	// A fusion that is ready only after a newer one was picked isn't shown, so quick clicks are safe. The talents are among
 	// the dependencies because the fusion is drawn from their data.
