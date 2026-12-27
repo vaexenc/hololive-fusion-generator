@@ -5,7 +5,12 @@ import CloseIcon from "@material-design-icons/svg/outlined/close.svg?react";
 import {useEffect, useRef, type ComponentProps, type MouseEvent} from "react";
 import GitHubIcon from "simple-icons/icons/github.svg?react";
 import XIcon from "simple-icons/icons/x.svg?react";
-import {cycleBackground, getRandomDifferentBackgroundIndex} from "../lib/background.ts";
+import {
+	forgetBackgroundIndex,
+	getRandomDifferentBackgroundIndex,
+	saveBackgroundIndex,
+	stepBackgroundIndex,
+} from "../lib/background.ts";
 import {talentIds} from "../lib/selection.ts";
 
 /** "hidden" until first opened; "out" plays the closing animation and stays hidden. */
@@ -63,6 +68,18 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 		};
 	}, [state]);
 
+	// A background picked with prev/next is remembered across visits; a random one is not.
+	function stepBackground(step: 1 | -1) {
+		const newIndex = stepBackgroundIndex(backgroundIndex, step);
+		saveBackgroundIndex(newIndex);
+		onBackgroundChange(newIndex);
+	}
+
+	function randomizeBackground() {
+		forgetBackgroundIndex();
+		onBackgroundChange(getRandomDifferentBackgroundIndex(backgroundIndex));
+	}
+
 	return (
 		<dialog
 			ref={dialogRef}
@@ -97,7 +114,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 				<div className="mt-2 flex flex-wrap gap-2">
 					<button
 						type="button"
-						onClick={() => onBackgroundChange(cycleBackground(backgroundIndex, -1))}
+						onClick={() => stepBackground(-1)}
 						className={`${backgroundButtonClasses} pr-3 pl-2`}
 					>
 						<PrevIcon aria-hidden className={iconClasses} />
@@ -105,7 +122,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 					</button>
 					<button
 						type="button"
-						onClick={() => onBackgroundChange(cycleBackground(backgroundIndex, 1))}
+						onClick={() => stepBackground(1)}
 						className={`${backgroundButtonClasses} pr-2 pl-3`}
 					>
 						Next
@@ -113,7 +130,7 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 					</button>
 					<button
 						type="button"
-						onClick={() => onBackgroundChange(getRandomDifferentBackgroundIndex(backgroundIndex))}
+						onClick={randomizeBackground}
 						className={`${backgroundButtonClasses} pr-3 pl-2.5`}
 					>
 						<RandomIcon aria-hidden className={iconClasses} />
