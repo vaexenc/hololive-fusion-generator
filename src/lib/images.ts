@@ -68,5 +68,5 @@ export function getImageNames(id: TalentId): TalentImage[] {
 }
 
 export function getTalentImageUrl(id: TalentId, name: TalentImage): string {
-	return `images/talents/${id}/${name}.webp`;
+	return `/images/talents/${id}/${name}.webp`;
 }

@@ -21,6 +21,6 @@ describe("getImageNames()", () => {
 
 describe("getTalentImageUrl()", () => {
 	it("points into the talent's own folder", () => {
-		expect(getTalentImageUrl("suisei", "eye-left")).toBe("images/talents/suisei/eye-left.webp");
+		expect(getTalentImageUrl("suisei", "eye-left")).toBe("/images/talents/suisei/eye-left.webp");
 	});
 });

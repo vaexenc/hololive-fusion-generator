@@ -5,9 +5,9 @@ import {getTalentById} from "../src/lib/talent.ts";
 describe("planFusion()", () => {
 	it("takes the features from the first talent and the body from the second", () => {
 		const {base, mouth, nose, eyes, masks} = planFusion("kiara", "gura");
-		for (const {url} of [...mouth, ...nose, ...eyes]) expect(url).toMatch(/^images\/talents\/kiara\//);
-		expect(base).toBe("images/talents/gura/tonal-base.webp");
-		for (const {url} of masks) expect(url).toMatch(/^images\/talents\/gura\/(hair|body)-\d\.webp$/);
+		for (const {url} of [...mouth, ...nose, ...eyes]) expect(url).toMatch(/^\/images\/talents\/kiara\//);
+		expect(base).toBe("/images/talents/gura/tonal-base.webp");
+		for (const {url} of masks) expect(url).toMatch(/^\/images\/talents\/gura\/(hair|body)-\d\.webp$/);
 	});
 
 	it("gives a body the first talent's palettes, starting over when it has more masks", () => {

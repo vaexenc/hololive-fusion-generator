@@ -5,7 +5,7 @@ import {getRandomExcept, getRandomInt, mod} from "./util.ts";
 const storageKey = "backgroundIndex";
 
 export function getBackgroundUrl(index: number): string {
-	return `images/backgrounds/${backgroundImages[index]}`;
+	return `/images/backgrounds/${backgroundImages[index]}`;
 }
 
 /** The saved background if there is a valid one, otherwise a random one. */
