@@ -1,4 +1,4 @@
-import type {Levels} from "./talent.ts";
+import type {Levels, Mask, Palette} from "./talent.ts";
 
 type Pixels = ArrayLike<number> & {[index: number]: number};
 
@@ -7,18 +7,17 @@ export const standardLevels: Levels = [0, 45, 91, 128, 166, 210, 255];
 
 // Match the body's measured lightness levels to the donor's colors, from ink
 // through the local midtone to specular highlights.
-export function createRamp(stops: number[], colors: string[], highlightLimit = 1): Uint8ClampedArray {
-	if (colors.length !== stops.length) throw new Error("Invalid tonal palette");
+export function createRamp({levels = standardLevels, highlightLimit = 1}: Mask, palette: Palette): Uint8ClampedArray {
 	const ramp = new Uint8ClampedArray(256 * 3);
-	const rgb = colors.map((hex) =>
+	const rgb = palette.map((hex) =>
 		hex
 			.slice(1)
 			.match(/../g)!
 			.map((n) => parseInt(n, 16)),
 	);
-	for (let i = 1; i < stops.length; i++) {
-		for (let shade = stops[i - 1]; shade <= stops[i]; shade++) {
-			const t = (shade - stops[i - 1]) / (stops[i] - stops[i - 1]);
+	for (let i = 1; i < levels.length; i++) {
+		for (let shade = levels[i - 1]; shade <= levels[i]; shade++) {
+			const t = (shade - levels[i - 1]) / (levels[i] - levels[i - 1]);
 			for (let c = 0; c < 3; c++) {
 				ramp[shade * 3 + c] = rgb[i - 1][c] * (1 - t) + rgb[i][c] * t;
 			}
@@ -27,7 +26,7 @@ export function createRamp(stops: number[], colors: string[], highlightLimit = 1
 	// Near-white materials may have only a few values above the midtone.
 	// Limit their contrast so compression noise doesn't become bright speckles.
 	if (highlightLimit < 1) {
-		const mid = stops[3] * 3;
+		const mid = levels[3] * 3;
 		for (let i = mid + 3; i < ramp.length; i++) {
 			const base = ramp[mid + (i % 3)];
 			ramp[i] = base + (ramp[i] - base) * highlightLimit;
