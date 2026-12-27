@@ -5,14 +5,7 @@ import {InfoPanel, type InfoState} from "./components/InfoPanel.tsx";
 import {Result} from "./components/Result.tsx";
 import {TalentSelect} from "./components/TalentSelect.tsx";
 import type {TalentId} from "./data/talents.ts";
-import {
-	randomizeBoth,
-	randomizeOne,
-	stepTalent,
-	updatePairParams,
-	type Side,
-	type TalentPair,
-} from "./lib/selection.ts";
+import {randomizeBoth, randomizeOne, updatePairParams, type Side, type TalentPair} from "./lib/selection.ts";
 
 // The build leaves the editor out.
 const TalentEditor = import.meta.env.DEV ? lazy(() => import("./dev/TalentEditor.tsx")) : undefined;
@@ -52,7 +45,6 @@ export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) 
 				side={side}
 				talentId={pair[side]}
 				onSelect={(id) => setTalent(side, id)}
-				onStep={(step) => setTalent(side, stepTalent(pair[side], step))}
 				onRandom={() => setPair((current) => randomizeOne(current, side))}
 			/>
 		);

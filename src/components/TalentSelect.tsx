@@ -5,7 +5,7 @@ import {useId, useRef, useState} from "react";
 import type {TalentId} from "../data/talents.ts";
 import {getTalentImageUrl} from "../lib/images.ts";
 import {getFullNameStringById} from "../lib/name.ts";
-import type {Side} from "../lib/selection.ts";
+import {stepTalent, type Side} from "../lib/selection.ts";
 import {IconButton} from "./IconButton.tsx";
 import {TalentDropdown} from "./TalentDropdown.tsx";
 
@@ -13,7 +13,6 @@ interface TalentSelectProps {
 	side: Side;
 	talentId: TalentId;
 	onSelect: (talentId: TalentId) => void;
-	onStep: (step: 1 | -1) => void;
 	onRandom: () => void;
 }
 
@@ -24,7 +23,7 @@ const sideClasses = {
 	box: ["mr-0 wide:rotate-y-5", "ml-0 wide:-rotate-y-5"],
 };
 
-export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: TalentSelectProps) {
+export function TalentSelect({side, talentId, onSelect, onRandom}: TalentSelectProps) {
 	const [isOpen, setIsOpen] = useState(false);
 	const sectionRef = useRef<HTMLElement>(null);
 	const portraitRef = useRef<HTMLButtonElement>(null);
@@ -91,13 +90,13 @@ export function TalentSelect({side, talentId, onSelect, onStep, onRandom}: Talen
 						<IconButton
 							Icon={UpIcon}
 							title={`Previous ${sideName.toLowerCase()}`}
-							onClick={() => onStep(-1)}
+							onClick={() => onSelect(stepTalent(talentId, -1))}
 							className="size-10"
 						/>
 						<IconButton
 							Icon={DownIcon}
 							title={`Next ${sideName.toLowerCase()}`}
-							onClick={() => onStep(1)}
+							onClick={() => onSelect(stepTalent(talentId, 1))}
 							className="size-10"
 						/>
 						<IconButton
