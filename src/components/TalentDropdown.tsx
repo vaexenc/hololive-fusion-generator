@@ -12,42 +12,38 @@ interface TalentDropdownProps {
 	id: string;
 	/** Names the list for screen readers, e.g. "First talent". */
 	label: string;
-	isOpen: boolean;
 	talentId: TalentId;
 	/** Picks a talent and leaves the list open. */
 	onPick: (talentId: TalentId) => void;
 	onClose: () => void;
 }
 
-export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: TalentDropdownProps) {
+/** The list of talents with its search field. It is only there while it is open, so each opening starts with the full list. */
+export function TalentDropdown({id, label, talentId, onPick, onClose}: TalentDropdownProps) {
 	const [query, setQuery] = useState("");
 	const [hasSteppedSinceSearch, setHasSteppedSinceSearch] = useState(false);
 	const searchRef = useRef<HTMLInputElement>(null);
 	const entriesRef = useRef<HTMLDivElement>(null);
 	const highlightedRef = useRef<HTMLDivElement>(null);
 
-	// Each opening starts with the full list.
-	if (!isOpen && query) setQuery("");
-
 	const matches = searchTalents(query);
 	// Typing highlights the best match without picking it. The arrow keys pick as they go.
 	const highlightedId = query.trim() && !hasSteppedSinceSearch ? matches[0] : talentId;
 
-	// Center the highlighted talent in the list, also while the list is hidden.
+	// Center the highlighted talent in the list.
 	useEffect(() => {
 		const entries = entriesRef.current;
 		const entry = highlightedRef.current;
 		if (!entries || !entry) return;
 		entries.scrollTop = entry.offsetTop - entries.offsetHeight / 2 + entry.offsetHeight / 2;
-	}, [highlightedId, query, isOpen]);
+	}, [highlightedId, query]);
 
-	// The open dropdown holds focus, so keys reach it and screen readers follow the highlighted talent. On touch
+	// The dropdown holds focus, so keys reach it and screen readers follow the highlighted talent. On touch
 	// screens that's the list, as focus in the search field would bring up the keyboard.
 	useEffect(() => {
-		if (!isOpen) return;
 		const isTouch = window.matchMedia("(pointer: coarse)").matches;
 		(isTouch ? entriesRef : searchRef).current!.focus({preventScroll: true});
-	}, [isOpen]);
+	}, []);
 
 	function getOptionId(entryId: TalentId): string {
 		return `${id}-${entryId}`;
@@ -114,11 +110,7 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 	const highlightedOptionId = highlightedId && getOptionId(highlightedId);
 
 	return (
-		<div
-			onKeyDown={onKeyDown}
-			onBlur={onBlur}
-			className={`relative z-dropdown w-full self-start ${isOpen ? "visible" : "invisible"}`}
-		>
+		<div onKeyDown={onKeyDown} onBlur={onBlur} className="relative z-dropdown w-full self-start">
 			<div
 				onMouseDown={onPanelMouseDown}
 				className="absolute w-full rounded-b-lg bg-[linear-gradient(rgba(95%,95%,95%,0.9),rgba(85%,85%,85%,0.85))] pb-2 wide:bg-[linear-gradient(rgba(100%,100%,100%,0.5),rgba(90%,90%,90%,0.05))]"
@@ -133,7 +125,7 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 						type="text"
 						role="combobox"
 						aria-label="Search talents"
-						aria-expanded={isOpen}
+						aria-expanded
 						aria-controls={id}
 						aria-autocomplete="list"
 						aria-activedescendant={highlightedOptionId}

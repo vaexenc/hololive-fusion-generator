@@ -34,7 +34,7 @@ export function TalentSelect({side, talentId, onSelect, onRandom}: TalentSelectP
 	}
 
 	function closeDropdown() {
-		// The list hides, so focus in it goes back to the portrait button.
+		// The list goes away, so focus in it goes back to the portrait button.
 		if (sectionRef.current!.contains(document.activeElement)) portraitRef.current!.focus({preventScroll: true});
 		setIsOpen(false);
 	}
@@ -57,21 +57,22 @@ export function TalentSelect({side, talentId, onSelect, onRandom}: TalentSelectP
 						aria-label={`${sideName}: ${talentName}`}
 						aria-haspopup="listbox"
 						aria-expanded={isOpen}
-						aria-controls={listboxId}
+						aria-controls={isOpen ? listboxId : undefined}
 						onClick={isOpen ? closeDropdown : openDropdown}
 						// Keeps focus in the open dropdown. Losing it would close the dropdown, and the click would reopen it.
 						onMouseDown={(event) => isOpen && event.preventDefault()}
 						className={`aspect-square w-full cursor-pointer rounded-lg bg-white bg-cover bg-center wide:hover:brightness-108 ${isOpen ? "rounded-b-none" : ""}`}
 						style={{backgroundImage: `url(${getTalentImageUrl(talentId, "medium")})`}}
 					/>
-					<TalentDropdown
-						id={listboxId}
-						label={sideName}
-						isOpen={isOpen}
-						talentId={talentId}
-						onPick={onSelect}
-						onClose={closeDropdown}
-					/>
+					{isOpen && (
+						<TalentDropdown
+							id={listboxId}
+							label={sideName}
+							talentId={talentId}
+							onPick={onSelect}
+							onClose={closeDropdown}
+						/>
+					)}
 					<div
 						className={`min-h-8 text-center font-medium select-none wide:mt-1 wide:min-h-12 wide:text-2xl ${hiddenWhileOpen}`}
 					>

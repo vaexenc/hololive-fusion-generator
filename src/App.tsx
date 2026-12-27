@@ -5,7 +5,9 @@ import {InfoPanel} from "./components/InfoPanel.tsx";
 import {Result} from "./components/Result.tsx";
 import {TalentSelect} from "./components/TalentSelect.tsx";
 import type {TalentId} from "./data/talents.ts";
-import {randomizeBoth, randomizeOne, updatePairParams, type Side, type TalentPair} from "./lib/selection.ts";
+import {keepImages} from "./lib/canvas.ts";
+import {getTalentImageUrl} from "./lib/images.ts";
+import {randomizeBoth, randomizeOne, talentIds, updatePairParams, type Side, type TalentPair} from "./lib/selection.ts";
 
 // The build leaves the editor out.
 const TalentEditor = import.meta.env.DEV ? lazy(() => import("./dev/TalentEditor.tsx")) : undefined;
@@ -32,6 +34,10 @@ export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) 
 		}, 300);
 		return () => clearTimeout(timeout);
 	}, [pair]);
+
+	// The pictures in the dropdowns, which are only there while they are open. This runs after the effects of the components
+	// inside, so the portrait's images load first.
+	useEffect(() => keepImages(talentIds.map((id) => getTalentImageUrl(id, "small"))), []);
 
 	function setTalent(side: Side, id: TalentId) {
 		setPair(([first, second]) => (side === 0 ? [id, second] : [first, id]));

@@ -16,6 +16,18 @@ export function createImage(url: string): HTMLImageElement {
 	return image;
 }
 
+const keptImages = new Map<string, HTMLImageElement>();
+
+/**
+ * Loads images ahead and keeps them, so that they show at once when they are used as backgrounds. Browsers forget images
+ * that nothing holds on to, and would then show them a moment late.
+ */
+export function keepImages(urls: string[]): void {
+	for (const url of urls) {
+		if (!keptImages.has(url)) keptImages.set(url, createImage(url));
+	}
+}
+
 export function loadImage(url: string): Promise<HTMLImageElement> {
 	const image = createImage(url);
 	return new Promise((resolve, reject) => {
