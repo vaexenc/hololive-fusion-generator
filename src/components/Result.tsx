@@ -3,8 +3,9 @@ import OpenIcon from "@material-design-icons/svg/outlined/open_in_new.svg?react"
 import RetryIcon from "@material-design-icons/svg/outlined/refresh.svg?react";
 import SwapIcon from "@material-design-icons/svg/outlined/swap_horiz.svg?react";
 import {useEffect, useRef, useState} from "react";
-import {createFusionPng, getFusion, paintPortrait, portraitSize, prefetchFusions} from "../lib/draw.ts";
+import {getFusion, prefetchFusions} from "../lib/fusions.ts";
 import {getFullNameStringById, getFusionStringByIds} from "../lib/name.ts";
+import {createPng, paintPortrait, portraitSize} from "../lib/portrait.ts";
 import {getNeighborPairs, type TalentPair} from "../lib/selection.ts";
 import {Headpat} from "./Headpat.tsx";
 import {IconButton} from "./IconButton.tsx";
@@ -75,7 +76,8 @@ export function Result({pair, onSwap, onRandom, revision}: ResultProps) {
 		// Popup blockers only allow a tab that opens right on the click, so it opens before the image is ready.
 		const tab = window.open("", "_blank");
 		if (!tab) return;
-		createFusionPng(id1, id2)
+		getFusion(id1, id2)
+			.then(createPng)
 			// The URL is never revoked, so that the image can still be reloaded and saved in its tab.
 			.then((png) => tab.location.replace(URL.createObjectURL(png)))
 			.catch((error: unknown) => {

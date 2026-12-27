@@ -1,0 +1,64 @@
+import {beforeEach, describe, expect, it, vi} from "vitest";
+import {drawFused, drawOriginal} from "../src/lib/draw.ts";
+import {drawHappyFused, drawHappyOriginal} from "../src/lib/drawHappy.ts";
+import type {getFusion as GetFusion, getHappyFusion as GetHappyFusion} from "../src/lib/fusions.ts";
+
+vi.mock("../src/lib/draw.ts", () => ({drawFused: vi.fn(), drawOriginal: vi.fn()}));
+vi.mock("../src/lib/drawHappy.ts", () => ({drawHappyFused: vi.fn(), drawHappyOriginal: vi.fn()}));
+
+const drawings = [drawFused, drawOriginal, drawHappyFused, drawHappyOriginal].map((draw) => vi.mocked(draw));
+let getFusion: typeof GetFusion;
+let getHappyFusion: typeof GetHappyFusion;
+
+beforeEach(async () => {
+	for (const draw of drawings) draw.mockReset().mockImplementation(async () => ({}) as HTMLCanvasElement);
+	// Each test starts with no fusions kept.
+	vi.resetModules();
+	({getFusion, getHappyFusion} = await import("../src/lib/fusions.ts"));
+});
+
+describe("getFusion()", () => {
+	it("draws the fusion, or the original for the same talent twice", async () => {
+		await getFusion("gura", "ame");
+		expect(drawFused).toHaveBeenCalledExactlyOnceWith("gura", "ame");
+		await getFusion("gura", "gura");
+		expect(drawOriginal).toHaveBeenCalledExactlyOnceWith("gura");
+	});
+
+	it("draws a pair once, also while it is still being drawn", async () => {
+		const fusion = getFusion("gura", "ame");
+		expect(getFusion("gura", "ame")).toBe(fusion);
+		await fusion;
+		expect(getFusion("gura", "ame")).toBe(fusion);
+		expect(drawFused).toHaveBeenCalledTimes(1);
+	});
+
+	it("keeps the four used last", () => {
+		const first = getFusion("gura", "ame");
+		const second = getFusion("gura", "ina");
+		void getFusion("gura", "kiara");
+		void getFusion("gura", "calli");
+		// Using the oldest again keeps it, so the second is dropped for the fifth.
+		expect(getFusion("gura", "ame")).toBe(first);
+		void getFusion("gura", "irys");
+		expect(getFusion("gura", "ame")).toBe(first);
+		expect(getFusion("gura", "ina")).not.toBe(second);
+	});
+
+	it("tries again after a failed draw", async () => {
+		vi.mocked(drawFused).mockRejectedValueOnce(new Error("Could not load"));
+		await expect(getFusion("gura", "ame")).rejects.toThrow("Could not load");
+		await expect(getFusion("gura", "ame")).resolves.toBeDefined();
+	});
+});
+
+describe("getHappyFusion()", () => {
+	it("draws happy eyes, and is kept apart from the normal fusion", async () => {
+		const fusion = getFusion("gura", "ame");
+		expect(getHappyFusion("gura", "ame")).not.toBe(fusion);
+		expect(drawHappyFused).toHaveBeenCalledExactlyOnceWith("gura", "ame");
+		await getHappyFusion("gura", "gura");
+		expect(drawHappyOriginal).toHaveBeenCalledExactlyOnceWith("gura");
+		expect(getFusion("gura", "ame")).toBe(fusion);
+	});
+});

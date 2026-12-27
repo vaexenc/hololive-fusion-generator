@@ -1,7 +1,9 @@
 // The part of main.ts that runs in the browser.
 import type {TalentId} from "../../src/data/talents.ts";
-import {createPortrait, drawFused, paintPortrait, portraitSize} from "../../src/lib/draw.ts";
+import {drawFused} from "../../src/lib/draw.ts";
 import {turnUpright} from "../../src/lib/face.ts";
+import {getFusion} from "../../src/lib/fusions.ts";
+import {createPortrait, portraitSize} from "../../src/lib/portrait.ts";
 import {getTalentById, getTalentIdsAll, isTalentId} from "../../src/lib/talent.ts";
 import {approvedIds, chins} from "../faces.ts";
 import type {PageScript} from "./types.ts";
@@ -27,6 +29,11 @@ function drawLabel(ctx: CanvasRenderingContext2D, label: string): void {
 	ctx.fillRect(0, 0, ctx.measureText(label).width + 8, 17);
 	ctx.fillStyle = "black";
 	ctx.fillText(label, 4, 13);
+}
+
+/** What the app shows for a pair, at full size. */
+async function renderPortrait(id1: TalentId, id2: TalentId): Promise<HTMLCanvasElement> {
+	return createPortrait(await getFusion(id1, id2), portraitSize);
 }
 
 /** Cuts out the face of the talent who lends the body, upright and always with the same height from eyes to chin. */
@@ -81,9 +88,9 @@ function getOthers(id: TalentId): TalentId[] {
 const sheets: Record<string, (id: TalentId) => Promise<Pictures>> = {
 	async donors(id) {
 		const rendered: Pictures = {};
-		const tiles = [shrink(await createPortrait(id, id, portraitSize), 620, `${id} (original)`)];
+		const tiles = [shrink(await renderPortrait(id, id), 620, `${id} (original)`)];
 		for (const donor of donors.filter((donor) => donor !== id)) {
-			const portrait = await createPortrait(donor, id, portraitSize);
+			const portrait = await renderPortrait(donor, id);
 			rendered[`${donor}_${id}`] = portrait;
 			tiles.push(shrink(portrait, 620, donor));
 		}
@@ -91,25 +98,23 @@ const sheets: Record<string, (id: TalentId) => Promise<Pictures>> = {
 	},
 
 	async "faces-on"(id) {
-		const tiles = [cutFace(await createPortrait(id, id, portraitSize), id, `${id} (original)`)];
-		for (const other of getOthers(id))
-			tiles.push(cutFace(await createPortrait(other, id, portraitSize), id, other));
+		const tiles = [cutFace(await renderPortrait(id, id), id, `${id} (original)`)];
+		for (const other of getOthers(id)) tiles.push(cutFace(await renderPortrait(other, id), id, other));
 		return {[`faces-on_${id}`]: createSheet(tiles, 6)};
 	},
 
 	async "faces-of"(id) {
-		const tiles = [cutFace(await createPortrait(id, id, portraitSize), id, `${id} (original)`)];
+		const tiles = [cutFace(await renderPortrait(id, id), id, `${id} (original)`)];
 		for (const other of getOthers(id)) {
-			tiles.push(cutFace(await createPortrait(id, other, portraitSize), other, `on ${other}`));
+			tiles.push(cutFace(await renderPortrait(id, other), other, `on ${other}`));
 		}
 		return {[`faces-of_${id}`]: createSheet(tiles, 6)};
 	},
 
 	async self(id) {
-		const original = await createPortrait(id, id, portraitSize);
-		// createPortrait would give the original here too, as the app shows that for the same talent twice.
-		const {canvas: own} = createCanvas(portraitSize, portraitSize);
-		paintPortrait(own, await drawFused(id, id), portraitSize);
+		const original = await renderPortrait(id, id);
+		// getFusion would give the original here too, as the app shows that for the same talent twice.
+		const own = createPortrait(await drawFused(id, id), portraitSize);
 		const tiles = [
 			cutFace(original, id, "original", 900, 780),
 			cutFace(own, id, "own features and colors on the clean portrait", 900, 780),
@@ -120,12 +125,12 @@ const sheets: Record<string, (id: TalentId) => Promise<Pictures>> = {
 
 async function renderApproved(): Promise<Pictures> {
 	const tiles: HTMLCanvasElement[] = [];
-	for (const id of approvedIds) tiles.push(cutFace(await createPortrait(id, id, portraitSize), id, id));
+	for (const id of approvedIds) tiles.push(cutFace(await renderPortrait(id, id), id, id));
 	return {approved: createSheet(tiles, 5)};
 }
 
 async function renderPair(id1: TalentId, id2: TalentId, part?: string): Promise<Pictures> {
-	const portrait = await createPortrait(id1, id2, portraitSize);
+	const portrait = await renderPortrait(id1, id2);
 	if (!part) return {[`${id1}_${id2}`]: portrait};
 	const [x, y, width, height, zoom = 4] = part.split(",").map(Number);
 	const {canvas, ctx} = createCanvas(width * zoom, height * zoom);

@@ -29,3 +29,27 @@ export function turnToFace(ctx: CanvasRenderingContext2D, {rotation = 0}: DrawSe
 export function turnUpright(ctx: CanvasRenderingContext2D, {rotation = 0}: DrawSecond): void {
 	ctx.rotate(degToRad(-rotation));
 }
+
+/** A side of the face, as seen on the portrait. */
+export type FaceSide = "left" | "right";
+
+/** The sides of the face that show an eye. */
+export function getEyeSides({eyes: {sides}}: DrawSecond): FaceSide[] {
+	return sides === "both" ? ["left", "right"] : [sides];
+}
+
+/**
+ * Calls `draw` for each side of the face that shows an eye, on a canvas that is turned to the face. The origin is then
+ * the eye's inner corner, and the right side is mirrored, so that `draw` always draws a left eye.
+ */
+export function forEachEye(ctx: CanvasRenderingContext2D, second: DrawSecond, draw: (side: FaceSide) => void): void {
+	const {width, height} = ctx.canvas;
+	for (const side of getEyeSides(second)) {
+		ctx.save();
+		ctx.translate(width * second.faceCenterX, height * second.eyes.y);
+		if (side === "right") ctx.scale(-1, 1);
+		ctx.translate(-width * second.eyes.faceCenterXToEyeDistance, 0);
+		draw(side);
+		ctx.restore();
+	}
+}

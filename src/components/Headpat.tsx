@@ -1,8 +1,9 @@
 import HeartIcon from "@material-design-icons/svg/outlined/favorite.svg?react";
 import {useEffect, useRef, useState, type PointerEvent} from "react";
-import {createPortrait, getFusion} from "../lib/draw.ts";
 import type {Point} from "../lib/face.ts";
+import {getFusion, getHappyFusion} from "../lib/fusions.ts";
 import {drawDented, getHead, HeadpatMotion} from "../lib/headpat.ts";
+import {createPortrait} from "../lib/portrait.ts";
 import type {TalentPair} from "../lib/selection.ts";
 import {getTalentById} from "../lib/talent.ts";
 import {clamp} from "../lib/util.ts";
@@ -64,9 +65,9 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 		const hand = handRef.current!;
 		let portraits: {normal: HTMLCanvasElement; happy: HTMLCanvasElement} | undefined;
 		// Until these are ready, only the hand moves.
-		Promise.all([createPortrait(id1, id2, canvasSize), createPortrait(id1, id2, canvasSize, true)])
+		Promise.all([getFusion(id1, id2), getHappyFusion(id1, id2)])
 			.then(([normal, happy]) => {
-				portraits = {normal, happy};
+				portraits = {normal: createPortrait(normal, canvasSize), happy: createPortrait(happy, canvasSize)};
 			})
 			.catch((error: unknown) => console.error("Could not render headpat", error));
 
@@ -127,7 +128,7 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 			)}
 			<div
 				// The happy face takes a moment to draw, so it starts before the press.
-				onPointerEnter={() => void getFusion(id1, id2, true)}
+				onPointerEnter={() => void getHappyFusion(id1, id2)}
 				onPointerDown={(event) => {
 					if (event.button !== 0) return;
 					event.currentTarget.setPointerCapture(event.pointerId);

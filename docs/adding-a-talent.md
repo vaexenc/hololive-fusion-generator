@@ -25,7 +25,7 @@ During a headpat, drawn closed eyes and a blush replace A's eyes in step 3. A ta
 
 So every talent needs two parts of drawing data: `first` (its features and palettes, used when it's A) and `second` (where things go on its face and its recolor masks, used when it's B).
 
-The code is in [src/lib/draw.ts](../src/lib/draw.ts) (`planFusion`, `drawFused`, `drawFeature`, `drawTonalLayers`) and the data in [src/data/talents.ts](../src/data/talents.ts). The `Talent` type in [src/lib/talent.ts](../src/lib/talent.ts) lists every field. Because the data is TypeScript, `tsc` checks every entry: the editor underlines a missing, misspelled or wrongly typed field as you type, and `pnpm build` rejects it.
+The code is in [src/lib/draw.ts](../src/lib/draw.ts) (`drawFused`, `drawFeature`, `drawTonalLayers`) and [src/lib/fusionPlan.ts](../src/lib/fusionPlan.ts) (`planFusion`), and the data in [src/data/talents.ts](../src/data/talents.ts). The `Talent` type in [src/lib/talent.ts](../src/lib/talent.ts) lists every field. Because the data is TypeScript, `tsc` checks every entry: the editor underlines a missing, misspelled or wrongly typed field as you type, and `pnpm build` rejects it.
 
 ### Recoloring
 

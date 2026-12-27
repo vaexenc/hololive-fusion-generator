@@ -6,7 +6,7 @@ import ExpandIcon from "@material-design-icons/svg/outlined/expand_more.svg?reac
 import UndoIcon from "@material-design-icons/svg/outlined/undo.svg?react";
 import {useRef, useState, useSyncExternalStore, type PointerEvent} from "react";
 import type {TalentId} from "../data/talents.ts";
-import {forgetFusions, getFusion} from "../lib/draw.ts";
+import {forgetFusions, getFusion} from "../lib/fusions.ts";
 import type {TalentPair} from "../lib/selection.ts";
 import {clamp} from "../lib/util.ts";
 import {

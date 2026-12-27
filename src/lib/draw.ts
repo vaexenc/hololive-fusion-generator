@@ -1,64 +1,21 @@
 import type {TalentId} from "../data/talents.ts";
-import {turnToFace} from "./face.ts";
-import {
-	getBodyImages,
-	getFeatureImages,
-	getTalentImageUrl,
-	type MouthImage,
-	type NoseImage,
-	type TalentImage,
-} from "./images.ts";
-import type {TalentPair} from "./selection.ts";
-import {getTalentById, type DrawSecond, type Mask, type Palette} from "./talent.ts";
+import {createCanvas, get2d, loadImage, loadImages} from "./canvas.ts";
+import {forEachEye, turnToFace, type Point} from "./face.ts";
+import {getPlanUrls, planFusion, type FeatureLayer, type FusionPlan} from "./fusionPlan.ts";
+import {getTalentImageUrl} from "./images.ts";
+import {getTalentById, type DrawSecond} from "./talent.ts";
 import {applyMask, createRamp} from "./tonal.ts";
 
-type Side = "left" | "right";
+/** A part of a plan with its image. */
+type Loaded<T> = T & {image: HTMLImageElement};
 
-/** An image of a feature, and how it blends into the face. */
-interface FeatureLayer {
-	url: string;
-	blend: GlobalCompositeOperation;
-}
-
-/** The images that a fusion draws. The layers of a feature are in drawing order, as their blending doesn't commute. */
-interface FusionPlan {
-	base: string;
-	mouth: FeatureLayer[];
-	nose: FeatureLayer[];
-	/** One for each side of the face that shows an eye. */
-	eyes: {side: Side; url: string}[];
-	masks: {url: string; mask: Mask; palette: Palette}[];
-}
-
-function get2d(canvas: HTMLCanvasElement, settings?: CanvasRenderingContext2DSettings) {
-	return canvas.getContext("2d", settings)!;
-}
-
-function createCanvas(width: number, height: number): HTMLCanvasElement {
-	const canvas = document.createElement("canvas");
-	canvas.width = width;
-	canvas.height = height;
-	return canvas;
-}
-
-function createImage(url: string): HTMLImageElement {
-	const image = new Image();
-	image.src = url;
-	return image;
-}
-
-function loadImage(url: string): Promise<HTMLImageElement> {
-	const image = createImage(url);
-	return new Promise((resolve, reject) => {
-		image.onload = () => resolve(image);
-		image.onerror = () => reject(new Error("Could not load " + image.src));
-	});
-}
-
-/** Loads each image once, and returns them by URL. */
-async function loadImages(urls: string[]): Promise<Map<string, HTMLImageElement>> {
-	return new Map(await Promise.all([...new Set(urls)].map(async (url) => [url, await loadImage(url)] as const)));
-}
+/** Draws id1's eyes on the face of `second`. The canvas is turned to that face. */
+export type DrawEyes = (
+	ctx: CanvasRenderingContext2D,
+	id1: TalentId,
+	second: DrawSecond,
+	eyes: Loaded<FusionPlan["eyes"][number]>[],
+) => void;
 
 function assertImagesAreSameSize(images: HTMLImageElement[]): void {
 	for (const {width, height} of images) {
@@ -66,48 +23,13 @@ function assertImagesAreSameSize(images: HTMLImageElement[]): void {
 	}
 }
 
-function getEyeSides({eyes: {sides}}: DrawSecond): Side[] {
-	return sides === "both" ? ["left", "right"] : [sides];
-}
-
-const blends: Record<MouthImage | NoseImage, GlobalCompositeOperation> = {
-	"mouth-blend-sub": "difference",
-	"mouth-blend-add": "lighter",
-	"mouth-cutout": "source-over",
-	"nose-add": "lighter",
-	"nose-sub": "difference",
-};
-
-/** Plans the fusion of id1's features onto id2's body. */
-function planFusion(id1: TalentId, id2: TalentId): FusionPlan {
-	const {mouth, nose, eyes} = getFeatureImages(id1);
-	const {base, masks} = getBodyImages(id2);
-	const {palettes} = getTalentById(id1).first;
-	const planLayer = (name: MouthImage | NoseImage) => ({url: getTalentImageUrl(id1, name), blend: blends[name]});
-	return {
-		base: getTalentImageUrl(id2, base),
-		mouth: mouth.map(planLayer),
-		nose: nose.map(planLayer),
-		eyes: getEyeSides(getTalentById(id2).second).map((side) => ({side, url: getTalentImageUrl(id1, eyes[side])})),
-		masks: masks.map(({name, type, i, mask}) => ({
-			url: getTalentImageUrl(id2, name),
-			mask,
-			palette: mask.palette ?? palettes[type][i % palettes[type].length],
-		})),
-	};
-}
-
-function getPlanUrls({base, mouth, nose, eyes, masks}: FusionPlan): string[] {
-	return [base, ...[...mouth, ...nose, ...eyes, ...masks].map(({url}) => url)];
-}
-
 /** Draws a feature's layers at `scale`, with the point `anchor`, in fractions of the images, at `at`. */
 function drawFeature(
 	ctx: CanvasRenderingContext2D,
-	layers: {image: HTMLImageElement; blend: GlobalCompositeOperation}[],
+	layers: Loaded<Pick<FeatureLayer, "blend">>[],
 	scale: number,
-	anchor: {x: number; y: number},
-	at: {x: number; y: number},
+	anchor: Point,
+	at: Point,
 ): void {
 	ctx.save();
 	for (const {image, blend} of layers) {
@@ -119,64 +41,16 @@ function drawFeature(
 	ctx.restore();
 }
 
-/**
- * Calls `draw` for each side of the face that shows an eye. The origin is then the eye's inner corner, and the right
- * side is mirrored, so that `draw` always draws a left eye.
- */
-function forEachEye(ctx: CanvasRenderingContext2D, second: DrawSecond, draw: (side: Side) => void): void {
-	const {width, height} = ctx.canvas;
-	for (const side of getEyeSides(second)) {
-		ctx.save();
-		ctx.translate(width * second.faceCenterX, height * second.eyes.y);
-		if (side === "right") ctx.scale(-1, 1);
-		ctx.translate(-width * second.eyes.faceCenterXToEyeDistance, 0);
-		draw(side);
-		ctx.restore();
-	}
-}
-
-/** Draws closed, smiling eyes in id1's hair color and a blush in place of the eyes, for headpats. */
-function drawHappyEyes(ctx: CanvasRenderingContext2D, id1: TalentId, second: DrawSecond): void {
-	const eyeWidth = ctx.canvas.width * second.eyes.width;
-	const ink = getTalentById(id1).first.palettes.hair[0][0];
-
-	forEachEye(ctx, second, () => {
-		// From here on, the eye is 1 wide, with its middle at 0 and its outer corner at -0.5.
-		ctx.translate(-eyeWidth / 2, 0);
-		ctx.scale(eyeWidth, eyeWidth);
-
-		ctx.save();
-		ctx.translate(-0.1, 0.62);
-		ctx.scale(1, 0.5);
-		const blush = ctx.createRadialGradient(0, 0, 0, 0, 0, 0.6);
-		blush.addColorStop(0, "rgb(255 90 120 / 0.45)");
-		blush.addColorStop(1, "rgb(255 90 120 / 0)");
-		ctx.fillStyle = blush;
-		ctx.fillRect(-0.6, -0.6, 1.2, 1.2);
-		ctx.restore();
-
-		// The lid is an arch, thickest at its top. Two lashes stick out of its outer end.
-		ctx.fillStyle = ink;
-		ctx.beginPath();
-		ctx.moveTo(-0.52, 0.26);
-		ctx.bezierCurveTo(-0.34, -0.24, 0.26, -0.26, 0.48, 0.2);
-		ctx.bezierCurveTo(0.24, -0.1, -0.24, -0.08, -0.52, 0.26);
-		ctx.fill();
-		ctx.beginPath();
-		ctx.moveTo(-0.45, 0.13);
-		ctx.quadraticCurveTo(-0.56, 0.12, -0.64, 0.05);
-		ctx.quadraticCurveTo(-0.54, 0.05, -0.4, 0.03);
-		ctx.moveTo(-0.38, 0.03);
-		ctx.quadraticCurveTo(-0.48, -0.01, -0.53, -0.1);
-		ctx.quadraticCurveTo(-0.44, -0.06, -0.3, -0.05);
-		ctx.fill();
+const drawOwnEyes: DrawEyes = (ctx, id1, second, eyes) => {
+	const {xLeft, xRight, y} = getTalentById(id1).first.eyes;
+	const scale = (ctx.canvas.width * second.eyes.width) / (eyes[0].image.width * (xRight - xLeft));
+	forEachEye(ctx, second, (side) => {
+		const {image} = eyes.find((eye) => eye.side === side)!;
+		drawFeature(ctx, [{image, blend: "source-over"}], scale, {x: xRight, y}, {x: 0, y: 0});
 	});
-}
+};
 
-function drawTonalLayers(
-	ctx: CanvasRenderingContext2D,
-	masks: {image: HTMLImageElement; mask: Mask; palette: Palette}[],
-): void {
+function drawTonalLayers(ctx: CanvasRenderingContext2D, masks: Loaded<FusionPlan["masks"][number]>[]): void {
 	const {width, height} = ctx.canvas;
 	const output = ctx.getImageData(0, 0, width, height);
 	const scratch = get2d(createCanvas(width, height), {willReadFrequently: true});
@@ -189,60 +63,24 @@ function drawTonalLayers(
 	ctx.putImageData(output, 0, 0);
 }
 
-async function drawOriginalTalent(id: TalentId): Promise<HTMLCanvasElement> {
+export async function drawOriginal(id: TalentId): Promise<HTMLCanvasElement> {
 	const original = await loadImage(getTalentImageUrl(id, "original"));
 	const canvas = createCanvas(original.width, original.height);
 	get2d(canvas).drawImage(original, 0, 0);
 	return canvas;
 }
 
-/** Draws the talent's original portrait with happy eyes. Recoloring it like a fusion would shift its colors. */
-async function drawHappyOriginal(id: TalentId): Promise<HTMLCanvasElement> {
-	const {second} = getTalentById(id);
-	const {faceCenterX, eyes, nose, mouth} = second;
-	const names: TalentImage[] = ["base", ...getBodyImages(id).masks.map(({name}) => name)];
-	const [canvas, base, ...masks] = await Promise.all([
-		drawOriginalTalent(id),
-		...names.map((name) => loadImage(getTalentImageUrl(id, name))),
-	]);
-	const ctx = get2d(canvas);
-	const {width, height} = canvas;
-
-	// The base has no eyes, but no nose and mouth either. So it only covers the original beside the nose, down to
-	// between the nose and the mouth.
-	const noseSide = width * eyes.faceCenterXToEyeDistance * 0.6;
-	const bottom = (height * (nose.y + mouth.y)) / 2;
-	ctx.save();
-	turnToFace(ctx, second);
-	ctx.beginPath();
-	ctx.rect(width * faceCenterX - noseSide, bottom, -width, -height);
-	ctx.rect(width * faceCenterX + noseSide, bottom, width, -height);
-	ctx.clip();
-	ctx.resetTransform();
-	ctx.drawImage(base, 0, 0);
-	ctx.restore();
-
-	const eyeLayer = get2d(createCanvas(width, height));
-	eyeLayer.save();
-	turnToFace(eyeLayer, second);
-	drawHappyEyes(eyeLayer, id, second);
-	eyeLayer.restore();
-	if (!second.areEyesOnTop) {
-		// The masks cover the hair, which hangs over the eyes.
-		eyeLayer.globalCompositeOperation = "destination-out";
-		for (const mask of masks) eyeLayer.drawImage(mask, 0, 0);
-	}
-	ctx.drawImage(eyeLayer.canvas, 0, 0);
-	return canvas;
-}
-
 /** Draws id1's features and colors onto id2's body, also if both are the same talent. */
-export async function drawFused(id1: TalentId, id2: TalentId, isHappy = false): Promise<HTMLCanvasElement> {
+export async function drawFused(
+	id1: TalentId,
+	id2: TalentId,
+	drawEyes: DrawEyes = drawOwnEyes,
+): Promise<HTMLCanvasElement> {
 	const {first} = getTalentById(id1);
 	const {second} = getTalentById(id2);
 	const plan = planFusion(id1, id2);
 	const images = await loadImages(getPlanUrls(plan));
-	const withImage = <T extends {url: string}>(layer: T) => ({...layer, image: images.get(layer.url)!});
+	const withImage = <T extends {url: string}>(part: T): Loaded<T> => ({...part, image: images.get(part.url)!});
 	const base = images.get(plan.base)!;
 	const mouth = plan.mouth.map(withImage);
 	const nose = plan.nose.map(withImage);
@@ -257,16 +95,6 @@ export async function drawFused(id1: TalentId, id2: TalentId, isHappy = false): 
 	ctx.drawImage(base, 0, 0);
 	ctx.imageSmoothingQuality = "high";
 
-	const drawEyes = () => {
-		if (isHappy) return drawHappyEyes(ctx, id1, second);
-		const {xLeft, xRight, y} = first.eyes;
-		const eyeScale = (width * second.eyes.width) / (eyes[0].image.width * (xRight - xLeft));
-		forEachEye(ctx, second, (side) => {
-			const {image} = eyes.find((eye) => eye.side === side)!;
-			drawFeature(ctx, [{image, blend: "source-over"}], eyeScale, {x: xRight, y}, {x: 0, y: 0});
-		});
-	};
-
 	ctx.save();
 	turnToFace(ctx, second);
 	const faceCenterX = width * second.faceCenterX;
@@ -274,115 +102,10 @@ export async function drawFused(id1: TalentId, id2: TalentId, isHappy = false): 
 	const mouthScale = (width * second.mouth.width) / (mouth[0].image.width * first.mouth.width);
 	drawFeature(ctx, mouth, mouthScale, first.mouth, {x: faceCenterX, y: height * second.mouth.y});
 	drawFeature(ctx, nose, mouthScale, first.nose, {x: faceCenterX, y: height * second.nose.y});
-	if (!second.areEyesOnTop) drawEyes();
+	if (!second.areEyesOnTop) drawEyes(ctx, id1, second, eyes);
 	// This works on the pixels directly, so the rotation doesn't affect it.
 	drawTonalLayers(ctx, masks);
-	if (second.areEyesOnTop) drawEyes();
+	if (second.areEyesOnTop) drawEyes(ctx, id1, second, eyes);
 	ctx.restore();
 	return canvas;
-}
-
-/** Draws what the app shows for a pair: the fusion, or the original portrait for the same talent twice. */
-function drawResult(id1: TalentId, id2: TalentId, isHappy: boolean): Promise<HTMLCanvasElement> {
-	if (id1 !== id2) return drawFused(id1, id2, isHappy);
-	return isHappy ? drawHappyOriginal(id1) : drawOriginalTalent(id1);
-}
-
-const maxCachedFusions = 4;
-/**
- * Recent fusions by pair, oldest first. Size changes, swapping back and stepping back reuse them,
- * and a pair that is still being drawn is drawn only once.
- */
-const fusions = new Map<string, Promise<HTMLCanvasElement>>();
-
-/** The fusion of id1's features onto id2's body. A happy one has its eyes closed, for headpats. */
-export function getFusion(id1: TalentId, id2: TalentId, isHappy = false): Promise<HTMLCanvasElement> {
-	const key = id1 + " " + id2 + (isHappy ? " happy" : "");
-	let fusion = fusions.get(key);
-	if (fusion) {
-		fusions.delete(key);
-	} else {
-		const drawing = drawResult(id1, id2, isHappy);
-		// Forget a failed draw, so the pair can be tried again.
-		drawing.catch(() => {
-			if (fusions.get(key) === drawing) fusions.delete(key);
-		});
-		fusion = drawing;
-	}
-	fusions.set(key, fusion);
-	if (fusions.size > maxCachedFusions) fusions.delete(fusions.keys().next().value!);
-	return fusion;
-}
-
-/** Drops the kept fusions with this talent, so they are drawn again with its current values. */
-export function forgetFusions(id: TalentId): void {
-	for (const key of [...fusions.keys()]) {
-		if (key.split(" ").includes(id)) fusions.delete(key);
-	}
-}
-
-const prefetchedUrls = new Set<string>();
-
-/** Downloads the layers of fusions that are likely next, so they draw sooner. */
-export function prefetchFusions(pairs: readonly TalentPair[]): void {
-	for (const [id1, id2] of pairs) {
-		const urls = id1 === id2 ? [getTalentImageUrl(id1, "original")] : getPlanUrls(planFusion(id1, id2));
-		for (const url of urls) {
-			if (prefetchedUrls.has(url)) continue;
-			prefetchedUrls.add(url);
-			createImage(url).fetchPriority = "low";
-		}
-	}
-}
-
-/** The width and height of a full-size portrait. */
-export const portraitSize = 1000;
-
-/**
- * Shrinks a square picture in steps that end at twice the target size or less, for the caller to do the last one.
- * Browsers that ignore imageSmoothingQuality (Firefox) skip pixels when they shrink a picture further at
- * once. All steps after the first are exact halves, which keeps small sizes sharp.
- */
-function shrinkInSteps(picture: HTMLCanvasElement, targetSize: number): HTMLCanvasElement {
-	let scale = 1;
-	while (targetSize * scale * 2 < picture.width) scale *= 2;
-	for (; scale > 1; scale /= 2) {
-		const step = createCanvas(targetSize * scale, targetSize * scale);
-		const ctx = get2d(step);
-		ctx.imageSmoothingQuality = "high";
-		ctx.drawImage(picture, 0, 0, step.width, step.height);
-		picture = step;
-	}
-	return picture;
-}
-
-/** Makes the canvas `size` pixels wide and high and draws the portrait, which is square too, onto white. */
-export function paintPortrait(canvas: HTMLCanvasElement, portrait: HTMLCanvasElement, size: number): void {
-	canvas.width = size;
-	canvas.height = size;
-	const ctx = get2d(canvas);
-	ctx.fillStyle = "white";
-	ctx.fillRect(0, 0, size, size);
-	ctx.imageSmoothingQuality = "high";
-	ctx.drawImage(shrinkInSteps(portrait, size), 0, 0, size, size);
-}
-
-/** The fusion on white, on a new canvas that is `size` pixels wide and high. */
-export async function createPortrait(
-	id1: TalentId,
-	id2: TalentId,
-	size: number,
-	isHappy = false,
-): Promise<HTMLCanvasElement> {
-	const canvas = document.createElement("canvas");
-	paintPortrait(canvas, await getFusion(id1, id2, isHappy), size);
-	return canvas;
-}
-
-/** The fusion as a full-size PNG, however small the page shows it. */
-export async function createFusionPng(id1: TalentId, id2: TalentId): Promise<Blob> {
-	const canvas = await createPortrait(id1, id2, portraitSize);
-	return new Promise((resolve, reject) => {
-		canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("The canvas gave no image"))));
-	});
 }
