@@ -39,17 +39,16 @@ export function getEyeSides({eyes: {onlySide}}: DrawSecond): FaceSide[] {
 }
 
 /**
- * Calls `draw` for each side of the face that shows an eye, on a canvas that is turned to the face. The origin is then
- * the eye's inner corner, and the right side is mirrored, so that `draw` always draws a left eye.
+ * Calls `draw` with the canvas moved to the eye on this side of the face. The origin is then the eye's inner corner, and
+ * the right side is mirrored, so that `draw` always draws a left eye.
  */
-export function forEachEye(ctx: CanvasRenderingContext2D, second: DrawSecond, draw: (side: FaceSide) => void): void {
+export function drawAtEye(ctx: CanvasRenderingContext2D, second: DrawSecond, side: FaceSide, draw: () => void): void {
 	const {width, height} = ctx.canvas;
-	for (const side of getEyeSides(second)) {
-		ctx.save();
-		ctx.translate(width * second.faceCenterX, height * second.eyes.y);
-		if (side === "right") ctx.scale(-1, 1);
-		ctx.translate(-width * second.eyes.faceCenterXToEyeDistance, 0);
-		draw(side);
-		ctx.restore();
-	}
+	ctx.save();
+	turnToFace(ctx, second);
+	ctx.translate(width * second.faceCenterX, height * second.eyes.y);
+	if (side === "right") ctx.scale(-1, 1);
+	ctx.translate(-width * second.eyes.faceCenterXToEyeDistance, 0);
+	draw();
+	ctx.restore();
 }

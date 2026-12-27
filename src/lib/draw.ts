@@ -1,22 +1,17 @@
 import type {TalentId} from "../data/talents.ts";
 import {createCanvas, get2d} from "./canvas.ts";
-import {forEachEye, turnToFace, type Point} from "./face.ts";
+import {drawAtEye, turnToFace, type Point} from "./face.ts";
 import {getPlanUrls, planFusion, type FeatureLayer, type FusionPlan} from "./fusionPlan.ts";
 import {loadImage, loadImages} from "./loadImages.ts";
-import {getTalentById, type DrawFirst, type DrawSecond} from "./talent.ts";
+import {getTalentById, type DrawFirst} from "./talent.ts";
 import {getTalentImageUrl} from "./talentImages.ts";
 import {applyMask, createRamp} from "./tonal.ts";
 
 /** A part of a plan with its image. */
 type Loaded<T> = T & {image: HTMLImageElement};
 
-/** Draws the eyes of `first` on the face of `second`. The canvas is turned to that face. */
-export type DrawEyes = (
-	ctx: CanvasRenderingContext2D,
-	first: DrawFirst,
-	second: DrawSecond,
-	eyes: Loaded<FusionPlan["eyes"][number]>[],
-) => void;
+/** Draws an eye of `first` as a left eye that is `width` wide, with its inner corner at the origin. */
+export type DrawEye = (ctx: CanvasRenderingContext2D, first: DrawFirst, width: number, image: HTMLImageElement) => void;
 
 function assertImagesAreSameSize(images: HTMLImageElement[]): void {
 	for (const {width, height} of images) {
@@ -42,13 +37,10 @@ function drawFeature(
 	ctx.restore();
 }
 
-const drawOwnEyes: DrawEyes = (ctx, first, second, eyes) => {
+const drawOwnEye: DrawEye = (ctx, first, width, image) => {
 	const {xLeft, xRight, y} = first.eyes;
-	const scale = (ctx.canvas.width * second.eyes.width) / (eyes[0].image.width * (xRight - xLeft));
-	forEachEye(ctx, second, (side) => {
-		const {image} = eyes.find((eye) => eye.side === side)!;
-		drawFeature(ctx, [{image, blend: "source-over"}], scale, {x: xRight, y}, {x: 0, y: 0});
-	});
+	const scale = width / (image.width * (xRight - xLeft));
+	drawFeature(ctx, [{image, blend: "source-over"}], scale, {x: xRight, y}, {x: 0, y: 0});
 };
 
 function drawTonalLayers(ctx: CanvasRenderingContext2D, masks: Loaded<FusionPlan["masks"][number]>[]): void {
@@ -75,7 +67,7 @@ export async function drawOriginal(id: TalentId): Promise<HTMLCanvasElement> {
 export async function drawFused(
 	id1: TalentId,
 	id2: TalentId,
-	drawEyes: DrawEyes = drawOwnEyes,
+	drawEye: DrawEye = drawOwnEye,
 ): Promise<HTMLCanvasElement> {
 	const {first} = getTalentById(id1);
 	const {second} = getTalentById(id2);
@@ -103,10 +95,15 @@ export async function drawFused(
 	const mouthScale = (width * second.mouth.width) / (mouth[0].image.width * first.mouth.width);
 	drawFeature(ctx, mouth, mouthScale, first.mouth, {x: faceCenterX, y: height * second.mouth.y});
 	drawFeature(ctx, nose, mouthScale, first.nose, {x: faceCenterX, y: height * second.nose.y});
-	if (!second.areEyesOnTop) drawEyes(ctx, first, second, eyes);
-	// This works on the pixels directly, so the rotation doesn't affect it.
-	drawTonalLayers(ctx, masks);
-	if (second.areEyesOnTop) drawEyes(ctx, first, second, eyes);
 	ctx.restore();
+
+	const drawEyes = () => {
+		for (const {side, image} of eyes) {
+			drawAtEye(ctx, second, side, () => drawEye(ctx, first, width * second.eyes.width, image));
+		}
+	};
+	if (!second.areEyesOnTop) drawEyes();
+	drawTonalLayers(ctx, masks);
+	if (second.areEyesOnTop) drawEyes();
 	return canvas;
 }
