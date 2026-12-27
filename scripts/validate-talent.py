@@ -37,7 +37,7 @@ HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 MASK = re.compile(r"(hair|body|etc)-\d+")
 # The images without transparency. All others need an alpha channel.
 OPAQUE = re.compile(r"original|base|medium|small|(mouth-blend|nose)-(sub|add)")
-SIZES = {"tonal-base": (1000, 1000), "medium": (500, 500), "small": (100, 100)}
+SIZES = {"base": (1000, 1000), "tonal-base": (1000, 1000), "medium": (500, 500), "small": (100, 100)}
 
 
 def check(tid):
