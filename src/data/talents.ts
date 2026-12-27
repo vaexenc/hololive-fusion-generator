@@ -5073,7 +5073,7 @@ export const talents = {
 			masks: {
 				hair: [{}, {}],
 				body: [{}, {}, {}],
-				etc: [{}, {}],
+				etc: [{}, {}, {}],
 			},
 		},
 	},
