@@ -6,8 +6,8 @@ import {Result} from "./components/Result.tsx";
 import {TalentSelect} from "./components/TalentSelect.tsx";
 import type {TalentId} from "./data/talents.ts";
 import {keepImages} from "./lib/canvas.ts";
-import {getTalentImageUrl} from "./lib/images.ts";
 import {randomizeBoth, randomizeOne, talentIds, updatePairParams, type Side, type TalentPair} from "./lib/selection.ts";
+import {getTalentImageUrl} from "./lib/talentImages.ts";
 
 // The build leaves the editor out.
 const TalentEditor = import.meta.env.DEV ? lazy(() => import("./dev/TalentEditor.tsx")) : undefined;

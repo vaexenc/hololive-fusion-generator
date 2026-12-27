@@ -2,10 +2,10 @@ import ClearIcon from "@material-design-icons/svg/outlined/close.svg?react";
 import SearchIcon from "@material-design-icons/svg/outlined/search.svg?react";
 import {useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent} from "react";
 import type {TalentId} from "../data/talents.ts";
-import {getTalentImageUrl} from "../lib/images.ts";
 import {getFullNameStringById} from "../lib/name.ts";
 import {searchTalents} from "../lib/search.ts";
 import {jumpTalent, stepTalent} from "../lib/selection.ts";
+import {getTalentImageUrl} from "../lib/talentImages.ts";
 
 interface TalentDropdownProps {
 	/** The listbox's id, for the button's aria-controls. */

@@ -2,8 +2,8 @@ import type {TalentId} from "../data/talents.ts";
 import {createCanvas, get2d, loadImage, loadImages} from "./canvas.ts";
 import {forEachEye, turnToFace, type Point} from "./face.ts";
 import {getPlanUrls, planFusion, type FeatureLayer, type FusionPlan} from "./fusionPlan.ts";
-import {getTalentImageUrl} from "./images.ts";
 import {getTalentById, type DrawSecond} from "./talent.ts";
+import {getTalentImageUrl} from "./talentImages.ts";
 import {applyMask, createRamp} from "./tonal.ts";
 
 /** A part of a plan with its image. */

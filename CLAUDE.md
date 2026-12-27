@@ -24,7 +24,7 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 - `src/lib/draw.ts`: canvas drawing (layering, blending) of that plan, at 1000×1000. `drawHappy.ts` draws the closed eyes for headpats.
 - `src/lib/fusions.ts`: what the UI gets its fusions from. Keeps the last few and prefetches the layers of the pairs one arrow press away.
 - `src/lib/portrait.ts`: puts a fusion onto white and scales it to the screen pixels the canvas covers.
-- `src/lib/images.ts`: works out the image file names of a talent from its data, and builds their URLs. The drawing code, the image test and the validator use it. The `TalentImage` type has every possible name, so `tsc` rejects a misspelled one.
+- `src/lib/talentImages.ts`: works out the image file names of a talent from its data, and builds their URLs. The drawing code, the image test and the validator use it. The `TalentImage` type has every possible name, so `tsc` rejects a misspelled one.
 - `src/lib/face.ts`: turns between the portrait and the rotated frame that the `second` face positions of a tilted head are in. Everything that uses those positions goes through it.
 - `src/components/Headpat.tsx`: headpats, by rubbing the head on the portrait. `src/lib/head.ts` finds the head from the body's `second` face positions, so talents need no data for it. `headpatMotion.ts` moves the hand.
 - `src/lib/`: plain TypeScript with no React (names, talents, talent search, selection logic, backgrounds, headpats). Node 24 can import these directly, e.g. `node -e "import('./src/lib/name.ts').then(...)"`, except `background.ts` and `backgroundImages.ts`, which need Vite.
@@ -32,7 +32,7 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 - `src/App.tsx`, `src/components/`: the React UI. `App` holds the state (both picks, background, info panel); `main.tsx` reads the URL parameters (`?f=<id>&s=<id>`, and `edit` in dev). If the URL has `f` or `s`, `App` keeps both on the current picks.
 - `src/index.css`: Tailwind setup: fonts, the `tall`/`wide` layout variants, keyframes, and the few rules that don't fit utility classes.
 - `src/lib/backgroundImages.ts`: the list of `static/images/backgrounds/`, made by Vite with `import.meta.glob`.
-- `static/`: Vite's public folder, copied as-is into the build. Talent images are `static/images/talents/<id>/<layer>.webp`; `getTalentImageUrl` in `src/lib/images.ts` builds their URLs.
+- `static/`: Vite's public folder, copied as-is into the build. Talent images are `static/images/talents/<id>/<layer>.webp`; `getTalentImageUrl` in `src/lib/talentImages.ts` builds their URLs.
 - `scripts/`: checks and previews for talents, run by hand (see [Commands](#commands)). `approved-talents.ts` lists the approved talents. `talents.py` gives the Python scripts the talents' data and image names, from `src/`.
 - `test/`: the Vitest tests, one file per module they cover.
 - `docs/`:

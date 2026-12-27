@@ -1,4 +1,4 @@
-"""What the other Python scripts need to know about the talents. The names of the images come from src/lib/images.ts,
+"""What the other Python scripts need to know about the talents. The names of the images come from src/lib/talentImages.ts,
 which the app uses too. Needs Node 24.
 """
 import json

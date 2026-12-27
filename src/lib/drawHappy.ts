@@ -3,8 +3,8 @@ import type {TalentId} from "../data/talents.ts";
 import {createCanvas, get2d, loadImage} from "./canvas.ts";
 import {drawFused, drawOriginal, type DrawEyes} from "./draw.ts";
 import {forEachEye, turnToFace} from "./face.ts";
-import {getBodyImages, getTalentImageUrl, type TalentImage} from "./images.ts";
 import {getTalentById} from "./talent.ts";
+import {getBodyImages, getTalentImageUrl, type TalentImage} from "./talentImages.ts";
 
 /** Draws closed eyes in id1's hair color, and a blush. */
 const drawHappyEyes: DrawEyes = (ctx, id1, second) => {

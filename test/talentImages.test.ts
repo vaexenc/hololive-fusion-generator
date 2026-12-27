@@ -1,6 +1,6 @@
 import {describe, expect, it} from "vitest";
-import {getImageNames, getTalentImageUrl} from "../src/lib/images.ts";
 import {getTalentIdsAll} from "../src/lib/talent.ts";
+import {getImageNames, getTalentImageUrl} from "../src/lib/talentImages.ts";
 
 /** The files in static/images/talents/, as "<id>/<name>". */
 const files = Object.keys(import.meta.glob("/static/images/talents/*/*.webp")).map((path) =>

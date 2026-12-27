@@ -4,9 +4,9 @@ import {createImage} from "./canvas.ts";
 import {drawFused, drawOriginal} from "./draw.ts";
 import {drawHappyFused, drawHappyOriginal} from "./drawHappy.ts";
 import {getPlanUrls, planFusion} from "./fusionPlan.ts";
-import {getTalentImageUrl} from "./images.ts";
 import {getPairKey, type TalentPair} from "./selection.ts";
 import {getTalentById, type Talent} from "./talent.ts";
+import {getTalentImageUrl} from "./talentImages.ts";
 
 interface KeptFusion {
 	/** The data it is drawn from. */

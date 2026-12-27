@@ -1,7 +1,7 @@
 import type {TalentId} from "../data/talents.ts";
 import {getEyeSides, type FaceSide} from "./face.ts";
-import {getBodyImages, getFeatureImages, getTalentImageUrl, type MouthImage, type NoseImage} from "./images.ts";
 import {getTalentById, type Mask, type Palette} from "./talent.ts";
+import {getBodyImages, getFeatureImages, getTalentImageUrl, type MouthImage, type NoseImage} from "./talentImages.ts";
 
 /** An image of a feature, and how it blends into the face. */
 export interface FeatureLayer {
