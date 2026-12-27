@@ -5,7 +5,7 @@ import type {TalentId} from "../src/data/talents.ts";
 import {drawFused} from "../src/lib/draw.ts";
 import {drawHappyFused} from "../src/lib/drawHappy.ts";
 import {getPointOnPortrait, type Point} from "../src/lib/face.ts";
-import {getTalentById, getTalentIdsAll} from "../src/lib/talent.ts";
+import {getTalentById, getTalentIdsAll, replaceTalents} from "../src/lib/talent.ts";
 import {stubCanvas, type FakeCanvas} from "./fakeCanvas.ts";
 
 beforeAll(stubCanvas);
@@ -45,6 +45,24 @@ describe("drawFused()", () => {
 	it("draws one eye on a face that shows only one", async () => {
 		const names = (await getDrawn("polka", "marine")).map(({name}) => name);
 		expect(names.filter((name) => name.startsWith("eye"))).toEqual(["eye-right"]);
+	});
+
+	it("draws from the data it started with if a talent is replaced while the images load", async () => {
+		const polka = getTalentById("polka");
+		const moved = structuredClone(polka);
+		moved.first.mouth.y += 0.1;
+		moved.first.eyes.y += 0.1;
+		const locateFeatures = (drawn: FakeCanvas["drawn"]) =>
+			drawn.map(({name, locate}) => [name, locate({x: 0, y: 0})]);
+		const expected = locateFeatures(await getDrawn("polka", "gura"));
+		const drawing = getDrawn("polka", "gura");
+		replaceTalents({polka: moved});
+		try {
+			expect(locateFeatures(await drawing)).toEqual(expected);
+			expect(locateFeatures(await getDrawn("polka", "gura"))).not.toEqual(expected);
+		} finally {
+			replaceTalents({polka});
+		}
 	});
 
 	// Tilted heads are among them, such as Sora's.

@@ -3,17 +3,17 @@ import {createCanvas, get2d} from "./canvas.ts";
 import {forEachEye, turnToFace, type Point} from "./face.ts";
 import {getPlanUrls, planFusion, type FeatureLayer, type FusionPlan} from "./fusionPlan.ts";
 import {loadImage, loadImages} from "./loadImages.ts";
-import {getTalentById, type DrawSecond} from "./talent.ts";
+import {getTalentById, type DrawFirst, type DrawSecond} from "./talent.ts";
 import {getTalentImageUrl} from "./talentImages.ts";
 import {applyMask, createRamp} from "./tonal.ts";
 
 /** A part of a plan with its image. */
 type Loaded<T> = T & {image: HTMLImageElement};
 
-/** Draws id1's eyes on the face of `second`. The canvas is turned to that face. */
+/** Draws the eyes of `first` on the face of `second`. The canvas is turned to that face. */
 export type DrawEyes = (
 	ctx: CanvasRenderingContext2D,
-	id1: TalentId,
+	first: DrawFirst,
 	second: DrawSecond,
 	eyes: Loaded<FusionPlan["eyes"][number]>[],
 ) => void;
@@ -42,8 +42,8 @@ function drawFeature(
 	ctx.restore();
 }
 
-const drawOwnEyes: DrawEyes = (ctx, id1, second, eyes) => {
-	const {xLeft, xRight, y} = getTalentById(id1).first.eyes;
+const drawOwnEyes: DrawEyes = (ctx, first, second, eyes) => {
+	const {xLeft, xRight, y} = first.eyes;
 	const scale = (ctx.canvas.width * second.eyes.width) / (eyes[0].image.width * (xRight - xLeft));
 	forEachEye(ctx, second, (side) => {
 		const {image} = eyes.find((eye) => eye.side === side)!;
@@ -103,10 +103,10 @@ export async function drawFused(
 	const mouthScale = (width * second.mouth.width) / (mouth[0].image.width * first.mouth.width);
 	drawFeature(ctx, mouth, mouthScale, first.mouth, {x: faceCenterX, y: height * second.mouth.y});
 	drawFeature(ctx, nose, mouthScale, first.nose, {x: faceCenterX, y: height * second.nose.y});
-	if (!second.areEyesOnTop) drawEyes(ctx, id1, second, eyes);
+	if (!second.areEyesOnTop) drawEyes(ctx, first, second, eyes);
 	// This works on the pixels directly, so the rotation doesn't affect it.
 	drawTonalLayers(ctx, masks);
-	if (second.areEyesOnTop) drawEyes(ctx, id1, second, eyes);
+	if (second.areEyesOnTop) drawEyes(ctx, first, second, eyes);
 	ctx.restore();
 	return canvas;
 }

@@ -7,10 +7,10 @@ import {loadImage} from "./loadImages.ts";
 import {getTalentById} from "./talent.ts";
 import {getBodyImages, getTalentImageUrl, type TalentImage} from "./talentImages.ts";
 
-/** Draws closed eyes in id1's hair color, and a blush. */
-const drawHappyEyes: DrawEyes = (ctx, id1, second) => {
+/** Draws closed eyes in the hair color of `first`, and a blush. */
+const drawHappyEyes: DrawEyes = (ctx, first, second) => {
 	const eyeWidth = ctx.canvas.width * second.eyes.width;
-	const ink = getTalentById(id1).first.palettes.hair[0][0];
+	const ink = first.palettes.hair[0][0];
 
 	forEachEye(ctx, second, () => {
 		// From here on, the eye is 1 wide, with its middle at 0 and its outer corner at -0.5.
@@ -52,7 +52,7 @@ export function drawHappyFused(id1: TalentId, id2: TalentId): Promise<HTMLCanvas
 
 /** Draws the talent's original portrait with happy eyes. Recoloring it like a fusion would shift its colors. */
 export async function drawHappyOriginal(id: TalentId): Promise<HTMLCanvasElement> {
-	const {second} = getTalentById(id);
+	const {first, second} = getTalentById(id);
 	const {faceCenterX, eyes, nose, mouth} = second;
 	const names: TalentImage[] = ["base", ...getBodyImages(id).masks.map(({name}) => name)];
 	const [canvas, base, ...masks] = await Promise.all([
@@ -79,7 +79,7 @@ export async function drawHappyOriginal(id: TalentId): Promise<HTMLCanvasElement
 	const eyeLayer = get2d(createCanvas(width, height));
 	eyeLayer.save();
 	turnToFace(eyeLayer, second);
-	drawHappyEyes(eyeLayer, id, second, []);
+	drawHappyEyes(eyeLayer, first, second, []);
 	eyeLayer.restore();
 	if (!second.areEyesOnTop) {
 		// The masks cover the hair, which hangs over the eyes.
