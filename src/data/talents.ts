@@ -2415,7 +2415,7 @@ export const talents = {
 			},
 			masks: {
 				hair: [{}, {}, {}],
-				body: [{}, {}, {}],
+				body: [{}, {}, {}, {}],
 				etc: [{highlightLimit: 0.8}, {highlightLimit: 0.8}, {}],
 			},
 		},
