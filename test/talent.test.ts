@@ -77,9 +77,3 @@ describe("calculateTalentVariationsEnabled()", () => {
 		expect(talent.calculateTalentVariationsEnabled()).toBe(pairs.length);
 	});
 });
-
-describe("getTalentImageUrl()", () => {
-	it("points into the talent's own folder", () => {
-		expect(talent.getTalentImageUrl("suisei", "eye-left")).toBe("images/talents/suisei/eye-left.webp");
-	});
-});

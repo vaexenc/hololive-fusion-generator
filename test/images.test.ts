@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {getImageNames} from "../src/lib/images.ts";
+import {getImageNames, getTalentImageUrl} from "../src/lib/images.ts";
 import {getTalentIdsAll} from "../src/lib/talent.ts";
 
 /** The files in static/images/talents/, as "<id>/<name>". */
@@ -16,5 +16,11 @@ describe("getImageNames()", () => {
 	it("covers every folder", () => {
 		const folders = new Set(files.map((file) => file.split("/")[0]));
 		expect([...folders].sort()).toEqual(getTalentIdsAll().sort());
+	});
+});
+
+describe("getTalentImageUrl()", () => {
+	it("points into the talent's own folder", () => {
+		expect(getTalentImageUrl("suisei", "eye-left")).toBe("images/talents/suisei/eye-left.webp");
 	});
 });

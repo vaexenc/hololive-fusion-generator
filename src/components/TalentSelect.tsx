@@ -3,9 +3,9 @@ import DownIcon from "@material-design-icons/svg/outlined/keyboard_arrow_down.sv
 import UpIcon from "@material-design-icons/svg/outlined/keyboard_arrow_up.svg?react";
 import {useId, useRef, useState} from "react";
 import type {TalentId} from "../data/talents.ts";
+import {getTalentImageUrl} from "../lib/images.ts";
 import {getFullNameStringById} from "../lib/name.ts";
 import type {Side} from "../lib/selection.ts";
-import {getTalentImageUrl} from "../lib/talent.ts";
 import {IconButton} from "./IconButton.tsx";
 import {TalentDropdown} from "./TalentDropdown.tsx";
 

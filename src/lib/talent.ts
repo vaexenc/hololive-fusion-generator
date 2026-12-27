@@ -94,7 +94,3 @@ export function getTalentCountEnabled(): number {
 export function calculateTalentVariationsEnabled(): number {
 	return calculateVariations(getTalentCountEnabled());
 }
-
-export function getTalentImageUrl(id: TalentId, layer: string): string {
-	return `images/talents/${id}/${layer}.webp`;
-}

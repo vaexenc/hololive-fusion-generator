@@ -1,7 +1,14 @@
 import type {TalentId} from "../data/talents.ts";
-import {getBodyImages, getFeatureImages, type MouthImage, type NoseImage} from "./images.ts";
+import {
+	getBodyImages,
+	getFeatureImages,
+	getTalentImageUrl,
+	type MouthImage,
+	type NoseImage,
+	type TalentImage,
+} from "./images.ts";
 import type {TalentPair} from "./selection.ts";
-import {getTalentById, getTalentImageUrl, type DrawSecond, type Mask, type Palette} from "./talent.ts";
+import {getTalentById, type DrawSecond, type Mask, type Palette} from "./talent.ts";
 import {applyMask, createRamp} from "./tonal.ts";
 import {degToRad} from "./util.ts";
 
@@ -193,7 +200,7 @@ async function drawOriginalTalent(id: TalentId): Promise<HTMLCanvasElement> {
 async function drawHappyOriginal(id: TalentId): Promise<HTMLCanvasElement> {
 	const {second} = getTalentById(id);
 	const {faceCenterX, rotation = 0, eyes, nose, mouth} = second;
-	const names = ["base", ...getBodyImages(id).masks.map(({name}) => name)];
+	const names: TalentImage[] = ["base", ...getBodyImages(id).masks.map(({name}) => name)];
 	const [canvas, base, ...masks] = await Promise.all([
 		drawOriginalTalent(id),
 		...names.map((name) => loadImage(getTalentImageUrl(id, name))),

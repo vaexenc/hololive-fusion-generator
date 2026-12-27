@@ -21,14 +21,14 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 - `src/data/talents.ts`: every talent's name parts and drawing data, as a TypeScript object literal. Entry order is the dropdown order. The `Talent` type in `src/lib/talent.ts` describes it, and `tsc` checks every entry against it, including misspelled fields.
 - `src/data/customNames.ts`: name overrides for specific pairs, keyed `"<idA> <idB>"`.
 - `src/lib/draw.ts`: canvas drawing (layering, blending). Builds fusions at 1000×1000, then scales them to the screen pixels the canvas covers. Keeps the last few fusions and prefetches the layers of the pairs one arrow press away.
-- `src/lib/images.ts`: works out the image file names of a talent from its data. The drawing code, the image test and the validator use it.
+- `src/lib/images.ts`: works out the image file names of a talent from its data, and builds their URLs. The drawing code, the image test and the validator use it. The `TalentImage` type has every possible name, so `tsc` rejects a misspelled one.
 - `src/lib/headpat.ts`, `src/components/Headpat.tsx`: headpats, by rubbing the head on the portrait. The head's place comes from the body's `second` face positions, so talents need no data for it. `draw.ts` draws the closed eyes.
 - `src/lib/`: plain TypeScript with no React (names, talents, talent search, selection logic, backgrounds, headpats). Node 24 can import these directly, e.g. `node -e "import('./src/lib/name.ts').then(...)"`.
 - `src/dev/`: the talent editor, dev only (`?edit`; the build leaves it out). Sliders for the positions of the talents on screen, which change the talent objects in place and redraw. The changes stay in localStorage and are copied as `<id>.<path>: old -> new` lines for `talents.ts`. [docs/adding-a-talent.md](docs/adding-a-talent.md#measuring) explains its use.
 - `src/App.tsx`, `src/components/`: the React UI. `App` holds the state (both picks, background, info panel); `main.tsx` reads the URL parameters (`?f=<id>&s=<id>`, and `edit` in dev). If the URL has `f` or `s`, `App` keeps both on the current picks.
 - `src/index.css`: Tailwind setup: fonts, the `tall`/`wide` layout variants, keyframes, and the few rules that don't fit utility classes.
 - `src/lib/backgroundImages.ts`: the list of `static/images/backgrounds/`, made by Vite with `import.meta.glob`.
-- `static/`: Vite's public folder, copied as-is into the build. Talent images are `static/images/talents/<id>/<layer>.webp`; `getTalentImageUrl` in `src/lib/talent.ts` builds their URLs.
+- `static/`: Vite's public folder, copied as-is into the build. Talent images are `static/images/talents/<id>/<layer>.webp`; `getTalentImageUrl` in `src/lib/images.ts` builds their URLs.
 - `scripts/`: checks and previews for talents, run by hand (see [Commands](#commands)). `faces.ts` holds the chin positions and the approved talents.
 - `test/`: the Vitest tests, one file per module they cover.
 - `docs/`:

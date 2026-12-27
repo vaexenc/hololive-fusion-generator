@@ -5,19 +5,31 @@ import {getTalentById, paletteTypes, type Mask, type PaletteType} from "./talent
 
 export type MouthImage = "mouth-blend-sub" | "mouth-blend-add" | "mouth-cutout";
 export type NoseImage = "nose-add" | "nose-sub";
+type EyeImage = "eye-left" | "eye-right";
+type MaskImage = `${PaletteType}-${number}`;
+export type TalentImage =
+	| "original"
+	| "base"
+	| "medium"
+	| "small"
+	| "tonal-base"
+	| MouthImage
+	| NoseImage
+	| EyeImage
+	| MaskImage;
 
 export interface FeatureImages {
 	/** In drawing order, like the nose's. */
 	mouth: MouthImage[];
 	nose: NoseImage[];
 	/** Each side of the face has an image, which can be the same one. */
-	eyes: {left: string; right: string};
+	eyes: {left: EyeImage; right: EyeImage};
 }
 
 export interface BodyImages {
-	base: string;
+	base: "tonal-base";
 	/** In drawing order. */
-	masks: {name: string; type: PaletteType; i: number; mask: Mask}[];
+	masks: {name: MaskImage; type: PaletteType; i: number; mask: Mask}[];
 }
 
 /** The images that a fusion takes from its first talent. */
@@ -40,15 +52,19 @@ export function getBodyImages(id: TalentId): BodyImages {
 	return {
 		base: "tonal-base",
 		masks: paletteTypes.flatMap((type) =>
-			(masks[type] ?? []).map((mask, i) => ({name: `${type}-${i}`, type, i, mask})),
+			(masks[type] ?? []).map((mask, i) => ({name: `${type}-${i}` as const, type, i, mask})),
 		),
 	};
 }
 
 /** Every image that a talent has to have. */
-export function getImageNames(id: TalentId): string[] {
+export function getImageNames(id: TalentId): TalentImage[] {
 	const {mouth, nose, eyes} = getFeatureImages(id);
 	const {base, masks} = getBodyImages(id);
-	const names = ["original", "base", "medium", "small", base, ...masks.map(({name}) => name)];
+	const names: TalentImage[] = ["original", "base", "medium", "small", base, ...masks.map(({name}) => name)];
 	return [...new Set([...names, ...mouth, ...nose, eyes.left, eyes.right])];
+}
+
+export function getTalentImageUrl(id: TalentId, name: TalentImage): string {
+	return `images/talents/${id}/${name}.webp`;
 }
