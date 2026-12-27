@@ -7,7 +7,10 @@ import {getTalentById, getTalentIdsAll, isTalentId} from "../src/lib/talent.ts";
 import {approvedIds} from "./approved-talents.ts";
 
 function getMedian(values: number[]): number {
-	return values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)];
+	const sorted = values.toSorted((a, b) => a - b);
+	const middle = (sorted.length - 1) / 2;
+	// An even number of values has two in the middle.
+	return (sorted[Math.floor(middle)] + sorted[Math.ceil(middle)]) / 2;
 }
 
 /** The height from the eyes to the chin. Most values are measured in multiples of it. */
