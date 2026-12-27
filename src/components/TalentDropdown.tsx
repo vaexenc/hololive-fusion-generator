@@ -177,7 +177,7 @@ export function TalentDropdown({id, label, talentId, onPick, onClose}: TalentDro
 								role="option"
 								aria-selected={isHighlighted}
 								onClick={() => pickAndClose(entryId)}
-								className={`flex items-center p-1 pl-1.5 select-none hover:bg-[rgba(95%,95%,95%,0.4)] wide:pl-3 ${
+								className={`flex items-center py-1 pr-2 pl-1.5 select-none hover:bg-[rgba(95%,95%,95%,0.4)] wide:px-3 ${
 									isHighlighted
 										? "bg-white/60 wide:bg-transparent wide:bg-[linear-gradient(90deg,rgba(100%,100%,100%,0.8)_2%,transparent_2%)] wide:hover:bg-[rgba(95%,95%,95%,0.4)]"
 										: ""
