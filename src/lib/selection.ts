@@ -9,6 +9,13 @@ export const talentIds = getTalentIdsEnabled();
 export type TalentPair = readonly [TalentId, TalentId];
 export type Side = 0 | 1;
 
+/** A pair as text, such as "gura ame". */
+export type PairKey = `${TalentId} ${TalentId}`;
+
+export function getPairKey(id1: TalentId, id2: TalentId): PairKey {
+	return `${id1} ${id2}`;
+}
+
 /** The talent `step` places away from `id` in `ids` (by default the dropdown order), wrapping around. */
 export function stepTalent(id: TalentId, step: number, ids: readonly TalentId[] = talentIds): TalentId {
 	return ids[mod(ids.indexOf(id) + step, ids.length)];

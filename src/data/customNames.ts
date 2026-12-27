@@ -1,7 +1,7 @@
 import type {FullName} from "../lib/name.ts";
-import type {TalentId} from "./talents.ts";
+import type {PairKey} from "../lib/selection.ts";
 
-export const customNames: Partial<Record<`${TalentId} ${TalentId}`, FullName>> = {
+export const customNames: Partial<Record<PairKey, FullName>> = {
 	"calli kiara": {last: "morinashi", first: "clara"},
 	"kiara calli": {last: "takamori", first: "killiope"},
 	"ame ina": {last: "wahtson", first: "ame'nis"},

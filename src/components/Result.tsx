@@ -6,7 +6,7 @@ import {useEffect, useRef, useState} from "react";
 import {getFusion, prefetchFusions} from "../lib/fusions.ts";
 import {getFullNameStringById, getFusionStringByIds} from "../lib/name.ts";
 import {createPng, paintPortrait, portraitSize} from "../lib/portrait.ts";
-import {getNeighborPairs, type TalentPair} from "../lib/selection.ts";
+import {getNeighborPairs, getPairKey, type PairKey, type TalentPair} from "../lib/selection.ts";
 import {Headpat} from "./Headpat.tsx";
 import {IconButton} from "./IconButton.tsx";
 import {useTalent} from "./useTalent.ts";
@@ -20,7 +20,7 @@ interface ResultProps {
 export function Result({pair, onSwap, onRandom}: ResultProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	// The pair the canvas shows. It lags behind while a new pair's images load.
-	const [drawnPairKey, setDrawnPairKey] = useState("");
+	const [drawnPairKey, setDrawnPairKey] = useState<PairKey>();
 	const [hasFailed, setHasFailed] = useState(false);
 	// Counts the presses of "Try again".
 	const [retries, setRetries] = useState(0);
@@ -28,7 +28,7 @@ export function Result({pair, onSwap, onRandom}: ResultProps) {
 	const [id1, id2] = pair;
 	const talent1 = useTalent(id1);
 	const talent2 = useTalent(id2);
-	const isDrawn = drawnPairKey === id1 + " " + id2;
+	const isDrawn = drawnPairKey === getPairKey(id1, id2);
 	const isLoading = !isDrawn && !hasFailed;
 	const fusionName = getFusionStringByIds(id1, id2);
 
@@ -61,7 +61,7 @@ export function Result({pair, onSwap, onRandom}: ResultProps) {
 			.then((fusion) => {
 				if (!isCurrent) return;
 				paintPortrait(canvasRef.current!, fusion, canvasSize);
-				setDrawnPairKey(id1 + " " + id2);
+				setDrawnPairKey(getPairKey(id1, id2));
 				prefetchFusions(getNeighborPairs([id1, id2]));
 			})
 			.catch((error: unknown) => {

@@ -1,5 +1,6 @@
 import {customNames} from "../data/customNames.ts";
 import type {TalentId} from "../data/talents.ts";
+import {getPairKey} from "./selection.ts";
 import {getTalentById, type Talent} from "./talent.ts";
 
 export interface FullName {
@@ -36,7 +37,7 @@ function fuseNames(id1: TalentId, id2: TalentId): FullName {
 	const talent1 = getTalentById(id1);
 	const talent2 = getTalentById(id2);
 	if (id1 === id2) return talent1.name;
-	const customName = customNames[`${id1} ${id2}` as const];
+	const customName = customNames[getPairKey(id1, id2)];
 	if (customName) return customName;
 	// A single-name talent in second place makes the fusion a single name too: Gura + IRyS = "GuRyS".
 	const last = talent2.name.last ? fusePart(talent1, talent2, "last") : "";

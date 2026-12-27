@@ -5,7 +5,7 @@ import {drawFused, drawOriginal} from "./draw.ts";
 import {drawHappyFused, drawHappyOriginal} from "./drawHappy.ts";
 import {getPlanUrls, planFusion} from "./fusionPlan.ts";
 import {getTalentImageUrl} from "./images.ts";
-import type {TalentPair} from "./selection.ts";
+import {getPairKey, type TalentPair} from "./selection.ts";
 import {getTalentById, type Talent} from "./talent.ts";
 
 interface KeptFusion {
@@ -28,7 +28,7 @@ function getKept(
 	[id1, id2]: TalentPair,
 	draw: () => Promise<HTMLCanvasElement>,
 ): Promise<HTMLCanvasElement> {
-	const key = `${id1} ${id2} ${kind}`;
+	const key = `${getPairKey(id1, id2)} ${kind}`;
 	const first = getTalentById(id1);
 	const second = getTalentById(id2);
 	let fusion = kept.get(key);
