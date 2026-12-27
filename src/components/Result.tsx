@@ -1,5 +1,6 @@
 import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
 import OpenIcon from "@material-design-icons/svg/outlined/open_in_new.svg?react";
+import RetryIcon from "@material-design-icons/svg/outlined/refresh.svg?react";
 import SwapIcon from "@material-design-icons/svg/outlined/swap_horiz.svg?react";
 import {useEffect, useRef, useState} from "react";
 import {createFusionPng, getFusion, paintPortrait, portraitSize, prefetchFusions} from "../lib/draw.ts";
@@ -20,9 +21,13 @@ export function Result({pair, onSwap, onRandom, revision}: ResultProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	// The pair the canvas shows. It lags behind while a new pair's images load.
 	const [drawnPairKey, setDrawnPairKey] = useState("");
+	const [hasFailed, setHasFailed] = useState(false);
+	// Counts the presses of "Try again".
+	const [retries, setRetries] = useState(0);
 	const [canvasSize, setCanvasSize] = useState(portraitSize);
 	const [id1, id2] = pair;
-	const isLoading = drawnPairKey !== id1 + " " + id2;
+	const isDrawn = drawnPairKey === id1 + " " + id2;
+	const isLoading = !isDrawn && !hasFailed;
 	const fusionName = getFusionStringByIds(id1, id2);
 
 	// The canvas gets one pixel per screen pixel it covers. Leaving the scaling to the browser makes thin lines jagged.
@@ -55,11 +60,15 @@ export function Result({pair, onSwap, onRandom, revision}: ResultProps) {
 				setDrawnPairKey(id1 + " " + id2);
 				prefetchFusions(getNeighborPairs([id1, id2]));
 			})
-			.catch((error: unknown) => console.error("Could not render fusion", error));
+			.catch((error: unknown) => {
+				console.error("Could not render fusion", error);
+				if (isCurrent) setHasFailed(true);
+			});
 		return () => {
 			isCurrent = false;
+			setHasFailed(false);
 		};
-	}, [id1, id2, canvasSize, revision]);
+	}, [id1, id2, canvasSize, revision, retries]);
 
 	function openImage() {
 		// Popup blockers only allow a tab that opens right on the click, so it opens before the image is ready.
@@ -89,10 +98,10 @@ export function Result({pair, onSwap, onRandom, revision}: ResultProps) {
 					onContextMenu={(event) => event.preventDefault()}
 					className="block w-full rounded-lg bg-white"
 				/>
-				{/* While a new pair loads, the previous portrait is washed out at once. */}
+				{/* Until a new pair is drawn, the previous portrait is washed out. */}
 				<div
 					aria-hidden
-					className={`pointer-events-none absolute inset-0 rounded-lg bg-white/60 ${isLoading ? "opacity-100 transition-opacity" : "opacity-0"}`}
+					className={`pointer-events-none absolute inset-0 rounded-lg bg-white/60 ${isDrawn ? "opacity-0" : "opacity-100 transition-opacity"}`}
 				/>
 				{/* The loading indicator only follows if loading takes long enough to notice. */}
 				<div
@@ -100,7 +109,18 @@ export function Result({pair, onSwap, onRandom, revision}: ResultProps) {
 					className={`pointer-events-none absolute inset-0 bg-[url(/images/loading-indicator.webp)] bg-size-[40%] bg-center bg-no-repeat ${isLoading ? "opacity-100 transition-opacity delay-200 starting:opacity-0" : "opacity-0"}`}
 				/>
 				{/* The key makes Headpat find the head again after an edit in the talent editor. */}
-				{!isLoading && <Headpat key={revision} pair={pair} canvasSize={canvasSize} />}
+				{isDrawn && <Headpat key={revision} pair={pair} canvasSize={canvasSize} />}
+				{!isDrawn && hasFailed && (
+					<button
+						type="button"
+						title="The portrait couldn't be loaded"
+						onClick={() => setRetries((count) => count + 1)}
+						className="absolute inset-0 m-auto flex h-10 w-fit cursor-pointer items-center gap-1.5 rounded-full bg-white pr-4 pl-3 font-bold text-[rgb(10%,10%,10%)] shadow-[0_1px_4px_rgba(0,0,0,0.35)] transition-colors text-shadow-none hover:bg-neutral-100 active:bg-neutral-200"
+					>
+						<RetryIcon aria-hidden className="size-6 fill-current" />
+						Try again
+					</button>
+				)}
 				{/* Shows while the pointer is on the portrait. Touchscreens can't hover, so there it's always visible. */}
 				<IconButton
 					Icon={OpenIcon}

@@ -51,7 +51,7 @@ Tailwind: for text sizes, icon sizes and spacing, prefer the nearest step of Tai
 
 Read [docs/adding-a-talent.md](docs/adding-a-talent.md) first. It covers how fusions are drawn, every image layer and data field, how to measure coordinates, name rules, verification and pitfalls. [docs/talent-brief.md](docs/talent-brief.md) has the steps for making one talent.
 
-A missing or misnamed image leaves the loading indicator up for good, with only a console error ("Could not load ..."). `pnpm test` and the validator find such files.
+With a missing or misnamed image, a fusion never draws. The portrait only shows a "Try again" button, and the console has the error ("Could not load ..."). `pnpm test` and the validator find such files.
 
 Before committing a new talent or a mask repair, complete the [mask coverage checks](docs/adding-a-talent.md#mask-coverage-checks). The validator and tests can't detect visible gaps or color bleeding.
 

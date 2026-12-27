@@ -323,7 +323,7 @@ Run these checks before committing a new talent or a mask repair. **Check covera
 
 ## Pitfalls
 
-- **A missing image only shows in the console.** A 404 (a typo in a filename, a mask entry or `has*` flag without its file) stops the fusion from drawing. The loading indicator stays up, and the console says "Could not load" with the URL. The validator and `pnpm test` find such files. [src/lib/images.ts](../src/lib/images.ts) works out which files an entry needs.
+- **Only the console names a missing image.** A 404 (a typo in a filename, a mask entry or `has*` flag without its file) stops the fusion from drawing. The portrait shows a "Try again" button, and the console says "Could not load" with the URL. The validator and `pnpm test` find such files. [src/lib/images.ts](../src/lib/images.ts) works out which files an entry needs.
 - **Tilted heads use rotated coordinates.** See [Tilted heads](#tilted-heads).
 - **Feature files must match in size.** `draw.ts` throws if a talent's mouth files, its nose files or its two eye files differ in size, or if its masks differ in size from `base`.
 - **Eyes are placed by their inner corner**, the `xRight` side of the image, not by the image's center.

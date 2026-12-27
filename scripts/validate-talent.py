@@ -54,7 +54,7 @@ def check(tid):
         if os.path.exists(path):
             images[name] = Image.open(path)
         else:
-            errs.append(f"missing {tid}/{name}.webp (a missing image makes the fusion hang silently)")
+            errs.append(f"missing {tid}/{name}.webp (without it, fusions don't draw)")
 
     surname = ("last", "lastBefore", "lastAfter")
     single_name = all(t["name"][k] == "" for k in surname)
