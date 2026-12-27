@@ -1,5 +1,6 @@
 // The part of main.ts that runs in the browser.
 import type {TalentId} from "../../src/data/talents.ts";
+import {createCanvas, get2d} from "../../src/lib/canvas.ts";
 import {drawFused} from "../../src/lib/draw.ts";
 import {turnUpright} from "../../src/lib/face.ts";
 import {getFusion} from "../../src/lib/fusions.ts";
@@ -14,13 +15,11 @@ type Pictures = Record<string, HTMLCanvasElement>;
 const donors: TalentId[] = ["botan", "towa", "haato", "kiara", "aqua", "gura"];
 const gap = 6;
 
-function createCanvas(width: number, height: number) {
-	const canvas = document.createElement("canvas");
-	canvas.width = width;
-	canvas.height = height;
-	const ctx = canvas.getContext("2d")!;
+/** The context of a new canvas. */
+function createContext(width: number, height: number): CanvasRenderingContext2D {
+	const ctx = get2d(createCanvas(width, height));
 	ctx.imageSmoothingQuality = "high";
-	return {canvas, ctx};
+	return ctx;
 }
 
 function drawLabel(ctx: CanvasRenderingContext2D, label: string): void {
@@ -48,7 +47,7 @@ function cutFace(
 	const {faceCenterX, chinY, eyes} = second;
 	const faceHeight = (chinY - eyes.y) * portrait.height;
 	const scale = height / (faceHeight * 2);
-	const {canvas, ctx} = createCanvas(width, height);
+	const ctx = createContext(width, height);
 	ctx.fillStyle = "white";
 	ctx.fillRect(0, 0, width, height);
 	ctx.translate(width / 2, height / 2);
@@ -58,26 +57,26 @@ function cutFace(
 	ctx.drawImage(portrait, 0, 0);
 	ctx.resetTransform();
 	drawLabel(ctx, label);
-	return canvas;
+	return ctx.canvas;
 }
 
 function shrink(portrait: HTMLCanvasElement, size: number, label: string): HTMLCanvasElement {
-	const {canvas, ctx} = createCanvas(size, size);
+	const ctx = createContext(size, size);
 	ctx.drawImage(portrait, 0, 0, size, size);
 	drawLabel(ctx, label);
-	return canvas;
+	return ctx.canvas;
 }
 
 function createSheet(tiles: HTMLCanvasElement[], columns: number): HTMLCanvasElement {
 	const width = tiles[0].width + gap;
 	const height = tiles[0].height + gap;
-	const {canvas, ctx} = createCanvas(columns * width, Math.ceil(tiles.length / columns) * height);
+	const ctx = createContext(columns * width, Math.ceil(tiles.length / columns) * height);
 	ctx.fillStyle = "gray";
-	ctx.fillRect(0, 0, canvas.width, canvas.height);
+	ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 	for (const [i, tile] of tiles.entries()) {
 		ctx.drawImage(tile, (i % columns) * width, Math.floor(i / columns) * height);
 	}
-	return canvas;
+	return ctx.canvas;
 }
 
 type Face = [id1: TalentId, id2: TalentId, label: string];
@@ -137,10 +136,10 @@ async function renderPair(id1: TalentId, id2: TalentId, part?: string): Promise<
 	const portrait = await renderPortrait(id1, id2);
 	if (!part) return {[`${id1}_${id2}`]: portrait};
 	const [x, y, width, height, zoom = 4] = part.split(",").map(Number);
-	const {canvas, ctx} = createCanvas(width * zoom, height * zoom);
+	const ctx = createContext(width * zoom, height * zoom);
 	ctx.imageSmoothingEnabled = false;
-	ctx.drawImage(portrait, x, y, width, height, 0, 0, canvas.width, canvas.height);
-	return {[`${id1}_${id2}_${part.replaceAll(",", "-")}`]: canvas};
+	ctx.drawImage(portrait, x, y, width, height, 0, 0, ctx.canvas.width, ctx.canvas.height);
+	return {[`${id1}_${id2}_${part.replaceAll(",", "-")}`]: ctx.canvas};
 }
 
 async function render(picture: string): Promise<Pictures> {

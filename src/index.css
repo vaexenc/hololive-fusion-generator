@@ -47,6 +47,16 @@
 	--font-sans: "Lato", sans-serif;
 	--font-title: "Pacifico", sans-serif;
 
+	/* What lies over what, from back to front. The rest of the page is between the background and the hand. The info
+	 * panel is over everything, as it's a modal dialog.
+	 */
+	--z-index-preload: -2;
+	--z-index-background: -1;
+	--z-index-hand: 1;
+	--z-index-editor: 2;
+	--z-index-dropdown: 3;
+	--z-index-info-button: 4;
+
 	--animate-info-button: info-button 2s linear infinite;
 	--animate-info-in: info-in 0.2s forwards;
 	--animate-info-out: info-out 0.2s forwards;
@@ -206,7 +216,7 @@
 		width: 1px;
 		height: 1px;
 		opacity: 0.00001;
-		z-index: -99999999;
+		z-index: var(--z-index-preload);
 		content: url("/images/info-button-animated.webp");
 	}
 }

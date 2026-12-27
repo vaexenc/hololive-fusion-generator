@@ -163,7 +163,7 @@ export default function TalentEditor({pair}: TalentEditorProps) {
 						}
 					: undefined
 			}
-			className={`fixed z-50 flex w-md max-w-[calc(100vw-1rem)] flex-col rounded-lg bg-white/95 text-sm text-neutral-900 shadow-lg ${position ? "top-0 left-0 max-h-[calc(100dvh-1rem)]" : "top-16 right-2 max-h-[calc(100dvh-4.5rem)]"}`}
+			className={`fixed z-editor flex w-md max-w-[calc(100vw-1rem)] flex-col rounded-lg bg-white/95 text-sm text-neutral-900 shadow-lg ${position ? "top-0 left-0 max-h-[calc(100dvh-1rem)]" : "top-16 right-2 max-h-[calc(100dvh-4.5rem)]"}`}
 		>
 			<h2>
 				<button

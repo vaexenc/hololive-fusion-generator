@@ -153,9 +153,9 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 				/>
 			))}
 			{/* While the hand is held, this sets the cursor on the whole page. The hand stands in for it near the head. */}
-			{motion && <div ref={cursorRef} className="pointer-events-auto fixed inset-0 z-50 hidden cursor-none" />}
+			{motion && <div ref={cursorRef} className="pointer-events-auto fixed inset-0 z-hand hidden cursor-none" />}
 			{/* Always there, so the image is loaded before the first headpat. Only a headpat makes it visible. */}
-			<div ref={handRef} className="fixed top-0 left-0 z-50 origin-top-left opacity-0">
+			<div ref={handRef} className="fixed top-0 left-0 z-hand origin-top-left opacity-0">
 				{/* The parent's top left corner is where the pointer is: at the middle of the hand's back. */}
 				<img src="/images/hand.webp" alt="" className="w-full -translate-x-[41%] -translate-y-[54%]" />
 			</div>

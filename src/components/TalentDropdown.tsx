@@ -117,11 +117,11 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 		<div
 			onKeyDown={onKeyDown}
 			onBlur={onBlur}
-			className={`relative z-500 w-full self-start ${isOpen ? "visible" : "invisible"}`}
+			className={`relative z-dropdown w-full self-start ${isOpen ? "visible" : "invisible"}`}
 		>
 			<div
 				onMouseDown={onPanelMouseDown}
-				className="absolute z-100 w-full rounded-b-lg bg-[linear-gradient(rgba(95%,95%,95%,0.9),rgba(85%,85%,85%,0.85))] pb-2 wide:bg-[linear-gradient(rgba(100%,100%,100%,0.5),rgba(90%,90%,90%,0.05))]"
+				className="absolute w-full rounded-b-lg bg-[linear-gradient(rgba(95%,95%,95%,0.9),rgba(85%,85%,85%,0.85))] pb-2 wide:bg-[linear-gradient(rgba(100%,100%,100%,0.5),rgba(90%,90%,90%,0.05))]"
 			>
 				<div className="relative mb-1">
 					<SearchIcon
