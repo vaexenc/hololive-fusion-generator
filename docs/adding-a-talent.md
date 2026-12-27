@@ -219,7 +219,7 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 
 ### Approved face values
 
-The face values (eyes, mouth and nose in `first` and `second`) of the 14 talents added before December 2026 are approved. They are the baseline for good-looking faces, and `approvedIds` in [scripts/faces.ts](../scripts/faces.ts) lists them. Compare other talents' proportions with these 14 only, and don't change their values unless asked.
+The face values (eyes, mouth and nose in `first` and `second`) of the 14 talents added before December 2026 are approved. They are the baseline for good-looking faces, and `approvedIds` in [scripts/approved-talents.ts](../scripts/approved-talents.ts) lists them. Compare other talents' proportions with these 14 only, and don't change their values unless asked.
 
 Fubuki, Pekora and Ame were remade from larger images on 2026-12-22. That changed their `first` values, because the feature images are new. Their `second` values are still the approved ones.
 

@@ -1,4 +1,4 @@
-// Face data for the check scripts. The app doesn't use it.
+// Only the check scripts use this, not the app.
 import type {TalentId} from "../src/data/talents.ts";
 
 /** The talents whose face values are approved: the baseline for all others (see docs/adding-a-talent.md). */

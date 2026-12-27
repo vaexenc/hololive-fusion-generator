@@ -4,7 +4,7 @@
 // A value outside the range is a reason to look at the faces again, not proof of a mistake.
 import type {TalentId} from "../src/data/talents.ts";
 import {getTalentById, getTalentIdsAll, isTalentId} from "../src/lib/talent.ts";
-import {approvedIds} from "./faces.ts";
+import {approvedIds} from "./approved-talents.ts";
 
 function getMedian(values: number[]): number {
 	return values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)];

@@ -33,7 +33,7 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 - `src/index.css`: Tailwind setup: fonts, the `tall`/`wide` layout variants, keyframes, and the few rules that don't fit utility classes.
 - `src/lib/backgroundImages.ts`: the list of `static/images/backgrounds/`, made by Vite with `import.meta.glob`.
 - `static/`: Vite's public folder, copied as-is into the build. Talent images are `static/images/talents/<id>/<layer>.webp`; `getTalentImageUrl` in `src/lib/images.ts` builds their URLs.
-- `scripts/`: checks and previews for talents, run by hand (see [Commands](#commands)). `faces.ts` lists the approved talents. `talents.py` gives the Python scripts the talents' data and image names, from `src/`.
+- `scripts/`: checks and previews for talents, run by hand (see [Commands](#commands)). `approved-talents.ts` lists the approved talents. `talents.py` gives the Python scripts the talents' data and image names, from `src/`.
 - `test/`: the Vitest tests, one file per module they cover.
 - `docs/`:
   - [adding-a-talent.md](docs/adding-a-talent.md): the guide to drawing, images, data and checks
@@ -59,4 +59,4 @@ With a missing or misnamed image, a fusion never draws. The portrait only shows 
 
 Before committing a new talent or a mask repair, complete the [mask coverage checks](docs/adding-a-talent.md#mask-coverage-checks). The validator and tests can't detect visible gaps or color bleeding.
 
-The [face values](docs/adding-a-talent.md#approved-face-values) of the 14 talents in `approvedIds` in [scripts/faces.ts](scripts/faces.ts) are approved. Don't change them unless asked.
+The [face values](docs/adding-a-talent.md#approved-face-values) of the 14 talents in `approvedIds` in [scripts/approved-talents.ts](scripts/approved-talents.ts) are approved. Don't change them unless asked.

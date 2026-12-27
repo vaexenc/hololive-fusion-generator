@@ -6,7 +6,7 @@ import {turnUpright} from "../../src/lib/face.ts";
 import {getFusion} from "../../src/lib/fusions.ts";
 import {createPortrait, portraitSize} from "../../src/lib/portrait.ts";
 import {getTalentById, getTalentIdsAll, isTalentId} from "../../src/lib/talent.ts";
-import {approvedIds} from "../faces.ts";
+import {approvedIds} from "../approved-talents.ts";
 import type {PageScript} from "./types.ts";
 
 /** Canvases by file name. */
