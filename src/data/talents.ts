@@ -2926,22 +2926,22 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
-			chinY: 0.6745,
+			chinY: 0.5339,
 			mouth: {
-				y: 0.621,
-				width: 0.052,
+				y: 0.4798,
+				width: 0.0526,
 			},
 			nose: {
-				y: 0.5843,
+				y: 0.4427,
 			},
 			eyes: {
-				faceCenterXToEyeDistance: 0.032,
-				width: 0.065,
-				y: 0.5415,
+				faceCenterXToEyeDistance: 0.0385,
+				width: 0.0657,
+				y: 0.3995,
 			},
 			masks: {
 				hair: [{}, {}],
-				body: [{}],
+				body: [{}, {}],
 				etc: [{}, {}],
 			},
 		},
