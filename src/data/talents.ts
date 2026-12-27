@@ -46,6 +46,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.38,
+			chinY: 0.63,
 			rotation: -10.71,
 			mouth: {
 				y: 0.598,
@@ -112,6 +113,7 @@ export const talents = {
 		second: {
 			rotation: 9,
 			faceCenterX: 0.555,
+			chinY: 0.41,
 			mouth: {
 				y: 0.3557,
 				width: 0.0605,
@@ -177,6 +179,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5006,
+			chinY: 0.5465,
 			mouth: {
 				y: 0.4877,
 				width: 0.0575,
@@ -240,6 +243,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.5545,
 			mouth: {
 				y: 0.500375939849624,
 				width: 0.04962406015037594,
@@ -304,6 +308,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.4668,
 			mouth: {
 				y: 0.4106,
 				width: 0.061,
@@ -365,6 +370,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.501,
 			mouth: {
 				y: 0.4554118447923758,
 				width: 0.044,
@@ -428,6 +434,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.656,
 			mouth: {
 				y: 0.593,
 				width: 0.058,
@@ -490,6 +497,7 @@ export const talents = {
 		second: {
 			rotation: -2.5,
 			faceCenterX: 0.494,
+			chinY: 0.462,
 			mouth: {
 				y: 0.406,
 				width: 0.046,
@@ -555,6 +563,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.488,
+			chinY: 0.47,
 			rotation: -1.6,
 			mouth: {
 				y: 0.3785,
@@ -618,6 +627,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.496,
+			chinY: 0.588,
 			mouth: {
 				y: 0.532,
 				width: 0.049,
@@ -680,6 +690,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.4975,
+			chinY: 0.6775,
 			mouth: {
 				y: 0.6295,
 				width: 0.0411,
@@ -745,6 +756,7 @@ export const talents = {
 		second: {
 			rotation: -14.5,
 			faceCenterX: 0.4004,
+			chinY: 0.633,
 			mouth: {
 				y: 0.58,
 				width: 0.05,
@@ -809,6 +821,7 @@ export const talents = {
 		second: {
 			rotation: -6.3,
 			faceCenterX: 0.4495,
+			chinY: 0.5843,
 			mouth: {
 				y: 0.5328,
 				width: 0.056,
@@ -872,6 +885,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.499,
+			chinY: 0.517,
 			mouth: {
 				y: 0.452,
 				width: 0.0605,
@@ -935,6 +949,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.57,
 			mouth: {
 				y: 0.519,
 				width: 0.05,
@@ -999,6 +1014,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.4991289198606272,
+			chinY: 0.5122,
 			mouth: {
 				y: 0.448,
 				width: 0.047,
@@ -1064,6 +1080,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.431,
 			mouth: {
 				y: 0.376,
 				width: 0.051,
@@ -1131,6 +1148,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.5633,
 			mouth: {
 				y: 0.522,
 				width: 0.045,
@@ -1193,6 +1211,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.4995,
+			chinY: 0.569,
 			mouth: {
 				y: 0.525,
 				width: 0.068,
@@ -1254,6 +1273,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.4988,
+			chinY: 0.546,
 			mouth: {
 				y: 0.4785,
 				width: 0.0635,
@@ -1317,6 +1337,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.4984,
+			chinY: 0.664,
 			mouth: {
 				y: 0.6036,
 				width: 0.0656,
@@ -1384,6 +1405,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.499,
+			chinY: 0.568,
 			mouth: {
 				y: 0.526,
 				width: 0.044,
@@ -1452,6 +1474,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.4145,
 			mouth: {
 				y: 0.373,
 				width: 0.047,
@@ -1528,6 +1551,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.4588,
+			chinY: 0.5505,
 			mouth: {
 				y: 0.496,
 				width: 0.055,
@@ -1590,6 +1614,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.48395,
+			chinY: 0.5389,
 			rotation: -2.25,
 			mouth: {
 				y: 0.48333,
@@ -1656,6 +1681,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.499,
+			chinY: 0.621,
 			mouth: {
 				y: 0.555,
 				width: 0.0555,
@@ -1717,6 +1743,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.511,
+			chinY: 0.477,
 			mouth: {
 				y: 0.427,
 				width: 0.0374,
@@ -1783,6 +1810,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.694,
 			mouth: {
 				y: 0.642,
 				width: 0.053,
@@ -1847,6 +1875,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.502,
+			chinY: 0.442,
 			mouth: {
 				y: 0.386,
 				width: 0.046,
@@ -1911,6 +1940,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.518,
+			chinY: 0.582,
 			mouth: {
 				y: 0.541,
 				width: 0.04,
@@ -1976,6 +2006,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.604,
 			mouth: {
 				y: 0.566,
 				width: 0.038,
@@ -2040,6 +2071,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.489,
 			mouth: {
 				y: 0.426,
 				width: 0.062,
@@ -2105,6 +2137,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.492,
+			chinY: 0.597,
 			mouth: {
 				y: 0.5405,
 				width: 0.042,
@@ -2169,6 +2202,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.502,
+			chinY: 0.475,
 			mouth: {
 				y: 0.428,
 				width: 0.037,
@@ -2230,6 +2264,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.489,
 			mouth: {
 				y: 0.434,
 				width: 0.044,
@@ -2297,6 +2332,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.4997,
+			chinY: 0.5625,
 			mouth: {
 				y: 0.4997,
 				width: 0.0565,
@@ -2364,6 +2400,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.50025,
+			chinY: 0.5815,
 			mouth: {
 				y: 0.51775,
 				width: 0.052,
@@ -2432,6 +2469,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5002,
+			chinY: 0.534,
 			mouth: {
 				y: 0.4737,
 				width: 0.0415,
@@ -2497,6 +2535,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.5595,
 			mouth: {
 				y: 0.5015,
 				width: 0.06,
@@ -2561,6 +2600,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.50025,
+			chinY: 0.4285,
 			mouth: {
 				y: 0.3725,
 				width: 0.04,
@@ -2624,6 +2664,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.5625,
 			mouth: {
 				y: 0.49375,
 				width: 0.05390625,
@@ -2690,6 +2731,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5002,
+			chinY: 0.466,
 			mouth: {
 				y: 0.403,
 				width: 0.053,
@@ -2754,6 +2796,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.4995,
+			chinY: 0.406,
 			mouth: {
 				y: 0.3518,
 				width: 0.0515,
@@ -2817,6 +2860,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.4263,
 			mouth: {
 				y: 0.3715,
 				width: 0.0465,
@@ -2882,6 +2926,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.6745,
 			mouth: {
 				y: 0.621,
 				width: 0.052,
@@ -2947,6 +2992,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.49985,
+			chinY: 0.433,
 			mouth: {
 				y: 0.3793,
 				width: 0.05,
@@ -3017,6 +3063,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.49675,
+			chinY: 0.615,
 			mouth: {
 				y: 0.57175,
 				width: 0.035,
@@ -3083,6 +3130,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.494,
 			mouth: {
 				y: 0.43,
 				width: 0.0565,
@@ -3148,6 +3196,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.615,
 			mouth: {
 				y: 0.5585,
 				width: 0.057,
@@ -3210,6 +3259,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.438,
 			mouth: {
 				y: 0.384,
 				width: 0.051,
@@ -3274,6 +3324,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.63,
 			mouth: {
 				y: 0.561,
 				width: 0.0516,
@@ -3341,6 +3392,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.573,
 			mouth: {
 				y: 0.508,
 				width: 0.056,
@@ -3408,6 +3460,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.4995383194829178,
+			chinY: 0.6611,
 			mouth: {
 				y: 0.59,
 				width: 0.0646,
@@ -3475,6 +3528,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5031166518254675,
+			chinY: 0.6149,
 			mouth: {
 				y: 0.5525378450578807,
 				width: 0.0675,
@@ -3539,6 +3593,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.501,
+			chinY: 0.437,
 			mouth: {
 				y: 0.379,
 				width: 0.055,
@@ -3599,6 +3654,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5005,
+			chinY: 0.565,
 			mouth: {
 				y: 0.5065,
 				width: 0.0525,
@@ -3664,6 +3720,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.587,
 			mouth: {
 				y: 0.52,
 				width: 0.062,
@@ -3728,6 +3785,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.4992,
+			chinY: 0.6365,
 			mouth: {
 				y: 0.571,
 				width: 0.058,
@@ -3790,6 +3848,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.49571317225253314,
+			chinY: 0.6138,
 			mouth: {
 				y: 0.5416991426344505,
 				width: 0.0646921278254092,
@@ -3857,6 +3916,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5006337135614702,
+			chinY: 0.6037,
 			mouth: {
 				y: 0.5395014786649768,
 				width: 0.06252640473172792,
@@ -3936,6 +3996,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5013404825737265,
+			chinY: 0.6066,
 			mouth: {
 				y: 0.5663538873994638,
 				width: 0.04,
@@ -4011,6 +4072,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.49940828402366866,
+			chinY: 0.6379,
 			mouth: {
 				y: 0.5696252465483235,
 				width: 0.065,
@@ -4074,6 +4136,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5423728813559322,
+			chinY: 0.6381,
 			mouth: {
 				y: 0.5623130608175474,
 				width: 0.06580259222333001,
@@ -4137,6 +4200,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.5404,
 			mouth: {
 				y: 0.48365384615384616,
 				width: 0.057692307692307696,
@@ -4200,6 +4264,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.475,
 			mouth: {
 				y: 0.419,
 				width: 0.057,
@@ -4263,6 +4328,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.465,
+			chinY: 0.628,
 			mouth: {
 				y: 0.55,
 				width: 0.049,
@@ -4326,6 +4392,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.4994,
+			chinY: 0.5018,
 			mouth: {
 				y: 0.4502,
 				width: 0.0474,
@@ -4390,6 +4457,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.6985,
 			mouth: {
 				y: 0.6385,
 				width: 0.058,
@@ -4456,6 +4524,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.446,
 			mouth: {
 				y: 0.404,
 				width: 0.048,
@@ -4519,6 +4588,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5005,
+			chinY: 0.5575,
 			mouth: {
 				y: 0.4925,
 				width: 0.062,
@@ -4581,6 +4651,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.523,
 			mouth: {
 				y: 0.4676,
 				width: 0.04,
@@ -4644,6 +4715,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.4985,
+			chinY: 0.5075,
 			mouth: {
 				y: 0.445,
 				width: 0.05,
@@ -4709,6 +4781,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.5732,
 			mouth: {
 				y: 0.5095,
 				width: 0.0448,
@@ -4793,6 +4866,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.5727,
 			mouth: {
 				y: 0.5075,
 				width: 0.045,
@@ -4856,6 +4930,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5028,
+			chinY: 0.511,
 			mouth: {
 				y: 0.4522,
 				width: 0.051,
@@ -4919,6 +4994,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.4967,
+			chinY: 0.7045,
 			mouth: {
 				y: 0.6395,
 				width: 0.0566,
@@ -4981,6 +5057,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.5785,
 			mouth: {
 				y: 0.518,
 				width: 0.046,
@@ -5046,6 +5123,7 @@ export const talents = {
 		},
 		second: {
 			faceCenterX: 0.5,
+			chinY: 0.5785,
 			mouth: {
 				y: 0.5265,
 				width: 0.054,

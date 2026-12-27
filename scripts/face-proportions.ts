@@ -4,7 +4,7 @@
 // A value outside the range is a reason to look at the faces again, not proof of a mistake.
 import type {TalentId} from "../src/data/talents.ts";
 import {getTalentById, getTalentIdsAll, isTalentId} from "../src/lib/talent.ts";
-import {approvedIds, chins} from "./faces.ts";
+import {approvedIds} from "./faces.ts";
 
 function getMedian(values: number[]): number {
 	return values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)];
@@ -12,7 +12,8 @@ function getMedian(values: number[]): number {
 
 /** The height from the eyes to the chin. Most values are measured in multiples of it. */
 function getFaceHeight(id: TalentId): number {
-	return chins[id] - getTalentById(id).second.eyes.y;
+	const {chinY, eyes} = getTalentById(id).second;
+	return chinY - eyes.y;
 }
 
 function getMouthSpace(id: TalentId): number {

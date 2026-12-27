@@ -41,7 +41,6 @@ The commit for a new talent contains:
 
 - [ ] Images in `static/images/talents/<id>/` (see [Images](#images))
 - [ ] An entry in `src/data/talents.ts` (see [Data entry](#data-entry))
-- [ ] The Y of the chin tip in `scripts/faces.ts`, which the check scripts need. `pnpm build` rejects a talent without one.
 - [ ] The count in `README.md` and the counts and checkmark in [talent-list.md](talent-list.md)
 - [ ] Optional: name overrides in `src/data/customNames.ts` (see [Names](#names))
 - [ ] Optional: a credit in `src/components/InfoPanel.tsx` if the art needs one (Okayu's sprite has one)
@@ -196,6 +195,7 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 | Field | Meaning |
 |---|---|
 | `faceCenterX` | X of the face's vertical center line. Mouth, nose and eyes are centered on it. |
+| `chinY` | Y of the chin's tip. Only the check scripts use it. |
 | `mouth.y`, `mouth.width` | Y of the mouth and the mouth's width. The donor's mouth is scaled to this width, and the nose with it. |
 | `nose.y` | Y of the nose, at the center of the small dark spot. Flare's nose is a round shaded spot, so there it's the center of that. |
 | `eyes.y` | Y of the eyes' middle. |
@@ -208,11 +208,11 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 
 ### Measuring
 
-- **`second` values:** open `original` at 1000×1000 in an image editor. Read the pixel positions of the face's center line, the original mouth and nose, and the eye corners, then divide by 1000.
+- **`second` values:** open `original` at 1000×1000 in an image editor. Read the pixel positions of the face's center line, the original mouth and nose, the chin's tip and the eye corners, then divide by 1000.
 - **`first` values:** trim transparent margins before measuring. For two different eyes, use one crop that encloses all visible pixels from both files. Read positions inside each cropped feature image and divide by that image's width or height.
 - **Eye corners:** measure the eye itself, not the lash tips. Measuring at the lash tips in `first.eyes` makes the talent's eyes too small on other faces. In `second.eyes` it makes other talents' eyes too big on this one.
 - **Eye spacing:** correct eye corners can still leave a talent's eyes too far apart on other faces, because the irises sit differently in each eye. Compare the distance between the iris centers, divided by the height from the body's `eyes.y` to its chin tip. The median over all bodies is 0.91 to 0.97 for the 14 approved talents. Noel's was 1.05 and looked too wide. To move the eyes closer together without resizing them, lower `first.eyes.xLeft` and `xRight` by the same amount; raise both to move them apart. To make them smaller, lower `xLeft` and raise `xRight`. Long inner lashes make eyes look too close together even within that range, so Raden's and Nerissa's are at about 1.01.
-- **Proportions:** `node scripts/face-proportions.ts <id>` compares the values with the range of the 14 approved talents and says what a value above or below it does. It measures in multiples of the height from the eyes to the chin tip, so add the chin to `scripts/faces.ts` first, as a fraction in the same frame as `second`. A value outside the range is a reason to look again, not proof of a mistake.
+- **Proportions:** `node scripts/face-proportions.ts <id>` compares the values with the range of the 14 approved talents and says what a value above or below it does. It measures in multiples of the height from the eyes to the chin tip, so it needs `second.chinY`. A value outside the range is a reason to look again, not proof of a mistake.
 - Only the fractions matter, not the size you measured at. Some existing values are clean fractions of other sizes (Ollie's `faceCenterX` 0.49953… = 541/1083).
 - Expect to adjust the values by eye afterwards. Many existing ones are round numbers (eye `xLeft` 0.12, 0.2) or have been tuned.
 - **Tuning by eye:** in `pnpm dev`, add `&edit` to the URL (`?f=<other>&s=<id>&edit`) to open the talent editor. It has a slider and a number box for each position of the left pick's `first` and the right pick's `second`, and redraws as they change. Changes stay in the browser (localStorage) until reset. Click its title bar to collapse it, or drag the bar to move it off the fusion; it keeps its place and state across reloads. "Copy changes" copies them as lines like `gura.second.mouth.y: 0.5696252465483235 -> 0.572`, to apply to `talents.ts` (or to paste to an AI). Once `talents.ts` has a copied value, the page reloads and drops that change.

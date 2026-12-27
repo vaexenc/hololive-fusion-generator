@@ -5,7 +5,7 @@ import {turnUpright} from "../../src/lib/face.ts";
 import {getFusion} from "../../src/lib/fusions.ts";
 import {createPortrait, portraitSize} from "../../src/lib/portrait.ts";
 import {getTalentById, getTalentIdsAll, isTalentId} from "../../src/lib/talent.ts";
-import {approvedIds, chins} from "../faces.ts";
+import {approvedIds} from "../faces.ts";
 import type {PageScript} from "./types.ts";
 
 /** Canvases by file name. */
@@ -45,8 +45,8 @@ function cutFace(
 	height = 260,
 ): HTMLCanvasElement {
 	const {second} = getTalentById(bodyId);
-	const {faceCenterX, eyes} = second;
-	const faceHeight = (chins[bodyId] - eyes.y) * portrait.height;
+	const {faceCenterX, chinY, eyes} = second;
+	const faceHeight = (chinY - eyes.y) * portrait.height;
 	const scale = height / (faceHeight * 2);
 	const {canvas, ctx} = createCanvas(width, height);
 	ctx.fillStyle = "white";

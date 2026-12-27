@@ -54,6 +54,8 @@ export interface DrawFirst {
 /** Talent B's face layout and recolor masks, used when it is the second talent. */
 export interface DrawSecond {
 	faceCenterX: number;
+	/** The tip of the chin. Only the check scripts use it. */
+	chinY: number;
 	rotation?: number;
 	areEyesOnTop?: true;
 	eyes: {
