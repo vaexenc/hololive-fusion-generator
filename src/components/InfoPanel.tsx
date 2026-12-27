@@ -6,7 +6,7 @@ import {useEffect, useRef, type ComponentProps, type MouseEvent} from "react";
 import GitHubIcon from "simple-icons/icons/github.svg?react";
 import XIcon from "simple-icons/icons/x.svg?react";
 import {cycleBackground, getRandomDifferentBackgroundIndex} from "../lib/background.ts";
-import {calculateTalentVariationsEnabled, getTalentCountEnabled} from "../lib/talent.ts";
+import {talentIds} from "../lib/selection.ts";
 
 /** "hidden" until first opened; "out" plays the closing animation and stays hidden. */
 export type InfoState = "hidden" | "in" | "out";
@@ -122,8 +122,8 @@ export function InfoPanel({state, onClose, backgroundIndex, onBackgroundChange}:
 				</div>
 				<h2 className="mt-6 text-xl font-bold">Info</h2>
 				<ul className={listClasses}>
-					<li>Available talents: {getTalentCountEnabled()}</li>
-					<li>Possible combinations: {calculateTalentVariationsEnabled()}</li>
+					<li>Available talents: {talentIds.length}</li>
+					<li>Possible combinations: {talentIds.length * (talentIds.length - 1)}</li>
 				</ul>
 				<h2 className="mt-6 text-xl font-bold">Credits</h2>
 				<ul className={listClasses}>

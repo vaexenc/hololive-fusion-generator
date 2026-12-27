@@ -1,7 +1,3 @@
-export function calculateVariations(n: number): number {
-	return n * n - n;
-}
-
 export function getRandomInt(maxExclusive: number): number {
 	return Math.floor(maxExclusive * Math.random());
 }

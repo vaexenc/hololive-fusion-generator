@@ -1,5 +1,4 @@
 import {talents, type TalentId} from "../data/talents.ts";
-import {calculateVariations} from "./util.ts";
 
 export const paletteTypes = ["hair", "body", "etc"] as const;
 export type PaletteType = (typeof paletteTypes)[number];
@@ -88,12 +87,4 @@ export function getTalentIdsAll(): TalentId[] {
 
 export function getTalentIdsEnabled(): TalentId[] {
 	return getTalentIdsAll().filter((id) => getTalentById(id).enabled);
-}
-
-export function getTalentCountEnabled(): number {
-	return getTalentIdsEnabled().length;
-}
-
-export function calculateTalentVariationsEnabled(): number {
-	return calculateVariations(getTalentCountEnabled());
 }

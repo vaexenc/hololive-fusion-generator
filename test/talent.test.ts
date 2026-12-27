@@ -50,30 +50,3 @@ describe("getTalentIdsEnabled()", () => {
 		expect(talent.getTalentIdsEnabled()).toEqual(idsBefore.filter((id) => id !== "gura"));
 	});
 });
-
-describe("getTalentCountEnabled()", () => {
-	const amountOfEnabledTalents = talent.getTalentCountEnabled();
-	const amountOfTalents = talent.getTalentIdsAll().length;
-
-	it("should probably be greater than 0", () => {
-		expect(amountOfEnabledTalents).toBeGreaterThan(0);
-	});
-
-	it("should be less than or equal to total amount of talents", () => {
-		expect(amountOfEnabledTalents).toBeLessThanOrEqual(amountOfTalents);
-	});
-
-	it("doesn't count disabled talents", () => {
-		talent.getTalentById("gura").enabled = false;
-		expect(talent.getTalentCountEnabled()).toBe(amountOfEnabledTalents - 1);
-	});
-});
-
-describe("calculateTalentVariationsEnabled()", () => {
-	it("counts every pair of two different enabled talents, in both orders", () => {
-		talent.getTalentById("gura").enabled = false;
-		const ids = talent.getTalentIdsEnabled();
-		const pairs = ids.flatMap((id1) => ids.filter((id2) => id2 !== id1).map((id2) => [id1, id2]));
-		expect(talent.calculateTalentVariationsEnabled()).toBe(pairs.length);
-	});
-});

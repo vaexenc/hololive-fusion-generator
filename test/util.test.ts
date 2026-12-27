@@ -1,14 +1,6 @@
 import {describe, expect, it} from "vitest";
 import * as util from "../src/lib/util.ts";
 
-describe("calculateVariations()", () => {
-	it("seems to work", () => {
-		expect(util.calculateVariations(6)).toBe(30);
-		expect(util.calculateVariations(10)).toBe(90);
-		expect(util.calculateVariations(43)).toBe(1806);
-	});
-});
-
 describe("getRandomInt()", () => {
 	it("returns 0 when argument is 0", () => {
 		for (let i = 0; i < 100; i++) expect(util.getRandomInt(0)).toBe(0);

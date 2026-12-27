@@ -31,16 +31,14 @@ export function getNeighborPairs([id1, id2]: TalentPair): TalentPair[] {
 
 /** A new random talent for one side, different from both current ones. */
 export function randomizeOne(pair: TalentPair, side: Side): TalentPair {
-	if (talentIds.length <= 1) return pair;
-	const newId = talentIds.length === 2 ? stepTalent(pair[side], 1) : getRandomExcept(talentIds, pair)!;
+	const newId = getRandomExcept(talentIds, pair) ?? stepTalent(pair[side], 1);
 	return side === 0 ? [newId, pair[1]] : [pair[0], newId];
 }
 
 /** New random talents for both sides, each different from what it was and from each other. */
 export function randomizeBoth([oldId1, oldId2]: TalentPair): TalentPair {
-	if (talentIds.length <= 1) return [oldId1, oldId2];
-	const newId1 = getRandomExcept(talentIds, [oldId1])!;
-	const newId2 = talentIds.length === 2 ? stepTalent(newId1, 1) : getRandomExcept(talentIds, [oldId2, newId1])!;
+	const newId1 = getRandomExcept(talentIds, [oldId1]) ?? oldId1;
+	const newId2 = getRandomExcept(talentIds, [oldId2, newId1]) ?? stepTalent(newId1, 1);
 	return [newId1, newId2];
 }
 
