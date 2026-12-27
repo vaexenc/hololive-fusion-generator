@@ -31,10 +31,9 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const handRef = useRef<HTMLDivElement>(null);
 	const cursorRef = useRef<HTMLDivElement>(null);
-	const motionRef = useRef<HeadpatMotion>(undefined);
 	const nextHeartId = useRef(0);
-	const [isPatting, setIsPatting] = useState(false);
-	const [isHeld, setIsHeld] = useState(false);
+	// The current headpat, until it is over. It moves on in every frame, without rendering again.
+	const [motion, setMotion] = useState<HeadpatMotion>();
 	const [hearts, setHearts] = useState<Heart[]>([]);
 	const head = getHead(useTalent(id2).second);
 	const {area, tilt, unit} = head;
@@ -49,20 +48,19 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 		setHearts((current) => [...current, heart]);
 	}
 
-	/** The current headpat, or a new one. */
-	function start(): HeadpatMotion {
-		const motion = motionRef.current ?? new HeadpatMotion(head, addHeart);
-		motionRef.current = motion;
-		setIsPatting(true);
-		return motion;
+	/** Goes on with the current headpat, or starts a new one. */
+	function press(point: Point) {
+		const pressed = motion && !motion.isOver ? motion : new HeadpatMotion(head, addHeart);
+		pressed.press(point);
+		setMotion(pressed);
 	}
 
 	useEffect(() => {
-		const motion = motionRef.current;
-		if (!isPatting || !motion) return;
+		if (!motion) return;
 		const ctx = canvasRef.current!.getContext("2d")!;
 		const root = rootRef.current!;
 		const hand = handRef.current!;
+		const cursor = cursorRef.current!;
 		let portraits: {normal: HTMLCanvasElement; happy: HTMLCanvasElement} | undefined;
 		// Until these are ready, only the hand moves.
 		Promise.all([getFusion(id1, id2), getHappyFusion(id1, id2)])
@@ -77,8 +75,7 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 			motion.step(clamp(time - lastTime, 0, 50) / 1000);
 			lastTime = time;
 			if (motion.isOver) {
-				motionRef.current = undefined;
-				setIsPatting(false);
+				setMotion(undefined);
 				return;
 			}
 			// The hand is placed on the window, as it follows the pointer anywhere on the page.
@@ -89,8 +86,9 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 				`translate(${left + x * width}px, ${top + y * width}px) ` +
 				`rotate(${motion.head.tilt + motion.lean}deg) scale(${1 + 0.12 * motion.lift})`;
 			hand.style.opacity = String(motion.handOpacity);
+			cursor.style.display = motion.isHeld ? "block" : "none";
 			// Too far from the head, the hand is gone and the cursor is back.
-			if (cursorRef.current) cursorRef.current.style.cursor = motion.handOpacity < 0.5 ? "grabbing" : "none";
+			cursor.style.cursor = motion.handOpacity < 0.5 ? "grabbing" : "none";
 			if (portraits) {
 				drawDented(
 					ctx,
@@ -104,7 +102,7 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 		};
 		let frame = requestAnimationFrame(draw);
 		return () => cancelAnimationFrame(frame);
-	}, [isPatting, id1, id2, canvasSize]);
+	}, [motion, id1, id2, canvasSize]);
 
 	function getPoint(event: PointerEvent): Point {
 		const {left, top, width, height} = rootRef.current!.getBoundingClientRect();
@@ -118,7 +116,7 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 			onContextMenu={(event) => event.preventDefault()}
 			className="pointer-events-none absolute inset-0"
 		>
-			{isPatting && (
+			{motion && (
 				<canvas
 					ref={canvasRef}
 					width={canvasSize}
@@ -132,14 +130,10 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 				onPointerDown={(event) => {
 					if (event.button !== 0) return;
 					event.currentTarget.setPointerCapture(event.pointerId);
-					setIsHeld(true);
-					start().press(getPoint(event));
+					press(getPoint(event));
 				}}
-				onPointerMove={(event) => motionRef.current?.move(getPoint(event))}
-				onLostPointerCapture={() => {
-					setIsHeld(false);
-					motionRef.current?.release();
-				}}
+				onPointerMove={(event) => motion?.move(getPoint(event))}
+				onLostPointerCapture={() => motion?.release()}
 				// Swiping on the head pats it instead of scrolling the page.
 				className="pointer-events-auto absolute -translate-1/2 cursor-grab touch-none rounded-[50%] select-none"
 				style={{
@@ -159,7 +153,7 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 				/>
 			))}
 			{/* While the hand is held, this sets the cursor on the whole page. The hand stands in for it near the head. */}
-			{isHeld && <div ref={cursorRef} className="pointer-events-auto fixed inset-0 z-50 cursor-none" />}
+			{motion && <div ref={cursorRef} className="pointer-events-auto fixed inset-0 z-50 hidden cursor-none" />}
 			{/* Always there, so the image is loaded before the first headpat. Only a headpat makes it visible. */}
 			<div ref={handRef} className="fixed top-0 left-0 z-50 origin-top-left opacity-0">
 				{/* The parent's top left corner is where the pointer is: at the middle of the hand's back. */}

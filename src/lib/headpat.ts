@@ -101,12 +101,13 @@ export class HeadpatMotion {
 	depth = 0;
 	/** How far the hand leans into its movement, in degrees. */
 	lean = 0;
+	/** Whether the pointer holds the hand. */
+	isHeld = false;
 
 	private readonly onPat: (hand: Point) => void;
 	private lastHand: Point;
 	private depthSpeed = 0;
 	private time = 0;
-	private isHeld = false;
 	/** The hand stays at least until then. */
 	private stayUntil = 0;
 	private happyUntil = 0;
