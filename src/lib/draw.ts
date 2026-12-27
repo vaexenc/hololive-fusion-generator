@@ -9,7 +9,7 @@ import {
 } from "./images.ts";
 import type {TalentPair} from "./selection.ts";
 import {getTalentById, type DrawSecond, type Mask, type Palette} from "./talent.ts";
-import {applyMask, createRamp} from "./tonal.ts";
+import {applyMask, createRamp, standardLevels} from "./tonal.ts";
 import {degToRad} from "./util.ts";
 
 type Side = "left" | "right";
@@ -184,7 +184,7 @@ function drawTonalLayers(
 	for (const {image, mask, palette} of masks) {
 		scratch.drawImage(image, 0, 0);
 		const layer = scratch.getImageData(0, 0, width, height).data;
-		applyMask(output.data, layer, createRamp(mask.levels, palette, mask.highlightLimit));
+		applyMask(output.data, layer, createRamp(mask.levels ?? standardLevels, palette, mask.highlightLimit));
 	}
 	ctx.putImageData(output, 0, 0);
 }

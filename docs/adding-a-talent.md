@@ -31,7 +31,7 @@ The code is in [src/lib/draw.ts](../src/lib/draw.ts) (`planFusion`, `drawFused`,
 
 Run `pnpm dev` and open [Gura on Ollie](http://localhost:45346/?f=gura&s=ollie) or [Ollie on Gura](http://localhost:45346/?f=ollie&s=gura).
 
-The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp`, grayscale masks, and seven lightness levels per mask, as each mask's `levels` in `second.masks`. The first talent supplies seven matching colors per palette in `first.palettes.hair`, `.body` and `.etc`, from ink through highlights. Pick them from this talent's own art. The renderer measures HSL lightness on the mask and interpolates between those colors. Mask alpha controls coverage. For near-white materials, a mask's `highlightLimit` sets the fraction of contrast retained above the midtone (default 1). A mask's optional `palette` gives it seven fixed colors instead of the first talent's, for a part that keeps its own color but lies over the eyes, such as the frame of Niko's glasses.
+The body supplies a lossless 1000 × 1000 RGBA `tonal-base.webp`, grayscale masks, and seven lightness levels per mask. All masks share the same standard levels, unless `second.masks` gives one its own `levels`. The first talent supplies seven matching colors per palette in `first.palettes.hair`, `.body` and `.etc`, from ink through highlights. Pick them from this talent's own art. The renderer measures HSL lightness on the mask and interpolates between those colors. Mask alpha controls coverage. For near-white materials, a mask's `highlightLimit` sets the fraction of contrast retained above the midtone (default 1). A mask's optional `palette` gives it seven fixed colors instead of the first talent's, for a part that keeps its own color but lies over the eyes, such as the frame of Niko's glasses.
 
 Each mask has its own shading. This keeps a light stripe from brightening the dark fabric under its antialiased edge. Extend each material's shading to the edge of its own mask. The clean portrait supplies the face, the uncolored parts and the silhouette.
 
@@ -116,7 +116,7 @@ Save `tonal-base` losslessly and masks at quality 97, with RGB 0 where alpha is 
 - A mask covers one region (main hair, a hair streak, a jacket, a ribbon). Opaque pixels replace `base` there.
 - Masks are grayscale. Their gray values supply the shading, and `levels` are measured on them.
 - When B is the body, B's mask *i* of a kind gets A's palette *i* of that kind, wrapping around if A has fewer palettes. Order masks and palettes from most to least important: `hair-0` is the main hair, `hair-1` a secondary color, and so on.
-- Use the levels `[0, 45, 91, 128, 166, 210, 255]` and put the main tone of each mask at the 4th one: the median gray of its opaque pixels should be about 120 to 135. The main color of each palette belongs at the 4th step too. Otherwise colors come out too dark or too pale on fusions.
+- Make each mask fit the standard levels, `[0, 45, 91, 128, 166, 210, 255]`, so that it needs no `levels`. Put its main tone at the 4th one: the median gray of its opaque pixels should be about 120 to 135. The main color of each palette belongs at the 4th step too. Otherwise colors come out too dark or too pale on fusions.
 - The masks of Coco, Anya, Calli, Kiara, Ina and Gura have the lightness of the original art instead, with their own levels. Save them losslessly, because lossy compression shifts their colors. Fuwawa's masks have their own levels too, but not the lightness of the original art.
 - Smooth the noise in a mask's gray, but not its drawn lines. Otherwise Kanata, Sana, Moona and Iofi show bright speckles as donors.
 - Where an uncolored part meets a colored one, `tonal-base` must hold only the uncolored part's color, and the mask's alpha is the colored part's share of the pixel. Otherwise the original color shows as a rim.
@@ -204,7 +204,7 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 | `eyes.sides` | `"both"`, `"left"` or `"right"`: which eyes get drawn, for faces with one eye hidden. Marine uses `"right"`; all others use `"both"`. |
 | `rotation` | Optional head tilt in degrees. Negative values tilt counter-clockwise, as with Sora (−10.71), Haato (−1.6) and Towa (−2.25). Positive values tilt clockwise, as with Roboco (9). **Read [Tilted heads](#tilted-heads) before using this.** |
 | `areEyesOnTop` | Optional. Draws the eyes after the masks instead of before (Coco). |
-| `masks.hair`, `masks.body`, `masks.etc` | One entry per mask file `<kind>-N`, in order: `{levels: [...]}`, plus an optional `highlightLimit` and `palette` (see [Recoloring](#recoloring)). Leave out kinds with none. |
+| `masks.hair`, `masks.body`, `masks.etc` | One entry per mask file `<kind>-N`, in order. An entry is usually just `{}`. It can have a `highlightLimit`, a `palette` and its own `levels` (see [Recoloring](#recoloring)). Leave out kinds with none. |
 
 ### Measuring
 

@@ -20,10 +20,13 @@ type Seven<T> = [T, T, T, T, T, T, T];
 /** Seven colors, from ink through highlights. */
 export type Palette = Seven<`#${string}`>;
 
+/** The mask's lightness at each of a palette's seven colors, increasing from 0 to 255. */
+export type Levels = [0, number, number, number, number, number, 255];
+
 /** One recolor mask of the body. */
 export interface Mask {
-	/** The body's lightness at each of the palette's seven colors, increasing from 0 to 255. */
-	levels: [0, number, number, number, number, number, 255];
+	/** Only for masks that don't fit the `standardLevels`. */
+	levels?: Levels;
 	/** For near-white materials: the fraction of contrast kept above the midtone. Defaults to 1. */
 	highlightLimit?: number;
 	/** A fixed palette for a part that keeps its own color but lies over the eyes, such as the frame of Niko's glasses. */

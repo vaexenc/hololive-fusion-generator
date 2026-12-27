@@ -64,9 +64,9 @@ export const talents = {
 				y: 0.48,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}],
+				body: [{}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -135,9 +135,9 @@ export const talents = {
 				y: 0.2515,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}, {}],
+				body: [{}, {}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -204,13 +204,9 @@ export const talents = {
 				y: 0.3895,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{}],
+				body: [{}, {}],
+				etc: [{}, {}, {}],
 			},
 		},
 	},
@@ -273,13 +269,9 @@ export const talents = {
 				y: 0.39924812030075185,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{}],
+				body: [{}, {}],
+				etc: [{}, {}, {}],
 			},
 		},
 	},
@@ -344,13 +336,9 @@ export const talents = {
 				y: 0.3121,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{}, {}],
+				body: [{}],
+				etc: [{}, {}, {}],
 			},
 		},
 	},
@@ -412,9 +400,9 @@ export const talents = {
 				y: 0.3573859768550034,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}, {}],
+				body: [{}, {}],
+				etc: [{}],
 			},
 		},
 	},
@@ -479,19 +467,9 @@ export const talents = {
 				y: 0.482,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.92},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68},
-				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.95},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.94},
-				],
+				hair: [{highlightLimit: 0.92}, {}],
+				body: [{highlightLimit: 0.88}, {highlightLimit: 0.8}, {highlightLimit: 0.68}],
+				etc: [{highlightLimit: 0.95}, {highlightLimit: 0.94}],
 			},
 		},
 	},
@@ -555,12 +533,9 @@ export const talents = {
 				y: 0.307,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88}],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.86},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{highlightLimit: 0.88}],
+				body: [{highlightLimit: 0.86}, {}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -627,9 +602,9 @@ export const talents = {
 				y: 0.29,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}, {}],
+				body: [{}, {}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -694,15 +669,9 @@ export const talents = {
 				y: 0.439,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.76},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7},
-				],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85}],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82},
-				],
+				hair: [{highlightLimit: 0.76}, {highlightLimit: 0.7}],
+				body: [{highlightLimit: 0.85}],
+				etc: [{highlightLimit: 0.8}, {highlightLimit: 0.82}],
 			},
 		},
 	},
@@ -765,36 +734,9 @@ export const talents = {
 				y: 0.5442,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}],
+				body: [{}, {}, {}],
+				etc: [{}, {}, {}, {}],
 			},
 		},
 	},
@@ -861,38 +803,9 @@ export const talents = {
 				y: 0.491,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-						highlightLimit: 0.87,
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-						highlightLimit: 0.8,
-					},
-				],
+				hair: [{highlightLimit: 0.87}, {}],
+				body: [{}, {}, {}],
+				etc: [{}, {}, {highlightLimit: 0.8}],
 			},
 		},
 	},
@@ -957,9 +870,9 @@ export const talents = {
 				y: 0.4382,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}, {}],
+				body: [{}],
+				etc: [{}],
 			},
 		},
 	},
@@ -1023,33 +936,9 @@ export const talents = {
 				y: 0.3565,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}],
+				body: [{}, {}, {}],
+				etc: [{}, {}, {}],
 			},
 		},
 	},
@@ -1114,16 +1003,9 @@ export const talents = {
 				y: 0.437,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.79},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.65},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-				],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.98}],
+				hair: [{highlightLimit: 0.79}, {highlightLimit: 0.65}],
+				body: [{highlightLimit: 0.85}, {highlightLimit: 0.88}, {highlightLimit: 0.8}],
+				etc: [{highlightLimit: 0.98}],
 			},
 		},
 	},
@@ -1190,9 +1072,9 @@ export const talents = {
 				y: 0.356,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}],
+				body: [{}, {}],
+				etc: [{}],
 			},
 		},
 	},
@@ -1259,9 +1141,9 @@ export const talents = {
 				y: 0.283,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}],
+				body: [{}, {}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -1331,12 +1213,8 @@ export const talents = {
 				y: 0.44666666666666666,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{}, {}],
+				body: [{}, {}, {}],
 			},
 		},
 	},
@@ -1401,19 +1279,9 @@ export const talents = {
 				y: 0.421,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.76},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.66},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{}, {highlightLimit: 0.76}],
+				body: [{}, {highlightLimit: 0.66}, {}],
+				etc: [{highlightLimit: 0.84}, {}],
 			},
 		},
 	},
@@ -1476,24 +1344,9 @@ export const talents = {
 				y: 0.3665,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}],
+				body: [{}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -1559,36 +1412,9 @@ export const talents = {
 				y: 0.4984,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}],
+				body: [{}, {}, {}],
+				etc: [{}, {}, {}, {}],
 			},
 		},
 	},
@@ -1656,20 +1482,9 @@ export const talents = {
 				y: 0.426,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.66},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.57},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85},
-				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.67},
-				],
+				hair: [{highlightLimit: 0.66}, {highlightLimit: 0.88}, {highlightLimit: 0.57}],
+				body: [{highlightLimit: 0.68}, {highlightLimit: 0.85}],
+				etc: [{highlightLimit: 0.8}, {highlightLimit: 0.85}, {highlightLimit: 0.67}],
 			},
 		},
 	},
@@ -1817,25 +1632,8 @@ export const talents = {
 				y: 0.3908,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}],
+				etc: [{}, {}, {}, {}],
 			},
 		},
 	},
@@ -1900,9 +1698,9 @@ export const talents = {
 				y: 0.37531,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.35}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}, {}],
+				body: [{highlightLimit: 0.35}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -1967,33 +1765,9 @@ export const talents = {
 				y: 0.4635,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}, {}],
+				body: [{}, {}],
+				etc: [{}, {}, {}],
 			},
 		},
 	},
@@ -2056,9 +1830,9 @@ export const talents = {
 				y: 0.33,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.42}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{highlightLimit: 0.42}],
+				body: [{}],
+				etc: [{}],
 			},
 		},
 	},
@@ -2125,20 +1899,9 @@ export const talents = {
 				y: 0.546,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.58},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.65},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.6},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.86},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.55},
-				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7},
-				],
+				hair: [{highlightLimit: 0.58}, {highlightLimit: 0.65}, {highlightLimit: 0.6}],
+				body: [{highlightLimit: 0.86}, {highlightLimit: 0.8}, {highlightLimit: 0.55}],
+				etc: [{highlightLimit: 0.8}, {highlightLimit: 0.7}],
 			},
 		},
 	},
@@ -2204,18 +1967,9 @@ export const talents = {
 				y: 0.298,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.66},
-				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.53},
-				],
+				hair: [{highlightLimit: 0.68}, {highlightLimit: 0.7}],
+				body: [{highlightLimit: 0.8}, {highlightLimit: 0.66}],
+				etc: [{highlightLimit: 0.78}, {highlightLimit: 0.53}],
 			},
 		},
 	},
@@ -2280,18 +2034,9 @@ export const talents = {
 				y: 0.454,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.65},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.6},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.86},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7},
-				],
+				hair: [{highlightLimit: 0.65}, {highlightLimit: 0.6}],
+				body: [{highlightLimit: 0.86}, {highlightLimit: 0.8}],
+				etc: [{highlightLimit: 0.8}, {highlightLimit: 0.7}],
 			},
 		},
 	},
@@ -2358,19 +2103,9 @@ export const talents = {
 				y: 0.488,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.95},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.77},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.91},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85},
-				],
+				hair: [{highlightLimit: 0.68}, {highlightLimit: 0.78}],
+				body: [{highlightLimit: 0.95}, {highlightLimit: 0.77}, {highlightLimit: 0.8}],
+				etc: [{highlightLimit: 0.91}, {highlightLimit: 0.85}],
 			},
 		},
 	},
@@ -2437,12 +2172,9 @@ export const talents = {
 				y: 0.314,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.94},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82},
-				],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{highlightLimit: 0.94}, {highlightLimit: 0.82}],
+				body: [{}, {}],
+				etc: [{}],
 			},
 		},
 	},
@@ -2510,13 +2242,9 @@ export const talents = {
 				y: 0.437,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{}, {}],
+				body: [{}],
+				etc: [{}, {}, {}],
 			},
 		},
 	},
@@ -2583,25 +2311,9 @@ export const talents = {
 				y: 0.344,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-						highlightLimit: 0.87,
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{highlightLimit: 0.87}, {}],
+				body: [{}],
+				etc: [{}],
 			},
 		},
 	},
@@ -2665,14 +2377,9 @@ export const talents = {
 				y: 0.342,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78}],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.92},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.74},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-				],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{highlightLimit: 0.78}],
+				body: [{highlightLimit: 0.92}, {highlightLimit: 0.74}, {}, {highlightLimit: 0.8}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -2741,17 +2448,9 @@ export const talents = {
 				y: 0.406,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{}, {}, {}],
+				body: [{}, {}],
+				etc: [{}, {}, {}],
 			},
 		},
 	},
@@ -2819,21 +2518,9 @@ export const talents = {
 				y: 0.424,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{}, {}, {}],
+				body: [{}, {}, {}],
+				etc: [{highlightLimit: 0.8}, {highlightLimit: 0.8}, {}],
 			},
 		},
 	},
@@ -2902,14 +2589,9 @@ export const talents = {
 				y: 0.3785,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{}, {}],
+				body: [{}, {}],
+				etc: [{}, {}, {}, {}],
 			},
 		},
 	},
@@ -2975,13 +2657,9 @@ export const talents = {
 				y: 0.40775,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{}, {}],
+				body: [{}, {}],
+				etc: [{}, {}, {}],
 			},
 		},
 	},
@@ -3046,9 +2724,9 @@ export const talents = {
 				y: 0.278,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}, {}],
+				body: [{}, {}],
+				etc: [{}],
 			},
 		},
 	},
@@ -3114,12 +2792,9 @@ export const talents = {
 				y: 0.390625,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{highlightLimit: 0.78}, {}],
+				body: [{}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -3188,9 +2863,9 @@ export const talents = {
 				y: 0.315,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}, {}],
+				body: [{}, {}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -3255,9 +2930,9 @@ export const talents = {
 				y: 0.262,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}, {}],
+				body: [{}, {}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -3323,9 +2998,9 @@ export const talents = {
 				y: 0.279,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}, {}],
+				body: [{}],
+				etc: [{}],
 			},
 		},
 	},
@@ -3393,9 +3068,9 @@ export const talents = {
 				y: 0.5415,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}, {}],
+				body: [{}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -3461,17 +3136,12 @@ export const talents = {
 				y: 0.2815,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{}, {}],
+				body: [{}, {}, {}],
 				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
+					{},
+					{},
 					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
 						palette: ["#050102", "#24140e", "#42322a", "#69584d", "#968574", "#c5b8a1", "#fcf4d9"],
 					},
 				],
@@ -3542,12 +3212,9 @@ export const talents = {
 				y: 0.486,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{highlightLimit: 0.7}, {}],
+				body: [{}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -3614,9 +3281,9 @@ export const talents = {
 				y: 0.3375,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}, {}],
+				body: [{}, {}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -3683,13 +3350,9 @@ export const talents = {
 				y: 0.47,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{}, {}],
+				body: [{}],
+				etc: [{}, {}, {}],
 			},
 		},
 	},
@@ -3754,15 +3417,9 @@ export const talents = {
 				y: 0.296,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84}],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.93},
-				],
+				hair: [{highlightLimit: 0.88}, {}],
+				body: [{highlightLimit: 0.84}],
+				etc: [{}, {highlightLimit: 0.93}],
 			},
 		},
 	},
@@ -3828,18 +3485,9 @@ export const talents = {
 				y: 0.443,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.92},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.92},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.72},
-				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.95},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.94},
-				],
+				hair: [{highlightLimit: 0.92}, {}],
+				body: [{highlightLimit: 0.92}, {highlightLimit: 0.72}],
+				etc: [{highlightLimit: 0.95}, {highlightLimit: 0.94}],
 			},
 		},
 	},
@@ -3907,17 +3555,9 @@ export const talents = {
 				y: 0.419,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84},
-				],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{highlightLimit: 0.78}, {highlightLimit: 0.84}],
+				body: [{}],
+				etc: [{}, {}, {}, {}],
 			},
 		},
 	},
@@ -3984,13 +3624,9 @@ export const talents = {
 				y: 0.471,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}, {}, {}],
+				body: [{}, {}],
+				etc: [{}],
 			},
 		},
 	},
@@ -4126,18 +3762,9 @@ export const talents = {
 				y: 0.283,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.7},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.66},
-				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.53},
-				],
+				hair: [{highlightLimit: 0.68}, {highlightLimit: 0.7}],
+				body: [{highlightLimit: 0.8}, {highlightLimit: 0.66}],
+				etc: [{highlightLimit: 0.78}, {highlightLimit: 0.53}],
 			},
 		},
 	},
@@ -4198,30 +3825,9 @@ export const talents = {
 				y: 0.4025,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-						highlightLimit: 0.8,
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-						highlightLimit: 0.8,
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-						highlightLimit: 0.85,
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{highlightLimit: 0.8}],
+				body: [{highlightLimit: 0.8}, {}],
+				etc: [{highlightLimit: 0.85}, {}],
 			},
 		},
 	},
@@ -4287,36 +3893,9 @@ export const talents = {
 				y: 0.411,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}],
+				body: [{}, {}, {}],
+				etc: [{}, {}, {}, {}],
 			},
 		},
 	},
@@ -4382,33 +3961,9 @@ export const talents = {
 				y: 0.4765,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-						highlightLimit: 0.6,
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-						highlightLimit: 0.7,
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-						highlightLimit: 0.7,
-					},
-				],
+				hair: [{}, {highlightLimit: 0.6}],
+				body: [{highlightLimit: 0.7}, {}],
+				etc: [{}, {highlightLimit: 0.7}],
 			},
 		},
 	},
@@ -4769,9 +4324,9 @@ export const talents = {
 				y: 0.42572283150548357,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}, {}],
+				body: [{}, {}],
+				etc: [{}],
 			},
 		},
 	},
@@ -4836,18 +4391,9 @@ export const talents = {
 				y: 0.3875,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.89},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.85},
-				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.82},
-				],
+				hair: [{highlightLimit: 0.88}, {}],
+				body: [{highlightLimit: 0.89}, {highlightLimit: 0.85}],
+				etc: [{}, {highlightLimit: 0.82}],
 			},
 		},
 	},
@@ -4913,19 +4459,9 @@ export const talents = {
 				y: 0.3245,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.88}],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.84},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.9},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{highlightLimit: 0.88}],
+				body: [{highlightLimit: 0.84}, {}, {}, {}],
+				etc: [{}, {}, {highlightLimit: 0.9}, {}],
 			},
 		},
 	},
@@ -4990,18 +4526,9 @@ export const talents = {
 				y: 0.424,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.74},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.77},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.42},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.8},
-				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.86},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.68},
-				],
+				hair: [{highlightLimit: 0.74}, {highlightLimit: 0.77}],
+				body: [{highlightLimit: 0.42}, {highlightLimit: 0.8}],
+				etc: [{highlightLimit: 0.86}, {highlightLimit: 0.68}],
 			},
 		},
 	},
@@ -5065,30 +4592,9 @@ export const talents = {
 				y: 0.3536,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}, {}],
+				body: [{}, {}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -5153,38 +4659,9 @@ export const talents = {
 				y: 0.538,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-						highlightLimit: 0.8,
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-						highlightLimit: 0.8,
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}, {highlightLimit: 0.8}, {}],
+				body: [{}, {}, {highlightLimit: 0.8}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -5253,21 +4730,9 @@ export const talents = {
 				y: 0.334,
 			},
 			masks: {
-				hair: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.9},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				body: [
-					{levels: [0, 45, 91, 128, 166, 210, 255], highlightLimit: 0.78},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
-				etc: [
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-					{levels: [0, 45, 91, 128, 166, 210, 255]},
-				],
+				hair: [{}, {highlightLimit: 0.9}, {}],
+				body: [{highlightLimit: 0.78}, {}, {}],
+				etc: [{}, {}, {}],
 			},
 		},
 	},
@@ -5331,9 +4796,9 @@ export const talents = {
 				y: 0.384,
 			},
 			masks: {
-				hair: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				body: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
-				etc: [{levels: [0, 45, 91, 128, 166, 210, 255]}, {levels: [0, 45, 91, 128, 166, 210, 255]}],
+				hair: [{}, {}],
+				body: [{}, {}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -5396,27 +4861,9 @@ export const talents = {
 				y: 0.3756,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}, {}],
+				body: [{}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -5480,27 +4927,9 @@ export const talents = {
 				y: 0.3395,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}, {}],
+				body: [{}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -5653,27 +5082,9 @@ export const talents = {
 				y: 0.4222,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}, {}],
+				body: [{}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -5737,27 +5148,9 @@ export const talents = {
 				y: 0.353,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}, {}],
+				body: [{}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -5821,25 +5214,8 @@ export const talents = {
 				y: 0.5505,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}, {}],
+				body: [{}, {}, {}],
 			},
 		},
 	},
@@ -5903,33 +5279,9 @@ export const talents = {
 				y: 0.418,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}, {}],
+				body: [{}, {}, {}],
+				etc: [{}, {}],
 			},
 		},
 	},
@@ -5995,30 +5347,9 @@ export const talents = {
 				y: 0.4285,
 			},
 			masks: {
-				hair: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				body: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
-				etc: [
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-					{
-						levels: [0, 45, 91, 128, 166, 210, 255],
-					},
-				],
+				hair: [{}, {}],
+				body: [{}, {}],
+				etc: [{}, {}],
 			},
 		},
 	},

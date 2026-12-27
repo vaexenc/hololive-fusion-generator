@@ -1,6 +1,6 @@
 import {expect, test} from "vitest";
 import {getTalentById, getTalentIdsEnabled, paletteTypes} from "../src/lib/talent.ts";
-import {applyMask, createRamp} from "../src/lib/tonal.ts";
+import {applyMask, createRamp, standardLevels} from "../src/lib/tonal.ts";
 
 const enabledIds = getTalentIdsEnabled();
 
@@ -13,7 +13,7 @@ test.each(enabledIds)("%s has valid palette colors and increasing mask levels", 
 		for (const colors of palettes) {
 			for (const color of colors) expect(color).toMatch(/^#[a-f0-9]{6}$/i);
 		}
-		for (const {levels} of second.masks[type] ?? []) {
+		for (const {levels = standardLevels} of second.masks[type] ?? []) {
 			expect(levels.every((v, i) => !i || v > levels[i - 1])).toBe(true);
 		}
 	}

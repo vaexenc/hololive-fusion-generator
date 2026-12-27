@@ -1,4 +1,9 @@
+import type {Levels} from "./talent.ts";
+
 type Pixels = ArrayLike<number> & {[index: number]: number};
+
+/** The levels of every mask that has none of its own. */
+export const standardLevels: Levels = [0, 45, 91, 128, 166, 210, 255];
 
 // Match the body's measured lightness levels to the donor's colors, from ink
 // through the local midtone to specular highlights.
