@@ -53,7 +53,7 @@ Before committing, complete [verification](#verifying), including the [mask cove
 
 ## Images
 
-Each talent's images go in its own folder, `static/images/talents/<id>/`, named by layer as in the table. All images are `.webp`. Use lossy compression, except for `tonal-base` and the masks of [five talents](#recolor-masks); existing `base` files are 60–230 KB.
+Each talent's images go in its own folder, `static/images/talents/<id>/`, named by layer as in the table. All images are `.webp`. Use lossy compression, except for `tonal-base` and the masks of [six talents](#recolor-masks); existing `base` files are 60–230 KB.
 
 | File | Size | Channels | Contents |
 |---|---|---|---|
@@ -117,7 +117,7 @@ Save `tonal-base` losslessly and masks at quality 97, with RGB 0 where alpha is 
 - Masks are grayscale. Their gray values supply the shading, and `levels` are measured on them.
 - When B is the body, B's mask *i* of a kind gets A's palette *i* of that kind, wrapping around if A has fewer palettes. Order masks and palettes from most to least important: `hair-0` is the main hair, `hair-1` a secondary color, and so on.
 - Use the levels `[0, 45, 91, 128, 166, 210, 255]` and put the main tone of each mask at the 4th one: the median gray of its opaque pixels should be about 120 to 135. The main color of each palette belongs at the 4th step too. Otherwise colors come out too dark or too pale on fusions.
-- The masks of Coco, Anya, Kiara, Ina and Gura have the lightness of the original art instead, with their own levels. Save them losslessly, because lossy compression shifts their colors.
+- The masks of Coco, Anya, Calli, Kiara, Ina and Gura have the lightness of the original art instead, with their own levels. Save them losslessly, because lossy compression shifts their colors. Fuwawa's masks have their own levels too, but not the lightness of the original art.
 - Smooth the noise in a mask's gray, but not its drawn lines. Otherwise Kanata, Sana, Moona and Iofi show bright speckles as donors.
 - Where an uncolored part meets a colored one, `tonal-base` must hold only the uncolored part's color, and the mask's alpha is the colored part's share of the pixel. Otherwise the original color shows as a rim.
 - **Everywhere outside the masks, `tonal-base` must look exactly like `original`,** outlines included. A black outline between a colored and an uncolored part easily gets thicker, jagged or broken when the color is painted out. Leave such an outline uncolored and as wide as in the art, and color only the inside. `python scripts/compare-unmasked.py <id>` lists the places where the two differ. Look at each larger group enlarged.
