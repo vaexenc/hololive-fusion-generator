@@ -40,7 +40,8 @@ export function Result({pair, onSwap, onRandom, revision}: ResultProps) {
 			pixelRatio = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
 			pixelRatio.addEventListener("change", measure);
 			const screenPixels = Math.round(canvas.getBoundingClientRect().width * window.devicePixelRatio);
-			setCanvasSize(Math.min(screenPixels, portraitSize));
+			// A hidden canvas has no width. It keeps its size, and so its picture, until it shows again.
+			if (screenPixels > 0) setCanvasSize(Math.min(screenPixels, portraitSize));
 		};
 		const observer = new ResizeObserver(measure);
 		observer.observe(canvas);
