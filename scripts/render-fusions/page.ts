@@ -1,10 +1,10 @@
-// The part of render-fusions.ts that runs in the browser.
-import type {TalentId} from "../src/data/talents.ts";
-import {createPortrait, drawFused, paintPortrait, portraitSize} from "../src/lib/draw.ts";
-import {getTalentById, getTalentIdsAll, isTalentId} from "../src/lib/talent.ts";
-import {degToRad} from "../src/lib/util.ts";
-import {approvedIds, chins} from "./faces.ts";
-import type {PageScript} from "./render-fusions-types.ts";
+// The part of main.ts that runs in the browser.
+import type {TalentId} from "../../src/data/talents.ts";
+import {createPortrait, drawFused, paintPortrait, portraitSize} from "../../src/lib/draw.ts";
+import {getTalentById, getTalentIdsAll, isTalentId} from "../../src/lib/talent.ts";
+import {degToRad} from "../../src/lib/util.ts";
+import {approvedIds, chins} from "../faces.ts";
+import type {PageScript} from "./types.ts";
 
 /** Canvases by file name. */
 type Pictures = Record<string, HTMLCanvasElement>;

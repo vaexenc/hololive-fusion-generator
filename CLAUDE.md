@@ -11,7 +11,7 @@ A static web page that combines two Hololive talents into one name and portrait,
 - `pnpm build`: type-checks with `tsc -b`, then builds into `dist/` (gitignored). `static/CNAME` is copied along.
 - `pnpm release`: builds and pushes `dist/` to the `gh-pages` branch, which **publishes the live site**. Ask before running it. (Not `pnpm deploy`, which is a built-in pnpm command.)
 - `python scripts/validate-talent.py [id ...]`: checks talents' data against their image files. Needs Pillow and Node 24.
-- `node scripts/render-fusions.ts <out folder> <picture> ...`: renders fusions and sheets of faces to PNG files, such as `faces-on:niko` or `kiara:niko`. The top of the script lists the pictures.
+- `node scripts/render-fusions/main.ts <out folder> <picture> ...`: renders fusions and sheets of faces to PNG files, such as `faces-on:niko` or `kiara:niko`. The top of the script lists the pictures.
 - [docs/adding-a-talent.md](docs/adding-a-talent.md) describes the other scripts for checking talents.
 
 The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm install`; never share `node_modules` between checkouts.

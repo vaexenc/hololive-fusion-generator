@@ -1,5 +1,5 @@
 // Renders fusions and sheets of faces with the app's own drawing code. Needs Node 24 or later.
-//   node scripts/render-fusions.ts <out folder> <picture> ...
+//   node scripts/render-fusions/main.ts <out folder> <picture> ...
 //
 // Pictures:
 //   donors:niko                    Niko's body with Botan, Towa, Haato, Kiara, Aqua and Gura, each at 1000x1000
@@ -17,12 +17,12 @@ import {existsSync, mkdirSync, rmSync, writeFileSync} from "node:fs";
 import {join, resolve} from "node:path";
 import {chromium, type Browser} from "playwright-core";
 import {createServer} from "vite";
-import type {PageScript} from "./render-fusions-types.ts";
+import type {PageScript} from "./types.ts";
 
-const root = resolve(import.meta.dirname, "..");
+const root = resolve(import.meta.dirname, "../..");
 const [out, ...pictures] = process.argv.slice(2);
 if (!out || !pictures.length) {
-	console.error("Usage: node scripts/render-fusions.ts <out folder> <picture> ...");
+	console.error("Usage: node scripts/render-fusions/main.ts <out folder> <picture> ...");
 	console.error("Pictures: donors:<id>, faces-on:<id>, faces-of:<id>, self:<id>, approved, <id>:<id>[@x,y,w,h,zoom]");
 	process.exit(1);
 }
@@ -63,7 +63,7 @@ try {
 				const {default: pageScript}: {default: PageScript} = await import(script);
 				return pageScript.render(picture);
 			},
-			{script: "/scripts/render-fusions-page.ts", picture},
+			{script: "/scripts/render-fusions/page.ts", picture},
 		);
 		// One at a time, as the files of a sheet are large.
 		for (const name of await rendered.evaluate((canvases) => Object.keys(canvases))) {

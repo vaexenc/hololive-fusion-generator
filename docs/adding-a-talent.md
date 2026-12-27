@@ -99,7 +99,7 @@ Save `tonal-base` losslessly and masks at quality 97, with RGB 0 where alpha is 
 - Skin under the lash tips and at the inner corner can't be seen on pale faces, but it turns into white wedges and specks on Sana (brown) and Flare (tan). End the white where the eye ends, let only the lash continue, and remove the skin's share from partly covered edge pixels.
 - If hair covers part of an eye, use the other eye mirrored, or rebuild the covered part from it.
 - `python scripts/show-eyes.py <id> <out.png>` shows the cutouts on several skin colors, with lines at `xLeft`, `xRight` and `y`.
-- To test the cutout and its values, put the talent's own features back on the clean portrait: `node scripts/render-fusions.ts <out folder> self:<id>`. They have to land on the original ones within 1 px.
+- To test the cutout and its values, put the talent's own features back on the clean portrait: `node scripts/render-fusions/main.ts <out folder> self:<id>`. They have to land on the original ones within 1 px.
 
 ### What gets colored
 
@@ -299,7 +299,7 @@ A remake replaces the art of an existing talent, for example with a larger image
 
    To see many pairs at once, render them to files:
    ```sh
-   node scripts/render-fusions.ts <out folder> donors:<id> faces-on:<id> faces-of:<id>
+   node scripts/render-fusions/main.ts <out folder> donors:<id> faces-on:<id> faces-of:<id>
    ```
    `faces-on` shows every other talent's features on this face, and `faces-of` this talent's features on every other face. The top of the script lists the other pictures. The script uses Playwright's Chromium if it is installed, otherwise Chrome or Edge.
 4. To review layers side by side:
@@ -314,7 +314,7 @@ A remake replaces the art of an existing talent, for example with a larger image
 
 Run these checks before committing a new talent or a mask repair. **Check coverage and shading separately.** Even with full coverage, a few bright pixels from the neighboring material can turn into a white streak when recolored.
 
-1. **Make a comparison sheet.** Include `original.webp`, a flat-color composite of the masks, and six final browser renders with Botan, Towa, Haato, Kiara, Aqua and Gura as donors. `donors:<id>` in `render-fusions.ts` makes the renders, and `python scripts/show-masks.py <id> <out folder>` the flat-color composite. By hand, open `?f=<donor>&s=<id>` and use the button that appears over the portrait: the new tab has the full 1000×1000, while the canvas on the page is only as large as it shows. Label each panel and keep it at 1000×1000. If a donor is the body itself, substitute another contrasting donor because a same-talent pair displays the original portrait.
+1. **Make a comparison sheet.** Include `original.webp`, a flat-color composite of the masks, and six final browser renders with Botan, Towa, Haato, Kiara, Aqua and Gura as donors. `donors:<id>` in `scripts/render-fusions/main.ts` makes the renders, and `python scripts/show-masks.py <id> <out folder>` the flat-color composite. By hand, open `?f=<donor>&s=<id>` and use the button that appears over the portrait: the new tab has the full 1000×1000, while the canvas on the page is only as large as it shows. Label each panel and keep it at 1000×1000. If a donor is the body itself, substitute another contrasting donor because a same-talent pair displays the original portrait.
 2. **Inspect each browser render at native size.** Start with Botan. Her near-black and near-white colors expose shading errors. Check both dark fabric turning light and light fabric turning dark. Use Haato, Kiara and Aqua to spot color bleeding between adjacent materials. Use Gura's white hair to spot brown or yellow fringes where hair meets a dark part. Also inspect Towa at 2× and follow narrow stripes through seams and shadows. On Botan's body, the three right stripes must stay continuous through the waist without an extra stripe on the arm.
 3. **Compare matching crops at 400% zoom** side by side with the original artwork. Follow individual strands across skin and clothing, then check collars, straps, zippers, fur, jewelry, ribbon loops, stitching and the outer silhouette. Go over the whole portrait this way, in tiles of at most 250×250 px, because a full view hides the defects. Look at 800% where a colored part meets an uncolored one. Look for broken contours, filled-in openings, exposed original colors, bright fringes, dark speckles and abrupt cuts. Preserve intentional trim and highlights.
 4. **Check alpha coverage.** The flat-color panel shows each mask in its own color over the clean portrait, in draw order (`hair`, `body`, `etc`, lowest index first). `show-masks.py` also marks the places that the masks cover only partly. Two half-opaque layers leave a quarter of the base visible. Extend the underlying material beneath antialiased edges where needed. For intricate or overlapping details, trace each boundary with supersampled Bézier paths and downsample to 1000×1000. Color thresholds alone can break thin lines or merge adjacent shapes.
