@@ -1,7 +1,7 @@
 // The names of a talent's image files in static/images/talents/<id>/, without ".webp". docs/adding-a-talent.md#images
 // describes the images.
 import type {TalentId} from "../data/talents.ts";
-import {getTalentById, paletteTypes, type Mask, type PaletteType} from "./talent.ts";
+import {getTalentById, paletteTypes, type Mask, type MouthLayers, type PaletteType} from "./talent.ts";
 
 export type MouthImage = "mouth-blend-sub" | "mouth-blend-add" | "mouth-cutout";
 export type NoseImage = "nose-add" | "nose-sub";
@@ -32,18 +32,20 @@ export interface BodyImages {
 	masks: {name: MaskImage; type: PaletteType; i: number; mask: Mask}[];
 }
 
+const mouthImages: Record<MouthLayers[number], MouthImage> = {
+	sub: "mouth-blend-sub",
+	add: "mouth-blend-add",
+	cutout: "mouth-cutout",
+};
+
 /** The images that a fusion takes from its first talent. */
 export function getFeatureImages(id: TalentId): FeatureImages {
 	const {mouth, nose, eyes} = getTalentById(id).first;
-	const images: FeatureImages = {
-		mouth: [],
+	return {
+		mouth: mouth.layers.map((layer) => mouthImages[layer]),
 		nose: nose.hasAdd ? ["nose-add", "nose-sub"] : ["nose-sub"],
 		eyes: {left: "eye-left", right: eyes.areDifferent ? "eye-right" : "eye-left"},
 	};
-	if (mouth.hasSub) images.mouth.push("mouth-blend-sub");
-	if (mouth.hasAdd) images.mouth.push("mouth-blend-add");
-	if (mouth.hasCutout) images.mouth.push("mouth-cutout");
-	return images;
 }
 
 /** The images that a fusion takes from its second talent. */

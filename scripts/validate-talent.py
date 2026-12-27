@@ -89,7 +89,7 @@ def check(tid):
     folder = os.path.dirname(get_image_path(tid, "base"))
     on_disk = set(os.listdir(folder)) if os.path.isdir(folder) else set()
     for extra in sorted(on_disk - {f"{name}.webp" for name in names}):
-        warns.append(f"unreferenced file {tid}/{extra} (missing mask or has* flag?)")
+        warns.append(f"unreferenced file {tid}/{extra} (missing mask, mouth layer or flag?)")
     return errs, warns
 
 

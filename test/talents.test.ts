@@ -23,11 +23,6 @@ describe.each(getTalentIdsAll())("%s", (id) => {
 		}
 	});
 
-	it("has a mouth image", () => {
-		const {hasSub, hasAdd, hasCutout} = first.mouth;
-		expect(hasSub || hasAdd || hasCutout).toBe(true);
-	});
-
 	it("has the eye's outer corner left of the inner one", () => {
 		const {xLeft, xRight} = first.eyes;
 		expect(xLeft).toBeGreaterThanOrEqual(0);

@@ -11,7 +11,7 @@ export interface TalentName {
 	firstBefore: string;
 	firstAfter: string;
 	/** Writes the first name before the last name, in the talent's own name and in every fusion with them. */
-	isFirstNameFirst?: boolean;
+	isFirstNameFirst?: true;
 }
 
 type Seven<T> = [T, T, T, T, T, T, T];
@@ -32,18 +32,21 @@ export interface Mask {
 	palette?: Palette;
 }
 
+/** The kinds of mouth image a talent has: at least one, in drawing order. */
+export type MouthLayers =
+	| ["sub"]
+	| ["add"]
+	| ["cutout"]
+	| ["sub", "add"]
+	| ["sub", "cutout"]
+	| ["add", "cutout"]
+	| ["sub", "add", "cutout"];
+
 /** Talent A's features in its own images and its colors, used when it is the first talent. */
 export interface DrawFirst {
 	eyes: {areDifferent: boolean; xLeft: number; xRight: number; y: number};
-	mouth: {
-		hasSub?: boolean;
-		hasAdd?: boolean;
-		hasCutout?: boolean;
-		width: number;
-		x: number;
-		y: number;
-	};
-	nose: {hasAdd?: boolean; x: number; y: number};
+	mouth: {layers: MouthLayers; width: number; x: number; y: number};
+	nose: {hasAdd?: true; x: number; y: number};
 	/** Palette i of a kind recolors the body's mask i of that kind, wrapping around. */
 	palettes: Record<PaletteType, Palette[]>;
 }
@@ -52,7 +55,7 @@ export interface DrawFirst {
 export interface DrawSecond {
 	faceCenterX: number;
 	rotation?: number;
-	areEyesOnTop?: boolean;
+	areEyesOnTop?: true;
 	eyes: {
 		faceCenterXToEyeDistance: number;
 		sides: "both" | "left" | "right";

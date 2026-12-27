@@ -71,7 +71,7 @@ Each talent's images go in its own folder, `static/images/talents/<id>/`, named 
 | `nose-sub.webp` | any | RGB | Dark parts of the nose, on black. Every talent needs it. |
 | `nose-add.webp` | same as nose-sub | RGB | Light parts of the nose, on black. |
 
-Every talent also needs at least one mouth file. Which mouth files exist must match `mouth.hasSub`, `hasAdd` and `hasCutout` in its entry, and `nose.hasAdd` must match whether there's a `nose-add` file.
+Every talent also needs at least one mouth file. Which mouth files exist must match `mouth.layers` in its entry, and `nose.hasAdd` must match whether there's a `nose-add` file.
 
 ### Framing
 
@@ -181,9 +181,9 @@ Coordinates here are fractions (0–1) of the feature image's own width or heigh
 |---|---|
 | `mouth.x`, `mouth.y` | The point in the mouth image that lands on the face's center line, at the other talent's `mouth.y`. Usually the mouth's center. |
 | `mouth.width` | How much of the mouth image's width counts as the mouth. It gets scaled to match the other talent's `mouth.width`. Roughly the width of the non-black area (Gura: 1.0, Haato: 0.977). A smaller value makes the mouth larger on other faces. The nose scales with it. |
-| `mouth.hasSub`, `hasAdd`, `hasCutout` | Which mouth files exist. |
+| `mouth.layers` | Which mouth files exist: `"sub"`, `"add"` and `"cutout"`, in this order, such as `["sub", "add"]`. At least one. |
 | `nose.x`, `nose.y` | The point in the nose image that lands on the center line, at the other talent's `nose.y`. Usually the center of the small dark spot, not of the shading around it. |
-| `nose.hasAdd` | `true` if there's a `nose-add` file. There's no flag for `nose-sub`, as every talent needs it. |
+| `nose.hasAdd` | `true` if there's a `nose-add` file, otherwise left out. There's no flag for `nose-sub`, as every talent needs it. |
 | `eyes.xLeft`, `eyes.xRight` | The eye's outer and inner corners in the eye image. These are **not** the image edges, since lashes stick out past the corners (Gura: 0.052 / 0.974; Ollie: 0.22 / 0.93). The inner corner is the one that gets positioned. |
 | `eyes.y` | The vertical point in the eye image (usually the eye's middle) that lands at the other talent's `eyes.y`. |
 | `eyes.areDifferent` | `true` if there's an `eye-right` file. |
@@ -290,7 +290,7 @@ A remake replaces the art of an existing talent, for example with a larger image
 ## Verifying
 
 1. `python scripts/validate-talent.py <id>` checks the files against the entry: missing or extra files, sizes, channels, matching sizes within a feature, grayscale masks. It needs Pillow and Node 24. Errors are real problems; warnings are judgment calls.
-2. `pnpm test`. It finds mistakes in the entry that `tsc` can't, such as empty name parts, invalid colors or a missing mouth. It also checks that the image files of every talent are exactly those its entry needs.
+2. `pnpm test`. It finds mistakes in the entry that `tsc` can't, such as empty name parts or invalid colors. It also checks that the image files of every talent are exactly those its entry needs.
 3. `pnpm dev` (Vite dev server, port 45346) and look at:
    - `?f=<id>&s=<id>`: the original portrait
    - `?f=<id>&s=<other>` with several others: the new talent's features and colors on other bodies
@@ -323,7 +323,7 @@ Run these checks before committing a new talent or a mask repair. **Check covera
 
 ## Pitfalls
 
-- **Only the console names a missing image.** A 404 (a typo in a filename, a mask entry or `has*` flag without its file) stops the fusion from drawing. The portrait shows a "Try again" button, and the console says "Could not load" with the URL. The validator and `pnpm test` find such files. [src/lib/images.ts](../src/lib/images.ts) works out which files an entry needs.
+- **Only the console names a missing image.** A 404 (a typo in a filename, a mask entry, mouth layer or flag without its file) stops the fusion from drawing. The portrait shows a "Try again" button, and the console says "Could not load" with the URL. The validator and `pnpm test` find such files. [src/lib/images.ts](../src/lib/images.ts) works out which files an entry needs.
 - **Tilted heads use rotated coordinates.** See [Tilted heads](#tilted-heads).
 - **Feature files must match in size.** `draw.ts` throws if a talent's mouth files, its nose files or its two eye files differ in size, or if its masks differ in size from `base`.
 - **Eyes are placed by their inner corner**, the `xRight` side of the image, not by the image's center.

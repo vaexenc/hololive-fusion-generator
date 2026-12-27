@@ -16,8 +16,7 @@ export const talents = {
 				x: 0.4976303317535545,
 				y: 0.5555555555555556,
 				width: 0.995260663507109,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.5476190476190477,
@@ -86,14 +85,11 @@ export const talents = {
 				x: 0.5116,
 				y: 0.5,
 				width: 0.8887,
-				hasSub: false,
-				hasAdd: false,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.5351,
 				y: 0.5,
-				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: false,
@@ -157,8 +153,7 @@ export const talents = {
 				x: 0.5017,
 				y: 0.52,
 				width: 1,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.7738,
@@ -226,7 +221,7 @@ export const talents = {
 				x: 0.5,
 				y: 0.5263157894736842,
 				width: 0.9850746268656716,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.9215686274509803,
@@ -291,7 +286,7 @@ export const talents = {
 				x: 0.492,
 				y: 0.5152,
 				width: 0.976,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.625,
@@ -358,7 +353,7 @@ export const talents = {
 				x: 0.4969,
 				y: 0.8609,
 				width: 1.011,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.4898,
@@ -422,12 +417,11 @@ export const talents = {
 				x: 0.5,
 				y: 0.41025641025641024,
 				width: 0.927536231884058,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.5862068965517241,
 				y: 0.7681159420289855,
-				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: false,
@@ -494,8 +488,7 @@ export const talents = {
 				x: 0.509090909090909,
 				y: 0.35,
 				width: 0.8363636363636363,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			eyes: {
 				areDifferent: false,
@@ -555,7 +548,7 @@ export const talents = {
 				x: 0.5038167938931297,
 				y: 0.8928571428571429,
 				width: 0.9770992366412213,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.6818181818181818,
@@ -624,13 +617,11 @@ export const talents = {
 				x: 0.5,
 				y: 0.30158730158730157,
 				width: 0.9545454545454546,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.5454545454545454,
 				y: 0.5531914893617021,
-				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: false,
@@ -701,7 +692,7 @@ export const talents = {
 				x: 0.4793814432989691,
 				y: 0.5517241379310345,
 				width: 1.15,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			palettes: {
 				hair: [["#0f0b12", "#4b404f", "#9a8d9d", "#d9ccda", "#ecdfe8", "#f6edf3", "#fffafa"]],
@@ -766,8 +757,7 @@ export const talents = {
 				x: 0.4965986394557823,
 				y: 0.4189189189189189,
 				width: 0.773,
-				hasSub: true,
-				hasCutout: true,
+				layers: ["sub", "cutout"],
 			},
 			palettes: {
 				hair: [
@@ -835,7 +825,7 @@ export const talents = {
 				x: 0.4859,
 				y: 0.4783,
 				width: 1.0254,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			palettes: {
 				hair: [
@@ -903,7 +893,7 @@ export const talents = {
 				x: 0.4908,
 				y: 0.4949,
 				width: 0.9564,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			palettes: {
 				hair: [["#0a0708", "#231b1e", "#3a3031", "#564a49", "#72655f", "#a3969b", "#f3ecee"]],
@@ -958,8 +948,7 @@ export const talents = {
 				x: 0.5025906735751295,
 				y: 0.46875,
 				width: 0.7772020725388601,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.5128205128205128,
@@ -1025,9 +1014,7 @@ export const talents = {
 				x: 0.49056603773584906,
 				y: 0.45454545454545453,
 				width: 1.1,
-				hasSub: true,
-				hasAdd: true,
-				hasCutout: true,
+				layers: ["sub", "add", "cutout"],
 			},
 			nose: {
 				x: 0.45,
@@ -1094,8 +1081,7 @@ export const talents = {
 				x: 0.515625,
 				y: 0.45454545454545453,
 				width: 0.875,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.4230769230769231,
@@ -1163,9 +1149,7 @@ export const talents = {
 				x: 0.50435,
 				y: 0.35562,
 				width: 0.75102,
-				hasSub: true,
-				hasAdd: true,
-				hasCutout: true,
+				layers: ["sub", "add", "cutout"],
 			},
 			nose: {
 				x: 0.51742,
@@ -1234,8 +1218,7 @@ export const talents = {
 				x: 0.4934210526315789,
 				y: 0.39473684210526316,
 				width: 0.9473684210526315,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.47619047619047616,
@@ -1311,8 +1294,7 @@ export const talents = {
 				x: 0.4992,
 				y: 0.289,
 				width: 0.946,
-				hasSub: true,
-				hasCutout: true,
+				layers: ["sub", "cutout"],
 			},
 			palettes: {
 				hair: [["#0c0709", "#46393f", "#85767d", "#c0b3b9", "#dfd2d8", "#f3e9ed", "#fffbfd"]],
@@ -1377,9 +1359,7 @@ export const talents = {
 				x: 0.4971590909090909,
 				y: 0.4791666666666667,
 				width: 0.9318181818181818,
-				hasSub: true,
-				hasAdd: true,
-				hasCutout: true,
+				layers: ["sub", "add", "cutout"],
 			},
 			palettes: {
 				hair: [["#140206", "#3d0d18", "#6f2334", "#a34458", "#bf6275", "#dc8e97", "#fff0f0"]],
@@ -1434,8 +1414,7 @@ export const talents = {
 				x: 0.5,
 				y: 0.47619047619047616,
 				width: 1.6097560975609757,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.4479166666666667,
@@ -1504,7 +1483,7 @@ export const talents = {
 				x: 0.49107142857142855,
 				y: 0.6923076923076923,
 				width: 0.9642857142857143,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.46875,
@@ -1588,7 +1567,7 @@ export const talents = {
 				x: 0.5070422535211268,
 				y: 0.6071428571428571,
 				width: 0.971830985915493,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.5,
@@ -1653,7 +1632,7 @@ export const talents = {
 				x: 0.4954128440366973,
 				y: 0.36363636363636365,
 				width: 0.981651376146789,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.92,
@@ -1730,7 +1709,7 @@ export const talents = {
 				x: 0.5062,
 				y: 0.5,
 				width: 0.875,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			palettes: {
 				hair: [
@@ -1787,8 +1766,7 @@ export const talents = {
 				x: 0.5081967213114754,
 				y: 0.6521739130434783,
 				width: 1.22,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.9122807017543859,
@@ -1852,8 +1830,7 @@ export const talents = {
 				x: 0.49586776859504134,
 				y: 0.46153846153846156,
 				width: 0.8429712396694216,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.5242718446601942,
@@ -1921,8 +1898,7 @@ export const talents = {
 				x: 0.4934210526315789,
 				y: 0.4791666666666667,
 				width: 0.9078947368421053,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.5203,
@@ -1989,7 +1965,7 @@ export const talents = {
 				x: 0.4794520547945205,
 				y: 0.5454545454545454,
 				width: 0.9830136986301371,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.36,
@@ -2057,8 +2033,7 @@ export const talents = {
 				x: 0.48,
 				y: 0.3,
 				width: 1.6,
-				hasSub: true,
-				hasAdd: false,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.4838709677419355,
@@ -2125,13 +2100,11 @@ export const talents = {
 				x: 0.49645390070921985,
 				y: 0.4473684210526316,
 				width: 0.9078014184397163,
-				hasSub: true,
-				hasAdd: false,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.525,
 				y: 0.725,
-				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: false,
@@ -2194,13 +2167,11 @@ export const talents = {
 				x: 0.5,
 				y: 0.4706,
 				width: 1.0933,
-				hasSub: true,
-				hasAdd: false,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.3714,
 				y: 0.4516,
-				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: false,
@@ -2269,14 +2240,12 @@ export const talents = {
 			nose: {
 				x: 0.509090909090909,
 				y: 0.7901234567901234,
-				hasAdd: false,
 			},
 			mouth: {
 				x: 0.52,
 				y: 0.34615384615384615,
 				width: 1.8,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			palettes: {
 				hair: [
@@ -2333,13 +2302,11 @@ export const talents = {
 				x: 0.4838709677419355,
 				y: 0.6,
 				width: 0.946236559139785,
-				hasSub: true,
-				hasAdd: false,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.07142857142857142,
 				y: 0.7692307692307693,
-				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: false,
@@ -2399,8 +2366,7 @@ export const talents = {
 				x: 0.49915,
 				y: 0.48889,
 				width: 0.96581,
-				hasSub: false,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.48235,
@@ -2470,7 +2436,7 @@ export const talents = {
 				x: 0.4892,
 				y: 0.57143,
 				width: 0.97653,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.49818,
@@ -2540,7 +2506,7 @@ export const talents = {
 				x: 0.50175,
 				y: 0.512,
 				width: 0.97076,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.51481,
@@ -2611,7 +2577,7 @@ export const talents = {
 				x: 0.49638,
 				y: 0.42105,
 				width: 0.86957,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.45455,
@@ -2679,7 +2645,7 @@ export const talents = {
 				x: 0.50427,
 				y: 0.46667,
 				width: 1.36752,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.38889,
@@ -2745,14 +2711,12 @@ export const talents = {
 			nose: {
 				x: 0.38461538461538464,
 				y: 0.765625,
-				hasAdd: false,
 			},
 			mouth: {
 				x: 0.4864864864864865,
 				y: 0.8,
 				width: 0.9405405405405406,
-				hasSub: true,
-				hasAdd: false,
+				layers: ["sub"],
 			},
 			eyes: {
 				areDifferent: false,
@@ -2814,9 +2778,7 @@ export const talents = {
 				x: 0.49907,
 				y: 0.36,
 				width: 0.99065,
-				hasSub: true,
-				hasAdd: false,
-				hasCutout: true,
+				layers: ["sub", "cutout"],
 			},
 			nose: {
 				x: 0.49412,
@@ -2885,7 +2847,7 @@ export const talents = {
 				x: 0.4977,
 				y: 0.2923,
 				width: 0.8958,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.5769,
@@ -2952,13 +2914,11 @@ export const talents = {
 				x: 0.4946,
 				y: 0.5385,
 				width: 1,
-				hasSub: true,
-				hasAdd: false,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.4444,
 				y: 0.8166,
-				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: false,
@@ -3020,9 +2980,7 @@ export const talents = {
 				x: 0.49111,
 				y: 0.48276,
 				width: 0.77037,
-				hasSub: true,
-				hasAdd: false,
-				hasCutout: true,
+				layers: ["sub", "cutout"],
 			},
 			nose: {
 				x: 0.54167,
@@ -3090,7 +3048,7 @@ export const talents = {
 				x: 0.49756,
 				y: 0.47333,
 				width: 0.97561,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.45714,
@@ -3164,14 +3122,11 @@ export const talents = {
 				x: 0.47857,
 				y: 0.53571,
 				width: 1.0,
-				hasSub: false,
-				hasAdd: false,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.42941,
 				y: 0.9,
-				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: false,
@@ -3234,7 +3189,7 @@ export const talents = {
 				x: 0.4978,
 				y: 0.4643,
 				width: 0.9784,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.875,
@@ -3303,8 +3258,7 @@ export const talents = {
 				x: 0.5042,
 				y: 0.5,
 				width: 0.95798,
-				hasSub: true,
-				hasCutout: true,
+				layers: ["sub", "cutout"],
 			},
 			nose: {
 				x: 0.5,
@@ -3371,14 +3325,12 @@ export const talents = {
 			nose: {
 				x: 0.5238095238095238,
 				y: 0.5925925925925926,
-				hasAdd: false,
 			},
 			mouth: {
 				x: 0.5357142857142857,
 				y: 0.4375,
 				width: 0.9107142857142857,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			eyes: {
 				areDifferent: false,
@@ -3439,8 +3391,7 @@ export const talents = {
 				x: 0.5,
 				y: 0.3333333333333333,
 				width: 1.7,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.5,
@@ -3507,8 +3458,7 @@ export const talents = {
 				x: 0.4956521739130435,
 				y: 0.6190476190476191,
 				width: 0.9739130434782609,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.5789473684210527,
@@ -3577,7 +3527,7 @@ export const talents = {
 				x: 0.4976303317535545,
 				y: 0.42051282051282046,
 				width: 0.7232227488151658,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.4523809523809524,
@@ -3646,7 +3596,7 @@ export const talents = {
 				x: 0.5328947368421053,
 				y: 0.85,
 				width: 0.868421052631579,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.5,
@@ -3716,8 +3666,7 @@ export const talents = {
 				x: 0.4583333333333333,
 				y: 0.4583333333333333,
 				width: 0.9822857142857143,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.4956521739130435,
@@ -3784,7 +3733,7 @@ export const talents = {
 				x: 0.4953,
 				y: 0.4615,
 				width: 0.9813,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.4375,
@@ -3857,7 +3806,7 @@ export const talents = {
 				x: 0.4971,
 				y: 0.3448,
 				width: 0.78,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			palettes: {
 				hair: [
@@ -3925,8 +3874,7 @@ export const talents = {
 				x: 0.4879,
 				y: 0.4917,
 				width: 0.8527,
-				hasSub: true,
-				hasCutout: true,
+				layers: ["sub", "cutout"],
 			},
 			palettes: {
 				hair: [
@@ -3983,7 +3931,7 @@ export const talents = {
 				x: 0.4946236559139785,
 				y: 0.19101123595505615,
 				width: 0.8817204301075269,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.47058823529411764,
@@ -4048,8 +3996,7 @@ export const talents = {
 				x: 0.49382716049382713,
 				y: 0.6590909090909091,
 				width: 0.9135802469135802,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.3902439024390244,
@@ -4131,8 +4078,7 @@ export const talents = {
 				x: 0.47058823529411764,
 				y: 0.4090909090909091,
 				width: 1.2235294117647058,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.4642857142857143,
@@ -4210,7 +4156,7 @@ export const talents = {
 				x: 0.4895833333333333,
 				y: 0.9090909090909091,
 				width: 1,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.47058823529411764,
@@ -4279,7 +4225,7 @@ export const talents = {
 				x: 0.4764,
 				y: 0.5976,
 				width: 1.0104,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.6049,
@@ -4345,14 +4291,12 @@ export const talents = {
 			nose: {
 				x: 0.4864864864864865,
 				y: 0.6595744680851063,
-				hasAdd: false,
 			},
 			mouth: {
 				x: 0.5,
 				y: 0.375,
 				width: 0.8823529411764706,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			eyes: {
 				areDifferent: true,
@@ -4413,13 +4357,11 @@ export const talents = {
 				x: 0.48695652173913045,
 				y: 0.16279069767441862,
 				width: 0.991304347826087,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.5185185185185185,
 				y: 0.6341463414634146,
-				hasAdd: false,
 			},
 			eyes: {
 				areDifferent: false,
@@ -4481,8 +4423,7 @@ export const talents = {
 				x: 0.5,
 				y: 0.48,
 				width: 0.9387755102040817,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			nose: {
 				x: 0.37735849056603776,
@@ -4548,7 +4489,7 @@ export const talents = {
 				x: 0.4969,
 				y: 0.2143,
 				width: 1.0063,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.4545,
@@ -4614,7 +4555,7 @@ export const talents = {
 				x: 0.5021,
 				y: 0.6667,
 				width: 0.9627,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.5385,
@@ -4686,14 +4627,12 @@ export const talents = {
 			nose: {
 				x: 0.5,
 				y: 0.78,
-				hasAdd: false,
 			},
 			mouth: {
 				x: 0.5,
 				y: 0.38461538461538464,
 				width: 0.96,
-				hasSub: true,
-				hasAdd: true,
+				layers: ["sub", "add"],
 			},
 			palettes: {
 				hair: [
@@ -4752,7 +4691,7 @@ export const talents = {
 				x: 0.4942,
 				y: 0.4474,
 				width: 0.78,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.46,
@@ -4828,7 +4767,7 @@ export const talents = {
 				x: 0.5,
 				y: 0.55,
 				width: 1.33,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			palettes: {
 				hair: [
@@ -4883,7 +4822,7 @@ export const talents = {
 				x: 0.505,
 				y: 0.14,
 				width: 1.0,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.4902,
@@ -4949,7 +4888,7 @@ export const talents = {
 				x: 0.4956,
 				y: 0.5833,
 				width: 0.9835,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.5462,
@@ -5036,7 +4975,7 @@ export const talents = {
 				x: 0.4946,
 				y: 0.5455,
 				width: 0.9783,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.49,
@@ -5104,7 +5043,7 @@ export const talents = {
 				x: 0.5105,
 				y: 0.4698,
 				width: 0.9754,
-				hasSub: true,
+				layers: ["sub"],
 			},
 			nose: {
 				x: 0.1052,
@@ -5170,7 +5109,7 @@ export const talents = {
 				x: 0.5,
 				y: 0.6875,
 				width: 0.77,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.4891,
@@ -5235,7 +5174,7 @@ export const talents = {
 				x: 0.4946,
 				y: 0.6364,
 				width: 1.0,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.4714,
@@ -5301,7 +5240,7 @@ export const talents = {
 				x: 0.5046,
 				y: 0.5652,
 				width: 1.0,
-				hasCutout: true,
+				layers: ["cutout"],
 			},
 			nose: {
 				x: 0.9688,
