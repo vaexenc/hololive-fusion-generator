@@ -2511,8 +2511,8 @@ export const talents = {
 				y: 0.45556,
 			},
 			eyes: {
-				xLeft: 0.17628,
-				xRight: 0.96464,
+				xLeft: 0.184,
+				xRight: 0.907,
 				y: 0.57407,
 			},
 			palettes: {
