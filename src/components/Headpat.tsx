@@ -118,8 +118,8 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 				}}
 				onPointerMove={(event) => motion?.move(getPoint(event))}
 				onLostPointerCapture={() => motion?.release()}
-				// Swiping on the head pats it instead of scrolling the page.
-				className="pointer-events-auto absolute -translate-1/2 cursor-grab touch-none rounded-[50%] select-none"
+				// Swiping on the head pats it instead of scrolling the page. Two fingers still zoom.
+				className="pointer-events-auto absolute -translate-1/2 cursor-grab touch-pinch-zoom rounded-[50%] select-none"
 				style={{
 					left: toPercent(area.x),
 					top: toPercent(area.y),
