@@ -1,6 +1,6 @@
 import type {TalentId} from "../data/talents.ts";
 import {getTalentIdsEnabled} from "./talent.ts";
-import {clamp, getRandomExcept, getRandomInt, mod} from "./util.ts";
+import {clamp, getRandomExcept, mod} from "./util.ts";
 
 /** Enabled talents in dropdown order. */
 export const talentIds = getTalentIdsEnabled();
@@ -54,6 +54,11 @@ function getTalentParam(params: URLSearchParams, name: string): TalentId | undef
 	return talentIds.find((id) => id === param);
 }
 
+/** A random talent, but not this one. */
+function getRandomOther(id: TalentId | undefined): TalentId {
+	return getRandomExcept(talentIds, id ? [id] : []) ?? talentIds[0];
+}
+
 /**
  * The talents in the `f` (first) and `s` (second) URL parameters. A side whose parameter is missing or unknown gets a
  * random talent, different from the other side's.
@@ -61,10 +66,8 @@ function getTalentParam(params: URLSearchParams, name: string): TalentId | undef
 export function getInitialPair(search: string): TalentPair {
 	const params = new URLSearchParams(search);
 	const first = getTalentParam(params, "f");
-	const second = getTalentParam(params, "s");
-	if (first && second) return [first, second];
-	const start = first ?? second ?? talentIds[getRandomInt(talentIds.length)];
-	return randomizeOne([start, start], second ? 0 : 1);
+	const second = getTalentParam(params, "s") ?? getRandomOther(first);
+	return [first ?? getRandomOther(second), second];
 }
 
 /** `search` with `f` and `s` set to the picked talents, or unchanged if it has neither parameter. */
