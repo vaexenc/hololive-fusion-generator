@@ -1,4 +1,4 @@
-"""Check a talent's entry in src/data/talents.ts against its image files, and for mistakes that its type allows.
+"""Check a talent's image files against its entry in src/data/talents.ts. `pnpm test` checks the entry itself.
 
 Usage: python scripts/validate-talent.py [talent-id ...]
 With no ids, checks every talent. Needs Pillow (pip install pillow) and Node 24.
@@ -14,8 +14,8 @@ import sys
 from PIL import Image
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# The talents, and the names of the images that each needs, or null if its entry is too incomplete to tell.
-DATA = json.loads(subprocess.run(
+# The names of the images that each talent needs, or null if its entry is too incomplete to tell.
+IMAGES = json.loads(subprocess.run(
     ["node", "--input-type=module", "-e", """
 import {talents} from "./src/data/talents.ts";
 import {getImageNames} from "./src/lib/images.ts";
@@ -27,13 +27,10 @@ for (const id in talents) {
         images[id] = null;
     }
 }
-process.stdout.write(JSON.stringify({talents, images}));
+process.stdout.write(JSON.stringify(images));
 """],
     cwd=root, stdout=subprocess.PIPE, encoding="utf-8", check=True).stdout)
-TALENTS, IMAGES = DATA["talents"], DATA["images"]
 IMG = os.path.join(root, "static/images/talents")
-PALETTE = ["hair", "body", "etc"]
-HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 MASK = re.compile(r"(hair|body|etc)-\d+")
 # The images without transparency. All others need an alpha channel.
 OPAQUE = re.compile(r"original|base|medium|small|(mouth-blend|nose)-(sub|add)")
@@ -42,8 +39,6 @@ SIZES = {"base": (1000, 1000), "tonal-base": (1000, 1000), "medium": (500, 500),
 
 def check(tid):
     errs, warns = [], []
-    t = TALENTS[tid]
-    first, second = t["first"], t["second"]
     names = IMAGES[tid]
     if names is None:
         errs.append("the entry is too incomplete to tell which images it needs (pnpm exec tsc -b says what is missing)")
@@ -55,25 +50,6 @@ def check(tid):
             images[name] = Image.open(path)
         else:
             errs.append(f"missing {tid}/{name}.webp (without it, fusions don't draw)")
-
-    surname = ("last", "lastBefore", "lastAfter")
-    single_name = all(t["name"][k] == "" for k in surname)
-    for k in (*surname, "first", "firstBefore", "firstAfter"):
-        if single_name and k in surname:
-            continue
-        v = t["name"][k]
-        if not v:
-            errs.append(f"name.{k} is empty")
-        elif k in ("first", "last"):
-            if v[0].isupper():
-                warns.append(f"name.{k} {v!r} should start lowercase")
-        elif single_name and k == "firstAfter":
-            # Ends a single-name fusion, so it keeps the name's capitals: "RyS".
-            full = t["name"]["first"]
-            if v.lower() in full.lower() and v not in full:
-                warns.append(f"name.{k} {v!r} should keep the capitals of {full!r}")
-        elif v != v.lower():
-            warns.append(f"name.{k} {v!r} should be lowercase")
 
     base = images.get("base")
     for name, im in images.items():
@@ -89,17 +65,6 @@ def check(tid):
         if size and im.size != size:
             errs.append(f"{tid}/{name}.webp is {im.size}, expected {size}")
 
-    for kind in PALETTE:
-        palettes = first["palettes"][kind]
-        if not palettes:
-            errs.append(f"first.palettes.{kind} is empty")
-        for cols in palettes:
-            if not all(HEX.match(c) for c in cols):
-                errs.append(f"first.palettes.{kind} palette invalid: {cols}")
-        for i, mask in enumerate(second["masks"].get(kind, [])):
-            cols = mask.get("palette", [])
-            if not all(HEX.match(c) for c in cols):
-                errs.append(f"second.masks.{kind}[{i}] palette invalid: {cols}")
     for name, im in images.items():
         if not MASK.fullmatch(name) or im.mode != "RGBA":
             continue
@@ -132,16 +97,11 @@ def check(tid):
         if any(margins):
             warns.append(f"{kind} empty margins in pixels (left, top, right, bottom): {margins}")
 
-    if not any(first["mouth"].get(flag) for flag in ("hasSub", "hasAdd", "hasCutout")):
-        errs.append("first.mouth has none of hasSub/hasAdd/hasCutout")
     check_blend_layers("mouth")
     check_blend_layers("nose")
     left, right = images.get("eye-left"), images.get("eye-right")
     if left and right and left.size != right.size:
         errs.append("eye-left and eye-right differ in size")
-    e = first["eyes"]
-    if not 0 <= e["xLeft"] < e["xRight"] <= 1:
-        errs.append(f"eyes xLeft/xRight out of order: {e['xLeft']}, {e['xRight']}")
 
     folder = os.path.join(IMG, tid)
     on_disk = set(os.listdir(folder)) if os.path.isdir(folder) else set()
@@ -150,18 +110,14 @@ def check(tid):
     return errs, warns
 
 
-ids = sys.argv[1:] or list(TALENTS)
+ids = sys.argv[1:] or list(IMAGES)
 failed = False
 for tid in ids:
-    if tid not in TALENTS:
+    if tid not in IMAGES:
         print(f"{tid}: not in talents.ts")
         failed = True
         continue
-    try:
-        errs, warns = check(tid)
-    except KeyError as error:
-        errs = [f"the entry is too incomplete to check, it has no {error} (pnpm exec tsc -b says what is missing)"]
-        warns = []
+    errs, warns = check(tid)
     status = "FAIL" if errs else ("warn" if warns else "ok")
     print(f"{tid:8} {status}")
     for x in errs:

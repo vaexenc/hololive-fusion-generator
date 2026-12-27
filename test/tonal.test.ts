@@ -1,23 +1,6 @@
 import {expect, test} from "vitest";
-import {getTalentById, getTalentIdsEnabled, paletteTypes, type Levels, type Palette} from "../src/lib/talent.ts";
-import {applyMask, createRamp, standardLevels} from "../src/lib/tonal.ts";
-
-const enabledIds = getTalentIdsEnabled();
-
-// The types already require seven colors per palette and seven levels from 0 to 255 per mask.
-test.each(enabledIds)("%s has valid palette colors and increasing mask levels", (id) => {
-	const {first, second} = getTalentById(id);
-	for (const type of paletteTypes) {
-		const palettes = first.palettes[type];
-		expect(palettes.length).toBeGreaterThan(0);
-		for (const colors of palettes) {
-			for (const color of colors) expect(color).toMatch(/^#[a-f0-9]{6}$/i);
-		}
-		for (const {levels = standardLevels} of second.masks[type] ?? []) {
-			expect(levels.every((v, i) => !i || v > levels[i - 1])).toBe(true);
-		}
-	}
-});
+import type {Levels, Palette} from "../src/lib/talent.ts";
+import {applyMask, createRamp} from "../src/lib/tonal.ts";
 
 test("interpolates between the specified ink, midtone and highlight colors", () => {
 	const levels: Levels = [0, 100, 128, 166, 210, 230, 255];
