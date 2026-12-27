@@ -1,11 +1,10 @@
 import HeartIcon from "@material-design-icons/svg/outlined/favorite.svg?react";
 import {useEffect, useRef, useState, type PointerEvent} from "react";
-import {drawDented} from "../lib/drawDented.ts";
 import type {Point} from "../lib/face.ts";
-import {getFusion, getHappyFusion} from "../lib/fusions.ts";
+import {getHappyFusion} from "../lib/fusions.ts";
 import {getHead} from "../lib/head.ts";
 import {HeadpatMotion} from "../lib/headpatMotion.ts";
-import {createPortrait} from "../lib/portrait.ts";
+import {paintPortrait} from "../lib/portrait.ts";
 import type {TalentPair} from "../lib/selection.ts";
 import {clamp} from "../lib/util.ts";
 import {useTalent} from "./useTalent.ts";
@@ -59,16 +58,13 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 
 	useEffect(() => {
 		if (!motion) return;
-		const ctx = canvasRef.current!.getContext("2d")!;
+		const canvas = canvasRef.current!;
 		const root = rootRef.current!;
 		const hand = handRef.current!;
 		const cursor = cursorRef.current!;
-		let portraits: {normal: HTMLCanvasElement; happy: HTMLCanvasElement} | undefined;
-		// Until these are ready, only the hand moves.
-		Promise.all([getFusion(id1, id2), getHappyFusion(id1, id2)])
-			.then(([normal, happy]) => {
-				portraits = {normal: createPortrait(normal, canvasSize), happy: createPortrait(happy, canvasSize)};
-			})
+		// Until the happy face is ready, only the hand moves.
+		getHappyFusion(id1, id2)
+			.then((fusion) => paintPortrait(canvas, fusion, canvasSize))
 			.catch((error: unknown) => console.error("Could not render headpat", error));
 
 		let lastTime = performance.now();
@@ -91,15 +87,7 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 			cursor.style.display = motion.isHeld ? "block" : "none";
 			// Too far from the head, the hand is gone and the cursor is back.
 			cursor.style.cursor = motion.handOpacity < 0.5 ? "grabbing" : "none";
-			if (portraits) {
-				drawDented(
-					ctx,
-					motion.isHappy ? portraits.happy : portraits.normal,
-					motion.head,
-					motion.hand,
-					motion.depth,
-				);
-			}
+			canvas.style.visibility = motion.isHappy ? "visible" : "hidden";
 			frame = requestAnimationFrame(draw);
 		};
 		let frame = requestAnimationFrame(draw);
@@ -118,14 +106,8 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 			onContextMenu={(event) => event.preventDefault()}
 			className="pointer-events-none absolute inset-0"
 		>
-			{motion && (
-				<canvas
-					ref={canvasRef}
-					width={canvasSize}
-					height={canvasSize}
-					className="absolute inset-0 size-full rounded-lg"
-				/>
-			)}
+			{/* The happy face, over the portrait. */}
+			{motion && <canvas ref={canvasRef} className="invisible absolute inset-0 size-full rounded-lg" />}
 			<div
 				// The happy face takes a moment to draw, so it starts before the press.
 				onPointerEnter={() => void getHappyFusion(id1, id2)}

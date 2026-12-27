@@ -1,5 +1,5 @@
 import {describe, expect, test} from "vitest";
-import {getContact, getHead, getVisibility} from "../src/lib/head.ts";
+import {getHead, getVisibility, isOnHead} from "../src/lib/head.ts";
 import {getTalentById, getTalentIdsEnabled} from "../src/lib/talent.ts";
 
 const head = getHead(getTalentById("gura").second);
@@ -22,11 +22,12 @@ describe("getHead", () => {
 	});
 });
 
-test("the hand only touches the head on it", () => {
+test("the hand touches the head on it and a little way outside", () => {
 	const {area} = head;
-	expect(getContact(middle, head)).toBe(1);
-	expect(getContact({x: area.x + 1.2 * area.radiusX, y: area.y}, head)).toBeCloseTo(0.5);
-	expect(getContact({x: area.x + 2 * area.radiusX, y: area.y}, head)).toBe(0);
+	expect(isOnHead(middle, head)).toBe(true);
+	expect(isOnHead({x: area.x + 1.1 * area.radiusX, y: area.y}, head)).toBe(true);
+	expect(isOnHead({x: area.x + 1.3 * area.radiusX, y: area.y}, head)).toBe(false);
+	expect(isOnHead({x: area.x, y: area.y + 1.3 * area.radiusY}, head)).toBe(false);
 });
 
 test("the hand fades out below the eyes, sooner than above the head", () => {

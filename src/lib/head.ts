@@ -41,7 +41,7 @@ export function getVisibility(hand: Point, head: Head): number {
 	return clamp(Math.min((2.5 - getDistance(hand, head)) / 0.9, 1 - belowEyes / 0.7), 0, 1);
 }
 
-/** How firmly a hand at this point touches the head: 1 on it, fading to 0 a little way outside. */
-export function getContact(point: Point, head: Head): number {
-	return clamp((1.4 - getDistance(point, head)) / 0.4, 0, 1);
+/** Whether a hand at this point touches the head: on the area that can be patted, or a little way outside. */
+export function isOnHead(hand: Point, head: Head): boolean {
+	return getDistance(hand, head) < 1.2;
 }

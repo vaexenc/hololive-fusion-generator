@@ -29,7 +29,6 @@ describe("HeadpatMotion", () => {
 		motion.release();
 		motion.step(0.2);
 		expect(motion.lift).toBe(0);
-		expect(motion.depth).toBeGreaterThan(0.5);
 		expect(motion.isHappy).toBe(true);
 		finish(motion);
 		expect(motion.lift).toBe(1);
@@ -61,7 +60,6 @@ describe("HeadpatMotion", () => {
 		expect(motion.handOpacity).toBe(0);
 		motion.step(1.5);
 		expect(motion.hand).toEqual(far);
-		expect(motion.depth).toBeCloseTo(0);
 		expect(motion.isHappy).toBe(false);
 		expect(motion.isOver).toBe(false);
 		expect(pats).toHaveLength(1);

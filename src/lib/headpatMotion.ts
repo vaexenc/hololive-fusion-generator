@@ -1,5 +1,5 @@
 import type {Point} from "./face.ts";
-import {getContact, getVisibility, type Head} from "./head.ts";
+import {getVisibility, isOnHead, type Head} from "./head.ts";
 import {clamp} from "./util.ts";
 
 /** Even a quick click presses the head for this long, in seconds. */
@@ -7,15 +7,13 @@ const minPressDuration = 0.25;
 /** How long the eyes stay closed after the hand has left, in seconds. */
 const afterglowDuration = 0.7;
 
-/** Moves the hand and the head during a headpat. Time only passes in `step()`. */
+/** Moves the hand during a headpat. Time only passes in `step()`. */
 export class HeadpatMotion {
 	readonly head: Head;
 	/** Where the middle of the hand is. While the pointer holds it, it is exactly at the pointer, on the head or not. */
 	hand: Point;
 	/** How far the hand is lifted, from 0 (down) to 1 (gone). */
 	lift = 1;
-	/** How far the hair is pushed down: 1 is fully. It swings slightly below 0 when the hand lets go. */
-	depth = 0;
 	/** How far the hand leans into its movement, in degrees. */
 	lean = 0;
 	/** Whether the pointer holds the hand. */
@@ -23,7 +21,6 @@ export class HeadpatMotion {
 
 	private readonly onPat: (hand: Point) => void;
 	private lastHand: Point;
-	private depthSpeed = 0;
 	private time = 0;
 	/** The hand stays at least until then. */
 	private stayUntil = 0;
@@ -63,8 +60,7 @@ export class HeadpatMotion {
 	}
 
 	get isOver(): boolean {
-		const isStill = Math.abs(this.depth) < 0.01 && Math.abs(this.depthSpeed) < 0.1;
-		return !this.isDown && !this.isHappy && this.lift === 1 && isStill;
+		return !this.isDown && !this.isHappy && this.lift === 1;
 	}
 
 	private get isDown(): boolean {
@@ -72,15 +68,14 @@ export class HeadpatMotion {
 	}
 
 	private get isTouching(): boolean {
-		return this.isDown && this.lift === 0 && getContact(this.hand, this.head) > 0.5;
+		return this.isDown && this.lift === 0 && isOnHead(this.hand, this.head);
 	}
 
 	/** Moves everything on by this many seconds. */
 	step(seconds: number): void {
 		if (seconds <= 0) return;
-		// Small steps keep the spring stable when frames are slow.
-		const count = Math.ceil(seconds / 0.01);
-		for (let i = 0; i < count; i++) this.stepOnce(seconds / count);
+		this.time += seconds;
+		this.lift = clamp(this.lift + (this.isDown ? -seconds / 0.07 : seconds / 0.18), 0, 1);
 
 		const {unit} = this.head;
 		const moved = {x: this.hand.x - this.lastHand.x, y: this.hand.y - this.lastHand.y};
@@ -98,13 +93,5 @@ export class HeadpatMotion {
 		this.untilNextPat = 1.2 * unit;
 		this.nextPatTime = this.time + 0.12;
 		this.onPat(this.hand);
-	}
-
-	private stepOnce(seconds: number): void {
-		this.time += seconds;
-		this.lift = clamp(this.lift + (this.isDown ? -seconds / 0.07 : seconds / 0.18), 0, 1);
-		const target = this.isDown && this.lift === 0 ? getContact(this.hand, this.head) : 0;
-		this.depthSpeed += (400 * (target - this.depth) - 28 * this.depthSpeed) * seconds;
-		this.depth += this.depthSpeed * seconds;
 	}
 }
