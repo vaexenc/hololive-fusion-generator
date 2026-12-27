@@ -65,7 +65,7 @@ describe("drawFused()", () => {
 			{x: faceCenterX + mouth.width / 2, y: mouth.y},
 		);
 		expectAt("nose-sub", first.nose, {x: faceCenterX, y: nose.y});
-		for (const side of eyes.sides === "both" ? (["left", "right"] as const) : [eyes.sides]) {
+		for (const side of eyes.onlySide ? [eyes.onlySide] : (["left", "right"] as const)) {
 			const outward = side === "left" ? -1 : 1;
 			const inner = faceCenterX + outward * eyes.faceCenterXToEyeDistance;
 			// Eye images show a left eye, so their right end is at the nose.

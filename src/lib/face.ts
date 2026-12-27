@@ -34,8 +34,8 @@ export function turnUpright(ctx: CanvasRenderingContext2D, {rotation = 0}: DrawS
 export type FaceSide = "left" | "right";
 
 /** The sides of the face that show an eye. */
-export function getEyeSides({eyes: {sides}}: DrawSecond): FaceSide[] {
-	return sides === "both" ? ["left", "right"] : [sides];
+export function getEyeSides({eyes: {onlySide}}: DrawSecond): FaceSide[] {
+	return onlySide ? [onlySide] : ["left", "right"];
 }
 
 /**

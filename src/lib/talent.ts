@@ -44,7 +44,7 @@ export type MouthLayers =
 
 /** Talent A's features in its own images and its colors, used when it is the first talent. */
 export interface DrawFirst {
-	eyes: {areDifferent: boolean; xLeft: number; xRight: number; y: number};
+	eyes: {areDifferent?: true; xLeft: number; xRight: number; y: number};
 	mouth: {layers: MouthLayers; width: number; x: number; y: number};
 	nose: {hasAdd?: true; x: number; y: number};
 	/** Palette i of a kind recolors the body's mask i of that kind, wrapping around. */
@@ -58,7 +58,8 @@ export interface DrawSecond {
 	areEyesOnTop?: true;
 	eyes: {
 		faceCenterXToEyeDistance: number;
-		sides: "both" | "left" | "right";
+		/** For a face that shows only one eye. */
+		onlySide?: "left" | "right";
 		width: number;
 		y: number;
 	};
@@ -69,7 +70,8 @@ export interface DrawSecond {
 }
 
 export interface Talent {
-	enabled: boolean;
+	/** Keeps the talent out of the app, but not out of the tests and scripts. */
+	isDisabled?: true;
 	name: TalentName;
 	first: DrawFirst;
 	second: DrawSecond;
@@ -106,5 +108,5 @@ export function getTalentIdsAll(): TalentId[] {
 }
 
 export function getTalentIdsEnabled(): TalentId[] {
-	return getTalentIdsAll().filter((id) => getTalentById(id).enabled);
+	return getTalentIdsAll().filter((id) => !getTalentById(id).isDisabled);
 }

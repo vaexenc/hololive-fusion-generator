@@ -1,9 +1,5 @@
-import {afterEach, describe, expect, it, vi} from "vitest";
+import {describe, expect, it, vi} from "vitest";
 import * as talent from "../src/lib/talent.ts";
-
-afterEach(() => {
-	talent.getTalentById("gura").enabled = true;
-});
 
 describe("isTalentId()", () => {
 	it("accepts only the ids of talents", () => {
@@ -62,7 +58,9 @@ describe("getTalentIdsEnabled()", () => {
 	it("leaves out only disabled talents", () => {
 		const idsBefore = talent.getTalentIdsEnabled();
 		expect(idsBefore).toContain("gura");
-		talent.getTalentById("gura").enabled = false;
+		const saved = talent.getTalentById("gura");
+		talent.replaceTalents({gura: {...saved, isDisabled: true}});
 		expect(talent.getTalentIdsEnabled()).toEqual(idsBefore.filter((id) => id !== "gura"));
+		talent.replaceTalents({gura: saved});
 	});
 });

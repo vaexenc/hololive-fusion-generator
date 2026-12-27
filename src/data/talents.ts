@@ -2,7 +2,6 @@ import type {Talent} from "../lib/talent.ts";
 
 export const talents = {
 	sora: {
-		enabled: true,
 		name: {
 			last: "tokino",
 			first: "sora",
@@ -23,7 +22,6 @@ export const talents = {
 				y: 0.6250000000000001,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.12,
 				xRight: 0.9276485788113695,
 				y: 0.5174825174825175,
@@ -57,7 +55,6 @@ export const talents = {
 				y: 0.545,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.046,
 				width: 0.091,
 				y: 0.48,
@@ -71,7 +68,6 @@ export const talents = {
 	},
 
 	roboco: {
-		enabled: true,
 		name: {
 			last: "",
 			first: "roboco",
@@ -92,7 +88,6 @@ export const talents = {
 				y: 0.5,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.056,
 				xRight: 0.9899,
 				y: 0.494,
@@ -125,7 +120,6 @@ export const talents = {
 				y: 0.306,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0455,
 				width: 0.075,
 				y: 0.2515,
@@ -139,7 +133,6 @@ export const talents = {
 	},
 
 	miko: {
-		enabled: true,
 		name: {
 			last: "sakura",
 			first: "miko",
@@ -161,7 +154,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.0795,
 				xRight: 0.9148,
 				y: 0.5683,
@@ -193,7 +185,6 @@ export const talents = {
 				y: 0.4342,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0416,
 				width: 0.0735,
 				y: 0.3895,
@@ -207,7 +198,6 @@ export const talents = {
 	},
 
 	suisei: {
-		enabled: true,
 		name: {
 			last: "hoshimachi",
 			first: "suisei",
@@ -258,7 +248,6 @@ export const talents = {
 				y: 0.4680451127819549,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.037,
 				width: 0.069,
 				y: 0.39924812030075185,
@@ -272,7 +261,6 @@ export const talents = {
 	},
 
 	azki: {
-		enabled: true,
 		name: {
 			last: "",
 			first: "aZKi",
@@ -293,7 +281,6 @@ export const talents = {
 				y: 0.5,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.0823,
 				xRight: 0.8937,
 				y: 0.5702,
@@ -325,7 +312,6 @@ export const talents = {
 				y: 0.3621,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0446,
 				width: 0.071,
 				y: 0.3121,
@@ -339,7 +325,6 @@ export const talents = {
 	},
 
 	fubuki: {
-		enabled: true,
 		name: {
 			last: "shirakami",
 			first: "fubuki",
@@ -360,7 +345,6 @@ export const talents = {
 				y: 0.7534,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1906,
 				xRight: 0.92,
 				y: 0.5242,
@@ -389,7 +373,6 @@ export const talents = {
 				y: 0.3951667801225323,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.038,
 				width: 0.068,
 				y: 0.3573859768550034,
@@ -403,7 +386,6 @@ export const talents = {
 	},
 
 	matsuri: {
-		enabled: true,
 		name: {
 			last: "natsuiro",
 			first: "matsuri",
@@ -424,7 +406,6 @@ export const talents = {
 				y: 0.7681159420289855,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.07,
 				xRight: 0.9,
 				y: 0.5355191256830601,
@@ -455,7 +436,6 @@ export const talents = {
 				y: 0.53,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.05,
 				width: 0.087,
 				y: 0.482,
@@ -469,7 +449,6 @@ export const talents = {
 	},
 
 	aki: {
-		enabled: true,
 		name: {
 			last: "rosenthal",
 			first: "aki",
@@ -491,7 +470,6 @@ export const talents = {
 				layers: ["sub", "add"],
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.0533,
 				xRight: 0.9176,
 				y: 0.5472,
@@ -520,7 +498,6 @@ export const talents = {
 				y: 0.345,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.04,
 				width: 0.069,
 				y: 0.307,
@@ -534,7 +511,6 @@ export const talents = {
 	},
 
 	haato: {
-		enabled: true,
 		name: {
 			last: "akai",
 			first: "haato",
@@ -556,7 +532,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.095,
 				xRight: 0.94,
 				y: 0.49523809523809526,
@@ -589,7 +564,6 @@ export const talents = {
 				y: 0.339,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.041,
 				width: 0.077,
 				y: 0.29,
@@ -603,7 +577,6 @@ export const talents = {
 	},
 
 	aqua: {
-		enabled: true,
 		name: {
 			last: "minato",
 			first: "aqua",
@@ -624,7 +597,6 @@ export const talents = {
 				y: 0.5531914893617021,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.15335463258785942,
 				xRight: 0.939297124600639,
 				y: 0.5402843601895735,
@@ -654,7 +626,6 @@ export const talents = {
 				y: 0.499,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.046,
 				width: 0.082,
 				y: 0.439,
@@ -668,7 +639,6 @@ export const talents = {
 	},
 
 	shion: {
-		enabled: true,
 		name: {
 			last: "murasaki",
 			first: "shion",
@@ -679,7 +649,6 @@ export const talents = {
 		},
 		first: {
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.165,
 				xRight: 0.931,
 				y: 0.5827814569536424,
@@ -719,7 +688,6 @@ export const talents = {
 				y: 0.5888,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0422,
 				width: 0.0732,
 				y: 0.5442,
@@ -733,7 +701,6 @@ export const talents = {
 	},
 
 	ayame: {
-		enabled: true,
 		name: {
 			last: "nakiri",
 			first: "ayame",
@@ -744,7 +711,6 @@ export const talents = {
 		},
 		first: {
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.07,
 				xRight: 0.89,
 				y: 0.4858757062146893,
@@ -787,7 +753,6 @@ export const talents = {
 				y: 0.534,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.04,
 				width: 0.071,
 				y: 0.491,
@@ -801,7 +766,6 @@ export const talents = {
 	},
 
 	choco: {
-		enabled: true,
 		name: {
 			last: "yuzuki",
 			first: "choco",
@@ -812,7 +776,6 @@ export const talents = {
 		},
 		first: {
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1869,
 				xRight: 0.8957,
 				y: 0.5168,
@@ -854,7 +817,6 @@ export const talents = {
 				y: 0.4967,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0363,
 				width: 0.0712,
 				y: 0.4382,
@@ -868,7 +830,6 @@ export const talents = {
 	},
 
 	subaru: {
-		enabled: true,
 		name: {
 			last: "oozora",
 			first: "subaru",
@@ -879,7 +840,6 @@ export const talents = {
 		},
 		first: {
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1661,
 				xRight: 0.972,
 				y: 0.5743,
@@ -920,7 +880,6 @@ export const talents = {
 				y: 0.415,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0455,
 				width: 0.0815,
 				y: 0.3565,
@@ -934,7 +893,6 @@ export const talents = {
 	},
 
 	mio: {
-		enabled: true,
 		name: {
 			last: "ookami",
 			first: "mio",
@@ -955,7 +913,6 @@ export const talents = {
 				y: 0.71875,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.15,
 				xRight: 0.91,
 				y: 0.5251396648044693,
@@ -986,7 +943,6 @@ export const talents = {
 				y: 0.475,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.038,
 				width: 0.064,
 				y: 0.437,
@@ -1000,7 +956,6 @@ export const talents = {
 	},
 
 	okayu: {
-		enabled: true,
 		name: {
 			last: "nekomata",
 			first: "okayu",
@@ -1021,7 +976,6 @@ export const talents = {
 				y: 0.8260869565217391,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.14,
 				xRight: 0.91,
 				y: 0.5402298850574713,
@@ -1053,7 +1007,6 @@ export const talents = {
 				y: 0.3980836236933798,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.044,
 				width: 0.087,
 				y: 0.356,
@@ -1067,7 +1020,6 @@ export const talents = {
 	},
 
 	korone: {
-		enabled: true,
 		name: {
 			last: "inugami",
 			first: "korone",
@@ -1088,7 +1040,6 @@ export const talents = {
 				y: 0.851851851851852,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.11,
 				xRight: 0.89,
 				y: 0.49206349206349204,
@@ -1121,7 +1072,6 @@ export const talents = {
 				y: 0.342,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.038,
 				width: 0.065,
 				y: 0.283,
@@ -1135,7 +1085,6 @@ export const talents = {
 	},
 
 	pekora: {
-		enabled: true,
 		name: {
 			last: "usada",
 			first: "pekora",
@@ -1156,7 +1105,6 @@ export const talents = {
 				y: 0.79594,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.15922,
 				xRight: 0.89092,
 				y: 0.50764,
@@ -1191,7 +1139,6 @@ export const talents = {
 				y: 0.48433333333333334,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.033,
 				width: 0.055,
 				y: 0.44666666666666666,
@@ -1204,7 +1151,6 @@ export const talents = {
 	},
 
 	flare: {
-		enabled: true,
 		name: {
 			last: "shiranui",
 			first: "flare",
@@ -1225,7 +1171,6 @@ export const talents = {
 				y: 0.8626666666666667,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.13,
 				xRight: 0.95,
 				y: 0.48872180451127817,
@@ -1256,7 +1201,6 @@ export const talents = {
 				y: 0.48,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.043,
 				width: 0.078,
 				y: 0.421,
@@ -1270,7 +1214,6 @@ export const talents = {
 	},
 
 	noel: {
-		enabled: true,
 		name: {
 			last: "shirogane",
 			first: "noel",
@@ -1281,7 +1224,6 @@ export const talents = {
 		},
 		first: {
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.0324,
 				xRight: 0.845,
 				y: 0.5727,
@@ -1320,7 +1262,6 @@ export const talents = {
 				y: 0.4365,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0467,
 				width: 0.0775,
 				y: 0.3665,
@@ -1334,7 +1275,6 @@ export const talents = {
 	},
 
 	marine: {
-		enabled: true,
 		name: {
 			last: "houshou",
 			first: "marine",
@@ -1345,7 +1285,6 @@ export const talents = {
 		},
 		first: {
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.10975609756097561,
 				xRight: 0.926829268292683,
 				y: 0.6645569620253164,
@@ -1386,7 +1325,7 @@ export const talents = {
 				y: 0.5552,
 			},
 			eyes: {
-				sides: "right",
+				onlySide: "right",
 				faceCenterXToEyeDistance: 0.0496,
 				width: 0.0804,
 				y: 0.4984,
@@ -1400,7 +1339,6 @@ export const talents = {
 	},
 
 	kanata: {
-		enabled: true,
 		name: {
 			last: "amane",
 			first: "kanata",
@@ -1422,7 +1360,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.11,
 				xRight: 0.89,
 				y: 0.4954954954954955,
@@ -1455,7 +1392,6 @@ export const talents = {
 				y: 0.482,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.044,
 				width: 0.084,
 				y: 0.426,
@@ -1469,7 +1405,6 @@ export const talents = {
 	},
 
 	coco: {
-		enabled: true,
 		name: {
 			last: "kiryu",
 			first: "coco",
@@ -1491,7 +1426,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.2,
 				xRight: 0.8976744186046511,
 				y: 0.5,
@@ -1526,7 +1460,6 @@ export const talents = {
 				y: 0.3365,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.036,
 				width: 0.063,
 				y: 0.287,
@@ -1553,7 +1486,6 @@ export const talents = {
 	},
 
 	watame: {
-		enabled: true,
 		name: {
 			last: "tsunomaki",
 			first: "watame",
@@ -1574,7 +1506,6 @@ export const talents = {
 				y: 0.7857142857142857,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.09671532846715329,
 				xRight: 0.9142335766423357,
 				y: 0.6009389671361502,
@@ -1605,7 +1536,6 @@ export const talents = {
 				y: 0.434,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0462,
 				width: 0.078,
 				y: 0.3908,
@@ -1618,7 +1548,6 @@ export const talents = {
 	},
 
 	towa: {
-		enabled: true,
 		name: {
 			last: "tokoyami",
 			first: "towa",
@@ -1639,7 +1568,6 @@ export const talents = {
 				y: 0.5405405405405406,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1554054054054054,
 				xRight: 0.9054054054054054,
 				y: 0.5069124423963134,
@@ -1671,7 +1599,6 @@ export const talents = {
 				y: 0.43696,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0454,
 				width: 0.08173,
 				y: 0.37531,
@@ -1685,7 +1612,6 @@ export const talents = {
 	},
 
 	luna: {
-		enabled: true,
 		name: {
 			last: "himemori",
 			first: "luna",
@@ -1738,7 +1664,6 @@ export const talents = {
 				y: 0.508,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.047,
 				width: 0.069,
 				y: 0.4635,
@@ -1752,7 +1677,6 @@ export const talents = {
 	},
 
 	botan: {
-		enabled: true,
 		name: {
 			last: "shishiro",
 			first: "botan",
@@ -1774,7 +1698,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.17614678899082567,
 				xRight: 0.9798165137614678,
 				y: 0.3864474576271188,
@@ -1802,7 +1725,6 @@ export const talents = {
 				y: 0.394,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.034,
 				width: 0.071,
 				y: 0.33,
@@ -1816,7 +1738,6 @@ export const talents = {
 	},
 
 	polka: {
-		enabled: true,
 		name: {
 			last: "omaru",
 			first: "polka",
@@ -1870,7 +1791,6 @@ export const talents = {
 				y: 0.59,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.036,
 				width: 0.083,
 				y: 0.546,
@@ -1884,7 +1804,6 @@ export const talents = {
 	},
 
 	nene: {
-		enabled: true,
 		name: {
 			last: "momosuzu",
 			first: "nene",
@@ -1906,7 +1825,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.084788,
 				xRight: 0.924402,
 				y: 0.585106,
@@ -1937,7 +1855,6 @@ export const talents = {
 				y: 0.353,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.039,
 				width: 0.071,
 				y: 0.298,
@@ -1951,7 +1868,6 @@ export const talents = {
 	},
 
 	lamy: {
-		enabled: true,
 		name: {
 			last: "yukihana",
 			first: "lamy",
@@ -1973,7 +1889,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.09,
 				xRight: 0.84,
 				y: 0.48125,
@@ -2004,7 +1919,6 @@ export const talents = {
 				y: 0.501,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.036,
 				width: 0.07,
 				y: 0.454,
@@ -2018,7 +1932,6 @@ export const talents = {
 	},
 
 	laplus: {
-		enabled: true,
 		name: {
 			last: "darknesss",
 			first: "la+",
@@ -2041,7 +1954,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.11,
 				xRight: 0.89,
 				y: 0.5064935064935064,
@@ -2072,7 +1984,6 @@ export const talents = {
 				y: 0.531,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.036,
 				width: 0.061,
 				y: 0.488,
@@ -2086,7 +1997,6 @@ export const talents = {
 	},
 
 	lui: {
-		enabled: true,
 		name: {
 			last: "takane",
 			first: "lui",
@@ -2107,7 +2017,6 @@ export const talents = {
 				y: 0.725,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.22,
 				xRight: 0.92,
 				y: 0.5357142857142857,
@@ -2139,7 +2048,6 @@ export const talents = {
 				y: 0.368,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.043,
 				width: 0.078,
 				y: 0.314,
@@ -2153,7 +2061,6 @@ export const talents = {
 	},
 
 	koyori: {
-		enabled: true,
 		name: {
 			last: "hakui",
 			first: "koyori",
@@ -2174,7 +2081,6 @@ export const talents = {
 				y: 0.4516,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1875,
 				xRight: 0.9479,
 				y: 0.5571,
@@ -2207,7 +2113,6 @@ export const talents = {
 				y: 0.4905,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0495,
 				width: 0.073,
 				y: 0.437,
@@ -2221,7 +2126,6 @@ export const talents = {
 	},
 
 	chloe: {
-		enabled: true,
 		name: {
 			last: "sakamata",
 			first: "chloe",
@@ -2232,7 +2136,6 @@ export const talents = {
 		},
 		first: {
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.14,
 				xRight: 0.915,
 				y: 0.6,
@@ -2274,7 +2177,6 @@ export const talents = {
 				y: 0.391,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.037,
 				width: 0.067,
 				y: 0.344,
@@ -2288,7 +2190,6 @@ export const talents = {
 	},
 
 	iroha: {
-		enabled: true,
 		name: {
 			last: "kazama",
 			first: "iroha",
@@ -2309,7 +2210,6 @@ export const talents = {
 				y: 0.7692307692307693,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.125559,
 				xRight: 0.920681,
 				y: 0.544432,
@@ -2338,7 +2238,6 @@ export const talents = {
 				y: 0.394,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.036,
 				width: 0.066,
 				y: 0.342,
@@ -2352,7 +2251,6 @@ export const talents = {
 	},
 
 	mela: {
-		enabled: true,
 		name: {
 			last: "achichi",
 			first: "mela",
@@ -2374,7 +2272,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.11735,
 				xRight: 0.94643,
 				y: 0.54745,
@@ -2408,7 +2305,6 @@ export const talents = {
 				y: 0.4614,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.04395,
 				width: 0.08125,
 				y: 0.406,
@@ -2422,7 +2318,6 @@ export const talents = {
 	},
 
 	sopia: {
-		enabled: true,
 		name: {
 			last: "sorashina",
 			first: "sopia",
@@ -2444,7 +2339,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.16455,
 				xRight: 0.89545,
 				y: 0.53264,
@@ -2478,7 +2372,6 @@ export const talents = {
 				y: 0.4775,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.04875,
 				width: 0.0725,
 				y: 0.424,
@@ -2492,7 +2385,6 @@ export const talents = {
 	},
 
 	tsuzuri: {
-		enabled: true,
 		name: {
 			last: "suzuna",
 			first: "tsuzuri",
@@ -2514,7 +2406,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.0578,
 				xRight: 0.89884,
 				y: 0.52941,
@@ -2549,7 +2440,6 @@ export const talents = {
 				y: 0.4367,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.04395,
 				width: 0.07275,
 				y: 0.3785,
@@ -2563,7 +2453,6 @@ export const talents = {
 	},
 
 	kyoko: {
-		enabled: true,
 		name: {
 			last: "hyakuto",
 			first: "kyoko",
@@ -2584,7 +2473,6 @@ export const talents = {
 				y: 0.45556,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.17628,
 				xRight: 0.96464,
 				y: 0.57407,
@@ -2617,7 +2505,6 @@ export const talents = {
 				y: 0.4723,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.03655,
 				width: 0.07375,
 				y: 0.40775,
@@ -2631,7 +2518,6 @@ export const talents = {
 	},
 
 	ao: {
-		enabled: true,
 		name: {
 			last: "hiodoshi",
 			first: "ao",
@@ -2653,7 +2539,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.06728,
 				xRight: 0.88073,
 				y: 0.46212,
@@ -2684,7 +2569,6 @@ export const talents = {
 				y: 0.33075,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.03525,
 				width: 0.0665,
 				y: 0.278,
@@ -2698,7 +2582,6 @@ export const talents = {
 	},
 
 	kanade: {
-		enabled: true,
 		name: {
 			last: "otonose",
 			first: "kanade",
@@ -2719,7 +2602,6 @@ export const talents = {
 				layers: ["sub"],
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.085,
 				xRight: 0.93,
 				y: 0.49387755102040815,
@@ -2750,7 +2632,6 @@ export const talents = {
 				y: 0.45,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.04375,
 				width: 0.07890625,
 				y: 0.390625,
@@ -2764,7 +2645,6 @@ export const talents = {
 	},
 
 	ririka: {
-		enabled: true,
 		name: {
 			last: "ichijou",
 			first: "ririka",
@@ -2786,7 +2666,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1804,
 				xRight: 0.9373,
 				y: 0.536,
@@ -2819,7 +2698,6 @@ export const talents = {
 				y: 0.37125,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.04255,
 				width: 0.06575,
 				y: 0.315,
@@ -2833,7 +2711,6 @@ export const talents = {
 	},
 
 	raden: {
-		enabled: true,
 		name: {
 			last: "juufuutei",
 			first: "raden",
@@ -2855,7 +2732,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1102,
 				xRight: 0.9038,
 				y: 0.5624,
@@ -2886,7 +2762,6 @@ export const talents = {
 				y: 0.3166,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0385,
 				width: 0.062,
 				y: 0.262,
@@ -2900,7 +2775,6 @@ export const talents = {
 	},
 
 	hajime: {
-		enabled: true,
 		name: {
 			last: "todoroki",
 			first: "hajime",
@@ -2921,7 +2795,6 @@ export const talents = {
 				y: 0.8166,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.172,
 				xRight: 0.9247,
 				y: 0.5204,
@@ -2952,7 +2825,6 @@ export const talents = {
 				y: 0.3306,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.038,
 				width: 0.07,
 				y: 0.279,
@@ -2966,7 +2838,6 @@ export const talents = {
 	},
 
 	riona: {
-		enabled: true,
 		name: {
 			last: "isaki",
 			first: "riona",
@@ -2988,7 +2859,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.13143,
 				xRight: 0.87429,
 				y: 0.58268,
@@ -3020,7 +2890,6 @@ export const talents = {
 				y: 0.5843,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.032,
 				width: 0.065,
 				y: 0.5415,
@@ -3034,7 +2903,6 @@ export const talents = {
 	},
 
 	niko: {
-		enabled: true,
 		name: {
 			last: "koganei",
 			first: "niko",
@@ -3056,7 +2924,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.13673,
 				xRight: 0.90473,
 				y: 0.57746,
@@ -3088,7 +2955,6 @@ export const talents = {
 				y: 0.3452,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.03685,
 				width: 0.066,
 				y: 0.2815,
@@ -3108,7 +2974,6 @@ export const talents = {
 	},
 
 	su: {
-		enabled: true,
 		name: {
 			last: "mizumiya",
 			first: "su",
@@ -3129,7 +2994,6 @@ export const talents = {
 				y: 0.9,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.12644,
 				xRight: 0.97126,
 				y: 0.57714,
@@ -3161,7 +3025,6 @@ export const talents = {
 				y: 0.541,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.04725,
 				width: 0.0735,
 				y: 0.486,
@@ -3175,7 +3038,6 @@ export const talents = {
 	},
 
 	chihaya: {
-		enabled: true,
 		name: {
 			last: "rindo",
 			first: "chihaya",
@@ -3196,7 +3058,6 @@ export const talents = {
 				y: 0.59,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1521,
 				xRight: 0.8994,
 				y: 0.482,
@@ -3230,7 +3091,6 @@ export const talents = {
 				y: 0.3865,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0447,
 				width: 0.0665,
 				y: 0.3375,
@@ -3244,7 +3104,6 @@ export const talents = {
 	},
 
 	vivi: {
-		enabled: true,
 		name: {
 			last: "kikirara",
 			first: "vivi",
@@ -3266,7 +3125,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.20833,
 				xRight: 0.91667,
 				y: 0.60131,
@@ -3298,7 +3156,6 @@ export const talents = {
 				y: 0.5224,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0445,
 				width: 0.0765,
 				y: 0.47,
@@ -3312,7 +3169,6 @@ export const talents = {
 	},
 
 	risu: {
-		enabled: true,
 		name: {
 			last: "ayunda",
 			first: "risu",
@@ -3333,7 +3189,6 @@ export const talents = {
 				layers: ["sub", "add"],
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.0551,
 				xRight: 0.9774,
 				y: 0.504,
@@ -3363,7 +3218,6 @@ export const talents = {
 				y: 0.346,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.038,
 				width: 0.068,
 				y: 0.296,
@@ -3377,7 +3231,6 @@ export const talents = {
 	},
 
 	moona: {
-		enabled: true,
 		name: {
 			last: "hoshinova",
 			first: "moona",
@@ -3399,7 +3252,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.15,
 				xRight: 0.8339622641509434,
 				y: 0.5194805194805194,
@@ -3430,7 +3282,6 @@ export const talents = {
 				y: 0.498,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.059,
 				width: 0.102,
 				y: 0.443,
@@ -3444,7 +3295,6 @@ export const talents = {
 	},
 
 	iofi: {
-		enabled: true,
 		name: {
 			last: "airani",
 			first: "iofifteen",
@@ -3499,7 +3349,6 @@ export const talents = {
 				y: 0.463,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.046,
 				width: 0.077,
 				y: 0.419,
@@ -3513,7 +3362,6 @@ export const talents = {
 	},
 
 	ollie: {
-		enabled: true,
 		name: {
 			last: "kureiji",
 			first: "ollie",
@@ -3568,7 +3416,6 @@ export const talents = {
 				y: 0.530932594644506,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.05,
 				width: 0.089,
 				y: 0.471,
@@ -3582,7 +3429,6 @@ export const talents = {
 	},
 
 	anya: {
-		enabled: true,
 		name: {
 			last: "melfissa",
 			first: "anya",
@@ -3603,7 +3449,6 @@ export const talents = {
 				y: 0.23076923076923078,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.11,
 				xRight: 0.92,
 				y: 0.32,
@@ -3638,7 +3483,6 @@ export const talents = {
 				y: 0.4866429207479964,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.055,
 				width: 0.109,
 				y: 0.43766696349065004,
@@ -3652,7 +3496,6 @@ export const talents = {
 	},
 
 	reine: {
-		enabled: true,
 		name: {
 			last: "pavolia",
 			first: "reine",
@@ -3674,7 +3517,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.22,
 				xRight: 0.88,
 				y: 0.4857142857142857,
@@ -3705,7 +3547,6 @@ export const talents = {
 				y: 0.347,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.033,
 				width: 0.067,
 				y: 0.283,
@@ -3719,7 +3560,6 @@ export const talents = {
 	},
 
 	zeta: {
-		enabled: true,
 		name: {
 			last: "vestia",
 			first: "zeta",
@@ -3740,7 +3580,6 @@ export const talents = {
 				y: 0.5714,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.2492,
 				xRight: 0.9289,
 				y: 0.6503,
@@ -3768,7 +3607,6 @@ export const talents = {
 				y: 0.463,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0495,
 				width: 0.087,
 				y: 0.4025,
@@ -3782,7 +3620,6 @@ export const talents = {
 	},
 
 	kaela: {
-		enabled: true,
 		name: {
 			last: "kovalskia",
 			first: "kaela",
@@ -3793,7 +3630,6 @@ export const talents = {
 		},
 		first: {
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1369,
 				xRight: 0.9087,
 				y: 0.5667,
@@ -3836,7 +3672,6 @@ export const talents = {
 				y: 0.4765,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0495,
 				width: 0.093,
 				y: 0.411,
@@ -3850,7 +3685,6 @@ export const talents = {
 	},
 
 	kobo: {
-		enabled: true,
 		name: {
 			last: "kanaeru",
 			first: "kobo",
@@ -3861,7 +3695,6 @@ export const talents = {
 		},
 		first: {
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.185,
 				xRight: 0.8962,
 				y: 0.5098,
@@ -3903,7 +3736,6 @@ export const talents = {
 				y: 0.5193,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0406,
 				width: 0.0806,
 				y: 0.4765,
@@ -3917,7 +3749,6 @@ export const talents = {
 	},
 
 	calli: {
-		enabled: true,
 		name: {
 			last: "mori",
 			first: "calliope",
@@ -3938,7 +3769,6 @@ export const talents = {
 				y: 0.6944444444444444,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.15,
 				xRight: 0.91,
 				y: 0.5638297872340425,
@@ -3968,7 +3798,6 @@ export const talents = {
 				y: 0.49727201870615745,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0535,
 				width: 0.0925,
 				y: 0.4247856586126267,
@@ -3982,7 +3811,6 @@ export const talents = {
 	},
 
 	kiara: {
-		enabled: true,
 		name: {
 			last: "takanashi",
 			first: "kiara",
@@ -4004,7 +3832,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.14583333333333334,
 				xRight: 0.95,
 				y: 0.5103448275862069,
@@ -4038,7 +3865,6 @@ export const talents = {
 				y: 0.4816223067173637,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.051964512040557666,
 				width: 0.084,
 				y: 0.4224757076468103,
@@ -4064,7 +3890,6 @@ export const talents = {
 	},
 
 	ina: {
-		enabled: true,
 		name: {
 			last: "ninomae",
 			first: "ina'nis",
@@ -4086,7 +3911,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.16037735849056603,
 				xRight: 0.9716981132075472,
 				y: 0.5,
@@ -4120,7 +3944,6 @@ export const talents = {
 				y: 0.524798927613941,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.036193029490616625,
 				width: 0.062,
 				y: 0.48525469168900803,
@@ -4142,7 +3965,6 @@ export const talents = {
 	},
 
 	gura: {
-		enabled: true,
 		name: {
 			last: "gawr",
 			first: "gura",
@@ -4163,7 +3985,6 @@ export const talents = {
 				y: 0.6595744680851063,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.052434456928838954,
 				xRight: 0.9737827715355806,
 				y: 0.5,
@@ -4198,7 +4019,6 @@ export const talents = {
 				y: 0.5088757396449705,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.05798816568047337,
 				width: 0.09861932938856016,
 				y: 0.44260355029585796,
@@ -4211,7 +4031,6 @@ export const talents = {
 	},
 
 	ame: {
-		enabled: true,
 		name: {
 			last: "watson",
 			first: "amelia",
@@ -4232,7 +4051,6 @@ export const talents = {
 				y: 0.7932,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1956,
 				xRight: 0.9196,
 				y: 0.5612,
@@ -4264,7 +4082,6 @@ export const talents = {
 				y: 0.4945164506480558,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0575,
 				width: 0.105,
 				y: 0.42572283150548357,
@@ -4278,7 +4095,6 @@ export const talents = {
 	},
 
 	irys: {
-		enabled: true,
 		name: {
 			last: "",
 			first: "iRyS",
@@ -4329,7 +4145,6 @@ export const talents = {
 				y: 0.44326923076923075,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.038,
 				width: 0.07,
 				y: 0.3875,
@@ -4343,7 +4158,6 @@ export const talents = {
 	},
 
 	sana: {
-		enabled: true,
 		name: {
 			last: "tsukumo",
 			first: "sana",
@@ -4364,7 +4178,6 @@ export const talents = {
 				y: 0.6341463414634146,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.18,
 				xRight: 0.92,
 				y: 0.5046728971962616,
@@ -4395,7 +4208,6 @@ export const talents = {
 				y: 0.374,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.038,
 				width: 0.066,
 				y: 0.3245,
@@ -4409,7 +4221,6 @@ export const talents = {
 	},
 
 	fauna: {
-		enabled: true,
 		name: {
 			last: "ceres",
 			first: "fauna",
@@ -4431,7 +4242,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.24,
 				xRight: 0.875,
 				y: 0.5714285714285714,
@@ -4461,7 +4271,6 @@ export const talents = {
 				y: 0.493,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.049,
 				width: 0.09,
 				y: 0.424,
@@ -4475,7 +4284,6 @@ export const talents = {
 	},
 
 	kronii: {
-		enabled: true,
 		name: {
 			last: "ouro",
 			first: "kronii",
@@ -4496,7 +4304,6 @@ export const talents = {
 				y: 0.4474,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1057,
 				xRight: 0.9173,
 				y: 0.4682,
@@ -4527,7 +4334,6 @@ export const talents = {
 				y: 0.42,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0403,
 				width: 0.0751,
 				y: 0.3536,
@@ -4541,7 +4347,6 @@ export const talents = {
 	},
 
 	mumei: {
-		enabled: true,
 		name: {
 			last: "nanashi",
 			first: "mumei",
@@ -4562,7 +4367,6 @@ export const talents = {
 				y: 0.7971,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1559,
 				xRight: 0.9707,
 				y: 0.5603,
@@ -4594,7 +4398,6 @@ export const talents = {
 				y: 0.589,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0445,
 				width: 0.0905,
 				y: 0.538,
@@ -4608,7 +4411,6 @@ export const talents = {
 	},
 
 	bae: {
-		enabled: true,
 		name: {
 			last: "hakos",
 			first: "baelz",
@@ -4619,7 +4421,6 @@ export const talents = {
 		},
 		first: {
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1316,
 				xRight: 0.903,
 				y: 0.4862,
@@ -4663,7 +4464,6 @@ export const talents = {
 				y: 0.3695,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.029,
 				width: 0.053,
 				y: 0.334,
@@ -4677,7 +4477,6 @@ export const talents = {
 	},
 
 	shiori: {
-		enabled: true,
 		name: {
 			last: "novella",
 			first: "shiori",
@@ -4698,7 +4497,6 @@ export const talents = {
 				y: 0.4706,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.2361,
 				xRight: 0.9485,
 				y: 0.4884,
@@ -4729,7 +4527,6 @@ export const talents = {
 				y: 0.448,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0415,
 				width: 0.083,
 				y: 0.384,
@@ -4743,7 +4540,6 @@ export const talents = {
 	},
 
 	bijou: {
-		enabled: true,
 		name: {
 			last: "koseki",
 			first: "bijou",
@@ -4754,7 +4550,6 @@ export const talents = {
 		},
 		first: {
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.176,
 				xRight: 0.928,
 				y: 0.5833,
@@ -4794,7 +4589,6 @@ export const talents = {
 				y: 0.4269,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0415,
 				width: 0.079,
 				y: 0.3756,
@@ -4808,7 +4602,6 @@ export const talents = {
 	},
 
 	nerissa: {
-		enabled: true,
 		name: {
 			last: "ravencroft",
 			first: "nerissa",
@@ -4830,7 +4623,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1459,
 				xRight: 0.8837,
 				y: 0.5766,
@@ -4860,7 +4652,6 @@ export const talents = {
 				y: 0.409,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.041,
 				width: 0.072,
 				y: 0.3395,
@@ -4874,7 +4665,6 @@ export const talents = {
 	},
 
 	fuwawa: {
-		enabled: true,
 		name: {
 			last: "abyssgard",
 			first: "fuwawa",
@@ -4896,7 +4686,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.2556,
 				xRight: 0.9352,
 				y: 0.569,
@@ -4928,7 +4717,6 @@ export const talents = {
 				y: 0.4693,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0495,
 				width: 0.07,
 				y: 0.4222,
@@ -4961,7 +4749,6 @@ export const talents = {
 	},
 
 	mococo: {
-		enabled: true,
 		name: {
 			last: "abyssgard",
 			first: "mococo",
@@ -4983,7 +4770,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1851,
 				xRight: 0.9543,
 				y: 0.5585,
@@ -5015,7 +4801,6 @@ export const talents = {
 				y: 0.4645,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0495,
 				width: 0.07,
 				y: 0.4222,
@@ -5029,7 +4814,6 @@ export const talents = {
 	},
 
 	elizabeth: {
-		enabled: true,
 		name: {
 			last: "bloodflame",
 			first: "elizabeth",
@@ -5050,7 +4834,6 @@ export const talents = {
 				y: 0.2499,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1613,
 				xRight: 0.8744,
 				y: 0.5364,
@@ -5081,7 +4864,6 @@ export const talents = {
 				y: 0.404,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0465,
 				width: 0.0685,
 				y: 0.353,
@@ -5095,7 +4877,6 @@ export const talents = {
 	},
 
 	gigi: {
-		enabled: true,
 		name: {
 			last: "murin",
 			first: "gigi",
@@ -5116,7 +4897,6 @@ export const talents = {
 				y: 0.9196,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1392,
 				xRight: 0.9639,
 				y: 0.5074,
@@ -5147,7 +4927,6 @@ export const talents = {
 				y: 0.6008,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0472,
 				width: 0.08,
 				y: 0.5505,
@@ -5160,7 +4939,6 @@ export const talents = {
 	},
 
 	cecilia: {
-		enabled: true,
 		name: {
 			last: "immergreen",
 			first: "cecilia",
@@ -5181,7 +4959,6 @@ export const talents = {
 				y: 0.1739,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.082,
 				xRight: 0.8579,
 				y: 0.5814,
@@ -5212,7 +4989,6 @@ export const talents = {
 				y: 0.483,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.047,
 				width: 0.071,
 				y: 0.418,
@@ -5226,7 +5002,6 @@ export const talents = {
 	},
 
 	raora: {
-		enabled: true,
 		name: {
 			last: "panthera",
 			first: "raora",
@@ -5248,7 +5023,6 @@ export const talents = {
 				hasAdd: true,
 			},
 			eyes: {
-				areDifferent: false,
 				xLeft: 0.1491,
 				xRight: 0.8509,
 				y: 0.6164,
@@ -5280,7 +5054,6 @@ export const talents = {
 				y: 0.4842,
 			},
 			eyes: {
-				sides: "both",
 				faceCenterXToEyeDistance: 0.0465,
 				width: 0.08,
 				y: 0.4285,

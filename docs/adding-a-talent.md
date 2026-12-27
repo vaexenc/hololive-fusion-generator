@@ -152,7 +152,7 @@ Entries are TypeScript object literals, formatted with oxfmt like the rest of th
 
 Where the entry sits in `talents.ts` sets its place in the dropdown and in up/down cycling. The order is by branch (Japan, DEV_IS, Indonesia, English), then roughly by generation.
 
-`enabled: false` keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator and the tests still check disabled talents, so they report their missing images.
+`isDisabled: true`, at the top of an entry, keeps a talent out of the app but still includes it in tests and name previews, which is useful for unfinished work. The validator and the tests still check disabled talents, so they report their missing images.
 
 The examples below are Gura's values.
 
@@ -186,7 +186,7 @@ Coordinates here are fractions (0–1) of the feature image's own width or heigh
 | `nose.hasAdd` | `true` if there's a `nose-add` file, otherwise left out. There's no flag for `nose-sub`, as every talent needs it. |
 | `eyes.xLeft`, `eyes.xRight` | The eye's outer and inner corners in the eye image. These are **not** the image edges, since lashes stick out past the corners (Gura: 0.052 / 0.974; Ollie: 0.22 / 0.93). The inner corner is the one that gets positioned. |
 | `eyes.y` | The vertical point in the eye image (usually the eye's middle) that lands at the other talent's `eyes.y`. |
-| `eyes.areDifferent` | `true` if there's an `eye-right` file. |
+| `eyes.areDifferent` | `true` if there's an `eye-right` file, otherwise left out. |
 | `palettes.hair`, `palettes.body`, `palettes.etc` | Lists of seven colors each, from ink through highlights (see [Recoloring](#recoloring)). Each kind needs at least one. Palette *i* recolors the body's mask *i* of that kind, wrapping around. |
 
 ### `second`: this talent as the body (B)
@@ -201,7 +201,7 @@ Coordinates here are fractions of `base`'s width or height (`base` is 1000×1000
 | `eyes.y` | Y of the eyes' middle. |
 | `eyes.width` | One eye's width, outer to inner corner. |
 | `eyes.faceCenterXToEyeDistance` | Distance from `faceCenterX` to an eye's inner corner. |
-| `eyes.sides` | `"both"`, `"left"` or `"right"`: which eyes get drawn, for faces with one eye hidden. Marine uses `"right"`; all others use `"both"`. |
+| `eyes.onlySide` | Optional, for faces with one eye hidden: `"left"` or `"right"` is the only eye that gets drawn. Marine uses `"right"`. |
 | `rotation` | Optional head tilt in degrees. Negative values tilt counter-clockwise, as with Sora (−10.71), Haato (−1.6) and Towa (−2.25). Positive values tilt clockwise, as with Roboco (9). **Read [Tilted heads](#tilted-heads) before using this.** |
 | `areEyesOnTop` | Optional. Draws the eyes after the masks instead of before (Coco). |
 | `masks.hair`, `masks.body`, `masks.etc` | One entry per mask file `<kind>-N`, in order. An entry is usually just `{}`. It can have a `highlightLimit`, a `palette` and its own `levels` (see [Recoloring](#recoloring)). Leave out kinds with none. |
