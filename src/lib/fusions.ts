@@ -4,15 +4,17 @@ import {drawFused, drawOriginal} from "./draw.ts";
 import {drawHappyFused, drawHappyOriginal} from "./drawHappy.ts";
 import {getPlanUrls, planFusion} from "./fusionPlan.ts";
 import {createImage} from "./loadImages.ts";
-import {getPairKey, type TalentPair} from "./selection.ts";
+import {getPairKey, type PairKey, type TalentPair} from "./selection.ts";
 import {getTalentById, type Talent} from "./talent.ts";
 import {getTalentImageUrl} from "./talentImages.ts";
 
+/** A pair's portraits, each from when it is first needed. */
 interface KeptFusion {
-	/** The data it is drawn from. */
+	/** The data they are drawn from. */
 	first: Talent;
 	second: Talent;
-	canvas: Promise<HTMLCanvasElement>;
+	normal?: Promise<HTMLCanvasElement>;
+	happy?: Promise<HTMLCanvasElement>;
 }
 
 const maxKept = 4;
@@ -20,31 +22,31 @@ const maxKept = 4;
  * Recent fusions by pair, oldest first. Size changes, swapping back and stepping back reuse them,
  * and a pair that is still being drawn is drawn only once.
  */
-const kept = new Map<string, KeptFusion>();
+const kept = new Map<PairKey, KeptFusion>();
 
-/** The kept fusion of this kind for the pair, or a new one from `draw` if there is none for the talents' current data. */
+/** The kept portrait of this kind for the pair, or a new one from `draw` if there is none for the talents' current data. */
 function getKept(
 	kind: "normal" | "happy",
 	[id1, id2]: TalentPair,
 	draw: () => Promise<HTMLCanvasElement>,
 ): Promise<HTMLCanvasElement> {
-	const key = `${getPairKey(id1, id2)} ${kind}`;
+	const key = getPairKey(id1, id2);
 	const first = getTalentById(id1);
 	const second = getTalentById(id2);
-	let fusion = kept.get(key);
-	if (fusion?.first !== first || fusion.second !== second) {
-		const canvas = draw();
-		// Forget a failed draw, so the pair can be tried again.
-		canvas.catch(() => {
-			if (kept.get(key)?.canvas === canvas) kept.delete(key);
-		});
-		fusion = {first, second, canvas};
-	}
+	const last = kept.get(key);
+	const fusion: KeptFusion = last?.first === first && last.second === second ? last : {first, second};
 	// Moves it to the end, as the newest.
 	kept.delete(key);
 	kept.set(key, fusion);
 	if (kept.size > maxKept) kept.delete(kept.keys().next().value!);
-	return fusion.canvas;
+
+	const drawn = fusion[kind];
+	if (drawn) return drawn;
+	const canvas = draw();
+	fusion[kind] = canvas;
+	// Forget a failed draw, so it can be tried again.
+	canvas.catch(() => delete fusion[kind]);
+	return canvas;
 }
 
 /** The fusion of id1's features onto id2's body, or the original portrait for the same talent twice. */

@@ -72,4 +72,30 @@ describe("getHappyFusion()", () => {
 		expect(drawHappyOriginal).toHaveBeenCalledExactlyOnceWith("gura");
 		expect(getFusion("gura", "ame")).toBe(fusion);
 	});
+
+	it("doesn't take the place of another pair", () => {
+		const others = ["ame", "ina", "kiara", "calli"] as const;
+		const draw = () => others.map((id) => [getFusion("gura", id), getHappyFusion("gura", id)]);
+		const fusions = draw();
+		for (const [i, [normal, happy]] of draw().entries()) {
+			expect(normal).toBe(fusions[i][0]);
+			expect(happy).toBe(fusions[i][1]);
+		}
+	});
+
+	it("is drawn again when one of its talents was replaced", async () => {
+		const {getTalentById, replaceTalents} = await import("../src/lib/talent.ts");
+		const happy = getHappyFusion("gura", "ame");
+		replaceTalents({ame: {...getTalentById("ame")}});
+		void getFusion("gura", "ame");
+		expect(getHappyFusion("gura", "ame")).not.toBe(happy);
+	});
+
+	it("tries again after a failed draw, and keeps the normal fusion", async () => {
+		const fusion = getFusion("gura", "ame");
+		vi.mocked(drawHappyFused).mockRejectedValueOnce(new Error("Could not load"));
+		await expect(getHappyFusion("gura", "ame")).rejects.toThrow("Could not load");
+		await expect(getHappyFusion("gura", "ame")).resolves.toBeDefined();
+		expect(getFusion("gura", "ame")).toBe(fusion);
+	});
 });
