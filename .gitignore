@@ -1,4 +1,5 @@
 /_ignore/
+/.playwright-mcp/
 /.vitest/
 /.vscode/
 /CLAUDE.local.md
