@@ -1,7 +1,12 @@
-import {beforeEach, describe, expect, it, vi} from "vitest";
+import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
 import {drawFused, drawOriginal} from "../src/lib/draw.ts";
 import {drawHappyFused, drawHappyOriginal} from "../src/lib/drawHappy.ts";
-import type {getFusion as GetFusion, getHappyFusion as GetHappyFusion} from "../src/lib/fusions.ts";
+import {getPlanUrls, planFusion} from "../src/lib/fusionPlan.ts";
+import type {
+	getFusion as GetFusion,
+	getHappyFusion as GetHappyFusion,
+	prefetchFusions as PrefetchFusions,
+} from "../src/lib/fusions.ts";
 
 vi.mock("../src/lib/draw.ts", () => ({drawFused: vi.fn(), drawOriginal: vi.fn()}));
 vi.mock("../src/lib/drawHappy.ts", () => ({drawHappyFused: vi.fn(), drawHappyOriginal: vi.fn()}));
@@ -9,12 +14,17 @@ vi.mock("../src/lib/drawHappy.ts", () => ({drawHappyFused: vi.fn(), drawHappyOri
 const drawings = [drawFused, drawOriginal, drawHappyFused, drawHappyOriginal].map((draw) => vi.mocked(draw));
 let getFusion: typeof GetFusion;
 let getHappyFusion: typeof GetHappyFusion;
+let prefetchFusions: typeof PrefetchFusions;
 
 beforeEach(async () => {
 	for (const draw of drawings) draw.mockReset().mockImplementation(async () => ({}) as HTMLCanvasElement);
 	// Each test starts with no fusions kept.
 	vi.resetModules();
-	({getFusion, getHappyFusion} = await import("../src/lib/fusions.ts"));
+	({getFusion, getHappyFusion, prefetchFusions} = await import("../src/lib/fusions.ts"));
+});
+
+afterEach(() => {
+	vi.unstubAllGlobals();
 });
 
 describe("getFusion()", () => {
@@ -97,5 +107,25 @@ describe("getHappyFusion()", () => {
 		await expect(getHappyFusion("gura", "ame")).rejects.toThrow("Could not load");
 		await expect(getHappyFusion("gura", "ame")).resolves.toBeDefined();
 		expect(getFusion("gura", "ame")).toBe(fusion);
+	});
+});
+
+describe("prefetchFusions()", () => {
+	it("downloads each image of the pairs once, and only the original for the same talent twice", () => {
+		const urls: string[] = [];
+		class FakeImage {
+			set src(url: string) {
+				urls.push(url);
+			}
+		}
+		vi.stubGlobal("Image", FakeImage);
+		prefetchFusions([["gura", "gura"]]);
+		expect(urls).toEqual(["/images/talents/gura/original.webp"]);
+		urls.length = 0;
+		prefetchFusions([
+			["gura", "ame"],
+			["gura", "ame"],
+		]);
+		expect(urls).toEqual([...new Set(getPlanUrls(planFusion("gura", "ame")))]);
 	});
 });

@@ -8,6 +8,29 @@ import {getPairKey, type PairKey, type TalentPair} from "./selection.ts";
 import {getTalentById, type Talent} from "./talent.ts";
 import {getTalentImageUrl} from "./talentImages.ts";
 
+/** How the app shows a pair: as a fusion, or as the original portrait if it is the same talent twice. */
+interface Drawing {
+	normal: () => Promise<HTMLCanvasElement>;
+	happy: () => Promise<HTMLCanvasElement>;
+	/** The images that `normal` draws. */
+	getUrls: () => string[];
+}
+
+function getDrawing([id1, id2]: TalentPair): Drawing {
+	if (id1 === id2) {
+		return {
+			normal: () => drawOriginal(id1),
+			happy: () => drawHappyOriginal(id1),
+			getUrls: () => [getTalentImageUrl(id1, "original")],
+		};
+	}
+	return {
+		normal: () => drawFused(id1, id2),
+		happy: () => drawHappyFused(id1, id2),
+		getUrls: () => getPlanUrls(planFusion(id1, id2)),
+	};
+}
+
 /** A pair's portraits, each from when it is first needed. */
 interface KeptFusion {
 	/** The data they are drawn from. */
@@ -24,12 +47,9 @@ const maxKept = 4;
  */
 const kept = new Map<PairKey, KeptFusion>();
 
-/** The kept portrait of this kind for the pair, or a new one from `draw` if there is none for the talents' current data. */
-function getKept(
-	kind: "normal" | "happy",
-	[id1, id2]: TalentPair,
-	draw: () => Promise<HTMLCanvasElement>,
-): Promise<HTMLCanvasElement> {
+/** The pair's kept portrait of this kind, or a new one if there is none for the talents' current data. */
+function getKept(kind: "normal" | "happy", pair: TalentPair): Promise<HTMLCanvasElement> {
+	const [id1, id2] = pair;
 	const key = getPairKey(id1, id2);
 	const first = getTalentById(id1);
 	const second = getTalentById(id2);
@@ -42,7 +62,7 @@ function getKept(
 
 	const drawn = fusion[kind];
 	if (drawn) return drawn;
-	const canvas = draw();
+	const canvas = getDrawing(pair)[kind]();
 	fusion[kind] = canvas;
 	// Forget a failed draw, so it can be tried again.
 	canvas.catch(() => delete fusion[kind]);
@@ -51,21 +71,20 @@ function getKept(
 
 /** The fusion of id1's features onto id2's body, or the original portrait for the same talent twice. */
 export function getFusion(id1: TalentId, id2: TalentId): Promise<HTMLCanvasElement> {
-	return getKept("normal", [id1, id2], () => (id1 === id2 ? drawOriginal(id1) : drawFused(id1, id2)));
+	return getKept("normal", [id1, id2]);
 }
 
 /** Like `getFusion()`, with the eyes closed, for headpats. */
 export function getHappyFusion(id1: TalentId, id2: TalentId): Promise<HTMLCanvasElement> {
-	return getKept("happy", [id1, id2], () => (id1 === id2 ? drawHappyOriginal(id1) : drawHappyFused(id1, id2)));
+	return getKept("happy", [id1, id2]);
 }
 
 const prefetchedUrls = new Set<string>();
 
 /** Downloads the layers of fusions that are likely next, so they draw sooner. */
 export function prefetchFusions(pairs: readonly TalentPair[]): void {
-	for (const [id1, id2] of pairs) {
-		const urls = id1 === id2 ? [getTalentImageUrl(id1, "original")] : getPlanUrls(planFusion(id1, id2));
-		for (const url of urls) {
+	for (const pair of pairs) {
+		for (const url of getDrawing(pair).getUrls()) {
 			if (prefetchedUrls.has(url)) continue;
 			prefetchedUrls.add(url);
 			createImage(url).fetchPriority = "low";
