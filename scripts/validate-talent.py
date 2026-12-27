@@ -5,33 +5,15 @@ With no ids, checks every talent. Needs Pillow (pip install pillow) and Node 24.
 Exit code 1 if any talent has errors. Warnings are judgment calls, not failures.
 See docs/adding-a-talent.md for what each check means.
 """
-import json
 import os
 import re
-import subprocess
 import sys
 
 from PIL import Image
 
-root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# The names of the images that each talent needs, or null if its entry is too incomplete to tell.
-IMAGES = json.loads(subprocess.run(
-    ["node", "--input-type=module", "-e", """
-import {talents} from "./src/data/talents.ts";
-import {getImageNames} from "./src/lib/images.ts";
-const images = {};
-for (const id in talents) {
-    try {
-        images[id] = getImageNames(id);
-    } catch {
-        images[id] = null;
-    }
-}
-process.stdout.write(JSON.stringify(images));
-"""],
-    cwd=root, stdout=subprocess.PIPE, encoding="utf-8", check=True).stdout)
-IMG = os.path.join(root, "static/images/talents")
-MASK = re.compile(r"(hair|body|etc)-\d+")
+from talents import INCOMPLETE, get_image_path, load_talents
+
+TALENTS = load_talents()
 # The images without transparency. All others need an alpha channel.
 OPAQUE = re.compile(r"original|base|medium|small|(mouth-blend|nose)-(sub|add)")
 SIZES = {"base": (1000, 1000), "tonal-base": (1000, 1000), "medium": (500, 500), "small": (100, 100)}
@@ -39,13 +21,14 @@ SIZES = {"base": (1000, 1000), "tonal-base": (1000, 1000), "medium": (500, 500),
 
 def check(tid):
     errs, warns = [], []
-    names = IMAGES[tid]
-    if names is None:
-        errs.append("the entry is too incomplete to tell which images it needs (pnpm exec tsc -b says what is missing)")
+    talent = TALENTS[tid]
+    if talent is None:
+        errs.append(INCOMPLETE)
         return errs, warns
+    names, masks = talent["images"], talent["masks"]
     images = {}
     for name in names:
-        path = os.path.join(IMG, tid, f"{name}.webp")
+        path = get_image_path(tid, name)
         if os.path.exists(path):
             images[name] = Image.open(path)
         else:
@@ -60,13 +43,13 @@ def check(tid):
         elif im.mode != "RGBA" and name != "tonal-base":
             errs.append(f"{tid}/{name}.webp is {im.mode}, needs an alpha channel")
         size = SIZES.get(name)
-        if base and (name == "original" or MASK.fullmatch(name)):
+        if base and (name == "original" or name in masks):
             size = base.size
         if size and im.size != size:
             errs.append(f"{tid}/{name}.webp is {im.size}, expected {size}")
 
     for name, im in images.items():
-        if not MASK.fullmatch(name) or im.mode != "RGBA":
+        if name not in masks or im.mode != "RGBA":
             continue
         pixels = getattr(im, "get_flattened_data", im.getdata)()
         # A mask can be see-through all over, like Niko's lenses.
@@ -103,17 +86,17 @@ def check(tid):
     if left and right and left.size != right.size:
         errs.append("eye-left and eye-right differ in size")
 
-    folder = os.path.join(IMG, tid)
+    folder = os.path.dirname(get_image_path(tid, "base"))
     on_disk = set(os.listdir(folder)) if os.path.isdir(folder) else set()
     for extra in sorted(on_disk - {f"{name}.webp" for name in names}):
         warns.append(f"unreferenced file {tid}/{extra} (missing mask or has* flag?)")
     return errs, warns
 
 
-ids = sys.argv[1:] or list(IMAGES)
+ids = sys.argv[1:] or list(TALENTS)
 failed = False
 for tid in ids:
-    if tid not in IMAGES:
+    if tid not in TALENTS:
         print(f"{tid}: not in talents.ts")
         failed = True
         continue

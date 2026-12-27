@@ -4,14 +4,14 @@ Usage: python scripts/compare-unmasked.py <talent-id> ...
 The unmasked parts keep their original look on every fusion, outlines included. Outlines beside a colored part
 easily get thicker, jagged or broken when the color is painted out. The painted-out eyes, mouth and nose
 don't count. A few single pixels are normal; look at the larger groups, enlarged and next to the original.
-Needs Pillow and NumPy (pip install pillow numpy).
+Needs Pillow and NumPy (pip install pillow numpy) and Node 24.
 """
-import glob
-import os
 import sys
 
 import numpy as np
 from PIL import Image
+
+from talents import get_image_path, load_talent
 
 # How much a color channel has to differ, out of 255.
 LIMIT = 40
@@ -19,27 +19,23 @@ CELL = 40
 
 if len(sys.argv) < 2:
     sys.exit("Usage: python scripts/compare-unmasked.py <talent-id> ...")
-root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def read_on_white(path):
-    image = Image.open(path).convert("RGBA")
+def read_on_white(tid, name):
+    image = Image.open(get_image_path(tid, name)).convert("RGBA")
     white = Image.new("RGBA", image.size, "white")
     white.alpha_composite(image)
     return np.asarray(white.convert("RGB")).astype(int)
 
 
 for tid in sys.argv[1:]:
-    folder = os.path.join(root, "static/images/talents", tid)
-    if not os.path.isdir(folder):
-        sys.exit(f"Unknown talent: {tid}")
-    original = read_on_white(os.path.join(folder, "original.webp"))
-    base = read_on_white(os.path.join(folder, "base.webp"))
-    differs = np.abs(read_on_white(os.path.join(folder, "tonal-base.webp")) - original).max(axis=2) > LIMIT
+    masks = load_talent(tid)["masks"]
+    original = read_on_white(tid, "original")
+    base = read_on_white(tid, "base")
+    differs = np.abs(read_on_white(tid, "tonal-base") - original).max(axis=2) > LIMIT
     differs &= np.abs(base - original).max(axis=2) <= LIMIT
-    for kind in ("hair", "body", "etc"):
-        for path in glob.glob(os.path.join(folder, kind + "-*.webp")):
-            differs &= np.asarray(Image.open(path).convert("RGBA"))[..., 3] == 0
+    for name in masks:
+        differs &= np.asarray(Image.open(get_image_path(tid, name)).convert("RGBA"))[..., 3] == 0
 
     print(f"{tid}: {int(differs.sum())} pixels differ")
     cells = {}

@@ -33,7 +33,7 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 - `src/index.css`: Tailwind setup: fonts, the `tall`/`wide` layout variants, keyframes, and the few rules that don't fit utility classes.
 - `src/lib/backgroundImages.ts`: the list of `static/images/backgrounds/`, made by Vite with `import.meta.glob`.
 - `static/`: Vite's public folder, copied as-is into the build. Talent images are `static/images/talents/<id>/<layer>.webp`; `getTalentImageUrl` in `src/lib/images.ts` builds their URLs.
-- `scripts/`: checks and previews for talents, run by hand (see [Commands](#commands)). `faces.ts` holds the chin positions and the approved talents.
+- `scripts/`: checks and previews for talents, run by hand (see [Commands](#commands)). `faces.ts` holds the chin positions and the approved talents. `talents.py` gives the Python scripts the talents' data and image names, from `src/`.
 - `test/`: the Vitest tests, one file per module they cover.
 - `docs/`:
   - [adding-a-talent.md](docs/adding-a-talent.md): the guide to drawing, images, data and checks

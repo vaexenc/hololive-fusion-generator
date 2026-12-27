@@ -6,5 +6,6 @@
 /coverage/
 /dist/*
 /node_modules/
+__pycache__/
 /src/sandbox.js
 desktop.ini

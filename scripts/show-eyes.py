@@ -5,12 +5,11 @@ Leftover skin is easy to miss on pale faces, but shows as white specks and wedge
 On the first color, red lines mark xLeft and xRight, which belong at the corners of the eye itself and not
 at the lash tips. The blue line marks y. Needs Pillow (pip install pillow) and Node 24.
 """
-import json
-import os
-import subprocess
 import sys
 
 from PIL import Image, ImageDraw
+
+from talents import get_image_path, load_talent
 
 WIDTH = 520
 GAP = 8
@@ -20,25 +19,13 @@ BACKGROUNDS = [(255, 244, 236), (236, 188, 158), (203, 148, 108), (150, 156, 170
 if len(sys.argv) != 3:
     sys.exit("Usage: python scripts/show-eyes.py <talent-id> <out.png>")
 tid, out = sys.argv[1:]
-root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# The talent's eye positions, and the name of the image for each side, or null for an unknown talent.
-data = json.loads(subprocess.run(
-    ["node", "--input-type=module", "-e", """
-import {getFeatureImages} from "./src/lib/images.ts";
-import {getTalentById, isTalentId} from "./src/lib/talent.ts";
-const id = process.argv[1];
-const data = isTalentId(id) ? {eyes: getTalentById(id).first.eyes, images: getFeatureImages(id).eyes} : null;
-process.stdout.write(JSON.stringify(data));
-""", "--", tid],
-    cwd=root, stdout=subprocess.PIPE, encoding="utf-8", check=True).stdout)
-if not data:
-    sys.exit(f"Unknown talent: {tid}")
-eyes = data["eyes"]
+talent = load_talent(tid)
+eyes = talent["eyes"]
 
 rows = []
 # Both sides can have the same image.
-for name in dict.fromkeys(data["images"].values()):
-    eye = Image.open(os.path.join(root, "static/images/talents", tid, name + ".webp")).convert("RGBA")
+for name in dict.fromkeys(talent["eyeImages"].values()):
+    eye = Image.open(get_image_path(tid, name)).convert("RGBA")
     height = round(eye.height * WIDTH / eye.width)
     eye = eye.resize((WIDTH, height), Image.LANCZOS)
     row = Image.new("RGB", (len(BACKGROUNDS) * (WIDTH + GAP), height + GAP), "white")

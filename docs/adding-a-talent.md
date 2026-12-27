@@ -126,7 +126,7 @@ Save `tonal-base` losslessly and masks at quality 97, with RGB 0 where alpha is 
 - Give a drawn outline between two masks to one of them along its whole length. If it switches between them, the edge looks like a zipper.
 - For a part that fades from one color to another, such as Fauna's ribbon or Bijou's crystals, fade the alpha of the upper mask over the lower one, which stays opaque underneath.
 - Masks are drawn in the order hair, body, etc, each from 0 up, so later masks cover earlier ones.
-- Each mask file needs an entry in `second.masks`, in order. If a talent has no masks of a kind (Gura, Pekora and Gigi have no `etc`), leave that kind out.
+- Each mask file needs an entry in `second.masks`, in order. Without one it isn't drawn, and `show-masks.py` and `compare-unmasked.py` leave it out too. If a talent has no masks of a kind (Gura, Pekora and Gigi have no `etc`), leave that kind out.
 
 ### Mouth and nose blend images
 

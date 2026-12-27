@@ -1,18 +1,19 @@
 """Show a talent's recolor masks and where they leave gaps.
 
 Usage: python scripts/show-masks.py <talent-id> <out folder>
-Needs Pillow and NumPy (pip install pillow numpy). Writes three pictures:
+Needs Pillow and NumPy (pip install pillow numpy) and Node 24. Writes three pictures:
   <id>_masks-flat.png     every mask in its own color over the clean portrait, in the order they are drawn
   <id>_masks-shading.png  the grays of every mask without its alpha
   <id>_masks-partial.png  white where the masks cover the portrait only partly. That is normal along the outer
                           edges of a colored part. Lines between two colored parts are gaps.
 """
-import glob
 import os
 import sys
 
 import numpy as np
 from PIL import Image
+
+from talents import get_image_path, load_talent
 
 COLORS = [(104, 96, 238), (255, 140, 0), (0, 190, 120), (59, 190, 255), (240, 47, 83), (255, 215, 0),
           (150, 60, 30), (255, 120, 255), (90, 200, 60), (20, 20, 120), (200, 200, 200), (0, 90, 90)]
@@ -22,15 +23,14 @@ COLUMNS = 4
 if len(sys.argv) != 3:
     sys.exit("Usage: python scripts/show-masks.py <talent-id> <out folder>")
 tid, out = sys.argv[1:]
-root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-folder = os.path.join(root, "static/images/talents", tid)
-if not os.path.isdir(folder):
-    sys.exit(f"Unknown talent: {tid}")
+names = load_talent(tid)["masks"]
+if not names:
+    sys.exit(f"{tid} has no masks")
 os.makedirs(out, exist_ok=True)
 
 
 def read(name):
-    return np.asarray(Image.open(os.path.join(folder, name + ".webp")).convert("RGBA")).astype(float)
+    return np.asarray(Image.open(get_image_path(tid, name)).convert("RGBA")).astype(float)
 
 
 def save(pixels, name):
@@ -39,11 +39,6 @@ def save(pixels, name):
     print(path)
 
 
-names = [os.path.basename(path)[:-len(".webp")]
-         for kind in ("hair", "body", "etc")
-         for path in sorted(glob.glob(os.path.join(folder, kind + "-*.webp")))]
-if not names:
-    sys.exit(f"{tid} has no masks")
 base = read("tonal-base")
 opacity = base[..., 3] / 255
 flat = base[..., :3].copy()
