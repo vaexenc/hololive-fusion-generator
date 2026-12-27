@@ -6,46 +6,55 @@ import {drawHappyFused, drawHappyOriginal} from "./drawHappy.ts";
 import {getPlanUrls, planFusion} from "./fusionPlan.ts";
 import {getTalentImageUrl} from "./images.ts";
 import type {TalentPair} from "./selection.ts";
+import {getTalentById, type Talent} from "./talent.ts";
+
+interface KeptFusion {
+	/** The data it is drawn from. */
+	first: Talent;
+	second: Talent;
+	canvas: Promise<HTMLCanvasElement>;
+}
 
 const maxKept = 4;
 /**
  * Recent fusions by pair, oldest first. Size changes, swapping back and stepping back reuse them,
  * and a pair that is still being drawn is drawn only once.
  */
-const kept = new Map<string, Promise<HTMLCanvasElement>>();
+const kept = new Map<string, KeptFusion>();
 
-function getKept(key: string, draw: () => Promise<HTMLCanvasElement>): Promise<HTMLCanvasElement> {
+/** The kept fusion of this kind for the pair, or a new one from `draw` if there is none for the talents' current data. */
+function getKept(
+	kind: "normal" | "happy",
+	[id1, id2]: TalentPair,
+	draw: () => Promise<HTMLCanvasElement>,
+): Promise<HTMLCanvasElement> {
+	const key = `${id1} ${id2} ${kind}`;
+	const first = getTalentById(id1);
+	const second = getTalentById(id2);
 	let fusion = kept.get(key);
-	if (fusion) {
-		kept.delete(key);
-	} else {
-		const drawing = draw();
+	if (fusion?.first !== first || fusion.second !== second) {
+		const canvas = draw();
 		// Forget a failed draw, so the pair can be tried again.
-		drawing.catch(() => {
-			if (kept.get(key) === drawing) kept.delete(key);
+		canvas.catch(() => {
+			if (kept.get(key)?.canvas === canvas) kept.delete(key);
 		});
-		fusion = drawing;
+		fusion = {first, second, canvas};
 	}
+	// Moves it to the end, as the newest.
+	kept.delete(key);
 	kept.set(key, fusion);
 	if (kept.size > maxKept) kept.delete(kept.keys().next().value!);
-	return fusion;
+	return fusion.canvas;
 }
 
 /** The fusion of id1's features onto id2's body, or the original portrait for the same talent twice. */
 export function getFusion(id1: TalentId, id2: TalentId): Promise<HTMLCanvasElement> {
-	return getKept(`${id1} ${id2}`, () => (id1 === id2 ? drawOriginal(id1) : drawFused(id1, id2)));
+	return getKept("normal", [id1, id2], () => (id1 === id2 ? drawOriginal(id1) : drawFused(id1, id2)));
 }
 
 /** Like `getFusion()`, with the eyes closed, for headpats. */
 export function getHappyFusion(id1: TalentId, id2: TalentId): Promise<HTMLCanvasElement> {
-	return getKept(`${id1} ${id2} happy`, () => (id1 === id2 ? drawHappyOriginal(id1) : drawHappyFused(id1, id2)));
-}
-
-/** Drops the kept fusions with this talent, so they are drawn again with its current values. */
-export function forgetFusions(id: TalentId): void {
-	for (const key of [...kept.keys()]) {
-		if (key.split(" ").includes(id)) kept.delete(key);
-	}
+	return getKept("happy", [id1, id2], () => (id1 === id2 ? drawHappyOriginal(id1) : drawHappyFused(id1, id2)));
 }
 
 const prefetchedUrls = new Set<string>();

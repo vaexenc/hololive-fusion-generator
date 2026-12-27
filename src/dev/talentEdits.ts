@@ -1,7 +1,7 @@
-// Dev only: live edits to talents' positions for the talent editor (`?edit`). They change the
-// talent objects in place, so drawing picks them up, and stay in localStorage until reset.
+// Dev only: edits to talents' positions for the talent editor (`?edit`). They stay in localStorage until reset.
+// `applyEdits()` puts edited copies in the place of the talents, which the app then draws.
 import {talents, type TalentId} from "../data/talents.ts";
-import {getTalentById, getTalentIdsAll, isTalentId, type Talent} from "../lib/talent.ts";
+import {getTalentIdsAll, isTalentId, replaceTalents, type Talent} from "../lib/talent.ts";
 
 /** "a.b.c" paths to the number fields of T, optional ones included. Arrays are skipped. */
 type NumberPath<T> = {
@@ -58,8 +58,10 @@ export type Edits = Readonly<Record<string, number>>;
 
 const storageKey = "talent-edits";
 /** The talents as talents.ts has them. */
-const saved: Record<TalentId, Talent> = structuredClone(talents);
+const saved: Readonly<Record<TalentId, Talent>> = {...talents};
 let edits: Edits = {};
+/** The edits that the app's talents have. */
+let appliedEdits: Edits = {};
 const listeners = new Set<() => void>();
 
 export function subscribe(listener: () => void): () => void {
@@ -69,6 +71,10 @@ export function subscribe(listener: () => void): () => void {
 
 export function getEdits(): Edits {
 	return edits;
+}
+
+function getEditKey(id: TalentId, field: Field): string {
+	return id + "." + field.path;
 }
 
 /** The object holding the field, and the field's key in it. */
@@ -91,8 +97,13 @@ export function getResetValue(id: TalentId, field: Field): number {
 	return getSavedValue(id, field) ?? field.default!;
 }
 
+/** The changed value of a field, or undefined if it has the saved one. */
+export function getEdit(currentEdits: Edits, id: TalentId, field: Field): number | undefined {
+	return currentEdits[getEditKey(id, field)];
+}
+
 export function getValue(currentEdits: Edits, id: TalentId, field: Field): number {
-	return currentEdits[id + "." + field.path] ?? getResetValue(id, field);
+	return getEdit(currentEdits, id, field) ?? getResetValue(id, field);
 }
 
 function commit(next: Edits): void {
@@ -101,42 +112,54 @@ function commit(next: Edits): void {
 	for (const listener of listeners) listener();
 }
 
-/** Sets the field on the live talent. Setting the saved value back drops the change. */
+/** Changes the field. Setting the saved value back drops the change. */
 export function setValue(id: TalentId, field: Field, value: number): void {
-	const savedValue = getSavedValue(id, field);
-	const [node, key] = locate(getTalentById(id), field.path);
 	const next = {...edits};
-	const editKey = id + "." + field.path;
-	if (value === getResetValue(id, field)) {
-		delete next[editKey];
-		if (savedValue === undefined) delete node[key];
-		else node[key] = savedValue;
-	} else {
-		next[editKey] = value;
-		node[key] = value;
-	}
+	if (value === getResetValue(id, field)) delete next[getEditKey(id, field)];
+	else next[getEditKey(id, field)] = value;
 	commit(next);
 }
 
-/** The changes, in talents.ts order. */
-function listEdits(currentEdits: Edits): {id: TalentId; field: Field; value: number}[] {
-	return getTalentIdsAll()
-		.flatMap((id) => fields.map((field) => ({id, field, value: currentEdits[id + "." + field.path]})))
-		.filter(({value}) => value !== undefined);
+/** Drops every change. */
+export function resetEdits(): void {
+	commit({});
 }
 
-/** Drops every change and returns the ids of the talents that had any. */
-export function resetEdits(): TalentId[] {
-	const ids = new Set<TalentId>();
-	for (const {id, field} of listEdits(edits)) {
-		const savedValue = getSavedValue(id, field);
-		const [node, key] = locate(getTalentById(id), field.path);
-		if (savedValue === undefined) delete node[key];
-		else node[key] = savedValue;
-		ids.add(id);
+interface Edit {
+	id: TalentId;
+	field: Field;
+	value: number;
+}
+
+/** The changes, in talents.ts order. */
+function listEdits(currentEdits: Edits): Edit[] {
+	return getTalentIdsAll()
+		.flatMap((id) => fields.map((field) => ({id, field, value: getEdit(currentEdits, id, field)})))
+		.filter((edit): edit is Edit => edit.value !== undefined);
+}
+
+/** The saved talent, or a copy with its changes if it has any. */
+function createEdited(id: TalentId): Talent {
+	const ownEdits = listEdits(edits).filter((edit) => edit.id === id);
+	if (!ownEdits.length) return saved[id];
+	const talent = structuredClone(saved[id]);
+	for (const {field, value} of ownEdits) {
+		const [node, key] = locate(talent, field.path);
+		node[key] = value;
 	}
-	commit({});
-	return [...ids];
+	return talent;
+}
+
+/** Gives the app the talents with their edits. Returns false if it has them already. */
+export function applyEdits(): boolean {
+	const changes = listEdits({...appliedEdits, ...edits}).filter(
+		({id, field}) => getEdit(appliedEdits, id, field) !== getEdit(edits, id, field),
+	);
+	appliedEdits = edits;
+	if (!changes.length) return false;
+	const ids = new Set(changes.map(({id}) => id));
+	replaceTalents(Object.fromEntries([...ids].map((id) => [id, createEdited(id)])));
+	return true;
 }
 
 /** Applies the changes kept in localStorage, skipping fields and talents that no longer exist. */
@@ -154,6 +177,7 @@ export function restoreEdits(): void {
 		const field = fields.find(({path}) => path === editKey.slice(dot + 1));
 		if (field && isTalentId(id) && typeof value === "number") setValue(id, field, value);
 	}
+	applyEdits();
 }
 
 /** The changes as lines of "<id>.<path>: old -> new", in talents.ts order, for pasting to an AI. */

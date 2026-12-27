@@ -81,6 +81,23 @@ export function getTalentById(id: TalentId): Talent {
 	return talents[id];
 }
 
+const listeners = new Set<() => void>();
+
+/** Calls `listener` whenever talents are replaced, until the returned function is called. */
+export function subscribeToTalents(listener: () => void): () => void {
+	listeners.add(listener);
+	return () => listeners.delete(listener);
+}
+
+/**
+ * Puts other data in the place of these talents' data. Talents are only ever replaced, never changed in place, so
+ * whatever was made from a talent is up to date for as long as `getTalentById()` returns the same object.
+ */
+export function replaceTalents(replacements: Partial<Record<TalentId, Talent>>): void {
+	Object.assign(talents, replacements);
+	for (const listener of listeners) listener();
+}
+
 export function getTalentIdsAll(): TalentId[] {
 	return Object.keys(talents) as TalentId[];
 }

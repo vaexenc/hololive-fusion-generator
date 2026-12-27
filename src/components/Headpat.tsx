@@ -5,8 +5,8 @@ import {getFusion, getHappyFusion} from "../lib/fusions.ts";
 import {drawDented, getHead, HeadpatMotion} from "../lib/headpat.ts";
 import {createPortrait} from "../lib/portrait.ts";
 import type {TalentPair} from "../lib/selection.ts";
-import {getTalentById} from "../lib/talent.ts";
 import {clamp} from "../lib/util.ts";
+import {useTalent} from "./useTalent.ts";
 
 interface HeadpatProps {
 	pair: TalentPair;
@@ -36,7 +36,7 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 	const [isPatting, setIsPatting] = useState(false);
 	const [isHeld, setIsHeld] = useState(false);
 	const [hearts, setHearts] = useState<Heart[]>([]);
-	const head = getHead(getTalentById(id2).second);
+	const head = getHead(useTalent(id2).second);
 	const {area, tilt, unit} = head;
 
 	function addHeart({x, y}: Point) {

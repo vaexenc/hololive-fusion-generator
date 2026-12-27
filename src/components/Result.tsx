@@ -9,16 +9,15 @@ import {createPng, paintPortrait, portraitSize} from "../lib/portrait.ts";
 import {getNeighborPairs, type TalentPair} from "../lib/selection.ts";
 import {Headpat} from "./Headpat.tsx";
 import {IconButton} from "./IconButton.tsx";
+import {useTalent} from "./useTalent.ts";
 
 interface ResultProps {
 	pair: TalentPair;
 	onSwap: () => void;
 	onRandom: () => void;
-	/** Changes when the talent editor needs a redraw. */
-	revision: number;
 }
 
-export function Result({pair, onSwap, onRandom, revision}: ResultProps) {
+export function Result({pair, onSwap, onRandom}: ResultProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	// The pair the canvas shows. It lags behind while a new pair's images load.
 	const [drawnPairKey, setDrawnPairKey] = useState("");
@@ -27,6 +26,8 @@ export function Result({pair, onSwap, onRandom, revision}: ResultProps) {
 	const [retries, setRetries] = useState(0);
 	const [canvasSize, setCanvasSize] = useState(portraitSize);
 	const [id1, id2] = pair;
+	const talent1 = useTalent(id1);
+	const talent2 = useTalent(id2);
 	const isDrawn = drawnPairKey === id1 + " " + id2;
 	const isLoading = !isDrawn && !hasFailed;
 	const fusionName = getFusionStringByIds(id1, id2);
@@ -52,7 +53,8 @@ export function Result({pair, onSwap, onRandom, revision}: ResultProps) {
 		};
 	}, []);
 
-	// A fusion that is ready only after a newer one was picked isn't shown, so quick clicks are safe.
+	// A fusion that is ready only after a newer one was picked isn't shown, so quick clicks are safe. The talents are among
+	// the dependencies because the fusion is drawn from their data.
 	useEffect(() => {
 		let isCurrent = true;
 		getFusion(id1, id2)
@@ -70,7 +72,7 @@ export function Result({pair, onSwap, onRandom, revision}: ResultProps) {
 			isCurrent = false;
 			setHasFailed(false);
 		};
-	}, [id1, id2, canvasSize, revision, retries]);
+	}, [id1, id2, talent1, talent2, canvasSize, retries]);
 
 	function openImage() {
 		// Popup blockers only allow a tab that opens right on the click, so it opens before the image is ready.
@@ -111,8 +113,7 @@ export function Result({pair, onSwap, onRandom, revision}: ResultProps) {
 					aria-hidden
 					className={`pointer-events-none absolute inset-0 bg-[url(/images/loading-indicator.webp)] bg-size-[40%] bg-center bg-no-repeat ${isLoading ? "opacity-100 transition-opacity delay-200 starting:opacity-0" : "opacity-0"}`}
 				/>
-				{/* The key makes Headpat find the head again after an edit in the talent editor. */}
-				{isDrawn && <Headpat key={revision} pair={pair} canvasSize={canvasSize} />}
+				{isDrawn && <Headpat pair={pair} canvasSize={canvasSize} />}
 				{!isDrawn && hasFailed && (
 					<button
 						type="button"

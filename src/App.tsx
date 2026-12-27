@@ -19,8 +19,6 @@ interface AppProps {
 
 export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) {
 	const [pair, setPair] = useState(initialPair);
-	// Counts the talent editor's redraws.
-	const [revision, setRevision] = useState(0);
 	const [backgroundIndex, setBackgroundIndex] = useState(initialBackgroundIndex);
 	const [infoState, setInfoState] = useState<InfoState>("hidden");
 
@@ -60,7 +58,6 @@ export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) 
 					pair={pair}
 					onSwap={() => setPair(([first, second]) => [second, first])}
 					onRandom={() => setPair(randomizeBoth)}
-					revision={revision}
 				/>
 				{renderTalentSelect(1)}
 			</main>
@@ -72,7 +69,7 @@ export function App({initialPair, initialBackgroundIndex, isEditing}: AppProps) 
 			/>
 			{TalentEditor && isEditing && (
 				<Suspense>
-					<TalentEditor pair={pair} onRedraw={() => setRevision((count) => count + 1)} />
+					<TalentEditor pair={pair} />
 				</Suspense>
 			)}
 		</>

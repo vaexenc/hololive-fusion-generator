@@ -45,6 +45,17 @@ describe("getFusion()", () => {
 		expect(getFusion("gura", "ina")).not.toBe(second);
 	});
 
+	it("draws a pair again when one of its talents was replaced", async () => {
+		const {getTalentById, replaceTalents} = await import("../src/lib/talent.ts");
+		const fusion = getFusion("gura", "ame");
+		const other = getFusion("gura", "ina");
+		replaceTalents({ame: {...getTalentById("ame")}});
+		const redrawn = getFusion("gura", "ame");
+		expect(redrawn).not.toBe(fusion);
+		expect(getFusion("gura", "ame")).toBe(redrawn);
+		expect(getFusion("gura", "ina")).toBe(other);
+	});
+
 	it("tries again after a failed draw", async () => {
 		vi.mocked(drawFused).mockRejectedValueOnce(new Error("Could not load"));
 		await expect(getFusion("gura", "ame")).rejects.toThrow("Could not load");

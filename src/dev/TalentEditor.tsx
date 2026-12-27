@@ -4,14 +4,16 @@ import CloseIcon from "@material-design-icons/svg/outlined/close.svg?react";
 import CollapseIcon from "@material-design-icons/svg/outlined/expand_less.svg?react";
 import ExpandIcon from "@material-design-icons/svg/outlined/expand_more.svg?react";
 import UndoIcon from "@material-design-icons/svg/outlined/undo.svg?react";
-import {useRef, useState, useSyncExternalStore, type PointerEvent} from "react";
+import {useEffect, useRef, useState, useSyncExternalStore, type PointerEvent} from "react";
 import type {TalentId} from "../data/talents.ts";
-import {forgetFusions, getFusion} from "../lib/fusions.ts";
+import {getFusion} from "../lib/fusions.ts";
 import type {TalentPair} from "../lib/selection.ts";
 import {clamp} from "../lib/util.ts";
 import {
+	applyEdits,
 	firstFields,
 	formatChanges,
+	getEdit,
 	getEdits,
 	getResetValue,
 	getValue,
@@ -26,34 +28,22 @@ import {
 
 interface TalentEditorProps {
 	pair: TalentPair;
-	/** Has Result draw the fusion again. */
-	onRedraw: () => void;
 }
 
-/** Talents edited since their fusions were last drawn. */
-const staleIds = new Set<TalentId>();
 let isDrawing = false;
-let latest: {pair: TalentPair; onRedraw: () => void};
 
 /**
- * Redraws after an edit. One fusion is drawn at a time, and edits made meanwhile share the next draw,
- * so the canvas keeps up while a slider is dragged. Result is told when a draw starts, so it waits
- * for that draw and shows it, even if the next one has started by then.
+ * Has the app draw the talents with their edits. One fusion is drawn at a time, and edits made meanwhile share the next
+ * draw. Otherwise each draw would be replaced by the next, and nothing would show until a dragged slider stops.
  */
-function redraw(pair: TalentPair, onRedraw: () => void): void {
-	latest = {pair, onRedraw};
+async function drawEdits(pair: TalentPair): Promise<void> {
 	if (isDrawing) return;
-	for (const id of staleIds) forgetFusions(id);
-	staleIds.clear();
 	isDrawing = true;
-	// Result reports a failed draw: it waits for the same one.
-	void getFusion(...pair)
-		.catch(() => {})
-		.then(() => {
-			isDrawing = false;
-			if (staleIds.size) redraw(latest.pair, latest.onRedraw);
-		});
-	onRedraw();
+	while (applyEdits()) {
+		// Result waits for this same fusion, and reports it if it fails.
+		await getFusion(...pair).catch(() => {});
+	}
+	isDrawing = false;
 }
 
 interface Position {
@@ -88,7 +78,7 @@ const dragThreshold = 4;
 const buttonClasses =
 	"cursor-pointer rounded bg-neutral-800 px-2 py-1 text-white disabled:cursor-default disabled:opacity-40";
 
-export default function TalentEditor({pair, onRedraw}: TalentEditorProps) {
+export default function TalentEditor({pair}: TalentEditorProps) {
 	const edits = useSyncExternalStore(subscribe, getEdits);
 	const [panel, setPanel] = useState(loadPanelState);
 	const panelRef = useRef<HTMLElement>(null);
@@ -103,16 +93,10 @@ export default function TalentEditor({pair, onRedraw}: TalentEditorProps) {
 	// The same talent twice draws the original portrait, which no field changes.
 	const isOriginal = id1 === id2;
 
-	function change(id: TalentId, field: Field, value: number) {
-		setValue(id, field, value);
-		staleIds.add(id);
-		redraw(pair, onRedraw);
-	}
+	useEffect(() => subscribe(() => void drawEdits(pair)), [pair]);
 
 	function resetAll() {
-		if (!window.confirm(`Drop all ${changeCount} changes?`)) return;
-		for (const id of resetEdits()) staleIds.add(id);
-		redraw(pair, onRedraw);
+		if (window.confirm(`Drop all ${changeCount} changes?`)) resetEdits();
 	}
 
 	function updatePanel(changes: Partial<PanelState>) {
@@ -246,15 +230,8 @@ export default function TalentEditor({pair, onRedraw}: TalentEditorProps) {
 								id={id1}
 								fields={firstFields}
 								edits={edits}
-								onChange={change}
 							/>
-							<FieldGroup
-								title={`Body: ${id2} (second)`}
-								id={id2}
-								fields={secondFields}
-								edits={edits}
-								onChange={change}
-							/>
+							<FieldGroup title={`Body: ${id2} (second)`} id={id2} fields={secondFields} edits={edits} />
 						</>
 					)}
 				</div>
@@ -268,10 +245,9 @@ interface FieldGroupProps {
 	id: TalentId;
 	fields: readonly Field[];
 	edits: Edits;
-	onChange: (id: TalentId, field: Field, value: number) => void;
 }
 
-function FieldGroup({title, id, fields, edits, onChange}: FieldGroupProps) {
+function FieldGroup({title, id, fields, edits}: FieldGroupProps) {
 	return (
 		<section>
 			<h3 className="mt-2 mb-1 font-semibold">{title}</h3>
@@ -281,8 +257,8 @@ function FieldGroup({title, id, fields, edits, onChange}: FieldGroupProps) {
 					id={id}
 					field={field}
 					value={getValue(edits, id, field)}
-					isChanged={id + "." + field.path in edits}
-					onChange={(value) => onChange(id, field, value)}
+					isChanged={getEdit(edits, id, field) !== undefined}
+					onChange={(value) => setValue(id, field, value)}
 				/>
 			))}
 		</section>

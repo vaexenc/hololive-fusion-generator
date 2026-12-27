@@ -1,4 +1,4 @@
-import {afterEach, describe, expect, it} from "vitest";
+import {afterEach, describe, expect, it, vi} from "vitest";
 import * as talent from "../src/lib/talent.ts";
 
 afterEach(() => {
@@ -39,6 +39,22 @@ describe("getTalentById()", () => {
 		const t = talent.getTalentById("pekora");
 		expect(t.name.last).toEqual("usada");
 		expect(t.name.first).toEqual("pekora");
+	});
+});
+
+describe("replaceTalents()", () => {
+	it("replaces the data and tells subscribers", () => {
+		const saved = talent.getTalentById("gura");
+		const replacement = {...saved};
+		const listener = vi.fn();
+		const unsubscribe = talent.subscribeToTalents(listener);
+		talent.replaceTalents({gura: replacement});
+		expect(talent.getTalentById("gura")).toBe(replacement);
+		expect(listener).toHaveBeenCalledTimes(1);
+		unsubscribe();
+		talent.replaceTalents({gura: saved});
+		expect(talent.getTalentById("gura")).toBe(saved);
+		expect(listener).toHaveBeenCalledTimes(1);
 	});
 });
 
