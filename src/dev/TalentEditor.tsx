@@ -8,6 +8,7 @@ import {useEffect, useRef, useState, useSyncExternalStore, type PointerEvent} fr
 import type {TalentId} from "../data/talents.ts";
 import {getFusion} from "../lib/fusions.ts";
 import type {TalentPair} from "../lib/selection.ts";
+import {loadItem, saveItem} from "../lib/storage.ts";
 import {clamp} from "../lib/util.ts";
 import {
 	applyEdits,
@@ -62,7 +63,7 @@ const panelStorageKey = "talent-editor-panel";
 function loadPanelState(): PanelState {
 	const state: PanelState = {isOpen: true, position: null};
 	try {
-		const stored = JSON.parse(localStorage.getItem(panelStorageKey) ?? "{}");
+		const stored = JSON.parse(loadItem(panelStorageKey) ?? "{}");
 		if (typeof stored.isOpen === "boolean") state.isOpen = stored.isOpen;
 		const {x, y} = stored.position ?? {};
 		if (Number.isFinite(x) && Number.isFinite(y)) state.position = {x, y};
@@ -102,7 +103,7 @@ export default function TalentEditor({pair}: TalentEditorProps) {
 	function updatePanel(changes: Partial<PanelState>) {
 		const next = {...panel, ...changes};
 		setPanel(next);
-		localStorage.setItem(panelStorageKey, JSON.stringify(next));
+		saveItem(panelStorageKey, JSON.stringify(next));
 	}
 
 	function startDrag(event: PointerEvent<HTMLButtonElement>) {

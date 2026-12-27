@@ -1,6 +1,7 @@
 // Dev only: edits to talents' positions for the talent editor (`?edit`). They stay in localStorage until reset.
 // `applyEdits()` puts edited copies in the place of the talents, which the app then draws.
 import {talents, type TalentId} from "../data/talents.ts";
+import {loadItem, saveItem} from "../lib/storage.ts";
 import {getTalentIdsAll, isTalentId, replaceTalents, type Talent} from "../lib/talent.ts";
 
 /** "a.b.c" paths to the number fields of T, optional ones included. Arrays are skipped. */
@@ -108,7 +109,7 @@ export function getValue(currentEdits: Edits, id: TalentId, field: Field): numbe
 
 function commit(next: Edits): void {
 	edits = next;
-	globalThis.localStorage?.setItem(storageKey, JSON.stringify(edits));
+	saveItem(storageKey, JSON.stringify(edits));
 	for (const listener of listeners) listener();
 }
 
@@ -166,7 +167,7 @@ export function applyEdits(): boolean {
 export function restoreEdits(): void {
 	let stored: unknown;
 	try {
-		stored = JSON.parse(globalThis.localStorage?.getItem(storageKey) ?? "{}");
+		stored = JSON.parse(loadItem(storageKey) ?? "{}");
 	} catch {
 		return;
 	}
