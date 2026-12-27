@@ -53,8 +53,7 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 		return `${id}-${entryId}`;
 	}
 
-	function onEntryPointer(event: MouseEvent, entryId: TalentId) {
-		if (event.button !== 0) return;
+	function pickAndClose(entryId: TalentId) {
 		onPick(entryId);
 		onClose();
 	}
@@ -86,10 +85,7 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 		if (event.key === "Escape") {
 			onClose();
 		} else if (event.key === "Enter") {
-			if (highlightedId) {
-				onPick(highlightedId);
-				onClose();
-			}
+			if (highlightedId) pickAndClose(highlightedId);
 		} else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
 			if (highlightedId) pickAndStay(stepTalent(highlightedId, event.key === "ArrowUp" ? -1 : 1, matches));
 		} else if (event.key === "PageUp" || event.key === "PageDown") {
@@ -188,9 +184,7 @@ export function TalentDropdown({id, label, isOpen, talentId, onPick, onClose}: T
 								id={getOptionId(entryId)}
 								role="option"
 								aria-selected={isHighlighted}
-								// mouseup too, so pressing elsewhere and releasing on an entry picks it.
-								onClick={(event) => onEntryPointer(event, entryId)}
-								onMouseUp={(event) => onEntryPointer(event, entryId)}
+								onClick={() => pickAndClose(entryId)}
 								className={`flex items-center p-1 pl-1.5 select-none hover:bg-[rgba(95%,95%,95%,0.4)] wide:pl-3 ${
 									isHighlighted
 										? "bg-white/60 wide:bg-transparent wide:bg-[linear-gradient(90deg,rgba(100%,100%,100%,0.8)_2%,transparent_2%)] wide:hover:bg-[rgba(95%,95%,95%,0.4)]"
