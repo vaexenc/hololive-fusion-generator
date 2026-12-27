@@ -80,6 +80,15 @@ function createSheet(tiles: HTMLCanvasElement[], columns: number): HTMLCanvasEle
 	return canvas;
 }
 
+type Face = [id1: TalentId, id2: TalentId, label: string];
+
+/** A sheet with the faces of these fusions. */
+async function renderFaces(faces: Face[], columns: number): Promise<HTMLCanvasElement> {
+	const tiles: HTMLCanvasElement[] = [];
+	for (const [id1, id2, label] of faces) tiles.push(cutFace(await renderPortrait(id1, id2), id2, label));
+	return createSheet(tiles, columns);
+}
+
 /** Every talent but this one, the approved ones first. */
 function getOthers(id: TalentId): TalentId[] {
 	return [...new Set([...approvedIds, ...getTalentIdsAll()])].filter((other) => other !== id);
@@ -98,17 +107,13 @@ const sheets: Record<string, (id: TalentId) => Promise<Pictures>> = {
 	},
 
 	async "faces-on"(id) {
-		const tiles = [cutFace(await renderPortrait(id, id), id, `${id} (original)`)];
-		for (const other of getOthers(id)) tiles.push(cutFace(await renderPortrait(other, id), id, other));
-		return {[`faces-on_${id}`]: createSheet(tiles, 6)};
+		const faces = getOthers(id).map((other): Face => [other, id, other]);
+		return {[`faces-on_${id}`]: await renderFaces([[id, id, `${id} (original)`], ...faces], 6)};
 	},
 
 	async "faces-of"(id) {
-		const tiles = [cutFace(await renderPortrait(id, id), id, `${id} (original)`)];
-		for (const other of getOthers(id)) {
-			tiles.push(cutFace(await renderPortrait(id, other), other, `on ${other}`));
-		}
-		return {[`faces-of_${id}`]: createSheet(tiles, 6)};
+		const faces = getOthers(id).map((other): Face => [id, other, `on ${other}`]);
+		return {[`faces-of_${id}`]: await renderFaces([[id, id, `${id} (original)`], ...faces], 6)};
 	},
 
 	async self(id) {
@@ -124,9 +129,8 @@ const sheets: Record<string, (id: TalentId) => Promise<Pictures>> = {
 };
 
 async function renderApproved(): Promise<Pictures> {
-	const tiles: HTMLCanvasElement[] = [];
-	for (const id of approvedIds) tiles.push(cutFace(await renderPortrait(id, id), id, id));
-	return {approved: createSheet(tiles, 5)};
+	const faces = approvedIds.map((id): Face => [id, id, id]);
+	return {approved: await renderFaces(faces, 5)};
 }
 
 async function renderPair(id1: TalentId, id2: TalentId, part?: string): Promise<Pictures> {
