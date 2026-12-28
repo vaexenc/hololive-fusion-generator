@@ -525,7 +525,7 @@ export const talents = {
 			lastBefore: "aka",
 			lastAfter: "kai",
 			firstBefore: "haa",
-			firstAfter: "aato",
+			firstAfter: "ato",
 		},
 		first: {
 			mouth: {
@@ -913,7 +913,7 @@ export const talents = {
 			lastBefore: "oo",
 			lastAfter: "kami",
 			firstBefore: "mi",
-			firstAfter: "o",
+			firstAfter: "mio",
 		},
 		first: {
 			mouth: {
@@ -1366,7 +1366,7 @@ export const talents = {
 			lastBefore: "ama",
 			lastAfter: "ne",
 			firstBefore: "kana",
-			firstAfter: "ta",
+			firstAfter: "nata",
 		},
 		first: {
 			mouth: {
@@ -2359,7 +2359,7 @@ export const talents = {
 			first: "sopia",
 			lastBefore: "sora",
 			lastAfter: "shina",
-			firstBefore: "so",
+			firstBefore: "sopi",
 			firstAfter: "pia",
 		},
 		first: {
@@ -4289,7 +4289,7 @@ export const talents = {
 		name: {
 			last: "ceres",
 			first: "fauna",
-			lastBefore: "ce",
+			lastBefore: "cere",
 			lastAfter: "res",
 			firstBefore: "fau",
 			firstAfter: "na",
