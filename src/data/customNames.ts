@@ -30,4 +30,5 @@ export const customNames: Partial<Record<PairKey, FullName>> = {
 	"pekora miko": {last: "usakura", first: "pekomiko"},
 	"noel flare": {last: "shironui", first: "noefure"},
 	"fubuki kiara": {last: "shiranashi", first: "fubukiara"},
+	"calli korone": {last: "shinugami", first: "callirone"},
 };
