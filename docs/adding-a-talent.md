@@ -167,7 +167,7 @@ name: {
 },
 ```
 
-`last` is the family name and `first` the given name. The app always shows the family name first, even where hololive writes the given name first: Moona Hoshinova is `last: "hoshinova"`, `first: "moona"` and shows as "Hoshinova Moona". See [Name order](#name-order).
+`last` is the family name and `first` the given name. The app shows the family name first, even where hololive writes the given name first: Moona Hoshinova is `last: "hoshinova"`, `first: "moona"` and shows as "Hoshinova Moona". The only exception is La+, see [Name order](#name-order).
 
 The app capitalizes the first letter of each part for display. Use lowercase for fusion pieces and preserve internal capitals in full names, as in `first: "iRyS"`. For a talent with a single name, set `last`, `lastBefore` and `lastAfter` to `""`, and keep the name's capitals in `firstAfter` (IRyS: `firstAfter: "RyS"`); see [Single names](#single-names). See [Names](#names) for how the parts combine.
 
