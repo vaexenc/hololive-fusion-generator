@@ -177,19 +177,20 @@ export function TalentDropdown({id, label, talentId, onPick, onClose}: TalentDro
 								role="option"
 								aria-selected={isHighlighted}
 								onClick={() => pickAndClose(entryId)}
-								className={`flex items-center py-1 pr-2 pl-1.5 select-none hover:bg-[rgba(95%,95%,95%,0.4)] wide:px-3 ${
+								className={`flex items-center pl-1.5 select-none hover:bg-[rgba(95%,95%,95%,0.4)] wide:pl-3 ${
 									isHighlighted
 										? "bg-white/60 wide:bg-transparent wide:bg-[linear-gradient(90deg,rgba(100%,100%,100%,0.8)_2%,transparent_2%)] wide:hover:bg-[rgba(95%,95%,95%,0.4)]"
 										: ""
 								}`}
 							>
 								<div
-									className="mr-1.5 size-10 shrink-0 rounded-[0.2em] bg-white bg-cover bg-center bg-no-repeat wide:size-8"
+									className="my-1 size-10 shrink-0 rounded-[0.2em] bg-white bg-cover bg-center bg-no-repeat wide:size-8"
 									style={{
 										backgroundImage: `url(${getTalentImageUrl(entryId, "small")})`,
 									}}
 								/>
-								<div className="overflow-hidden text-ellipsis wide:whitespace-nowrap">
+								{/* The spacing around the name is padding, as the text shadow is cut off at the edge of this box. */}
+								<div className="overflow-hidden py-1 pr-2 pl-1.5 text-ellipsis wide:pr-3 wide:whitespace-nowrap">
 									{getFullNameStringById(entryId)}
 								</div>
 							</div>
