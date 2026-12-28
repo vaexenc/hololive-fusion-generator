@@ -59,6 +59,7 @@ export function App({initialPair, initialBackgroundIndex, Editor}: AppProps) {
 				{renderTalentSelect(0)}
 				<Result
 					pair={pair}
+					backgroundIndex={backgroundIndex}
 					onSwap={() => setPair(([first, second]) => [second, first])}
 					onRandom={() => setPair(randomizeBoth)}
 				/>

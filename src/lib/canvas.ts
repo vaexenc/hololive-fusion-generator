@@ -8,3 +8,9 @@ export function createCanvas(width: number, height: number): HTMLCanvasElement {
 	canvas.height = height;
 	return canvas;
 }
+
+export function toPng(canvas: HTMLCanvasElement): Promise<Blob> {
+	return new Promise((resolve, reject) => {
+		canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("The canvas gave no image"))));
+	});
+}

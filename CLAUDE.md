@@ -24,6 +24,7 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
 - `src/lib/draw.ts`: canvas drawing (layering, blending) of that plan, at 1000×1000. `drawHappy.ts` draws the closed eyes for headpats.
 - `src/lib/fusions.ts`: what the UI gets its fusions from. Keeps the last few and prefetches the layers of the pairs one arrow press away.
 - `src/lib/portrait.ts`: puts a fusion onto white and scales it to the screen pixels the canvas covers.
+- `src/lib/shareImage.ts`: the picture that the share button opens. It has the page's look and background, with the fusion, its name, the website's address and the two talents.
 - `src/lib/talentImages.ts`: works out the image file names of a talent from its data, and builds their URLs. The drawing code, the image test and the validator use it. The `TalentImage` type has every possible name, so `tsc` rejects a misspelled one.
 - `src/lib/face.ts`: turns between the portrait and the rotated frame that the `second` face positions of a tilted head are in. Everything that uses those positions goes through it.
 - `src/components/Headpat.tsx`: headpats, by rubbing the head on the portrait. `src/lib/head.ts` finds the head from the body's `second` face positions, so talents need no data for it. `headpatMotion.ts` moves the hand.

@@ -1,12 +1,15 @@
 import RandomIcon from "@material-design-icons/svg/outlined/casino.svg?react";
 import OpenIcon from "@material-design-icons/svg/outlined/open_in_new.svg?react";
 import RetryIcon from "@material-design-icons/svg/outlined/refresh.svg?react";
+import ShareIcon from "@material-design-icons/svg/outlined/share.svg?react";
 import SwapIcon from "@material-design-icons/svg/outlined/swap_horiz.svg?react";
 import {useEffect, useRef, useState} from "react";
+import {getBackgroundUrl} from "../lib/background.ts";
 import {getFusion, prefetchFusions} from "../lib/fusions.ts";
 import {getFullNameStringById, getFusionStringByIds} from "../lib/name.ts";
 import {createPng, paintPortrait, portraitSize} from "../lib/portrait.ts";
 import {getNeighborPairs, getPairKey, type PairKey, type TalentPair} from "../lib/selection.ts";
+import {createShareImage} from "../lib/shareImage.ts";
 import {Headpat} from "./Headpat.tsx";
 import {IconButton} from "./IconButton.tsx";
 import {useCanvasSize} from "./useCanvasSize.ts";
@@ -14,11 +17,17 @@ import {useTalent} from "./useTalent.ts";
 
 interface ResultProps {
 	pair: TalentPair;
+	/** The page's background, which the image for sharing has too. */
+	backgroundIndex: number;
 	onSwap: () => void;
 	onRandom: () => void;
 }
 
-export function Result({pair, onSwap, onRandom}: ResultProps) {
+/** The icons on the portrait show while the pointer is on it. Touchscreens can't hover, so there they're always visible. */
+const portraitIconClasses =
+	"opacity-0 transition-opacity group-hover:opacity-100 group-has-focus-visible:opacity-100 [@media(hover:none)]:opacity-100";
+
+export function Result({pair, backgroundIndex, onSwap, onRandom}: ResultProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	// The pair the canvas shows. It lags behind while a new pair's images load.
 	const [drawnPairKey, setDrawnPairKey] = useState<PairKey>();
@@ -54,17 +63,16 @@ export function Result({pair, onSwap, onRandom}: ResultProps) {
 		};
 	}, [id1, id2, talent1, talent2, canvasSize, retries]);
 
-	function openImage() {
+	function openInNewTab(createImage: () => Promise<Blob>) {
 		// Popup blockers only allow a tab that opens right on the click, so it opens before the image is ready.
 		const tab = window.open("", "_blank");
 		if (!tab) return;
-		getFusion(id1, id2)
-			.then(createPng)
+		createImage()
 			// The URL is never revoked, so that the image can still be reloaded and saved in its tab.
 			.then((png) => tab.location.replace(URL.createObjectURL(png)))
 			.catch((error: unknown) => {
 				tab.close();
-				console.error("Could not open fusion", error);
+				console.error("Could not open image", error);
 			});
 	}
 
@@ -105,14 +113,27 @@ export function Result({pair, onSwap, onRandom}: ResultProps) {
 						Try again
 					</button>
 				)}
-				{/* Shows while the pointer is on the portrait. Touchscreens can't hover, so there it's always visible. */}
-				<IconButton
-					Icon={OpenIcon}
-					title="Open full-size image in new tab"
-					onClick={openImage}
-					className="absolute top-2 right-1 size-9 p-1 wide:right-1.5"
-					iconClassName="opacity-0 transition-opacity group-hover:opacity-100 group-has-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
-				/>
+				<div className="absolute top-2 right-1 flex wide:right-1.5">
+					<IconButton
+						Icon={OpenIcon}
+						title="Open full-size image in new tab"
+						onClick={() => openInNewTab(() => getFusion(id1, id2).then(createPng))}
+						className="size-9 p-1"
+						iconClassName={portraitIconClasses}
+					/>
+					{/* The same talent twice is no fusion to share. */}
+					{id1 !== id2 && (
+						<IconButton
+							Icon={ShareIcon}
+							title="Open image for sharing in new tab"
+							onClick={() =>
+								openInNewTab(() => createShareImage(pair, getBackgroundUrl(backgroundIndex)))
+							}
+							className="size-9 p-1"
+							iconClassName={portraitIconClasses}
+						/>
+					)}
+				</div>
 			</div>
 			<div className="relative min-h-16 w-full text-center text-2xl font-semibold tracking-tight wide:mt-1 wide:min-h-24 wide:text-4xl">
 				{/* Screen readers announce each new name. */}
