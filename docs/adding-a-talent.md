@@ -58,7 +58,7 @@ Each talent's images go in its own folder, `static/images/talents/<id>/`, named 
 |---|---|---|---|
 | `original.webp` | same as base | RGB | The full portrait: the source art, cropped, scaled and put on white. Apart from that, only repairs that the user approved may change it. |
 | `base.webp` | 1000×1000 | RGB | The portrait with eyes, mouth and nose painted out. Keep the blush. Continue the shading of the skin instead of filling in one flat color, which shows as a light patch around other mouths. Check with the contrast raised. |
-| `tonal-base.webp` | 1000×1000 | RGBA | The picture that fusions on this body start from: `base` with a transparent background. Where a colored part meets an uncolored one, it holds only the uncolored part's color (see [Recolor masks](#recolor-masks)). Save it losslessly. Coco, Anya, Kiara and Ina have a white background instead. |
+| `tonal-base.webp` | 1000×1000 | RGBA | The picture that fusions on this body start from: `base` with a transparent background. Where a colored part meets an uncolored one, it holds only the uncolored part's color (see [Recolor masks](#recolor-masks)). Save it losslessly. Coco, Anya, Calli, Kiara and Ina have a white background instead. |
 | `medium.webp` | 500×500 | RGB | Picker thumbnail. A resize of `original`. |
 | `small.webp` | 100×100 | RGB | Dropdown thumbnail. Usually a resize of `original`; Ame's is a chibi drawing. |
 | `hair-N.webp`, `body-N`, `etc-N` | same as base | RGBA | Grayscale recolor masks (see below). N counts from 0. |
