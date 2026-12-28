@@ -42,7 +42,7 @@ The commit for a new talent contains:
 - [ ] An entry in `src/data/talents.ts` (see [Data entry](#data-entry))
 - [ ] The count in `README.md`
 - [ ] Optional: name overrides in `src/data/customNames.ts` (see [Names](#names))
-- [ ] Optional: a credit in `src/components/InfoPanel.tsx` if the art needs one (Okayu's sprite has one)
+- [ ] Optional: a credit in `src/components/InfoPanel.tsx` if the art needs one
 - [ ] Optional: a name test in `test/name.test.ts`
 
 The info panel's talent count and combination count update by themselves.
