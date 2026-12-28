@@ -52,7 +52,7 @@ Before committing, complete [verification](#verifying), including the [mask cove
 
 ## Images
 
-Each talent's images go in its own folder, `static/images/talents/<id>/`, named by layer as in the table. All images are `.webp`. Use lossy compression, except for `tonal-base` and the masks of [six talents](#recolor-masks); existing `base` files are 60–230 KB.
+Each talent's images go in its own folder, `static/images/talents/<id>/`, named by layer as in the table. All images are `.webp`. Save `tonal-base` and the mouth, nose and eye images losslessly, and everything else with lossy compression. Existing `base` files are 60–230 KB.
 
 | File | Size | Channels | Contents |
 |---|---|---|---|
