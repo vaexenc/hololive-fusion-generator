@@ -181,6 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  gh-pages@6.3.0: ff76a50895159b699622af5db9464168869cab442559e3594933d1db293b9f7c
+
 importers:
 
   .:
@@ -233,7 +236,7 @@ importers:
         version: 1.0.0
       gh-pages:
         specifier: ^6.3.0
-        version: 6.3.0
+        version: 6.3.0(patch_hash=ff76a50895159b699622af5db9464168869cab442559e3594933d1db293b9f7c)
       oxfmt:
         specifier: ^0.83.0
         version: 0.83.0
@@ -2476,7 +2479,7 @@ snapshots:
 
   gensync@1.0.0-beta.2: {}
 
-  gh-pages@6.3.0:
+  gh-pages@6.3.0(patch_hash=ff76a50895159b699622af5db9464168869cab442559e3594933d1db293b9f7c):
     dependencies:
       async: 3.2.6
       commander: 13.1.0
