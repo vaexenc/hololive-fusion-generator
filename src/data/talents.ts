@@ -4327,7 +4327,7 @@ export const talents = {
 			},
 		},
 		second: {
-			faceCenterX: 0.465,
+			faceCenterX: 0.5,
 			chinY: 0.628,
 			mouth: {
 				y: 0.55,
