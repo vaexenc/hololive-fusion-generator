@@ -5,7 +5,7 @@ A static web page that combines two Hololive talents into one name and portrait,
 ## Commands
 
 - `pnpm dev`: Vite dev server on all interfaces, on port 45346. Check drawing changes here. `?edit` in the URL opens the talent editor.
-- `pnpm test`: Vitest. Covers `src/lib/` (names, talent lookup, talent search, picking talents, what fusions draw and where, tonal ramps, face positions, headpats, util) and the talent editor's change list, and checks every talent's data and that it has exactly the image files it needs. Nothing tests how the drawn pixels look.
+- `pnpm test`: Vitest. Covers `src/lib/` and the talent editor's change list, and checks every talent's data and that it has exactly the image files it needs. Nothing tests how the drawn pixels look.
 - `pnpm lint`: Oxlint.
 - `pnpm fmt`: formats with oxfmt (`.oxfmtrc.json`). `pnpm fmt:check` only reports. On Windows it can fail after a merge or cherry-pick because of CRLF line endings; `pnpm fmt` fixes that without changing the content.
 - `pnpm build`: type-checks with `tsc -b`, then builds into `dist/` (gitignored). `static/CNAME` is copied along.
