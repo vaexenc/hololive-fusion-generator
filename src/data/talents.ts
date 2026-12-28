@@ -1305,6 +1305,7 @@ export const talents = {
 		},
 		first: {
 			eyes: {
+				areDifferent: true,
 				xLeft: 0.10975609756097561,
 				xRight: 0.926829268292683,
 				y: 0.6645569620253164,
