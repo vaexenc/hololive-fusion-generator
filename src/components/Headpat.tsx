@@ -35,6 +35,8 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 	const nextHeartId = useRef(0);
 	// The current headpat, until it is over. It moves on in every frame, without rendering again.
 	const [motion, setMotion] = useState<HeadpatMotion>();
+	// Whether the pointer holds the hand. The headpat goes on for a moment after that.
+	const [isHeld, setIsHeld] = useState(false);
 	const [hearts, setHearts] = useState<Heart[]>([]);
 	const head = getHead(useTalent(id2).second);
 	const {area, tilt, unit} = head;
@@ -54,6 +56,12 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 		const pressed = motion && !motion.isOver ? motion : new HeadpatMotion(head, addHeart);
 		pressed.press(point);
 		setMotion(pressed);
+		setIsHeld(true);
+	}
+
+	function release() {
+		motion?.release();
+		setIsHeld(false);
 	}
 
 	useEffect(() => {
@@ -103,6 +111,8 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 		<div
 			ref={rootRef}
 			aria-hidden
+			// The buttons on the portrait hide while this is set.
+			data-headpat={isHeld ? true : undefined}
 			onContextMenu={(event) => event.preventDefault()}
 			className="pointer-events-none absolute inset-0"
 		>
@@ -117,7 +127,7 @@ export function Headpat({pair: [id1, id2], canvasSize}: HeadpatProps) {
 					press(getPoint(event));
 				}}
 				onPointerMove={(event) => motion?.move(getPoint(event))}
-				onLostPointerCapture={() => motion?.release()}
+				onLostPointerCapture={release}
 				// Swiping on the head pats it instead of scrolling the page. Two fingers still zoom.
 				className="pointer-events-auto absolute -translate-1/2 cursor-grab touch-pinch-zoom rounded-[50%] select-none"
 				style={{

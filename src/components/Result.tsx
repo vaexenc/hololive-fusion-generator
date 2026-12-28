@@ -113,7 +113,7 @@ export function Result({pair, backgroundIndex, onSwap, onRandom}: ResultProps) {
 						Try again
 					</button>
 				)}
-				<div className="absolute top-2 right-1 flex wide:right-1.5">
+				<div className="absolute top-2 right-1 flex transition-opacity group-has-data-headpat:pointer-events-none group-has-data-headpat:opacity-0 wide:right-1.5">
 					<IconButton
 						Icon={OpenIcon}
 						title="Open full-size image in new tab"
