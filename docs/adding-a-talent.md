@@ -41,6 +41,7 @@ The commit for a new talent contains:
 - [ ] Images in `static/images/talents/<id>/` (see [Images](#images))
 - [ ] An entry in `src/data/talents.ts` (see [Data entry](#data-entry))
 - [ ] The count in `README.md`
+- [ ] The source of the art in the table in [finding-source-art.md](finding-source-art.md#where-the-current-portraits-come-from)
 - [ ] Optional: name overrides in `src/data/customNames.ts` (see [Names](#names))
 - [ ] Optional: a credit in `src/components/InfoPanel.tsx` if the art needs one
 - [ ] Optional: a name test in `test/name.test.ts`
