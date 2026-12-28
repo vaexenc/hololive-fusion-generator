@@ -39,7 +39,6 @@ The project uses pnpm (`pnpm-lock.yaml`). Each git worktree needs its own `pnpm 
   - [adding-a-talent.md](docs/adding-a-talent.md): the guide to drawing, images, data and checks
   - [talent-brief.md](docs/talent-brief.md): the steps for making one talent
   - [finding-source-art.md](docs/finding-source-art.md): where to find usable art, and where the current portraits come from
-  - [talent-list.md](docs/talent-list.md): the roster, with debut dates, status and who is in the project
 
 `_ignore/` is gitignored scratch space for previews, scripts, source art and worktrees. Assume that it is empty. Docs, code and commit messages must not depend on anything in it.
 

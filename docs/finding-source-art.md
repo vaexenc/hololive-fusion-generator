@@ -6,9 +6,9 @@ The source art isn't in the repository, so you have to get it yourself.
 
 ## Scope
 
-The roster comes from [talent-list.md](talent-list.md).
+The roster comes from the [official talent page](https://hololive.hololivepro.com/en/talents/).
 
-Graduated and affiliate talents are included.
+Graduated and affiliate talents are included. hololive's announcers (holoAN) and staff aren't.
 
 ## What counts as usable
 

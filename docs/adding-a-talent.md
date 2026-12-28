@@ -1,10 +1,9 @@
 # Adding a talent
 
-How fusions are drawn, what files and data a new talent needs, and how to check the result. Three other documents go with it:
+How fusions are drawn, what files and data a new talent needs, and how to check the result. Two other documents go with it:
 
 - [talent-brief.md](talent-brief.md): the steps for one talent, from source art to a commit
 - [finding-source-art.md](finding-source-art.md): where to find usable art
-- [talent-list.md](talent-list.md): the roster, and who is in the project
 
 The source art isn't in the repository, only the finished layers in `static/images/talents/`.
 
@@ -41,7 +40,7 @@ The commit for a new talent contains:
 
 - [ ] Images in `static/images/talents/<id>/` (see [Images](#images))
 - [ ] An entry in `src/data/talents.ts` (see [Data entry](#data-entry))
-- [ ] The count in `README.md` and the counts and checkmark in [talent-list.md](talent-list.md)
+- [ ] The count in `README.md`
 - [ ] Optional: name overrides in `src/data/customNames.ts` (see [Names](#names))
 - [ ] Optional: a credit in `src/components/InfoPanel.tsx` if the art needs one (Okayu's sprite has one)
 - [ ] Optional: a name test in `test/name.test.ts`
