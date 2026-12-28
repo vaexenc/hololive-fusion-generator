@@ -194,9 +194,6 @@ importers:
       '@material-design-icons/svg':
         specifier: ^0.14.15
         version: 0.14.15
-      no-darkreader:
-        specifier: ^1.0.3
-        version: 1.0.3
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -1452,9 +1449,6 @@ packages:
   no-case@3.0.4:
     resolution: {integrity: sha512-fgAN3jGAh+RoxUGZHTSOLJIqUc2wmoBwGR4tbpNAKmmovFoWq0OdRkb0VkldReO2a2iBT/OEulG9XSUc10r3zg==}
 
-  no-darkreader@1.0.3:
-    resolution: {integrity: sha512-pB5jzGQYN2Bxqh0iXPgJkTMGG7pmSB1eEG2xnpHxci6n7LovzViUzRXW/aqEnPHaH6orbA3bfniZe3xjG4EgEw==}
-
   node-releases@2.0.70:
     resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
     engines: {node: '>=18'}
@@ -2633,8 +2627,6 @@ snapshots:
     dependencies:
       lower-case: 2.0.2
       tslib: 2.9.1
-
-  no-darkreader@1.0.3: {}
 
   node-releases@2.0.70: {}
 
