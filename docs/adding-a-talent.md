@@ -66,7 +66,7 @@ Each talent's images go in its own folder, `static/images/talents/<id>/`, named 
 | `eye-right.webp` | same as eye-left | RGBA | Only when the eyes clearly differ: a different shape or color (Ollie, IRyS), different markings (Polka), or distinct highlight shapes such as stars on opposite sides (Suisei, Iofi). Ordinary highlight dots or glints on opposite sides and small differences at the edges don't count; leave the file out and the app mirrors `eye-left`. Save it already mirrored, so it looks like a left eye. Check both cutouts against a skin-colored background for stray lines above the lashes. |
 | `mouth-blend-sub.webp` | any | RGB | Dark parts of the mouth, on black. Drawn with "difference" blending. |
 | `mouth-blend-add.webp` | same as sub | RGB | Light parts of the mouth, on black. Drawn with additive blending. |
-| `mouth-cutout.webp` | same as sub | RGBA | An opaque open mouth, drawn normally (Okayu, Ollie, Pekora). |
+| `mouth-cutout.webp` | same as sub | RGBA | An opaque open mouth, drawn normally, such as Okayu's, Ollie's and Pekora's. |
 | `nose-sub.webp` | any | RGB | Dark parts of the nose, on black. Every talent needs it. |
 | `nose-add.webp` | same as nose-sub | RGB | Light parts of the nose, on black. |
 
