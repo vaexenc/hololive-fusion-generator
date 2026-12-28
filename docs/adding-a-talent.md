@@ -55,7 +55,7 @@ Each talent's images go in its own folder, `static/images/talents/<id>/`, named 
 
 | File | Size | Channels | Contents |
 |---|---|---|---|
-| `original.webp` | same as base | RGB | The untouched portrait. |
+| `original.webp` | same as base | RGB | The full portrait: the source art, cropped, scaled and put on white. Apart from that, only repairs that the user approved may change it. |
 | `base.webp` | 1000×1000 | RGB | The portrait with eyes, mouth and nose painted out. Keep the blush. Continue the shading of the skin instead of filling in one flat color, which shows as a light patch around other mouths. Check with the contrast raised. |
 | `tonal-base.webp` | 1000×1000 | RGBA | The picture that fusions on this body start from: `base` with a transparent background. Where a colored part meets an uncolored one, it holds only the uncolored part's color (see [Recolor masks](#recolor-masks)). Save it losslessly. Coco, Anya, Kiara and Ina have a white background instead. |
 | `medium.webp` | 500×500 | RGB | Picker thumbnail. A resize of `original`. |
@@ -83,7 +83,7 @@ Every talent also needs at least one mouth file. Which mouth files exist must ma
 The layers can be painted by hand in an image editor or built with scripts. Those of the 14 talents added before December 2026 were made by hand. Those of the later ones, and of the seven that were remade since (Sora, Fubuki, Haato, Okayu, Korone, Pekora and Ame), were built with scripts. The scripts were written for one picture each and aren't in the repository. This is how the scripted layers were made:
 
 1. Crop the art and scale it to 2000×2000, on white. This is the detail image that everything else is made from. If the art has transparency, scale with premultiplied alpha.
-2. Repair the detail image. Enlarged art often has melted jewelry and lettering, invented lines in the irises, jagged outlines or a dirty gray rim. Compare it with the smaller official image. Repair it here, so that `original` gets the repair too, and don't redraw anything else.
+2. Repair the detail image, but **get the user's approval first**. Enlarged art often has melted jewelry and lettering, invented lines in the irises, jagged outlines or a dirty gray rim. Compare it with the smaller official image. Show the user every place that you want to repair, enlarged and next to the official image, and wait for their answer. Repair the approved places here, so that `original` gets the repair too. Don't redraw, add or remove anything else, not even flaws that the official image has too.
 3. Give every pixel a material label: place color seeds inside zones that you set by hand, then grow them. Measure the zones on enlarged crops with a pixel grid.
 4. Build each mask only from its own material's pixels.
 5. Cut out the eyes, mouth and nose, then paint them out for `base` and `tonal-base`. No trace of eyes, lashes, lid creases, mouth or nose may remain. Keep eyebrows, blush and moles.

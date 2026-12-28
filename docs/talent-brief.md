@@ -20,7 +20,7 @@ If you coordinate several talents, prepare these four things for each one, and s
 ## Steps
 
 1. Read [adding-a-talent.md](adding-a-talent.md) completely, and look at the images and the entry of one finished talent with similar hair or clothing. Raden has two very different hair colors, Ririka has hair that fades into another color, Bijou has glassy parts and Niko has glasses over the eyes.
-2. Crop the art and repair it ([Making the layers](adding-a-talent.md#making-the-layers)).
+2. Crop the art and look for damage from enlarging. Show the user what you want to repair, through the coordinator if there is one, and repair only what they approve ([Making the layers](adding-a-talent.md#making-the-layers)).
 3. Make the clean portrait, the [eye cutouts](adding-a-talent.md#eye-cutouts), and the [mouth and nose images](adding-a-talent.md#mouth-and-nose-blend-images).
 4. Measure the face values, then run `node scripts/face-proportions.ts <id>`. It compares them with the 14 approved talents. A value outside their range is a reason to look again, not proof of a mistake.
 5. Make the masks ([What gets colored](adding-a-talent.md#what-gets-colored), [Recolor masks](adding-a-talent.md#recolor-masks)). The places where a colored part meets an uncolored one are the hard part.
@@ -30,6 +30,7 @@ If you coordinate several talents, prepare these four things for each one, and s
 
 ## Mistakes that came up again and again
 
+- Details of the art repaired, redrawn or removed without asking first
 - Eye corners measured at the lash tips instead of the eye
 - Skin left in the eye cutout or around the mouth and nose
 - A nose placed by its shading instead of its small dark spot
@@ -43,8 +44,9 @@ If you coordinate several talents, prepare these four things for each one, and s
 ## Done means
 
 1. You did every check under [Verifying](adding-a-talent.md#verifying) and [Mask coverage checks](adding-a-talent.md#mask-coverage-checks) by looking at the pictures, also on Sana, Flare and Kanata.
-2. These pass: `python scripts/validate-talent.py <id>`, `pnpm fmt:check`, `pnpm lint`, `pnpm test` and `pnpm build`.
-3. There is one commit, `create <id>`, with nothing but a subject line.
-4. Your report names the masks and what each covers, unclear cases and how you decided them, repairs in the art, face values outside the approved range, odd names, every flaw you still see, and every check you skipped.
+2. You compared `original.webp` with the plain crop of the source art, scaled to the same size and put on white. They are the same, apart from compression noise and the repairs that the user approved.
+3. These pass: `python scripts/validate-talent.py <id>`, `pnpm fmt:check`, `pnpm lint`, `pnpm test` and `pnpm build`.
+4. There is one commit, `create <id>`, with nothing but a subject line.
+5. Your report names the masks and what each covers, unclear cases and how you decided them, the approved repairs in the art, damage that you left, face values outside the approved range, odd names, every flaw you still see, and every check you skipped.
 
 Someone else then looks at the result enlarged, next to the original, before it is merged. The person who made it stops seeing the flaws.

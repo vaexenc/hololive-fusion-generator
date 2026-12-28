@@ -56,6 +56,8 @@ Read [docs/adding-a-talent.md](docs/adding-a-talent.md) first. It covers how fus
 
 With a missing or misnamed image, a fusion never draws. The portrait only shows a "Try again" button, and the console has the error ("Could not load ..."). `pnpm test` and the validator find such files.
 
+Damage from upscaling in a talent's source art is expected to be repaired, but show the user every planned repair and get their approval first. Don't change anything else in the art.
+
 Before committing a new talent or a mask repair, complete the [mask coverage checks](docs/adding-a-talent.md#mask-coverage-checks). The validator and tests can't detect visible gaps or color bleeding.
 
 The [face values](docs/adding-a-talent.md#approved-face-values) of the 14 talents in `approvedIds` in [scripts/approved-talents.ts](scripts/approved-talents.ts) are approved. Don't change them unless asked.
