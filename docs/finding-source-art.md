@@ -12,7 +12,7 @@ Graduated and affiliate talents are included. hololive's announcers (holoAN) and
 
 ## What counts as usable
 
-- **Size.** A 1000×1000 crop at native resolution has to show the head and torso, framed like the existing portraits (see [Framing](adding-a-talent.md#framing)). The head, from the top of the hair to the chin, takes up about 38% of the frame. So the source needs a head of roughly 380 px or more. Aki's head is about 440 px and was accepted. Official images with smaller heads work once they're enlarged. Leave little space above the hair.
+- **Size.** A 1000×1000 crop at native resolution has to show the head and torso, framed like the existing portraits (see [Framing](adding-a-talent.md#framing)). The head, from the top of the hair to the chin, usually takes up 40 to 50% of the frame. So the source needs a head of roughly 400 px or more. Aki's head is about 440 px and was accepted. Official images with smaller heads work once they're enlarged. Leave little space above the hair.
 - **Pose.** Only a regular, neutral front view is usable. Dynamic poses, tilted heads, three-quarter views and hands on the face are all rejected.
 - **Outfit.** Use the debut outfit, in its current version. Some defaults were redrawn, for example IRyS (IRyS 2.0), Flare (the chest cutout was removed) and Nene. Kaela's current default is the one on her official `pr-img_02`. The official talent page is the reference for the current version: `pr-img_01` is usually the default outfit, and `pr-img_02` is usually the same outfit as a neutral front view.
 - **Official art only.** Fan art is not acceptable. Art by the talent's designer, the official site, official accounts and press releases counts.

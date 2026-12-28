@@ -75,7 +75,7 @@ Every talent also needs at least one mouth file. Which mouth files exist must ma
 
 - Show the head and torso, cut off around the chest or midriff. The whole head has to be in the picture, with hat, horns or ears. A very long part may be cropped, as with Nerissa's horn.
 - Leave about 1.9% of the picture's height between the top edge and the topmost point of the talent.
-- The head, from the top of the hair to the chin, takes up about 38% of the height. Big headgear makes it smaller.
+- The head, from the top of the hair to the chin, usually takes up 40 to 50% of the height. Big headgear makes it smaller.
 - Look at `original.webp` of a few talents next to yours before you go on. A different size or height is hard to change later, because every layer and value depends on it.
 
 ### Making the layers
