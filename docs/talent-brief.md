@@ -33,6 +33,7 @@ The steps for adding one talent, from source art to one commit. It is written fo
 - A nose placed by its shading instead of its small dark spot
 - Mouths that are too large, too small or too high
 - Light patches where the eyes, mouth or nose were painted out
+- Eyebrows painted out together with the eyes, cut off where they cross skin, left in their original color on fusions, or lighter or darker there than in the original
 - A rim of the original color where a colored part meets an uncolored one
 - Black outlines that got thicker, jagged or broken next to an uncolored part
 - Hair streaks and outlines that switch between two masks and look like dashes or a zipper

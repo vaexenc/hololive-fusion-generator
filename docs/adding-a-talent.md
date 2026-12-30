@@ -57,7 +57,7 @@ Each talent's images go in its own folder, `static/images/talents/<id>/`, named 
 | File | Size | Channels | Contents |
 |---|---|---|---|
 | `original.webp` | same as base | RGB | The full portrait: the source art, cropped, scaled and put on white. Apart from that, only repairs that the user approved may change it. |
-| `base.webp` | 1000×1000 | RGB | The portrait with eyes, mouth and nose painted out. Keep the blush. Continue the shading of the skin instead of filling in one flat color, which shows as a light patch around other mouths. Check with the contrast raised. |
+| `base.webp` | 1000×1000 | RGB | The portrait with eyes, mouth and nose painted out. Keep the whole eyebrows and the blush. Continue the shading of the skin instead of filling in one flat color, which shows as a light patch around other mouths. Check with the contrast raised. |
 | `tonal-base.webp` | 1000×1000 | RGBA | The picture that fusions on this body start from: `base` with a transparent background. Where a colored part meets an uncolored one, it holds only the uncolored part's color (see [Recolor masks](#recolor-masks)). Save it losslessly. Coco, Anya, Calli, Kiara and Ina have a white background instead. |
 | `medium.webp` | 500×500 | RGB | Picker thumbnail. A resize of `original`. |
 | `small.webp` | 100×100 | RGB | Dropdown thumbnail. Usually a resize of `original`; Ame's is a chibi drawing. |
@@ -87,7 +87,7 @@ The layers can be painted by hand in an image editor or built with scripts. Thos
 2. Repair the detail image, but **get the user's approval first**. Enlarged art often has melted jewelry and lettering, invented lines in the irises, jagged outlines or a dirty gray rim. Compare it with the smaller official image. Show the user every place that you want to repair, enlarged and next to the official image, and wait for their answer. Repair the approved places here, so that `original` gets the repair too. Don't redraw, add or remove anything else, not even flaws that the official image has too.
 3. Give every pixel a material label: place color seeds inside zones that you set by hand, then grow them. Measure the zones on enlarged crops with a pixel grid.
 4. Build each mask only from its own material's pixels.
-5. Cut out the eyes, mouth and nose, then paint them out for `base` and `tonal-base`. No trace of eyes, lashes, lid creases, mouth or nose may remain. Keep eyebrows, blush and moles.
+5. Cut out the eyes, mouth and nose, then paint them out for `base` and `tonal-base`. No trace of eyes, lashes, lid creases, mouth or nose may remain. Keep blush and moles. Keep both eyebrows in full in `base`, as far as `original` shows them. `tonal-base` keeps only fully black ones, because the hair's mask draws the others (see [What gets colored](#what-gets-colored)). Don't mix them up with the lid creases, the lines between the eyebrows and the lashes.
 6. Scale everything down to 1000×1000 at the end.
 
 Save `tonal-base` losslessly and masks at quality 97, with RGB 0 where alpha is 0.
@@ -108,7 +108,12 @@ Save `tonal-base` losslessly and masks at quality 97, with RGB 0 where alpha is 
 - **Objects that usually have a specific color stay original,** even gold or brightly colored ones. Examples are yellow bells (Ayame, Mio, Miko, Tsuzuri) and the yellow mouse cheese on Bae's choker.
 - **Colored parts of uncolored things are colored.** This is easy to miss. Examples are the light blue tips of Mela's black horns, the stripes on Mela's white tassels, the red hub of the steering wheel on Chihaya's choker, and the blue in Nerissa's horns. Go over every uncolored part and look for such spots.
 - Dark fabric with a clear color of its own is colored, such as Vivi's brown head ribbons.
-- **Eyebrows** in a strong color get the hair color, as a darker tone in the hair's mask. Kyoko's orange ones stood out on white and blue hair.
+- **Eyebrows keep their lightness, and their color becomes the new hair color.** This goes for their whole length, across hair and on bare skin:
+  - **Fully black** eyebrows stay black. Keep them in `tonal-base`, and leave them out of the hair's mask where they cross hair.
+  - **Dark with a slight tint:** just as dark and just as slightly tinted, but in the new hair color.
+  - **Clearly colored,** or gray like the talent's own gray hair (Botan): the new hair color, as light or dark as the eyebrow was.
+
+  Tinted and colored eyebrows go into the hair's mask. On skin, the mask's alpha is the eyebrow's share of the pixel, and `tonal-base` has only skin there. Otherwise the original color shows through. Choose the mask's gray by the eyebrow's own lightness, not by its contrast to the hair. With the standard levels, 0 gives the palette's ink, which is almost black with a slight tint, and 45 a dark but clear hair color. Palettes differ in lightness, so check a donor with light hair (Gura) and one with strong color (Kiara).
 - **Any of these rules can be overridden for a single talent,** case by case. If you can't tell, ask.
 
 ### Recolor masks
@@ -295,7 +300,7 @@ A remake replaces the art of an existing talent, for example with a larger image
 3. `pnpm dev` (Vite dev server, port 45346) and look at:
    - `?f=<id>&s=<id>`: the original portrait
    - `?f=<id>&s=<other>` with several others: the new talent's features and colors on other bodies
-   - `?f=<other>&s=<id>`: other features and colors on the new body
+   - `?f=<other>&s=<id>`: other features and colors on the new body. Both eyebrows have to be there in full, as light or dark as in `original`, with their tint or color changed to the new hair color. Only fully black ones stay as they are.
    - `?f=<id>&s=<id>` and one fusion while you rub the head. The closed eyes of the headpat have to sit where the eyes were, behind hair and glasses.
 
    To see many pairs at once, render them to files:
