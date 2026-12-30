@@ -1753,9 +1753,9 @@ export const talents = {
 				y: 0.394,
 			},
 			eyes: {
-				faceCenterXToEyeDistance: 0.034,
-				width: 0.071,
-				y: 0.33,
+				faceCenterXToEyeDistance: 0.038,
+				width: 0.064,
+				y: 0.338,
 			},
 			masks: {
 				hair: [{highlightLimit: 0.42}],
