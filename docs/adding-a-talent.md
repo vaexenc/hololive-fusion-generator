@@ -103,7 +103,7 @@ Save `tonal-base` losslessly and masks at quality 97, with RGB 0 where alpha is 
 ### What gets colored
 
 - **Colored:** all hair, colored clothing, gold and other colored metal, gems and colored accessories. White and black hair too.
-- **Left original by default:** white clothing, black and almost black clothing, gray and silver metal, fur and white fluff, black lace, prints and small emblems. Black, gray and bone-colored horns stay too, such as Watame's horns and Fauna's antlers, but colored horns are recolored (La+, IRyS).
+- **Left original by default:** white clothing, black and almost black clothing, gray and silver metal, fur and white fluff, black lace, prints and small emblems. Black, gray and bone-colored horns stay too, such as Watame's horns and Fauna's antlers, but colored horns are recolored (La+, the red part of IRyS's).
 - **White and black clothing and fur are decided per talent.** Leaving them original is the safe default, because fusions can look garish if everything is colored. How far a talent follows it varies: all of Watame's white and black clothes stay original, only the black ones do on Nerissa, and most of Raden's black clothes are colored.
 - **Objects that usually have a specific color stay original,** even gold or brightly colored ones. Examples are yellow bells (Ayame, Mio, Miko, Tsuzuri) and the yellow mouse cheese on Bae's choker.
 - **Colored parts of uncolored things are colored.** This is easy to miss. Examples are the light blue tips of Mela's black horns, the stripes on Mela's white tassels, the red hub of the steering wheel on Chihaya's choker, and the blue in Nerissa's horns. Go over every uncolored part and look for such spots.

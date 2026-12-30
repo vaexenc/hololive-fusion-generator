@@ -4217,7 +4217,13 @@ export const talents = {
 			masks: {
 				hair: [{highlightLimit: 0.88}, {}],
 				body: [{highlightLimit: 0.89}, {highlightLimit: 0.85}],
-				etc: [{}, {highlightLimit: 0.82}],
+				etc: [
+					{},
+					{highlightLimit: 0.82},
+					{
+						palette: ["#070707", "#0d0d0d", "#272727", "#454545", "#666666", "#9a9a9a", "#c4c4c4"],
+					},
+				],
 			},
 		},
 	},
