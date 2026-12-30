@@ -7,7 +7,7 @@ A static web page that combines two Hololive talents into one name and portrait,
 - `pnpm dev`: Vite dev server on all interfaces, on port 45346. Check drawing changes here. `?edit` in the URL opens the talent editor.
 - `pnpm test`: Vitest. Covers `src/lib/` and the talent editor's change list, and checks every talent's data and that it has exactly the image files it needs. Nothing tests how the drawn pixels look.
 - `pnpm lint`: Oxlint.
-- `pnpm fmt`: formats with oxfmt (`.oxfmtrc.json`). `pnpm fmt:check` only reports. On Windows it can fail after a merge or cherry-pick because of CRLF line endings; `pnpm fmt` fixes that without changing the content.
+- `pnpm fmt`: formats with oxfmt (`.oxfmtrc.json`). `pnpm fmt:check` only reports.
 - `pnpm build`: type-checks with `tsc -b`, then builds into `dist/` (gitignored). `static/CNAME` is copied along.
 - `pnpm release`: builds and pushes `dist/` to the `gh-pages` branch, which **publishes the live site**. Ask before running it. (Not `pnpm deploy`, which is a built-in pnpm command.)
 - `python scripts/validate-talent.py [id ...]`: checks talents' image files against their data. Needs Pillow and Node 24.
